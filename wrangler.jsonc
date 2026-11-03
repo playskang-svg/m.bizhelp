@@ -14,7 +14,7 @@
     "database_name": "bizhelp-leads",
     "database_id": "ed492444-3620-4ba1-bbb0-53e86402b5d4"
   }],
-  "triggers": { "crons": ["* * * * *"] },
+  // 크론은 무료 계정 한도(5개)가 차서 쓰지 않는다. 입금 확인은 고객 입금 대기 화면·/admin 조회 때 1분에 한 번씩 돈다(orders.js).
   // 비밀값(wrangler secret put): PAYAPP_USER_ID/LINK_KEY/LINK_VAL(카드), POPBILL_LINK_ID/SECRET_KEY/CORP_NUM/ACCOUNT(계좌 자동 확인),
   // FORM_URL/FORM_SECRET(의뢰서 발송, request-form Apps Script), ADMIN_PASSWORD(/admin)
   "routes": [

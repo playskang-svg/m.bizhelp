@@ -21,3 +21,6 @@ CREATE TABLE IF NOT EXISTS orders (
   invite_error TEXT
 );
 CREATE INDEX IF NOT EXISTS orders_pending ON orders (status, method, created_at);
+-- 팝빌 조회 간격 제한(1분에 한 번)
+CREATE TABLE IF NOT EXISTS orders_meta (k TEXT PRIMARY KEY, v TEXT NOT NULL);
+INSERT OR IGNORE INTO orders_meta (k, v) VALUES ('bank_check', '2000-01-01 00:00:00');

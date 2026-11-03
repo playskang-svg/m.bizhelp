@@ -143,6 +143,13 @@ export function matchDeposits(orders, deposits, usedRefs = new Set()) {
   return hits;
 }
 
+// 크론 대신: 입금 대기 화면이 5초마다 상태를 물을 때 전체에서 1분에 한 번만 팝빌을 부른다
+async function maybeCheckBank(env) {
+  if (!popbillReady(env)) return;
+  const r = await env.LEADS.prepare("UPDATE orders_meta SET v = datetime('now') WHERE k = 'bank_check' AND v < datetime('now', '-60 seconds')").run();
+  if (r.meta.changes) await checkBankDeposits(env).catch((e) => console.error('[bank] 입금 확인 실패:', e.message));
+}
+
 export async function checkBankDeposits(env) {
   if (!env.LEADS || !popbillReady(env) || !env.POPBILL_ACCOUNT) return;
   const { results: pending } = await env.LEADS.prepare(
@@ -279,7 +286,7 @@ async function admin(request, env, url) {
 }
 
 /* ---------- 라우팅 ---------- */
-export async function orderRoutes(request, env, url, templates) {
+export async function orderRoutes(request, env, url, templates, ctx) {
   const p = url.pathname;
   if (p === '/order' || p === '/order/') return orderPage(env, url, templates);
   if (p === '/api/order' && request.method === 'POST') return createOrder(request, env, url);
@@ -288,6 +295,7 @@ export async function orderRoutes(request, env, url, templates) {
   if (m) {
     const o = await byToken(env, m[1]);
     if (!o) return json({ error: 'not found' }, 404);
+    if (o.status === 'pending' && o.method === 'bank') ctx.waitUntil(maybeCheckBank(env));
     return json({ status: o.status, formUrl: o.status === 'paid' ? formLink(env, o) : undefined });
   }
   m = p.match(/^\/order\/([0-9a-f-]{36})$/);
@@ -295,6 +303,9 @@ export async function orderRoutes(request, env, url, templates) {
     const o = await byToken(env, m[1]);
     return o ? statusPage(o) : shell('주문 없음', '<h1>주문을 찾을 수 없어요</h1><p class="lead">주소를 다시 확인해 주세요.</p>', '');
   }
-  if (p === '/admin' || p.startsWith('/admin/')) return admin(request, env, url);
+  if (p === '/admin' || p.startsWith('/admin/')) {
+    if (request.method === 'GET') ctx.waitUntil(maybeCheckBank(env));
+    return admin(request, env, url);
+  }
   return null;
 }
