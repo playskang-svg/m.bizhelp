@@ -1,0 +1,300 @@
+// 제작 주문·결제: 카드(페이앱) 또는 계좌이체(팝빌 계좌조회로 자동 입금 확인).
+// 결제가 확인되면 고객에게 제작 의뢰서(구글 Apps Script 폼) 링크를 메일로 보내고, 결제 화면은 의뢰서로 자동 이동한다.
+import { popbillReady, recentDeposits } from './popbill.js';
+
+// 결제 금액은 제작비의 절반(착수금). 나머지 절반은 오픈 전에 따로 받는다(FAQ).
+export const PLANS = {
+  one: { name: '원페이지형', price: 190000 },
+  tpl: { name: '템플릿형', price: 390000 },
+  biz: { name: '기업형', price: 690000 },
+  shop: { name: '쇼핑몰형', price: 990000 },
+};
+const DEPOSIT_RATE = 0.5;
+const BANK = { name: '하나은행', number: '676-910744-19007', holder: '박서희' };
+const PAYAPP_ENDPOINT = 'https://api.payapp.kr/oapi/v2';
+const BANK_WATCH_DAYS = 3; // 이 기간이 지난 계좌이체 주문은 자동 확인을 멈추고 관리 화면에서 처리
+
+const won = (n) => Number(n).toLocaleString('ko-KR');
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const json = (data, status = 200) => new Response(JSON.stringify(data), { status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', 'x-robots-tag': 'noindex' } });
+const html = (body, status = 200, extra = {}) => new Response(body, { status, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'x-robots-tag': 'noindex', ...extra } });
+const sha256 = async (s) => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)))].map((b) => b.toString(16).padStart(2, '0')).join('');
+const clip = (v, n) => (typeof v === 'string' ? v.trim().slice(0, n) : '');
+
+const payapp = (env) => ({ userId: env.PAYAPP_USER_ID, linkKey: env.PAYAPP_LINK_KEY, linkVal: env.PAYAPP_LINK_VAL, apiKey: env.PAYAPP_API_KEY });
+const payappReady = (env) => { const p = payapp(env); return !!(p.userId && p.linkKey && p.linkVal); };
+const formLink = (env, o) => env.FORM_URL ? `${env.FORM_URL}?lead=${o.id}${o.tpl ? `&tpl=${encodeURIComponent(o.tpl)}` : ''}` : '';
+
+const byToken = (env, token) => env.LEADS.prepare('SELECT * FROM orders WHERE token = ?').bind(token).first();
+const byId = (env, id) => env.LEADS.prepare('SELECT * FROM orders WHERE id = ?').bind(id).first();
+
+/* ---------- 결제 확정 → 의뢰서 발송 ---------- */
+async function markPaid(env, o, ref) {
+  const r = await env.LEADS.prepare("UPDATE orders SET status = 'paid', paid_at = datetime('now'), pay_ref = ? WHERE id = ? AND status = 'pending'").bind(ref, o.id).run();
+  if (!r.meta.changes) return; // 이미 처리됨(페이앱 통보는 여러 번 온다)
+  await invite(env, await byId(env, o.id));
+}
+
+export async function invite(env, o) {
+  if (!env.FORM_URL || !env.FORM_SECRET) {
+    await env.LEADS.prepare('UPDATE orders SET invite_error = ? WHERE id = ?').bind('FORM_URL/FORM_SECRET 미설정', o.id).run();
+    return;
+  }
+  try {
+    const r = await fetch(env.FORM_URL, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ secret: env.FORM_SECRET, action: 'invite', lead: String(o.id), tpl: o.tpl || '', name: o.name, email: o.email }),
+    });
+    const j = await r.json().catch(() => ({}));
+    if (!j.ok) throw new Error(j.error || `HTTP ${r.status}`);
+    await env.LEADS.prepare("UPDATE orders SET invited_at = datetime('now'), invite_error = NULL WHERE id = ?").bind(o.id).run();
+  } catch (e) {
+    await env.LEADS.prepare('UPDATE orders SET invite_error = ? WHERE id = ?').bind(String(e.message).slice(0, 300), o.id).run();
+  }
+}
+
+/* ---------- 주문 생성 ---------- */
+async function createOrder(request, env, url) {
+  if (request.headers.get('origin') !== url.origin) return json({ error: '허용되지 않은 요청이에요.' }, 403);
+  const b = await request.json().catch(() => ({}));
+  if (b?.website) return json({ ok: true });
+  const plan = PLANS[b?.plan];
+  if (!plan) return json({ error: '상품을 골라 주세요.' }, 400);
+  const name = clip(b?.name, 30);
+  if (!name) return json({ error: '이름이나 상호를 적어 주세요.' }, 400);
+  const phone = clip(b?.phone, 20).replace(/[^\d]/g, '');
+  if (!/^0\d{8,10}$/.test(phone)) return json({ error: '연락처를 정확히 적어 주세요.' }, 400);
+  const email = clip(b?.email, 100).toLowerCase();
+  if (!/^[^\s@<>"]+@[^\s@<>"]+\.[a-z]{2,}$/.test(email)) return json({ error: '제작 의뢰서를 받을 이메일을 확인해 주세요.' }, 400);
+  if (b?.agree !== true) return json({ error: '결제·환불 안내와 개인정보 수집에 동의해 주세요.' }, 400);
+  const method = b?.method === 'card' ? 'card' : 'bank';
+  if (method === 'card' && !payappReady(env)) return json({ error: '카드 결제를 준비 중이에요. 계좌이체를 골라 주세요.' }, 503);
+  const tpl = clip(b?.tpl, 60).replace(/[^a-z0-9-]/gi, '');
+  if (env.LEAD_RATE_LIMITER) {
+    const { success } = await env.LEAD_RATE_LIMITER.limit({ key: `order:${request.headers.get('cf-connecting-ip') || 'x'}` });
+    if (!success) return json({ error: '잠시 뒤 다시 시도해 주세요.' }, 429);
+  }
+  const amount = Math.round(plan.price * DEPOSIT_RATE);
+  const token = crypto.randomUUID();
+  // 입금자명: 이름 앞 세 글자 + 숫자 4자리(같은 이름·금액이 겹쳐도 구분)
+  const depositor = method === 'bank' ? `${name.replace(/\s/g, '').slice(0, 3)}${String(crypto.getRandomValues(new Uint16Array(1))[0] % 9000 + 1000)}` : null;
+  const ins = await env.LEADS.prepare(
+    "INSERT INTO orders (token, plan, plan_name, amount, tpl, name, phone, email, method, depositor, status) VALUES (?,?,?,?,?,?,?,?,?,?, 'pending')",
+  ).bind(token, b.plan, plan.name, amount, tpl, name, phone, email, method, depositor).run();
+  const id = ins.meta.last_row_id;
+
+  if (method === 'card') {
+    const P = payapp(env);
+    const r = await fetch(PAYAPP_ENDPOINT, {
+      method: 'POST',
+      headers: { 'content-type': 'application/x-www-form-urlencoded; charset=utf-8' },
+      body: new URLSearchParams({
+        cmd: 'payrequest', userid: P.userId,
+        goodname: `홈페이지 제작 착수금 (${plan.name})`, price: String(amount), recvphone: phone,
+        memo: `비즈헬프 홈페이지 제작 주문 ${id}`, smsuse: 'n',
+        feedbackurl: `${url.origin}/api/pay/feedback`, returnurl: `${url.origin}/order/${token}`,
+        var1: String(id), checkretry: 'y',
+      }),
+    });
+    const res = Object.fromEntries(new URLSearchParams(await r.text()));
+    if (res.state !== '1' || !res.payurl) {
+      await env.LEADS.prepare("UPDATE orders SET status = 'canceled', invite_error = ? WHERE id = ?").bind(`페이앱 요청 실패: ${res.errorMessage || ''}`.slice(0, 300), id).run();
+      return json({ error: res.errorMessage || '결제창을 열지 못했어요. 잠시 뒤 다시 시도해 주세요.' }, 502);
+    }
+    await env.LEADS.prepare('UPDATE orders SET mul_no = ? WHERE id = ?').bind(res.mul_no, id).run();
+    return json({ token, payurl: res.payurl });
+  }
+  return json({ token });
+}
+
+/* ---------- 페이앱 결제 통보 (서버→서버) ---------- */
+async function payappFeedback(request, env) {
+  if (!payappReady(env)) return new Response('FAIL', { status: 400 }); // 키 없을 때 위조 통보 통과 방지
+  const P = payapp(env);
+  const f = Object.fromEntries(new URLSearchParams(await request.text()));
+  const o = f.var1 ? await byId(env, Number(f.var1)) : null;
+  let bad = null;
+  if (f.userid !== P.userId) bad = 'userid';
+  else if (f.linkkey !== P.linkKey) bad = 'linkkey';
+  else if (f.linkval !== P.linkVal) bad = 'linkval';
+  else if (P.apiKey && f.hash && f.hash.toLowerCase() !== await sha256(f.userid + f.responsedate + P.apiKey)) bad = 'hash';
+  else if (!o || o.method !== 'card') bad = 'order';
+  else if (Number(f.price) !== o.amount) bad = 'price';
+  if (bad) { console.error('[payapp] 통보 검증 실패:', bad, f.mul_no); return new Response('FAIL', { status: 400 }); }
+  const state = String(f.pay_state);
+  if (state === '4') await markPaid(env, o, `payapp:${f.mul_no}`);
+  else if (['8', '9', '16', '31', '32', '64'].includes(state)) await env.LEADS.prepare("UPDATE orders SET status = 'canceled' WHERE id = ? AND status = 'pending'").bind(o.id).run();
+  return new Response('SUCCESS');
+}
+
+/* ---------- 계좌이체 자동 확인 (cron) ---------- */
+export function matchDeposits(orders, deposits, usedRefs = new Set()) {
+  const hits = [];
+  const used = new Set(usedRefs);
+  for (const o of orders) {
+    const code = String(o.depositor || '').slice(-4);
+    const same = deposits.filter((d) => d.amount === o.amount && !used.has(d.tid));
+    let d = same.find((x) => code && x.text.includes(code));
+    // 숫자를 빼먹고 이름만 적은 경우: 같은 금액 대기 주문이 하나뿐일 때만 이름으로 맞춘다
+    if (!d && orders.filter((x) => x.amount === o.amount).length === 1) d = same.find((x) => x.text.replace(/\s/g, '').includes(o.name.replace(/\s/g, '').slice(0, 3)));
+    if (d) { used.add(d.tid); hits.push([o, d]); }
+  }
+  return hits;
+}
+
+export async function checkBankDeposits(env) {
+  if (!env.LEADS || !popbillReady(env) || !env.POPBILL_ACCOUNT) return;
+  const { results: pending } = await env.LEADS.prepare(
+    `SELECT * FROM orders WHERE method = 'bank' AND status = 'pending' AND created_at > datetime('now', '-${BANK_WATCH_DAYS} days') ORDER BY id`,
+  ).all();
+  if (!pending.length) return; // 기다리는 주문이 없으면 팝빌을 부르지 않는다
+  const deposits = await recentDeposits(env, { days: BANK_WATCH_DAYS });
+  const { results: used } = await env.LEADS.prepare("SELECT pay_ref FROM orders WHERE pay_ref LIKE 'bank:%'").all();
+  for (const [o, d] of matchDeposits(pending, deposits, new Set(used.map((u) => u.pay_ref.slice(5))))) {
+    await markPaid(env, o, `bank:${d.tid}`);
+  }
+}
+
+/* ---------- 화면 ---------- */
+const shell = (title, body, script = '') => html(`<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>${esc(title)} · 비즈헬프 홈페이지</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{--ink:#18191b;--sub:#5f646d;--line:#e4e6ea;--bg:#f7f7f8;--accent:#ff4a1f}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Pretendard,system-ui,sans-serif}
+main{max-width:560px;margin:0 auto;padding:28px 16px 64px}a{color:inherit}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;font-size:14px}.top b{font-size:16px}
+h1{font-size:24px;line-height:1.35;margin:0 0 6px;letter-spacing:-.02em}.lead{color:var(--sub);margin:0 0 20px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:14px}
+label{display:block;font-weight:600;font-size:15px;margin:0 0 6px}.f{margin-bottom:14px}
+input[type=text],input[type=tel],input[type=email]{width:100%;font:inherit;padding:12px;border:1px solid var(--line);border-radius:10px;background:#fff}
+input:focus{outline:2px solid var(--ink);outline-offset:-1px}
+.opts{display:grid;gap:8px}.opt{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:12px;cursor:pointer;font-weight:500}
+.opt:has(input:checked){border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}.opt small{margin-left:auto;color:var(--sub)}
+.sum{display:flex;justify-content:space-between;align-items:baseline;font-size:15px}.sum b{font-size:22px}
+.note{font-size:13px;color:var(--sub);margin:6px 0 0}.agree{display:flex;gap:10px;font-size:14px;color:var(--sub)}.agree input{margin-top:5px}
+button,.btn{display:block;width:100%;text-align:center;font:inherit;font-weight:700;font-size:17px;padding:15px;border:0;border-radius:12px;background:var(--ink);color:#fff;cursor:pointer;text-decoration:none}
+button:disabled{opacity:.6}.err{color:#c02a12;font-size:14px;min-height:1em;margin:10px 0 0}
+.acc{font-size:20px;font-weight:700;letter-spacing:.01em}.copy{display:inline-block;margin-left:8px;font-size:13px;padding:4px 10px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);width:auto;font-weight:600}
+.row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}.row:last-child{border:0}.row span{color:var(--sub)}
+.wait{display:flex;gap:10px;align-items:center;color:var(--sub);font-size:14px}.dot{width:10px;height:10px;border-radius:50%;background:var(--accent);animation:p 1.2s infinite}
+@keyframes p{50%{opacity:.25}}@media (prefers-reduced-motion:reduce){.dot{animation:none}}
+.hp{position:absolute;left:-9999px}footer{font-size:12px;color:var(--sub);margin-top:28px;line-height:1.7}
+</style></head><body><main><div class="top"><b><a href="/" style="text-decoration:none">비즈헬프 홈페이지</a></b><a href="/#faq">자주 묻는 질문</a></div>${body}
+<footer>운영 애드블스 · 대표 박서희 · 사업자등록번호 479-93-02093 · cosmos0302@kakao.com<br><a href="/privacy">개인정보 처리 안내</a></footer></main><script>${script}</script></body></html>`);
+
+function orderPage(env, url, templates) {
+  const plan = PLANS[url.searchParams.get('plan')] ? url.searchParams.get('plan') : 'tpl';
+  const tplSlug = (url.searchParams.get('tpl') || '').replace(/[^a-z0-9-]/gi, '');
+  const tpl = templates.find((t) => t.slug === tplSlug);
+  const card = payappReady(env);
+  const opts = Object.entries(PLANS).map(([k, p]) => `<label class="opt"><input type="radio" name="plan" value="${k}" data-price="${p.price}"${k === plan ? ' checked' : ''}>${p.name}<small>제작비 ${won(p.price)}원</small></label>`).join('');
+  return shell('결제하고 시작하기', `
+<h1>결제하고 바로 시작하기</h1>
+<p class="lead">착수금(제작비의 절반)을 결제하시면 제작 의뢰서가 바로 열려요. 나머지 절반은 오픈 전에 내시면 돼요.</p>
+<form id="f" novalidate>
+<div class="card"><label>상품</label><div class="opts">${opts}</div>
+${tpl ? `<p class="note">고른 템플릿: <b>${esc(tpl.title)}</b> (${esc(tpl.name)}) · <a href="/templates/${esc(tpl.slug)}/" target="_blank" rel="noopener">미리보기</a></p>` : '<p class="note">템플릿은 의뢰서에서 고르셔도 돼요. <a href="/#templates">템플릿 보기</a></p>'}
+<input type="hidden" name="tpl" value="${esc(tpl ? tpl.slug : '')}"></div>
+<div class="card">
+<div class="f"><label for="name">이름 또는 상호</label><input type="text" id="name" name="name" autocomplete="organization" required></div>
+<div class="f"><label for="phone">연락처</label><input type="tel" id="phone" name="phone" autocomplete="tel" inputmode="tel" placeholder="010-0000-0000" required></div>
+<div class="f" style="margin:0"><label for="email">이메일</label><input type="email" id="email" name="email" autocomplete="email" required><p class="note">결제가 확인되면 이 주소로 제작 의뢰서 링크를 보내 드려요.</p></div>
+</div>
+<div class="card"><label>결제 방법</label><div class="opts">
+<label class="opt"><input type="radio" name="method" value="bank" checked>계좌이체<small>입금하면 몇 분 안에 자동 확인</small></label>
+${card ? '<label class="opt"><input type="radio" name="method" value="card">카드 결제<small>바로 확인</small></label>' : ''}
+</div></div>
+<div class="card"><div class="sum"><span>지금 결제할 착수금</span><b><span id="amt"></span>원</b></div>
+<p class="note">제작비 <span id="full"></span>원 중 절반이에요. 부가세 별도 표기 없음.</p></div>
+<div class="card"><label class="agree"><input type="checkbox" name="agree"><span>제작 상담과 진행을 위해 이름·연락처·이메일을 수집·이용하는 데 동의합니다(제작 완료 후 1년 보관). 자료를 보내시기 전에 취소하시면 착수금을 전액 돌려드리고, 제작을 시작한 뒤에는 진행한 만큼을 뺀 금액을 돌려드려요.</span></label></div>
+<input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+<button id="go">결제하기</button><p class="err" id="err" role="alert"></p>
+</form>`, `
+const f=document.getElementById('f'),err=document.getElementById('err'),go=document.getElementById('go');
+const sync=()=>{const p=+f.querySelector('[name=plan]:checked').dataset.price;document.getElementById('amt').textContent=(p/2).toLocaleString('ko-KR');document.getElementById('full').textContent=p.toLocaleString('ko-KR')};
+f.addEventListener('change',sync);sync();
+f.addEventListener('submit',async e=>{e.preventDefault();err.textContent='';
+const d={plan:f.plan.value,tpl:f.tpl.value,name:f.name.value,phone:f.phone.value,email:f.email.value,method:f.method.value,agree:f.agree.checked,website:f.website.value};
+if(!d.agree){err.textContent='안내를 확인하고 동의해 주세요.';return}
+go.disabled=true;go.textContent='처리 중...';
+try{const r=await fetch('/api/order',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(d)});const j=await r.json();
+if(!r.ok)throw new Error(j.error||'잠시 뒤 다시 시도해 주세요.');
+location.href=j.payurl||('/order/'+j.token)}catch(x){err.textContent=x.message;go.disabled=false;go.textContent='결제하기'}});`);
+}
+
+function statusPage(o) {
+  const bank = o.method === 'bank';
+  return shell('결제 확인', `
+<h1 id="h">${bank ? '아래 계좌로 입금해 주세요' : '결제를 확인하고 있어요'}</h1>
+<p class="lead" id="lead">${bank ? '입금이 확인되면 이 화면이 제작 의뢰서로 자동으로 넘어가요. 보통 몇 분 걸려요.' : '결제가 확인되면 제작 의뢰서로 자동으로 넘어가요.'}</p>
+${bank ? `<div class="card">
+<div class="row"><span>은행</span><b>${BANK.name}</b></div>
+<div class="row"><span>계좌번호</span><b class="acc">${BANK.number}<button type="button" class="copy" data-c="${BANK.number.replace(/-/g, '')}">복사</button></b></div>
+<div class="row"><span>예금주</span><b>${BANK.holder}</b></div>
+<div class="row"><span>입금액</span><b class="acc">${won(o.amount)}원</b></div>
+<div class="row"><span>입금자명</span><b class="acc">${esc(o.depositor)}<button type="button" class="copy" data-c="${esc(o.depositor)}">복사</button></b></div>
+</div><p class="note" style="margin:-4px 0 14px">입금자명을 <b>${esc(o.depositor)}</b>로 바꿔서 보내 주셔야 자동으로 확인돼요. 금액도 정확히 맞춰 주세요.</p>` : ''}
+<div class="card"><div class="wait" id="w"><span class="dot"></span><span id="wt">${bank ? '입금을 기다리고 있어요' : '결제 결과를 기다리고 있어요'}</span></div></div>
+<p class="note">이 화면을 닫아도 괜찮아요. 확인되면 ${esc(o.email)}로 의뢰서 링크를 보내 드려요. 하루가 지나도 확인되지 않으면 이 메일로 회신해 주세요: cosmos0302@kakao.com</p>`, `
+document.querySelectorAll('.copy').forEach(b=>b.onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(b.dataset.c).then(()=>{b.textContent='복사됨';setTimeout(()=>b.textContent='복사',1500)})});
+const T=${JSON.stringify(o.token)};let n=0;
+(async function t(){try{const j=await (await fetch('/api/order/'+T,{cache:'no-store'})).json();
+if(j.status==='paid'){document.getElementById('h').textContent='확인됐어요. 의뢰서로 이동할게요';document.getElementById('wt').textContent='제작 의뢰서를 여는 중...';if(j.formUrl){location.href=j.formUrl}else{document.getElementById('lead').textContent='메일로 보내 드린 의뢰서 링크를 열어 주세요.'}return}
+if(j.status==='canceled'){document.getElementById('h').textContent='결제가 취소됐어요';document.getElementById('w').hidden=true;return}}catch(e){}
+setTimeout(t,++n<30?5000:20000)})();`);
+}
+
+/* ---------- 관리 (주문 목록, 수동 입금 확인) ---------- */
+async function adminToken(env) {
+  const h = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(`m-bizhelp-admin:${env.ADMIN_PASSWORD}`));
+  return [...new Uint8Array(h)].map((b) => b.toString(16).padStart(2, '0')).join('');
+}
+
+async function admin(request, env, url) {
+  if (!env.ADMIN_PASSWORD) return html('관리 비밀번호가 설정되지 않았어요.', 503);
+  const tk = await adminToken(env);
+  const authed = (request.headers.get('cookie') || '').split(/;\s*/).includes(`mba=${tk}`);
+  if (url.pathname === '/admin/login' && request.method === 'POST') {
+    const f = await request.formData();
+    if (f.get('password') !== env.ADMIN_PASSWORD) return html('<p>비밀번호가 맞지 않아요. <a href="/admin">다시</a></p>', 401);
+    return new Response(null, { status: 303, headers: { location: '/admin', 'set-cookie': `mba=${tk}; Path=/admin; HttpOnly; Secure; SameSite=Strict; Max-Age=2592000` } });
+  }
+  if (!authed) return shell('관리', '<form method="post" action="/admin/login" class="card"><label for="pw">관리 비밀번호</label><input type="password" id="pw" name="password" autocomplete="current-password" style="width:100%;font:inherit;padding:12px;border:1px solid #e4e6ea;border-radius:10px"><br><br><button>들어가기</button></form>');
+  if (request.method === 'POST') {
+    if (request.headers.get('origin') !== url.origin) return html('forbidden', 403);
+    const f = await request.formData();
+    const o = await byId(env, Number(f.get('id')));
+    if (o && url.pathname === '/admin/paid' && o.status === 'pending') await markPaid(env, o, `manual:${new Date().toISOString()}`);
+    if (o && url.pathname === '/admin/invite' && o.status === 'paid') await invite(env, o);
+    return new Response(null, { status: 303, headers: { location: '/admin' } });
+  }
+  const { results } = await env.LEADS.prepare('SELECT * FROM orders ORDER BY id DESC LIMIT 300').all();
+  const rows = results.map((o) => `<tr><td>${o.id}</td><td>${esc(o.created_at)}</td><td>${esc(o.name)}<br><small>${esc(o.phone)} · ${esc(o.email)}</small></td><td>${esc(o.plan_name)}<br><small>${esc(o.tpl || '')}</small></td><td>${won(o.amount)}</td><td>${o.method === 'bank' ? `계좌 ${esc(o.depositor)}` : '카드'}</td><td><b>${{ pending: '대기', paid: '결제완료', canceled: '취소' }[o.status] || esc(o.status)}</b><br><small>${esc(o.paid_at || '')}</small></td><td><small>${o.invited_at ? `발송 ${esc(o.invited_at)}` : esc(o.invite_error || '')}</small></td><td>${o.status === 'pending' ? `<form method="post" action="/admin/paid" onsubmit="return confirm('${o.id}번 입금을 확인했나요?')"><input type="hidden" name="id" value="${o.id}"><button style="font-size:13px;padding:6px 10px">입금 확인</button></form>` : o.status === 'paid' ? `<form method="post" action="/admin/invite"><input type="hidden" name="id" value="${o.id}"><button style="font-size:13px;padding:6px 10px;background:#fff;color:#18191b;border:1px solid #ccc">의뢰서 재발송</button></form>` : ''}</td></tr>`).join('');
+  return html(`<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>주문 관리</title>
+<style>body{font:14px/1.5 system-ui,'Malgun Gothic',sans-serif;margin:0;padding:20px;background:#f7f7f8;color:#18191b}table{width:100%;border-collapse:collapse;background:#fff}th,td{padding:8px 10px;border-bottom:1px solid #eee;text-align:left;vertical-align:top}th{background:#18191b;color:#fff;white-space:nowrap}small{color:#666}.wrap{overflow-x:auto}button{background:#18191b;color:#fff;border:0;border-radius:8px;cursor:pointer}</style></head>
+<body><h1 style="font-size:20px">주문 관리 · ${results.length}건</h1><p>계좌이체는 ${BANK_WATCH_DAYS}일 동안 1분마다 자동 확인해요${popbillReady(env) ? '' : ' (팝빌 연동값이 없어 지금은 꺼져 있어요)'}. 자동 확인이 안 되면 통장을 보고 "입금 확인"을 눌러 주세요.</p>
+<div class="wrap"><table><thead><tr><th>번호</th><th>주문 시각(UTC)</th><th>고객</th><th>상품</th><th>금액</th><th>방법</th><th>상태</th><th>의뢰서</th><th></th></tr></thead><tbody>${rows || '<tr><td colspan="9">주문이 없어요.</td></tr>'}</tbody></table></div></body></html>`, 200, { 'x-frame-options': 'DENY' });
+}
+
+/* ---------- 라우팅 ---------- */
+export async function orderRoutes(request, env, url, templates) {
+  const p = url.pathname;
+  if (p === '/order' || p === '/order/') return orderPage(env, url, templates);
+  if (p === '/api/order' && request.method === 'POST') return createOrder(request, env, url);
+  if (p === '/api/pay/feedback' && request.method === 'POST') return payappFeedback(request, env);
+  let m = p.match(/^\/api\/order\/([0-9a-f-]{36})$/);
+  if (m) {
+    const o = await byToken(env, m[1]);
+    if (!o) return json({ error: 'not found' }, 404);
+    return json({ status: o.status, formUrl: o.status === 'paid' ? formLink(env, o) : undefined });
+  }
+  m = p.match(/^\/order\/([0-9a-f-]{36})$/);
+  if (m) {
+    const o = await byToken(env, m[1]);
+    return o ? statusPage(o) : shell('주문 없음', '<h1>주문을 찾을 수 없어요</h1><p class="lead">주소를 다시 확인해 주세요.</p>', '');
+  }
+  if (p === '/admin' || p.startsWith('/admin/')) return admin(request, env, url);
+  return null;
+}

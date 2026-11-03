@@ -37,6 +37,8 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 22px; background: var(--accent); color: var(--accent-ink); font: 600 var(--step-body)/1 var(--font); text-decoration: none; border: 0; border-radius: 0; cursor: pointer; transition: transform .15s var(--ease), background-color .15s; }
 .btn:hover { background: #ff6a45; }
 .btn:active { transform: translateY(1px) scale(.99); }
+.btn-line { background: transparent; color: var(--ink, #18191b); box-shadow: inset 0 0 0 1.5px currentColor; margin-top: 8px; }
+.btn-line:hover { background: rgba(0,0,0,.04); }
 
 .topbar { height: 6px; background: var(--accent); }
 

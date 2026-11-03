@@ -34,6 +34,7 @@
       const cta = $('#p-cta');
       cta.textContent = `${p.name}으로 상담`;
       cta.href = `/?plan=${key}#contact`;
+      $("#p-pay").href = `/order?plan=${key}`;
     };
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return fill();
     stage.classList.add('is-swap');

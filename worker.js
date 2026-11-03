@@ -1,4 +1,8 @@
 // m.bizhelp.kr — 정적 페이지 + 상담 신청 API. 접수는 on.bizhelp.kr과 같은 D1(bizhelp-leads)에 쌓여 db.bizhelp.kr에서 본다.
+// 주문·결제(/order, /admin)는 orders.js. 같은 D1의 orders 테이블을 쓴다.
+import templates from './templates.json';
+import { orderRoutes, checkBankDeposits } from './orders.js';
+
 const MAX_BODY_BYTES = 12_000;
 
 function json(data, status = 200) {
@@ -71,6 +75,12 @@ export default {
     }
     // 템플릿 목록은 홈에 있다
     if (url.pathname === '/templates' || url.pathname === '/templates/') return Response.redirect(new URL('/#templates', url), 302);
+    const order = await orderRoutes(request, env, url, templates);
+    if (order) return order;
     return env.ASSETS.fetch(request);
+  },
+  // 1분마다: 계좌이체 대기 주문이 있을 때만 팝빌로 입금 확인
+  async scheduled(event, env, ctx) {
+    ctx.waitUntil(checkBankDeposits(env).catch((e) => console.error('[bank] 입금 확인 실패:', e.message)));
   },
 };

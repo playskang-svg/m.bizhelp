@@ -14,6 +14,9 @@
     "database_name": "bizhelp-leads",
     "database_id": "ed492444-3620-4ba1-bbb0-53e86402b5d4"
   }],
+  "triggers": { "crons": ["* * * * *"] },
+  // 비밀값(wrangler secret put): PAYAPP_USER_ID/LINK_KEY/LINK_VAL(카드), POPBILL_LINK_ID/SECRET_KEY/CORP_NUM/ACCOUNT(계좌 자동 확인),
+  // FORM_URL/FORM_SECRET(의뢰서 발송, request-form Apps Script), ADMIN_PASSWORD(/admin)
   "routes": [
     { "pattern": "m.bizhelp.kr", "custom_domain": true }
   ],
@@ -21,6 +24,6 @@
     "directory": "./public",
     "binding": "ASSETS",
     "not_found_handling": "404-page",
-    "run_worker_first": ["/api/*", "/templates", "/templates/"]
+    "run_worker_first": ["/api/*", "/templates", "/templates/", "/order", "/order/*", "/admin", "/admin/*"]
   }
 }
