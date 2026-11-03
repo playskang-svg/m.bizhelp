@@ -1,0 +1,652 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,follow">
+<title>가온 지역상생협회 | 협회·단체·기관 홈페이지 템플릿 · 비즈헬프</title>
+<meta name="description" content="인사말, 조직도, 공지사항, 행사 일정, 회원사 소개를 담은 단체 홈페이지">
+<meta name="theme-color" content="#ffffff">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap">
+<style>
+:root{
+  --bg:#fff;--soft:#f4f7f7;--ink:#172322;--ink2:#2f3d3c;--muted:#5a6968;--line:#e1e7e6;--line2:#c8d2d1;
+  --accent:#0f766e;--accent-dk:#0b5d57;--accent-soft:#e7f3f2;
+  --serif:"Gowun Batang","Noto Serif KR",serif;
+  --sans:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --wrap:1200px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.7;overflow-x:clip;word-break:keep-all;overflow-wrap:anywhere}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{width:min(100% - 32px,var(--wrap));margin-inline:auto}
+.skip{position:absolute;left:-999px;top:8px;z-index:100;background:var(--accent);color:#fff;padding:8px 14px;border-radius:6px}
+.skip:focus{left:8px}
+section{scroll-margin-top:84px}
+.label{display:inline-block;font-size:14px;font-weight:600;color:var(--accent);margin-bottom:10px}
+.h2{font-family:var(--serif);font-size:clamp(26px,3.6vw,38px);line-height:1.4;letter-spacing:-.02em;margin:0 0 14px;font-weight:700}
+.desc{color:var(--muted);margin:0;max-width:640px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 22px;border-radius:8px;font-weight:600;font-size:15.5px;border:1px solid transparent;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+.btn-acc{background:var(--accent);color:#fff}
+.btn-acc:hover{background:var(--accent-dk)}
+.btn-white{background:#fff;color:var(--ink)}
+.btn-white:hover{background:var(--accent-soft)}
+.btn-line{border-color:var(--line2);background:#fff}
+.btn-line:hover{border-color:var(--accent);color:var(--accent)}
+.more{display:inline-flex;align-items:center;gap:6px;font-size:14.5px;font-weight:600;color:var(--accent)}
+
+/* header */
+.util{background:var(--soft);font-size:13px;color:var(--muted);border-bottom:1px solid var(--line)}
+.util .wrap{display:flex;justify-content:flex-end;gap:18px;height:36px;align-items:center}
+.util a:hover{color:var(--accent)}
+.hd{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid var(--line)}
+.hd-in{display:flex;align-items:center;justify-content:space-between;height:76px;gap:16px}
+.logo{display:flex;align-items:center;gap:11px;min-width:0}
+.logo svg{flex:none}
+.logo small{display:block;font-size:11.5px;color:var(--muted);line-height:1.2}
+.logo b{display:block;font-family:var(--serif);font-size:20px;letter-spacing:-.02em;line-height:1.3;white-space:nowrap}
+.nav{display:flex;align-items:center;gap:2px}
+.nav a{padding:10px 12px;font-weight:600;font-size:15.5px;color:var(--ink2);position:relative}
+.nav a::after{content:"";position:absolute;left:12px;right:12px;bottom:2px;height:2px;background:var(--accent);transform:scaleX(0);transition:transform .2s}
+.nav a:hover{color:var(--accent)}
+.nav a:hover::after{transform:none}
+.nav .btn{margin-left:10px;min-height:42px;padding:0 16px;font-size:14.5px;color:#fff}
+.nav .btn::after{display:none}
+.nav .btn:hover{color:#fff}
+.menu-btn{display:none;width:44px;height:44px;border:1px solid var(--line2);border-radius:8px;background:#fff;cursor:pointer;align-items:center;justify-content:center}
+.menu-btn span,.menu-btn span::before,.menu-btn span::after{display:block;width:18px;height:2px;background:var(--ink);transition:.2s}
+.menu-btn span{position:relative}
+.menu-btn span::before,.menu-btn span::after{content:"";position:absolute;left:0}
+.menu-btn span::before{top:-6px}.menu-btn span::after{top:6px}
+.menu-btn[aria-expanded="true"] span{background:transparent}
+.menu-btn[aria-expanded="true"] span::before{top:0;transform:rotate(45deg)}
+.menu-btn[aria-expanded="true"] span::after{top:0;transform:rotate(-45deg)}
+
+/* hero slider */
+.hero{position:relative;height:clamp(460px,72vh,640px);background:#16201f;color:#fff;overflow:hidden}
+.hs{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .9s ease,visibility .9s}
+.hs.on{opacity:1;visibility:visible}
+.hs img{width:100%;height:100%;object-fit:cover;transform:scale(1.04);transition:transform 7s ease-out}
+.hs.on img{transform:none}
+.hs::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,22,21,.82) 0%,rgba(10,22,21,.5) 50%,rgba(10,22,21,.1) 100%)}
+.hs-text{position:absolute;inset:0;display:flex;align-items:center;z-index:1}
+.hs-text .wrap>div{max-width:620px;padding-bottom:40px}
+.hs .kick{display:inline-block;font-size:14px;font-weight:600;padding:5px 12px;border-radius:999px;background:rgba(255,255,255,.14);margin-bottom:18px}
+.hs h1,.hs h2{font-family:var(--serif);font-size:clamp(30px,5vw,54px);line-height:1.32;letter-spacing:-.02em;margin:0 0 16px;font-weight:700}
+.hs p{font-size:clamp(15.5px,1.6vw,18px);color:rgba(255,255,255,.88);margin:0 0 28px}
+.hs-ctrl{position:absolute;left:0;right:0;bottom:84px;z-index:2}
+.hs-ctrl .wrap{display:flex;align-items:center;gap:6px}
+.hs-ctrl button{width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.45);background:rgba(0,0,0,.15);color:#fff;cursor:pointer;display:grid;place-items:center}
+.hs-ctrl button:hover{background:rgba(255,255,255,.18)}
+.hs-ctrl .num{font-size:14px;font-variant-numeric:tabular-nums;margin:0 8px;min-width:48px;text-align:center}
+.hs-ctrl .num b{font-weight:700}
+.prog{width:120px;height:2px;background:rgba(255,255,255,.3);margin-left:8px;overflow:hidden}
+.prog i{display:block;height:100%;width:100%;background:#fff;transform-origin:left;transform:scaleX(0)}
+.prog i.run{animation:prog 6s linear forwards}
+@keyframes prog{to{transform:scaleX(1)}}
+
+/* quick panel */
+.quick{position:relative;z-index:3;margin-top:-56px}
+.quick-in{display:grid;grid-template-columns:repeat(4,1fr) 1.6fr;background:#fff;border-radius:14px;box-shadow:0 18px 44px rgba(16,30,29,.12);overflow:hidden}
+.ql{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:22px 20px;border-right:1px solid var(--line);min-width:0;transition:background .2s}
+.ql:hover{background:var(--accent-soft)}
+.ql svg{color:var(--accent)}
+.ql b{font-size:15.5px}
+.ql span{font-size:13px;color:var(--muted);margin-top:-8px}
+.latest{padding:20px 22px;background:var(--accent);color:#fff;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:6px}
+.latest small{font-size:13px;opacity:.85}
+.latest a{font-weight:600;line-height:1.5}
+.latest a:hover{text-decoration:underline}
+.latest time{font-size:13px;opacity:.85}
+
+/* about */
+.sec{padding:104px 0}
+.sec.soft{background:var(--soft)}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
+.nums{display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:2px solid var(--ink);margin-top:28px}
+.nums div{padding:20px 0 18px;border-bottom:1px solid var(--line);min-width:0}
+.nums div:nth-child(odd){padding-right:16px;border-right:1px solid var(--line)}
+.nums div:nth-child(even){padding-left:20px}
+.nums b{display:block;font-family:var(--serif);font-size:clamp(26px,3vw,34px);line-height:1.2;color:var(--accent)}
+.nums span{font-size:14px;color:var(--muted)}
+.biz{list-style:none;margin:0;padding:0;counter-reset:b}
+.biz li{display:grid;grid-template-columns:48px 1fr;gap:16px;padding:22px 0;border-bottom:1px solid var(--line)}
+.biz li:first-child{padding-top:4px}
+.biz li::before{counter-increment:b;content:counter(b,decimal-leading-zero);font-family:var(--serif);font-size:22px;color:var(--accent);line-height:1.4}
+.biz h3{margin:0 0 4px;font-size:18px;letter-spacing:-.02em}
+.biz p{margin:0;color:var(--muted);font-size:15px}
+
+/* greeting */
+.greet{display:grid;grid-template-columns:.8fr 1.2fr;gap:64px;align-items:start}
+.greet figure{margin:0;position:relative}
+.greet figure img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:12px}
+.greet figure figcaption{margin-top:14px;font-size:14px;color:var(--muted)}
+.greet blockquote{margin:0 0 26px;font-family:var(--serif);font-size:clamp(22px,2.8vw,30px);line-height:1.55;letter-spacing:-.02em;color:var(--ink)}
+.greet .letter p{margin:0 0 16px;color:var(--ink2)}
+.sign{margin-top:28px;display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.sign span{font-size:15px;color:var(--muted)}
+.sign b{font-family:var(--serif);font-size:24px;letter-spacing:.08em}
+
+/* org chart */
+.org{margin-top:48px;display:flex;flex-direction:column;align-items:center}
+.node{background:#fff;border:1px solid var(--line2);border-radius:10px;padding:12px 20px;text-align:center;min-width:150px;position:relative}
+.node b{display:block;font-size:16px}
+.node span{display:block;font-size:13px;color:var(--muted)}
+.node.top{background:var(--ink);color:#fff;border-color:var(--ink)}
+.node.top span{color:#c2cfcd}
+.node.chief{background:var(--accent);color:#fff;border-color:var(--accent)}
+.node.chief span{color:#d3ecea}
+.vline{width:2px;height:28px;background:var(--line2)}
+.row2{display:flex;justify-content:center;gap:56px;position:relative}
+.row2::before{content:"";position:absolute;top:50%;left:20%;right:20%;height:2px;background:var(--line2);z-index:-1}
+.branches{display:grid;grid-template-columns:1fr 1fr;gap:28px;width:100%;max-width:980px;position:relative;padding-top:28px}
+.branches::before{content:"";position:absolute;top:0;left:25%;right:25%;height:2px;background:var(--line2)}
+.branch{position:relative;background:var(--soft);border-radius:14px;padding:22px;min-width:0}
+.branch::before{content:"";position:absolute;top:-28px;left:50%;width:2px;height:28px;background:var(--line2)}
+.branch h3{margin:0 0 14px;font-size:16px;text-align:center}
+.branch ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.branch li{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 10px;text-align:center;font-size:14.5px;font-weight:600;min-width:0}
+.branch li span{display:block;font-size:12.5px;color:var(--muted);font-weight:400}
+
+/* notice */
+.notice-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:40px}
+.board-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;border-bottom:2px solid var(--ink)}
+.btabs{display:flex;gap:0}
+.btab{min-height:48px;padding:0 18px;border:0;background:none;cursor:pointer;font-weight:600;font-size:16px;color:var(--muted);border-bottom:3px solid transparent;margin-bottom:-2px}
+.btab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent)}
+.board[hidden]{display:none}
+.board{list-style:none;margin:0;padding:0}
+.board li a{display:grid;grid-template-columns:72px 1fr 92px;gap:14px;align-items:center;padding:17px 4px;border-bottom:1px solid var(--line)}
+.board li a:hover .t{color:var(--accent);text-decoration:underline}
+.cat{font-size:12.5px;font-weight:600;color:var(--accent);background:var(--accent-soft);border-radius:4px;padding:3px 0;text-align:center}
+.cat.g{color:var(--ink2);background:#eef1f1}
+.t{font-weight:500;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.new{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--accent);color:#fff;font-size:10.5px;font-weight:700;margin-left:6px;vertical-align:2px}
+.board time{font-size:14px;color:var(--muted);text-align:right;font-variant-numeric:tabular-nums}
+.support{background:var(--ink);color:#fff;border-radius:14px;padding:28px 26px;display:flex;flex-direction:column;gap:14px}
+.support .tag{font-size:13px;font-weight:600;color:#9fd8d2}
+.support h3{font-family:var(--serif);font-size:22px;line-height:1.45;margin:0}
+.support dl{margin:0;font-size:14.5px;display:grid;grid-template-columns:auto 1fr;gap:6px 14px;color:#d6e0df}
+.support dt{color:#9fb1af}
+.support dd{margin:0}
+.support .dday{display:inline-block;font-weight:700;background:#fff;color:var(--ink);border-radius:6px;padding:2px 10px;font-size:14px;width:max-content}
+
+/* events */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 22px}
+.chips button{min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line2);background:#fff;font-weight:600;font-size:14.5px;cursor:pointer;color:var(--ink2)}
+.chips button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.events{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+.ev{display:grid;grid-template-columns:84px 1fr auto;gap:22px;align-items:center;padding:20px 4px;border-bottom:1px solid var(--line)}
+.ev[hidden]{display:none}
+.date{text-align:center;border-right:1px solid var(--line);padding-right:16px}
+.date small{display:block;font-size:13px;color:var(--muted)}
+.date b{display:block;font-family:var(--serif);font-size:32px;line-height:1.1}
+.date span{font-size:13px;color:var(--muted)}
+.ev h3{margin:0 0 4px;font-size:17.5px;letter-spacing:-.02em}
+.ev p{margin:0;font-size:14.5px;color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 14px}
+.state{font-size:13px;font-weight:700;padding:5px 12px;border-radius:999px;white-space:nowrap}
+.state.open{background:var(--accent);color:#fff}
+.state.soon{background:var(--accent-soft);color:var(--accent)}
+.state.done{background:#eef1f1;color:var(--muted)}
+
+/* members */
+.mem-banner{position:relative;border-radius:16px;overflow:hidden;margin-bottom:8px}
+.mem-banner img{width:100%;aspect-ratio:21/7;object-fit:cover}
+.mem-banner div{position:absolute;inset:auto 0 0 0;padding:26px 28px;background:linear-gradient(0deg,rgba(10,22,21,.8),transparent);color:#fff}
+.mem-banner b{font-family:var(--serif);font-size:clamp(20px,2.6vw,28px);display:block;line-height:1.4}
+.mem-banner span{font-size:14.5px;color:rgba(255,255,255,.85)}
+.members{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.mc{border:1px solid var(--line);border-radius:12px;padding:18px;display:flex;gap:14px;align-items:flex-start;background:#fff;min-width:0}
+.mc[hidden]{display:none}
+.mc .ini{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;font-family:var(--serif);font-size:20px;font-weight:700;flex:none;background:var(--accent-soft);color:var(--accent)}
+.mc b{display:block;font-size:16px;line-height:1.4}
+.mc span{display:block;font-size:13.5px;color:var(--muted)}
+.mc em{font-style:normal;display:inline-block;margin-top:6px;font-size:12.5px;color:var(--ink2);background:#eef1f1;border-radius:4px;padding:1px 8px}
+.mem-foot{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-top:22px;color:var(--muted);font-size:14.5px}
+
+/* join */
+.join{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:start}
+.jsteps{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:12px}
+.jsteps li{display:grid;grid-template-columns:40px 1fr;gap:14px;align-items:start;background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.jsteps .n{width:40px;height:40px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-weight:700}
+.jsteps b{display:block}
+.jsteps span{font-size:14.5px;color:var(--muted)}
+.fee{margin-top:18px;padding:18px 20px;border-radius:12px;background:var(--accent);color:#fff;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
+.fee b{font-family:var(--serif);font-size:24px}
+.fee span{font-size:14px;color:#d3ecea}
+form.jf{background:#fff;border:1px solid var(--line);border-radius:16px;padding:clamp(20px,4vw,34px);display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.fd{display:flex;flex-direction:column;gap:7px;min-width:0}
+.fd.full{grid-column:1/-1}
+.fd label,.fd legend{font-size:14.5px;font-weight:600;color:var(--ink2);padding:0}
+fieldset.fd{border:0;margin:0;padding:0;grid-column:1/-1}
+.fd input,.fd select,.fd textarea{width:100%;min-height:50px;padding:12px 14px;border:1px solid var(--line2);border-radius:8px;background:#fff;outline:none}
+.fd textarea{min-height:110px;resize:vertical}
+.fd input:focus,.fd select:focus,.fd textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.radios{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.radios label{position:relative}
+.radios input{position:absolute;opacity:0;width:1px;height:1px}
+.radios span{display:inline-flex;align-items:center;min-height:42px;padding:0 15px;border:1px solid var(--line2);border-radius:8px;cursor:pointer;font-size:15px}
+.radios input:checked+span{border-color:var(--accent);background:var(--accent-soft);color:var(--accent);font-weight:600}
+.radios input:focus-visible+span{outline:2px solid var(--accent);outline-offset:2px}
+.agree{grid-column:1/-1;display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--muted)}
+.agree input{width:18px;height:18px;margin-top:3px;accent-color:var(--accent);flex:none}
+form.jf .btn{grid-column:1/-1}
+.form-msg{grid-column:1/-1;margin:0;padding:12px 16px;border-radius:8px;background:var(--accent-soft);color:var(--accent-dk);font-weight:600;font-size:15px}
+
+/* footer */
+.ft{background:#13201f;color:#a9b8b6;font-size:13.5px;padding:44px 0}
+.ft-in{display:flex;justify-content:space-between;gap:28px;flex-wrap:wrap}
+.ft .logo b{color:#fff}
+.ft .logo small{color:#a9b8b6}
+.ft address{font-style:normal;line-height:1.9;margin-top:14px}
+.ft address span{display:inline-block;margin-right:14px}
+.ft nav{display:flex;gap:16px;flex-wrap:wrap}
+.ft nav a:hover{color:#fff}
+
+@media (max-width:1080px){
+  .quick-in{grid-template-columns:repeat(4,1fr)}
+  .latest{grid-column:1/-1}
+  .ql:nth-child(4){border-right:0}
+  .members{grid-template-columns:repeat(3,1fr)}
+}
+@media (max-width:980px){
+  .menu-btn{display:inline-flex}
+  .util{display:none}
+  .nav{position:fixed;inset:76px 0 auto 0;flex-direction:column;align-items:stretch;gap:0;background:#fff;border-bottom:1px solid var(--line);padding:6px 16px 20px;transform:translateY(-6px);opacity:0;visibility:hidden;transition:.2s;max-height:calc(100vh - 76px);overflow:auto}
+  .nav.open{opacity:1;visibility:visible;transform:none}
+  .nav a{padding:14px 4px;border-bottom:1px solid var(--line);font-size:16.5px}
+  .nav a::after{display:none}
+  .nav .btn{margin:14px 0 0;min-height:50px}
+  .about,.greet,.notice-grid,.join{grid-template-columns:1fr;gap:40px}
+  .greet figure{max-width:420px}
+  .members{grid-template-columns:1fr 1fr}
+  .sec{padding:80px 0}
+}
+@media (max-width:760px){
+  .row2{gap:16px}
+  .branches{grid-template-columns:1fr;padding-top:28px;gap:20px}
+  .branches::before{display:none}
+  .branch::before{top:-20px;height:20px}
+  .branch:first-child::before{top:-28px;height:28px}
+}
+@media (max-width:600px){
+  .hd-in{height:66px}
+  .nav{inset:66px 0 auto 0}
+  .logo b{font-size:17px}
+  .hero{height:580px}
+  .hs-text{align-items:flex-start;padding-top:44px}
+  .hs-text .wrap>div{padding-bottom:0}
+  .hs-ctrl{bottom:72px}
+  .prog{width:64px}
+  .quick-in{grid-template-columns:1fr 1fr}
+  .ql:nth-child(2n){border-right:0}
+  .ql{border-bottom:1px solid var(--line);padding:18px 16px}
+  .branch ul{grid-template-columns:1fr 1fr}
+  .board li a{grid-template-columns:60px 1fr;row-gap:2px}
+  .board time{grid-column:2;text-align:left;font-size:13px}
+  .t{white-space:normal}
+  .ev{grid-template-columns:64px 1fr;gap:14px}
+  .ev .state{grid-column:2;justify-self:start}
+  .date{padding-right:10px}
+  .date b{font-size:26px}
+  .members{grid-template-columns:1fr}
+  .mem-banner img{aspect-ratio:16/9}
+  form.jf{grid-template-columns:1fr}
+  .nums div:nth-child(even){padding-left:14px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important;animation:none!important}
+}
+</style>
+<meta property="og:type" content="website">
+<meta property="og:title" content="협회·단체·기관 홈페이지 템플릿 · 비즈헬프">
+<meta property="og:description" content="인사말, 조직도, 공지사항, 행사 일정, 회원사 소개를 담은 단체 홈페이지">
+<meta property="og:url" content="https://m.bizhelp.kr/templates/org-association/">
+<meta property="og:image" content="https://m.bizhelp.kr/img/shots/org-association-og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">본문 바로가기</a>
+
+<div class="util"><div class="wrap"><a href="#join">회원 로그인</a><a href="#join">회원 가입</a><a href="#notice">자료실</a></div></div>
+<header class="hd">
+  <div class="wrap hd-in">
+    <a class="logo" href="#top" aria-label="가온 지역상생협회 처음으로">
+      <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#0f766e"/><path d="M20 30c-6-3-9-8-8-15 5 1 8 5 8 15zM20 30c6-3 9-8 8-15-5 1-8 5-8 15z" fill="#fff"/><circle cx="20" cy="11" r="3" fill="#fff"/></svg>
+      <span><small>사단법인</small><b>가온 지역상생협회</b></span>
+    </a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="메뉴 열기"><span></span></button>
+    <nav class="nav" id="nav" aria-label="주요 메뉴">
+      <a href="#about">협회 소개</a>
+      <a href="#greeting">인사말</a>
+      <a href="#org">조직도</a>
+      <a href="#notice">알림마당</a>
+      <a href="#events">행사 일정</a>
+      <a href="#members">회원사</a>
+      <a class="btn btn-acc" href="#join">가입·문의</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero" id="top" aria-roledescription="carousel" aria-label="협회 주요 소식">
+  <div class="hs on" aria-roledescription="slide" aria-label="1 / 3">
+    <img src="https://images.unsplash.com/photo-1700929259310-10a0ba52de68?ixlib=rb-4.1.0&w=1800&h=900&q=75&auto=format&fit=crop" width="1800" height="900" alt="산을 배경으로 아파트와 상가가 펼쳐진 대전 도심 풍경" fetchpriority="high">
+    <div class="hs-text"><div class="wrap"><div>
+      <span class="kick">대전 원도심 소상공인 협회</span>
+      <h1>골목 가게가<br>오래 남는 도시를 만듭니다</h1>
+      <p>대전 원도심 소상공인 412곳이 함께하는 가온 지역상생협회입니다. 혼자서는 어려운 일을 회원사가 같이 풉니다.</p>
+      <a class="btn btn-white" href="#join">회원 가입 안내</a>
+    </div></div></div>
+  </div>
+  <div class="hs" aria-roledescription="slide" aria-label="2 / 3" aria-hidden="true">
+    <img src="https://images.unsplash.com/photo-1788571042617-d823ccfdf360?ixlib=rb-4.1.0&w=1800&h=900&q=75&auto=format&fit=crop" width="1800" height="900" loading="lazy" alt="한글 간판과 등이 밝게 켜진 시장 골목을 사람들이 걷는 모습">
+    <div class="hs-text"><div class="wrap"><div>
+      <span class="kick">행사 안내</span>
+      <h2>2026 원도심 상생장터,<br>11월 22일에 열립니다</h2>
+      <p>중앙로 일대 회원 가게 60곳 참여 · 지역화폐로 결제하면 10% 추가 적립</p>
+      <a class="btn btn-white" href="#events" tabindex="-1">행사 일정 보기</a>
+    </div></div></div>
+  </div>
+  <div class="hs" aria-roledescription="slide" aria-label="3 / 3" aria-hidden="true">
+    <img src="https://images.unsplash.com/photo-1665072912574-3d24c45a4923?ixlib=rb-4.1.0&w=1800&h=900&q=75&auto=format&fit=crop" width="1800" height="900" loading="lazy" alt="여러 색의 연등이 줄지어 매달린 모습">
+    <div class="hs-text"><div class="wrap"><div>
+      <span class="kick">회원 모집</span>
+      <h2>청년 창업 회원을<br>모집합니다</h2>
+      <p>임대차 상담부터 판로 연결까지. 창업 3년 이내 청년 대표는 첫해 회비가 면제됩니다.</p>
+      <a class="btn btn-white" href="#join" tabindex="-1">가입 조건 보기</a>
+    </div></div></div>
+  </div>
+  <div class="hs-ctrl">
+    <div class="wrap">
+      <button type="button" class="hs-prev" aria-label="이전 소식"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
+      <span class="num" aria-live="polite"><b>1</b> / 3</span>
+      <button type="button" class="hs-next" aria-label="다음 소식"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
+      <button type="button" class="hs-play" aria-label="자동 넘김 멈춤"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path class="ic-pause" d="M4 2v10M10 2v10" stroke="currentColor" stroke-width="2"/></svg></button>
+      <span class="prog" aria-hidden="true"><i></i></span>
+    </div>
+  </div>
+</section>
+
+<div class="quick">
+  <div class="wrap">
+    <div class="quick-in">
+      <a class="ql" href="#join"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="11" cy="9" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 22c1-5 4-7 8-7s7 2 8 7M20 8v6M17 11h6" fill="none" stroke="currentColor" stroke-width="2"/></svg><b>회원 가입</b><span>연회비·혜택 안내</span></a>
+      <a class="ql" href="#notice"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect x="4" y="3" width="18" height="20" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 9h10M8 13h10M8 17h6" stroke="currentColor" stroke-width="2"/></svg><b>지원사업 신청</b><span>이달 모집 3건</span></a>
+      <a class="ql" href="#events"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect x="3" y="5" width="20" height="17" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 10h20M8 3v4M18 3v4" stroke="currentColor" stroke-width="2"/></svg><b>교육·행사 신청</b><span>11~12월 일정</span></a>
+      <a class="ql" href="#members"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M4 11l9-7 9 7v11H4z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 22v-6h6v6" fill="none" stroke="currentColor" stroke-width="2"/></svg><b>회원사 찾기</b><span>업종·동네별</span></a>
+      <div class="latest"><small>최신 공지</small><a href="#notice">2026년 하반기 간판 개선 지원사업 2차 모집 (11/20 마감)</a><time datetime="2026-11-02">2026.11.02</time></div>
+    </div>
+  </div>
+</div>
+
+<section class="sec" id="about">
+  <div class="wrap about">
+    <div>
+      <span class="label">협회 소개</span>
+      <h2 class="h2">같은 골목에서 장사하는<br>이웃들이 만든 협회입니다</h2>
+      <p class="desc">2011년 중앙시장 상인 27명이 모여 시작했습니다. 지금은 음식점, 소매점, 공방, 생활 서비스 업체까지 412곳이 함께합니다. 회비는 행사와 교육, 공동 홍보에 쓰고 결산은 매년 총회에서 공개합니다.</p>
+      <div class="nums">
+        <div><b>2011년</b><span>설립 · 2015년 사단법인 인가</span></div>
+        <div><b>412곳</b><span>회원사 (2026년 10월)</span></div>
+        <div><b>38회</b><span>지난해 교육·행사</span></div>
+        <div><b>14억 원</b><span>지난해 회원사 지원금 연계</span></div>
+      </div>
+    </div>
+    <div>
+      <span class="label">주요 사업</span>
+      <ol class="biz">
+        <li><div><h3>상권 활성화</h3><p>원도심 상생장터, 골목 축제, 지역화폐 가맹 확대처럼 손님이 다시 오게 만드는 일을 합니다.</p></div></li>
+        <li><div><h3>경영 지원</h3><p>세무·노무·임대차 무료 상담을 매달 열고, 정부·시 지원사업 신청서 작성을 돕습니다.</p></div></li>
+        <li><div><h3>청년 창업 연결</h3><p>빈 점포 정보와 선배 회원 멘토링을 연결해 창업 첫해를 버틸 수 있게 합니다.</p></div></li>
+        <li><div><h3>나눔과 봉사</h3><p>회원사가 함께 마련한 반찬과 생필품을 매월 동네 어르신 120가구에 전합니다.</p></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="sec soft" id="greeting">
+  <div class="wrap greet">
+    <figure>
+      <img src="https://images.unsplash.com/photo-1603086360919-8b8eacad64bc?ixlib=rb-4.1.0&w=700&h=875&q=75&auto=format&fit=crop&crop=faces" width="700" height="875" loading="lazy" alt="파란 정장에 안경을 쓴 협회 회장">
+      <figcaption>제5대 회장 윤재석 · 중앙로 문구점 2대 대표</figcaption>
+    </figure>
+    <div>
+      <span class="label">인사말</span>
+      <blockquote>“우리 가게만 잘되는 골목은 없습니다. 옆 가게가 버텨야 우리 가게도 버팁니다.”</blockquote>
+      <div class="letter">
+        <p>안녕하십니까. 가온 지역상생협회 회장 윤재석입니다. 저는 아버지가 1986년에 여신 문구점을 이어받아 지금까지 중앙로에서 장사를 하고 있습니다.</p>
+        <p>지난 몇 년 동안 원도심의 빈 점포가 늘어나는 것을 가까이에서 봤습니다. 그래서 올해 협회는 세 가지에 집중합니다. 손님이 다시 찾게 만드는 행사, 사장님들이 혼자 하기 어려운 행정 지원, 그리고 새로 문을 여는 청년 가게가 자리 잡도록 돕는 일입니다.</p>
+        <p>협회의 모든 결정은 회원사 여러분의 목소리에서 시작합니다. 언제든 사무국 문을 두드려 주십시오.</p>
+      </div>
+      <div class="sign"><span>가온 지역상생협회 회장</span><b>윤재석</b></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="org">
+  <div class="wrap">
+    <div style="text-align:center">
+      <span class="label">조직도</span>
+      <h2 class="h2">회원이 뽑고,<br>회원이 감시합니다</h2>
+      <p class="desc" style="margin:0 auto">임원 임기는 2년이며, 모든 이사회 회의록은 회원 게시판에 공개합니다.</p>
+    </div>
+    <div class="org">
+      <div class="node top"><b>총회</b><span>전체 회원사</span></div>
+      <div class="vline"></div>
+      <div class="row2">
+        <div class="node"><b>이사회</b><span>이사 15명</span></div>
+        <div class="node"><b>감사</b><span>2명</span></div>
+      </div>
+      <div class="vline"></div>
+      <div class="node chief"><b>회장</b><span>부회장 3명</span></div>
+      <div class="branches">
+        <div class="branch">
+          <h3>사무국 · 사무국장 1명</h3>
+          <ul><li>회원지원팀<span>2명</span></li><li>사업운영팀<span>3명</span></li><li>대외협력팀<span>2명</span></li></ul>
+        </div>
+        <div class="branch">
+          <h3>분과 위원회</h3>
+          <ul><li>상권활성화<span>위원 9명</span></li><li>청년창업<span>위원 7명</span></li><li>나눔봉사<span>위원 11명</span></li></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec soft" id="notice">
+  <div class="wrap notice-grid">
+    <div>
+      <div class="board-head">
+        <div class="btabs" role="tablist" aria-label="게시판 선택">
+          <button class="btab" role="tab" id="bt1" aria-controls="bp1" aria-selected="true">공지사항</button>
+          <button class="btab" role="tab" id="bt2" aria-controls="bp2" aria-selected="false" tabindex="-1">보도자료</button>
+          <button class="btab" role="tab" id="bt3" aria-controls="bp3" aria-selected="false" tabindex="-1">자료실</button>
+        </div>
+        <a class="more" href="#notice" style="padding-bottom:12px">전체 보기 <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+      </div>
+      <ul class="board" role="tabpanel" id="bp1" aria-labelledby="bt1">
+        <li><a href="#notice"><span class="cat">지원사업</span><span class="t">2026년 하반기 간판 개선 지원사업 2차 모집 안내<span class="new" aria-label="새 글">N</span></span><time datetime="2026-11-02">2026.11.02</time></a></li>
+        <li><a href="#notice"><span class="cat">행사</span><span class="t">원도심 상생장터 참여 회원사 최종 명단 및 부스 배치<span class="new" aria-label="새 글">N</span></span><time datetime="2026-10-30">2026.10.30</time></a></li>
+        <li><a href="#notice"><span class="cat g">협회</span><span class="t">11월 정기 이사회 회의록 공개</span><time datetime="2026-10-24">2026.10.24</time></a></li>
+        <li><a href="#notice"><span class="cat">교육</span><span class="t">겨울철 매장 화재 예방 교육 신청 (선착순 40명)</span><time datetime="2026-10-20">2026.10.20</time></a></li>
+        <li><a href="#notice"><span class="cat g">협회</span><span class="t">2027년도 연회비 납부 일정 및 청년 회원 감면 기준</span><time datetime="2026-10-14">2026.10.14</time></a></li>
+      </ul>
+      <ul class="board" role="tabpanel" id="bp2" aria-labelledby="bt2" hidden>
+        <li><a href="#notice"><span class="cat g">보도</span><span class="t">원도심 빈 점포 1년 새 18곳 줄어… 청년 창업 연결 효과</span><time datetime="2026-10-28">2026.10.28</time></a></li>
+        <li><a href="#notice"><span class="cat g">보도</span><span class="t">상인회가 직접 만든 반찬 나눔, 3년째 이어져</span><time datetime="2026-09-17">2026.09.17</time></a></li>
+        <li><a href="#notice"><span class="cat g">보도</span><span class="t">지역화폐 가맹률 92%… 회원사 공동 홍보 성과</span><time datetime="2026-08-05">2026.08.05</time></a></li>
+      </ul>
+      <ul class="board" role="tabpanel" id="bp3" aria-labelledby="bt3" hidden>
+        <li><a href="#notice"><span class="cat g">서식</span><span class="t">회원 가입 신청서 · 개인정보 동의서 (한글 파일)</span><time datetime="2026-03-02">2026.03.02</time></a></li>
+        <li><a href="#notice"><span class="cat g">자료</span><span class="t">2025년도 결산 보고서 및 감사 의견서</span><time datetime="2026-02-27">2026.02.27</time></a></li>
+        <li><a href="#notice"><span class="cat g">자료</span><span class="t">소상공인 임대차 분쟁 상담 사례집 (2025)</span><time datetime="2026-01-15">2026.01.15</time></a></li>
+      </ul>
+    </div>
+    <aside class="support" aria-label="이달의 지원사업">
+      <span class="tag">이달의 지원사업</span>
+      <h3>간판 개선 지원사업<br>2차 모집</h3>
+      <dl><dt>지원</dt><dd>간판 교체비 최대 300만 원 (자부담 20%)</dd><dt>대상</dt><dd>원도심 상가 내 회원사 30곳</dd><dt>마감</dt><dd>11월 20일 (금) 18시</dd></dl>
+      <span class="dday">마감 17일 전</span>
+      <a class="btn btn-white" href="#join">신청 상담 받기</a>
+    </aside>
+  </div>
+</section>
+
+<section class="sec" id="events">
+  <div class="wrap">
+    <span class="label">행사 일정</span>
+    <h2 class="h2">11월~12월 일정</h2>
+    <p class="desc">교육과 행사는 회원사라면 누구나 무료로 참여할 수 있습니다. 비회원은 일부 행사만 참가비를 받습니다.</p>
+    <div class="chips" role="group" aria-label="행사 종류">
+      <button type="button" aria-pressed="true" data-f="all">전체</button>
+      <button type="button" aria-pressed="false" data-f="edu">교육</button>
+      <button type="button" aria-pressed="false" data-f="fest">행사</button>
+      <button type="button" aria-pressed="false" data-f="meet">회의</button>
+    </div>
+    <ol class="events" aria-live="polite">
+      <li class="ev" data-c="edu"><div class="date"><small>11월</small><b>12</b><span>목</span></div><div><h3>매장 화재 예방과 보험 점검 교육</h3><p><span>협회 교육장 (중앙로 000, 3층)</span><span>14:00~16:00</span></p></div><span class="state open">접수 중</span></li>
+      <li class="ev" data-c="meet"><div class="date"><small>11월</small><b>18</b><span>수</span></div><div><h3>11월 정기 이사회</h3><p><span>협회 회의실</span><span>19:00</span></p></div><span class="state soon">예정</span></li>
+      <li class="ev" data-c="fest"><div class="date"><small>11월</small><b>22</b><span>일</span></div><div><h3>2026 원도심 상생장터</h3><p><span>중앙로 차 없는 거리 일대</span><span>11:00~20:00</span></p></div><span class="state open">참가 신청 중</span></li>
+      <li class="ev" data-c="edu"><div class="date"><small>12월</small><b>03</b><span>목</span></div><div><h3>연말 정산·부가세 신고 미리 준비하기</h3><p><span>협회 교육장</span><span>15:00~17:00 · 세무사 강의</span></p></div><span class="state soon">예정</span></li>
+      <li class="ev" data-c="fest"><div class="date"><small>12월</small><b>19</b><span>토</span></div><div><h3>이웃과 함께하는 김장 나눔</h3><p><span>중앙시장 공영주차장</span><span>09:00~13:00 · 봉사자 50명 모집</span></p></div><span class="state soon">예정</span></li>
+      <li class="ev" data-c="meet"><div class="date"><small>10월</small><b>28</b><span>수</span></div><div><h3>청년창업위원회 정례 회의</h3><p><span>협회 회의실</span><span>18:30</span></p></div><span class="state done">종료</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec soft" id="members">
+  <div class="wrap">
+    <span class="label">회원사 소개</span>
+    <h2 class="h2">동네에서 만나는<br>우리 회원사</h2>
+    <div class="mem-banner">
+      <img src="https://images.unsplash.com/photo-1771250625125-6e552f84fe11?ixlib=rb-4.1.0&w=1400&h=467&q=75&auto=format&fit=crop" width="1400" height="467" loading="lazy" alt="시장 좌판에 고구마와 포도 같은 제철 농산물이 놓인 모습">
+      <div><b>회원사 412곳 중 일부를 소개합니다</b><span>회원사 가게에서는 협회 회원증을 보여 주면 서로 할인을 받습니다.</span></div>
+    </div>
+    <div class="chips" role="group" aria-label="업종별 보기">
+      <button type="button" aria-pressed="true" data-f="all">전체</button>
+      <button type="button" aria-pressed="false" data-f="food">음식점</button>
+      <button type="button" aria-pressed="false" data-f="retail">소매·시장</button>
+      <button type="button" aria-pressed="false" data-f="service">생활 서비스</button>
+      <button type="button" aria-pressed="false" data-f="craft">제조·공방</button>
+    </div>
+    <div class="members" aria-live="polite">
+      <div class="mc" data-c="food"><span class="ini" aria-hidden="true">한</span><div><b>한밭칼국수</b><span>음식점 · 중구 은행동</span><em>회원 15년</em></div></div>
+      <div class="mc" data-c="retail"><span class="ini" aria-hidden="true">새</span><div><b>새솔문구</b><span>소매 · 중구 중앙로</span><em>창립 회원</em></div></div>
+      <div class="mc" data-c="craft"><span class="ini" aria-hidden="true">결</span><div><b>나무결 공방</b><span>목공방 · 중구 대흥동</span><em>청년 회원</em></div></div>
+      <div class="mc" data-c="service"><span class="ini" aria-hidden="true">말</span><div><b>말끔세탁</b><span>세탁소 · 동구 중동</span><em>회원 8년</em></div></div>
+      <div class="mc" data-c="retail"><span class="ini" aria-hidden="true">다</span><div><b>다온청과</b><span>시장 · 중구 중앙시장</span><em>회원 12년</em></div></div>
+      <div class="mc" data-c="food"><span class="ini" aria-hidden="true">온</span><div><b>카페 온도</b><span>카페 · 중구 선화동</span><em>청년 회원</em></div></div>
+      <div class="mc" data-c="service"><span class="ini" aria-hidden="true">빛</span><div><b>빛고운 사진관</b><span>사진관 · 중구 은행동</span><em>회원 10년</em></div></div>
+      <div class="mc" data-c="craft"><span class="ini" aria-hidden="true">솜</span><div><b>솜씨 수제화</b><span>수제화 · 동구 원동</span><em>회원 20년</em></div></div>
+      <div class="mc" data-c="food"><span class="ini" aria-hidden="true">두</span><div><b>두레 반찬가게</b><span>반찬 · 중구 중앙시장</span><em>나눔 참여</em></div></div>
+      <div class="mc" data-c="retail"><span class="ini" aria-hidden="true">책</span><div><b>골목책방 쉼표</b><span>서점 · 중구 대흥동</span><em>청년 회원</em></div></div>
+      <div class="mc" data-c="service"><span class="ini" aria-hidden="true">손</span><div><b>손재주 수선실</b><span>옷 수선 · 동구 중동</span><em>회원 6년</em></div></div>
+      <div class="mc" data-c="craft"><span class="ini" aria-hidden="true">흙</span><div><b>흙과 불 도예</b><span>도예 공방 · 중구 대흥동</span><em>회원 4년</em></div></div>
+    </div>
+    <div class="mem-foot"><span>회원사 정보 수정은 사무국으로 연락 주세요.</span><a class="btn btn-line" href="#join">우리 가게도 등록하기</a></div>
+  </div>
+</section>
+
+<section class="sec" id="join">
+  <div class="wrap join">
+    <div>
+      <span class="label">가입·문의</span>
+      <h2 class="h2">회원 가입은<br>세 단계면 끝납니다</h2>
+      <p class="desc">원도심(중구·동구)에서 사업장을 운영하는 소상공인이라면 업종과 관계없이 가입할 수 있습니다.</p>
+      <ol class="jsteps">
+        <li><span class="n">1</span><div><b>가입 문의 남기기</b><span>아래 신청서나 전화로 문의해 주세요.</span></div></li>
+        <li><span class="n">2</span><div><b>사무국 방문 상담</b><span>사업자등록증 사본을 지참해 주세요. 15분이면 됩니다.</span></div></li>
+        <li><span class="n">3</span><div><b>이사회 승인 후 회원증 발급</b><span>매월 이사회에서 승인하며 회원증과 현판을 드립니다.</span></div></li>
+      </ol>
+      <div class="fee"><div><span>연회비</span><br><b>120,000원</b></div><span>창업 3년 이내 청년 대표는 첫해 면제</span></div>
+    </div>
+    <form class="jf" data-demo novalidate>
+      <fieldset class="fd">
+        <legend>문의 유형</legend>
+        <div class="radios">
+          <label><input type="radio" name="type" checked><span>회원 가입</span></label>
+          <label><input type="radio" name="type"><span>행사 참가</span></label>
+          <label><input type="radio" name="type"><span>지원사업 상담</span></label>
+          <label><input type="radio" name="type"><span>후원·제휴</span></label>
+        </div>
+      </fieldset>
+      <div class="fd"><label for="j-shop">상호</label><input id="j-shop" autocomplete="organization" required></div>
+      <div class="fd"><label for="j-name">대표자 성함</label><input id="j-name" autocomplete="name" required></div>
+      <div class="fd"><label for="j-kind">업종</label><select id="j-kind"><option>음식점·카페</option><option>소매·시장</option><option>생활 서비스</option><option>제조·공방</option><option>기타</option></select></div>
+      <div class="fd"><label for="j-area">사업장 위치</label><select id="j-area"><option>중구</option><option>동구</option><option>그 외 지역</option></select></div>
+      <div class="fd full"><label for="j-tel">연락처</label><input id="j-tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000" required></div>
+      <div class="fd full"><label for="j-msg">문의 내용</label><textarea id="j-msg" placeholder="예) 은행동에서 작은 빵집을 시작한 지 1년 됐어요. 청년 회원 혜택이 궁금합니다."></textarea></div>
+      <label class="agree"><input type="checkbox" required> 문의 답변을 위한 개인정보 수집·이용에 동의합니다. (상호, 성함, 연락처 / 답변 후 1년 보관)</label>
+      <button class="btn btn-acc" type="submit">문의 보내기</button>
+      <p class="form-msg" role="status" hidden></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="ft">
+  <div class="wrap ft-in">
+    <div>
+      <a class="logo" href="#top"><svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#0f766e"/><path d="M20 30c-6-3-9-8-8-15 5 1 8 5 8 15zM20 30c6-3 9-8 8-15-5 1-8 5-8 15z" fill="#fff"/><circle cx="20" cy="11" r="3" fill="#fff"/></svg><span><small>사단법인</small><b>가온 지역상생협회</b></span></a>
+      <address>
+        <span>단체명 사단법인 가온 지역상생협회</span><span>회장 윤재석</span><span>대전광역시 중구 중앙로 000, 3층</span><br>
+        <span>고유번호(사업자번호) 000-00-00000</span><span>전화 000-0000-0000</span><span>팩스 000-0000-0000</span>
+      </address>
+      <p style="margin:8px 0 0">사무국 운영 평일 09:00~18:00 · © 2026 가온 지역상생협회. 홈페이지 제작 예시이며 단체 정보는 가상입니다.</p>
+    </div>
+    <nav aria-label="하단 메뉴"><a href="#about">협회 소개</a><a href="#notice">알림마당</a><a href="#events">행사 일정</a><a href="#join">가입·문의</a></nav>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var btn=document.querySelector('.menu-btn'),nav=document.getElementById('nav');
+  function setMenu(o){btn.setAttribute('aria-expanded',o);btn.setAttribute('aria-label',o?'메뉴 닫기':'메뉴 열기');nav.classList.toggle('open',o)}
+  btn.addEventListener('click',function(){setMenu(btn.getAttribute('aria-expanded')!=='true')});
+  nav.addEventListener('click',function(e){if(e.target.closest('a'))setMenu(false)});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')setMenu(false)});
+
+  // hero slider (fade)
+  var hero=document.querySelector('.hero'),hs=[].slice.call(hero.querySelectorAll('.hs')),num=hero.querySelector('.num b'),bar=hero.querySelector('.prog i'),play=hero.querySelector('.hs-play'),cur=0,timer=null;
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,auto=!reduce;
+  function show(n){cur=(n+hs.length)%hs.length;hs.forEach(function(s,k){var on=k===cur;s.classList.toggle('on',on);s.setAttribute('aria-hidden',!on);s.querySelectorAll('a').forEach(function(a){a.tabIndex=on?0:-1})});num.textContent=cur+1;restart()}
+  function restart(){clearTimeout(timer);bar.classList.remove('run');void bar.offsetWidth;if(auto){bar.classList.add('run');timer=setTimeout(function(){show(cur+1)},6000)}}
+  function setAuto(a){auto=a;play.setAttribute('aria-label',a?'자동 넘김 멈춤':'자동 넘김 재생');play.innerHTML=a?'<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M4 2v10M10 2v10" stroke="currentColor" stroke-width="2"/></svg>':'<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M4 2l8 5-8 5z" fill="currentColor"/></svg>';restart()}
+  hero.querySelector('.hs-prev').addEventListener('click',function(){show(cur-1)});
+  hero.querySelector('.hs-next').addEventListener('click',function(){show(cur+1)});
+  play.addEventListener('click',function(){setAuto(!auto)});
+  hero.addEventListener('focusin',function(){clearTimeout(timer);bar.classList.remove('run')});
+  hero.addEventListener('focusout',restart);
+  setAuto(auto);
+
+  // board tabs
+  var tabs=[].slice.call(document.querySelectorAll('.btab'));
+  function sel(t){tabs.forEach(function(x){var on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on})}
+  tabs.forEach(function(t,i){t.addEventListener('click',function(){sel(t)});t.addEventListener('keydown',function(e){var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d){var n=tabs[(i+d+tabs.length)%tabs.length];n.focus();sel(n)}})});
+
+  // filter chips (events, members)
+  document.querySelectorAll('.chips').forEach(function(g){
+    var list=g.nextElementSibling,bs=[].slice.call(g.querySelectorAll('button'));
+    if(!list.matches('.events,.members'))list=g.parentNode.querySelector('.events,.members');
+    bs.forEach(function(b){b.addEventListener('click',function(){var f=b.dataset.f;bs.forEach(function(x){x.setAttribute('aria-pressed',x===b)});[].forEach.call(list.children,function(it){it.hidden=!(f==='all'||it.dataset.c===f)})})});
+  });
+
+  document.querySelectorAll('form[data-demo]').forEach(function(f){f.addEventListener('submit',function(e){e.preventDefault();var m=f.querySelector('.form-msg');m.textContent='미리보기 화면이라 실제로 접수되지 않아요.';m.hidden=false})});
+})();
+</script>
+<script src="/assets/preview-bar.js" data-slug="org-association" data-name="협회·단체·기관" defer></script>
+</body>
+</html>

@@ -1,0 +1,551 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,follow">
+<title>온길 세무회계 | 세무·회계·컨설팅 홈페이지 템플릿 · 비즈헬프</title>
+<meta name="description" content="전문가 소개, 업무 분야, 상담 절차, 자주 묻는 질문을 담은 전문 서비스 홈페이지">
+<meta name="theme-color" content="#ffffff">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+:root{
+  --bg:#fff;--soft:#f5f7fa;--ink:#141b26;--ink2:#2c3644;--muted:#5a6573;--line:#e3e7ec;--line2:#cfd5dd;
+  --accent:#1f3a68;--accent-soft:#eaf0f8;
+  --serif:"Noto Serif KR","Apple Myungjo",serif;
+  --sans:"Noto Sans KR",-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --wrap:1160px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.8;overflow-x:clip;word-break:keep-all;overflow-wrap:anywhere}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+.wrap{width:min(100% - 32px,var(--wrap));margin-inline:auto}
+.skip{position:absolute;left:-999px;top:8px;z-index:100;background:var(--accent);color:#fff;padding:8px 14px}
+.skip:focus{left:8px}
+section{scroll-margin-top:76px}
+h1,h2,h3{font-family:var(--serif);font-weight:600;letter-spacing:-.03em}
+.kicker{font-size:14px;font-weight:500;color:var(--accent);letter-spacing:.02em;display:block}
+.h2{font-size:clamp(26px,3.6vw,40px);line-height:1.38;margin:12px 0 16px}
+.sub{color:var(--muted);margin:0;max-width:600px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;font-weight:500;font-size:16px;border:1px solid transparent;cursor:pointer;transition:background .2s,color .2s,border-color .2s;border-radius:4px}
+.btn-main{background:var(--accent);color:#fff}
+.btn-main:hover{background:#152a4d}
+.link{display:inline-flex;align-items:center;gap:8px;font-weight:500;color:var(--accent);border-bottom:1px solid currentColor;padding-bottom:2px}
+
+/* header */
+.hd{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.hd-in{display:flex;align-items:center;justify-content:space-between;height:72px;gap:16px}
+.logo{display:flex;align-items:baseline;gap:8px;font-family:var(--serif)}
+.logo b{font-size:23px;font-weight:700;color:var(--accent);letter-spacing:-.04em}
+.logo span{font-size:15px;color:var(--ink2)}
+.nav{display:flex;align-items:center;gap:6px}
+.nav a{padding:8px 10px;font-size:15px;color:var(--ink2)}
+.nav a:hover{color:var(--accent)}
+.nav .btn{margin-left:10px;min-height:42px;padding:0 18px;font-size:14.5px;color:#fff}
+.nav .btn:hover{color:#fff}
+.menu-btn{display:none;width:44px;height:44px;border:1px solid var(--line2);background:#fff;cursor:pointer;align-items:center;justify-content:center;border-radius:4px}
+.menu-btn span,.menu-btn span::before,.menu-btn span::after{display:block;width:18px;height:1.6px;background:var(--ink);transition:.2s}
+.menu-btn span{position:relative}
+.menu-btn span::before,.menu-btn span::after{content:"";position:absolute;left:0}
+.menu-btn span::before{top:-6px}.menu-btn span::after{top:6px}
+.menu-btn[aria-expanded="true"] span{background:transparent}
+.menu-btn[aria-expanded="true"] span::before{top:0;transform:rotate(45deg)}
+.menu-btn[aria-expanded="true"] span::after{top:0;transform:rotate(-45deg)}
+
+/* hero */
+.hero{padding:76px 0 96px}
+.hero-grid{display:grid;grid-template-columns:1.12fr .88fr;gap:64px;align-items:center}
+.hero h1{font-size:clamp(34px,5.4vw,60px);line-height:1.28;margin:18px 0 24px;font-weight:600}
+.hero h1 span{color:var(--accent)}
+.hero .sub{font-size:clamp(15.5px,1.6vw,17.5px);margin-bottom:34px}
+.hero-cta{display:flex;flex-wrap:wrap;align-items:center;gap:22px}
+.creds{display:grid;grid-template-columns:repeat(3,1fr);margin:52px 0 0;padding:0;list-style:none;border-top:1px solid var(--line)}
+.creds li{padding:18px 16px 0 0;min-width:0}
+.creds li+li{padding-left:18px;border-left:1px solid var(--line)}
+.creds b{display:block;font-family:var(--serif);font-size:clamp(22px,2.6vw,30px);font-weight:600;color:var(--ink);line-height:1.3}
+.creds span{font-size:14px;color:var(--muted)}
+.portrait{position:relative;margin:0;min-width:0}
+.portrait img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:2px}
+.portrait figcaption{position:absolute;left:-36px;bottom:36px;background:#fff;padding:18px 22px;border-left:3px solid var(--accent);box-shadow:0 14px 34px rgba(20,27,38,.1);max-width:270px}
+.portrait figcaption b{display:block;font-family:var(--serif);font-size:18px}
+.portrait figcaption span{font-size:14px;color:var(--muted);line-height:1.6;display:block}
+
+/* concerns */
+.sec{padding:110px 0}
+.sec.soft{background:var(--soft)}
+.concerns{display:grid;grid-template-columns:.85fr 1.15fr;gap:72px;align-items:start}
+.concerns .sticky{position:sticky;top:110px}
+.qa{list-style:none;margin:0;padding:0;counter-reset:q}
+.qa li{display:grid;grid-template-columns:64px 1fr;gap:18px;padding:30px 0;border-bottom:1px solid var(--line)}
+.qa li:first-child{padding-top:0}
+.qa li::before{counter-increment:q;content:counter(q,decimal-leading-zero);font-family:var(--serif);font-size:30px;color:#7b8594;line-height:1.1}
+.qa h3{font-size:clamp(19px,2.2vw,23px);margin:0 0 8px;line-height:1.45}
+.qa p{margin:0;color:var(--muted)}
+.qa p b{color:var(--ink2);font-weight:500}
+
+/* services tabs */
+.tablist{display:flex;gap:0;border-bottom:1px solid var(--line2);margin:40px 0 0;overflow-x:auto;scrollbar-width:none}
+.tablist::-webkit-scrollbar{display:none}
+.tab{flex:none;padding:16px 22px;min-height:52px;background:none;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;cursor:pointer;font-size:16px;color:var(--muted);font-weight:500;white-space:nowrap}
+.tab[aria-selected="true"]{color:var(--accent);border-bottom-color:var(--accent);font-weight:700}
+.tpanel{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;padding:44px 0 0}
+.tpanel[hidden]{display:none}
+.tpanel h3{font-size:clamp(22px,2.6vw,28px);margin:0 0 14px;line-height:1.45}
+.tpanel>div>p{color:var(--ink2);margin:0 0 22px}
+.svc{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.svc li{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.svc li span:last-child{color:var(--muted);font-size:14.5px;text-align:right}
+.fit{background:#fff;border:1px solid var(--line);padding:28px 28px 26px;border-radius:2px;align-self:start}
+.fit h4{margin:0 0 14px;font-size:15px;color:var(--accent);font-weight:700}
+.fit ul{margin:0;padding:0;list-style:none}
+.fit li{position:relative;padding-left:20px;margin-bottom:10px;color:var(--ink2);font-size:15.5px}
+.fit li::before{content:"";position:absolute;left:0;top:.75em;width:8px;height:1.5px;background:var(--accent)}
+.fit .case{margin-top:20px;padding-top:18px;border-top:1px dashed var(--line2);font-size:14.5px;color:var(--muted)}
+.fit .case b{color:var(--ink);font-weight:500}
+
+/* experts */
+.experts{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:28px;margin-top:48px}
+.ex{min-width:0}
+.ex figure{margin:0 0 20px;overflow:hidden;background:var(--soft)}
+.ex figure img{width:100%;aspect-ratio:4/5;object-fit:cover;transition:transform .6s}
+.ex:hover figure img{transform:scale(1.025)}
+.ex.lead figure img{aspect-ratio:4/4.6}
+.ex .role{font-size:14px;color:var(--accent);font-weight:500}
+.ex h3{font-size:24px;margin:2px 0 12px}
+.ex ul{list-style:none;margin:0;padding:14px 0 0;border-top:1px solid var(--line);font-size:14.5px;color:var(--muted)}
+.ex li{padding:3px 0}
+.ex .say{font-family:var(--serif);font-size:16.5px;color:var(--ink2);line-height:1.7;margin:0 0 14px}
+
+/* process */
+.proc{display:grid;grid-template-columns:.9fr 1.1fr;gap:72px;align-items:start}
+.proc figure{margin:0;position:sticky;top:110px}
+.proc figure img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.proc figure figcaption{font-size:14px;color:var(--muted);margin-top:12px}
+.steps{list-style:none;margin:36px 0 0;padding:0;position:relative}
+.steps::before{content:"";position:absolute;left:19px;top:10px;bottom:40px;width:1px;background:var(--line2)}
+.steps li{position:relative;display:grid;grid-template-columns:40px 1fr;gap:22px;padding-bottom:34px}
+.steps .dot{width:40px;height:40px;border-radius:50%;background:#fff;border:1px solid var(--line2);display:grid;place-items:center;font-family:var(--serif);font-size:15px;color:var(--accent);position:relative;z-index:1}
+.steps li:first-child .dot{background:var(--accent);color:#fff;border-color:var(--accent)}
+.steps h3{font-size:20px;margin:6px 0 6px}
+.steps p{margin:0;color:var(--muted)}
+.steps .meta{display:inline-block;margin-top:8px;font-size:13.5px;color:var(--accent);background:var(--accent-soft);padding:2px 10px;border-radius:2px}
+
+/* fees */
+.fees{margin-top:44px;border-top:2px solid var(--ink)}
+.fee-row{display:grid;grid-template-columns:1.2fr 1.3fr 1fr;gap:20px;padding:20px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.fee-row.th{font-size:13.5px;color:var(--muted);padding:12px 0}
+.fee-row b{font-weight:500;font-size:16.5px}
+.fee-row .c{color:var(--muted);font-size:15px}
+.fee-row .p{font-family:var(--serif);font-size:19px;text-align:right;font-weight:600}
+.fee-row .p small{font-family:var(--sans);font-size:13px;color:var(--muted);font-weight:400}
+.fee-note{margin-top:18px;font-size:14px;color:var(--muted)}
+
+/* faq */
+.faq-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:72px}
+.faq details{border-bottom:1px solid var(--line)}
+.faq details:first-child{border-top:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:18px;padding:22px 0;font-weight:500;font-size:17px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";flex:none;width:14px;height:14px;background:linear-gradient(var(--accent),var(--accent)) center/14px 1.6px no-repeat,linear-gradient(var(--accent),var(--accent)) center/1.6px 14px no-repeat;transition:transform .25s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq summary:hover{color:var(--accent)}
+.faq .ans{padding:0 34px 24px 0;color:var(--muted)}
+.faq .ans p{margin:0 0 8px}
+
+/* contact */
+.contact{background:var(--accent);color:#fff}
+.contact-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:72px}
+.contact .kicker{color:#b9c8e2}
+.contact .sub{color:rgba(255,255,255,.78)}
+.office{list-style:none;margin:36px 0 0;padding:0;border-top:1px solid rgba(255,255,255,.2)}
+.office li{display:grid;grid-template-columns:88px 1fr;gap:12px;padding:15px 0;border-bottom:1px solid rgba(255,255,255,.2);font-size:15px}
+.office li span:first-child{color:#b9c8e2}
+form.book{background:#fff;color:var(--ink);padding:clamp(22px,4vw,40px);border-radius:2px;display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.fld{display:flex;flex-direction:column;gap:8px;min-width:0}
+.fld.full,.fld fieldset{grid-column:1/-1}
+fieldset.fld{grid-column:1/-1;border:0;padding:0;margin:0}
+.fld label,.fld legend{font-size:14.5px;font-weight:500;color:var(--ink2);padding:0}
+.fld input,.fld select,.fld textarea{width:100%;min-height:50px;padding:12px 14px;border:1px solid var(--line2);border-radius:2px;background:#fff;outline:none}
+.fld textarea{min-height:110px;resize:vertical}
+.fld input:focus,.fld select:focus,.fld textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.radios{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.radios label{position:relative;font-weight:400}
+.radios input{position:absolute;opacity:0;width:1px;height:1px}
+.radios span{display:inline-flex;align-items:center;min-height:42px;padding:0 16px;border:1px solid var(--line2);border-radius:2px;cursor:pointer;font-size:15px;color:var(--ink2)}
+.radios input:checked+span{background:var(--accent);color:#fff;border-color:var(--accent)}
+.radios input:focus-visible+span{outline:2px solid var(--accent);outline-offset:2px}
+.agree{grid-column:1/-1;display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--muted)}
+.agree input{width:18px;height:18px;margin-top:4px;accent-color:var(--accent);flex:none}
+form.book .btn{grid-column:1/-1}
+.form-msg{grid-column:1/-1;margin:0;padding:12px 16px;background:var(--accent-soft);color:var(--accent);font-size:15px;border-left:3px solid var(--accent)}
+
+/* footer */
+.ft{padding:44px 0;font-size:13.5px;color:var(--muted);border-top:1px solid var(--line)}
+.ft-in{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.ft address{font-style:normal;line-height:1.9}
+.ft address span{display:inline-block;margin-right:14px}
+.ft .logo b{font-size:19px}
+
+@media (max-width:980px){
+  .hero-grid,.concerns,.tpanel,.proc,.faq-grid,.contact-grid{grid-template-columns:1fr}
+  .hero-grid{gap:48px}
+  .portrait{max-width:460px}
+  .portrait figcaption{left:16px}
+  .concerns .sticky,.proc figure{position:static}
+  .concerns,.proc,.faq-grid,.contact-grid{gap:40px}
+  .experts{grid-template-columns:1fr 1fr}
+  .ex.lead{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:end}
+  .ex.lead figure{margin:0}
+  .proc figure img{aspect-ratio:16/10}
+  .sec{padding:84px 0}
+}
+@media (max-width:860px){
+  .menu-btn{display:inline-flex}
+  .nav{position:fixed;inset:72px 0 auto 0;flex-direction:column;align-items:stretch;gap:0;background:#fff;border-bottom:1px solid var(--line);padding:8px 16px 20px;transform:translateY(-6px);opacity:0;visibility:hidden;transition:.2s}
+  .nav.open{opacity:1;visibility:visible;transform:none}
+  .nav a{padding:14px 4px;border-bottom:1px solid var(--line);font-size:16.5px}
+  .nav .btn{margin:14px 0 0;min-height:52px}
+}
+@media (max-width:600px){
+  .hero{padding:48px 0 72px}
+  .creds{grid-template-columns:1fr;margin-top:40px}
+  .creds li,.creds li+li{padding:14px 0;border-left:0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+  .portrait figcaption{position:relative;left:auto;bottom:auto;margin:-40px 16px 0;max-width:none}
+  .qa li{grid-template-columns:44px 1fr;gap:12px}
+  .qa li::before{font-size:24px}
+  .experts{grid-template-columns:1fr}
+  .ex.lead{display:block}
+  .ex.lead figure{margin-bottom:20px}
+  .fee-row{grid-template-columns:1fr auto;gap:2px 16px}
+  .fee-row .c{grid-column:1;grid-row:2;font-size:14px}
+  .fee-row .p{grid-column:2;grid-row:1/3;align-self:center}
+  .fee-row.th{display:none}
+  form.book{grid-template-columns:1fr}
+  .office li{grid-template-columns:72px 1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important}
+}
+</style>
+<meta property="og:type" content="website">
+<meta property="og:title" content="세무·회계·컨설팅 홈페이지 템플릿 · 비즈헬프">
+<meta property="og:description" content="전문가 소개, 업무 분야, 상담 절차, 자주 묻는 질문을 담은 전문 서비스 홈페이지">
+<meta property="og:url" content="https://m.bizhelp.kr/templates/corp-consulting/">
+<meta property="og:image" content="https://m.bizhelp.kr/img/shots/corp-consulting-og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">본문 바로가기</a>
+
+<header class="hd">
+  <div class="wrap hd-in">
+    <a class="logo" href="#top" aria-label="온길 세무회계 처음으로"><b>온길</b><span>세무회계</span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="메뉴 열기"><span></span></button>
+    <nav class="nav" id="nav" aria-label="주요 메뉴">
+      <a href="#about">사무소 소개</a>
+      <a href="#services">업무 분야</a>
+      <a href="#experts">전문가</a>
+      <a href="#process">상담 절차</a>
+      <a href="#fees">수임료</a>
+      <a href="#faq">자주 묻는 질문</a>
+      <a class="btn btn-main" href="#contact">상담 예약</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="kicker">개인사업자 · 법인 · 상속 세무</span>
+      <h1>세금은 숫자보다<br><span>순서</span>가 먼저입니다.</h1>
+      <p class="sub">언제 무엇을 신고하고, 어떤 서류를 미리 챙겨 둘지. 순서만 바로 잡아도 내지 않아도 될 세금과 가산세가 줄어듭니다. 온길은 그 순서를 사장님과 같이 짭니다.</p>
+      <div class="hero-cta">
+        <a class="btn btn-main" href="#contact">첫 상담 예약하기</a>
+        <a class="link" href="#services">업무 분야 보기 <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+      </div>
+      <ul class="creds">
+        <li><b>세무사 4인</b><span>사무소 상주</span></li>
+        <li><b>312곳</b><span>기장 거래처</span></li>
+        <li><b>1영업일</b><span>평균 문의 회신</span></li>
+      </ul>
+    </div>
+    <figure class="portrait">
+      <img src="https://images.unsplash.com/photo-1758691737605-69a0e78bd193?ixlib=rb-4.1.0&w=880&h=1100&q=75&auto=format&fit=crop&crop=faces" width="880" height="1100" alt="안경을 쓴 세무사가 사무실에서 미소 짓고 있는 모습" fetchpriority="high">
+      <figcaption><b>이하린 세무사</b><span>개인사업자 전담 · 첫 상담부터 신고까지 한 사람이 맡습니다</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="sec soft" id="about">
+  <div class="wrap concerns">
+    <div class="sticky">
+      <span class="kicker">사무소 소개</span>
+      <h2 class="h2">이런 고민으로<br>찾아오십니다</h2>
+      <p class="sub">2014년 서초에 문을 연 뒤, 질문을 듣고 순서를 정리해 드리는 방식은 바뀌지 않았습니다. 장부만 맡기는 곳이 아니라 결정을 같이 하는 곳이 되려고 합니다.</p>
+    </div>
+    <ol class="qa">
+      <li><div><h3>"매출은 늘었는데 통장에 남는 돈이 없어요"</h3><p>놓친 경비부터 찾습니다. 지난 3년 신고서를 검토해 <b>경정청구로 돌려받을 수 있는 세금</b>이 있는지 먼저 확인해 드립니다.</p></div></li>
+      <li><div><h3>"법인으로 바꾸는 게 나을까요?"</h3><p>소득 규모별로 개인과 법인의 세 부담을 나란히 비교한 표를 드립니다. <b>바꾸지 않는 게 나은 경우</b>도 솔직하게 말씀드립니다.</p></div></li>
+      <li><div><h3>"부모님 집을 물려받게 됐어요"</h3><p>상속과 증여, 시점과 방법에 따라 세액이 크게 달라집니다. <b>가족 단위로 10년 계획</b>을 세워 드립니다.</p></div></li>
+      <li><div><h3>"세무서에서 소명 요청 문자가 왔어요"</h3><p>당황해서 혼자 답하시기 전에 연락 주세요. 소명 자료를 정리하고 <b>필요하면 세무서에 같이 갑니다.</b></p></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec" id="services">
+  <div class="wrap">
+    <span class="kicker">업무 분야</span>
+    <h2 class="h2">상황에 맞는 담당자가<br>처음부터 끝까지 맡습니다</h2>
+    <div class="tablist" role="tablist" aria-label="업무 분야 선택">
+      <button class="tab" role="tab" id="t1" aria-controls="p1" aria-selected="true">개인사업자</button>
+      <button class="tab" role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1">법인</button>
+      <button class="tab" role="tab" id="t3" aria-controls="p3" aria-selected="false" tabindex="-1">상속·증여</button>
+      <button class="tab" role="tab" id="t4" aria-controls="p4" aria-selected="false" tabindex="-1">세무조사 대응</button>
+    </div>
+    <div class="tpanel" role="tabpanel" id="p1" aria-labelledby="t1">
+      <div>
+        <h3>장부부터 종합소득세까지,<br>매달 한 장으로 정리해 드립니다</h3>
+        <p>매월 10일, 지난달 매출·경비·예상 세액을 한 장짜리 리포트로 보내 드립니다. 신고 기간에 몰아서 정리하지 않으니 자료 누락이 적습니다.</p>
+        <ul class="svc">
+          <li><span>기장 대행 · 부가가치세 신고</span><span>연 2회 · 간이 연 1회</span></li>
+          <li><span>종합소득세 신고 · 절세 검토</span><span>5월</span></li>
+          <li><span>인건비 신고 · 4대 보험</span><span>매월</span></li>
+          <li><span>창업 초기 사업자 유형 상담</span><span>간이·일반 선택</span></li>
+        </ul>
+      </div>
+      <aside class="fit">
+        <h4>이런 분께 맞아요</h4>
+        <ul><li>음식점·카페·온라인 쇼핑몰 운영자</li><li>프리랜서에서 사업자로 전환하는 분</li><li>직원 1~10명 규모 사업장</li></ul>
+        <p class="case"><b>최근 사례</b> — 연 매출 4억 원 카페, 누락된 인테리어 감가상각을 반영해 종합소득세 <b>610만 원</b> 절감</p>
+      </aside>
+    </div>
+    <div class="tpanel" role="tabpanel" id="p2" aria-labelledby="t2" hidden>
+      <div>
+        <h3>법인 설립부터 결산·주주 관리까지<br>회계팀처럼 움직입니다</h3>
+        <p>대표님이 숫자를 보고 결정할 수 있도록 분기마다 손익과 현금 흐름을 설명하는 미팅을 합니다. 가지급금, 대표 급여 설계처럼 미루면 커지는 문제를 먼저 짚습니다.</p>
+        <ul class="svc">
+          <li><span>법인 설립·전환 설계</span><span>개인 대비 세 부담 비교</span></li>
+          <li><span>기장 · 법인세 신고</span><span>3월 결산</span></li>
+          <li><span>가지급금 정리 · 대표 급여 설계</span><span>연 1회 점검</span></li>
+          <li><span>정부지원금·세액공제 검토</span><span>고용·연구개발</span></li>
+        </ul>
+      </div>
+      <aside class="fit">
+        <h4>이런 분께 맞아요</h4>
+        <ul><li>연 매출 5억 원을 넘긴 개인사업자</li><li>투자 유치를 준비하는 초기 법인</li><li>가족 법인을 운영 중인 대표</li></ul>
+        <p class="case"><b>최근 사례</b> — 제조 법인 고용증대 세액공제 3년치 경정청구로 <b>2,140만 원</b> 환급</p>
+      </aside>
+    </div>
+    <div class="tpanel" role="tabpanel" id="p3" aria-labelledby="t3" hidden>
+      <div>
+        <h3>한 번에 끝나는 일이라<br>미리 계산해 볼수록 유리합니다</h3>
+        <p>재산 목록을 함께 정리하고, 지금 증여할 때와 상속받을 때의 세액을 비교합니다. 가족 간 합의가 필요한 부분은 정리된 자료로 설명해 드립니다.</p>
+        <ul class="svc">
+          <li><span>상속세 신고 · 재산 평가</span><span>사망일이 속한 달 말일부터 6개월</span></li>
+          <li><span>사전 증여 설계</span><span>10년 단위 계획</span></li>
+          <li><span>부동산 양도소득세</span><span>1세대 1주택 검토</span></li>
+          <li><span>가업 승계 상담</span><span>법인 대표</span></li>
+        </ul>
+      </div>
+      <aside class="fit">
+        <h4>이런 분께 맞아요</h4>
+        <ul><li>부모님 재산 정리를 앞둔 가족</li><li>자녀에게 집 마련 자금을 주려는 분</li><li>두 채 이상 주택을 가진 분</li></ul>
+        <p class="case"><b>최근 사례</b> — 아파트 감정평가를 다시 받아 상속세 과세표준 <b>1억 2천만 원</b> 조정</p>
+      </aside>
+    </div>
+    <div class="tpanel" role="tabpanel" id="p4" aria-labelledby="t4" hidden>
+      <div>
+        <h3>조사 통지를 받았다면<br>첫 답변 전에 연락 주세요</h3>
+        <p>세무서 조사과 근무 경력이 있는 대표세무사가 직접 맡습니다. 쟁점을 먼저 정리하고, 소명 자료를 준비해 조사 기간 내내 함께 대응합니다.</p>
+        <ul class="svc">
+          <li><span>세무조사 사전 진단</span><span>통지 후 3일 안</span></li>
+          <li><span>소명 자료 작성 · 조사 입회</span><span>전 기간 동행</span></li>
+          <li><span>과세 전 적부심사 · 이의신청</span><span>불복 절차</span></li>
+        </ul>
+      </div>
+      <aside class="fit">
+        <h4>이런 분께 맞아요</h4>
+        <ul><li>세무조사 사전 통지를 받은 사업자</li><li>소명 요청·해명 안내문을 받은 분</li><li>추징 세액이 과하다고 느끼는 분</li></ul>
+        <p class="case"><b>최근 사례</b> — 도소매 법인 조사에서 예상 추징액의 <b>68%</b> 소명 인정</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="sec soft" id="experts">
+  <div class="wrap">
+    <span class="kicker">전문가</span>
+    <h2 class="h2">상담한 사람이<br>신고서까지 씁니다</h2>
+    <p class="sub">담당자가 중간에 바뀌지 않습니다. 직원에게 넘기지 않고 세무사가 직접 검토합니다.</p>
+    <div class="experts">
+      <article class="ex lead">
+        <figure><img src="https://images.unsplash.com/photo-1665224752136-4dbe2dfc8195?ixlib=rb-4.1.0&w=760&h=874&q=75&auto=format&fit=crop&crop=faces" width="760" height="874" loading="lazy" alt="정장 차림으로 팔짱을 끼고 선 대표세무사"></figure>
+        <div>
+          <span class="role">대표세무사</span>
+          <h3>김서윤</h3>
+          <p class="say">"조사관 자리에 앉아 봤기 때문에, 무엇을 먼저 물어볼지 압니다."</p>
+          <ul><li>세무서 조사과 근무 12년</li><li>한국세무사회 정회원</li><li>세무조사 대응·법인 세무 전담</li></ul>
+        </div>
+      </article>
+      <article class="ex">
+        <figure><img src="https://images.unsplash.com/photo-1543132220-4bf3de6e10ae?ixlib=rb-4.1.0&w=600&h=750&q=75&auto=format&fit=crop&crop=faces" width="600" height="750" loading="lazy" alt="어두운 정장에 넥타이를 맨 세무사가 단추를 채우는 모습"></figure>
+        <span class="role">세무사 · 상속·증여 팀장</span>
+        <h3>박준호</h3>
+        <ul><li>회계법인 자산관리팀 7년</li><li>상속·증여 신고 연 60건 이상</li><li>부동산 양도소득세 상담</li></ul>
+      </article>
+      <article class="ex">
+        <figure><img src="https://images.unsplash.com/photo-1758691737605-69a0e78bd193?ixlib=rb-4.1.0&w=600&h=750&q=75&auto=format&fit=crop&crop=faces" width="600" height="750" loading="lazy" alt="안경을 쓰고 미소 짓는 세무사"></figure>
+        <span class="role">세무사 · 개인사업자 팀장</span>
+        <h3>이하린</h3>
+        <ul><li>세무법인 기장팀 6년</li><li>외식·온라인 쇼핑몰 거래처 140곳</li><li>창업 세무 강의 (구청 창업센터)</li></ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="process">
+  <div class="wrap proc">
+    <figure>
+      <img src="https://images.unsplash.com/photo-1738566061846-610d6620720d?ixlib=rb-4.1.0&w=800&h=1000&q=75&auto=format&fit=crop" width="800" height="1000" loading="lazy" alt="상담실 책상에서 정장 차림의 상담자가 손짓하며 설명하는 모습">
+      <figcaption>모든 상담은 독립된 상담실에서 진행합니다.</figcaption>
+    </figure>
+    <div>
+      <span class="kicker">상담 절차</span>
+      <h2 class="h2">첫 연락부터 수임까지<br>보통 일주일이면 됩니다</h2>
+      <ol class="steps">
+        <li><span class="dot">1</span><div><h3>예약</h3><p>전화나 아래 신청서로 원하시는 날짜를 남겨 주세요. 하루 안에 확정 연락을 드립니다.</p></div></li>
+        <li><span class="dot">2</span><div><h3>사전 질문지</h3><p>10개 문항짜리 질문지와 챙겨 오실 서류 목록을 문자로 보내 드립니다.</p><span class="meta">작성 약 10분</span></div></li>
+        <li><span class="dot">3</span><div><h3>1:1 상담</h3><p>방문, 전화, 화상 중 편한 방식으로 60분 동안 상황을 듣고 선택지를 정리합니다.</p><span class="meta">첫 상담료 5만 원 · 수임 시 전액 차감</span></div></li>
+        <li><span class="dot">4</span><div><h3>제안서와 견적</h3><p>해야 할 일, 일정, 비용을 적은 제안서를 2영업일 안에 보내 드립니다.</p></div></li>
+        <li><span class="dot">5</span><div><h3>수임 계약</h3><p>계약 후 담당 세무사와 실무자가 배정되고, 전용 상담 번호를 드립니다.</p></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="sec soft" id="fees">
+  <div class="wrap">
+    <span class="kicker">수임료 안내</span>
+    <h2 class="h2">비용은 미리,<br>숨김없이 알려 드립니다</h2>
+    <p class="sub">아래는 기본 금액입니다. 거래 건수와 업종에 따라 달라지며, 계약 전에 서면 견적으로 확정합니다.</p>
+    <div class="fees" role="table" aria-label="수임료 표">
+      <div class="fee-row th" role="row"><span role="columnheader">업무</span><span role="columnheader">기준</span><span role="columnheader" style="text-align:right">기본 금액</span></div>
+      <div class="fee-row" role="row"><b role="cell">개인사업자 기장</b><span class="c" role="cell">연 매출 3억 원 미만</span><span class="p" role="cell">월 11만 원<small>부터</small></span></div>
+      <div class="fee-row" role="row"><b role="cell">법인 기장</b><span class="c" role="cell">연 매출 10억 원 미만</span><span class="p" role="cell">월 22만 원<small>부터</small></span></div>
+      <div class="fee-row" role="row"><b role="cell">종합소득세 신고</b><span class="c" role="cell">기장 미수임 · 단순경비율 제외</span><span class="p" role="cell">20만 원<small>부터</small></span></div>
+      <div class="fee-row" role="row"><b role="cell">양도소득세 신고</b><span class="c" role="cell">주택 1건 기준</span><span class="p" role="cell">30만 원<small>부터</small></span></div>
+      <div class="fee-row" role="row"><b role="cell">상속세 신고</b><span class="c" role="cell">상속재산 규모·평가 방법별</span><span class="p" role="cell">별도 견적</span></div>
+      <div class="fee-row" role="row"><b role="cell">세무조사 대응</b><span class="c" role="cell">사전 진단 후 결정</span><span class="p" role="cell">별도 견적</span></div>
+    </div>
+    <p class="fee-note">부가가치세 별도 · 기장 거래처는 연말정산과 4대 보험 신고를 추가 비용 없이 처리합니다.</p>
+  </div>
+</section>
+
+<section class="sec" id="faq">
+  <div class="wrap faq-grid">
+    <div>
+      <span class="kicker">자주 묻는 질문</span>
+      <h2 class="h2">상담 전에<br>많이 물어보세요</h2>
+      <p class="sub">여기 없는 질문은 상담 신청서에 적어 주시면 첫 통화 때 먼저 답해 드립니다.</p>
+    </div>
+    <div class="faq">
+      <details open><summary>지금 다른 세무사무소와 계약 중인데 옮길 수 있나요?</summary><div class="ans"><p>네, 가능합니다. 기존 사무소에 이관 요청 문서를 저희가 보내 드리고, 장부와 신고 내역을 받아 공백 없이 이어서 처리합니다. 보통 2~3주가 걸립니다.</p></div></details>
+      <details><summary>방문하지 않고 전화나 화상으로만 진행해도 되나요?</summary><div class="ans"><p>네. 거래처의 절반 이상이 서울 밖에 계십니다. 서류는 사진이나 스캔으로 받고, 서명은 전자서명으로 처리합니다.</p></div></details>
+      <details><summary>첫 상담료는 왜 받나요?</summary><div class="ans"><p>60분 동안 세무사가 직접 자료를 보고 구체적인 선택지를 드리기 때문입니다. 수임 계약을 하시면 상담료 5만 원은 첫 달 수임료에서 전액 빼 드립니다.</p></div></details>
+      <details><summary>영수증은 어떻게 보내면 되나요?</summary><div class="ans"><p>사업용 카드와 계좌는 홈택스 연동으로 자동 수집합니다. 현금 영수증이나 간이 영수증만 사진을 찍어 전용 메신저 방에 올려 주시면 됩니다.</p></div></details>
+      <details><summary>신고가 끝난 뒤에 실수가 발견되면 어떻게 하나요?</summary><div class="ans"><p>저희 쪽 실수로 생긴 가산세는 사무소가 부담합니다. 계약서에 그 내용을 명시해 드립니다.</p></div></details>
+      <details><summary>5월 종합소득세 기간에도 상담 예약이 되나요?</summary><div class="ans"><p>5월에는 토요일 오전에도 상담을 엽니다. 다만 신규 신고 접수는 5월 20일까지 받고 있으니 미리 연락 주세요.</p></div></details>
+    </div>
+  </div>
+</section>
+
+<section class="sec contact" id="contact">
+  <div class="wrap contact-grid">
+    <div>
+      <span class="kicker">상담 신청</span>
+      <h2 class="h2">편한 시간을 남겨 주시면<br>먼저 연락드립니다</h2>
+      <p class="sub">급한 일이라면 전화가 가장 빠릅니다. 평일 오후 6시 이후 신청은 다음 날 오전에 연락드려요.</p>
+      <ul class="office">
+        <li><span>전화</span><span>000-0000-0000</span></li>
+        <li><span>주소</span><span>서울특별시 서초구 서초대로 000, 5층</span></li>
+        <li><span>오시는 길</span><span>교대역 7번 출구에서 도보 4분 · 건물 지하 주차 2시간 무료</span></li>
+        <li><span>상담 시간</span><span>평일 09:00~18:00 · 5월 토요일 10:00~13:00</span></li>
+      </ul>
+    </div>
+    <form class="book" data-demo novalidate>
+      <fieldset class="fld">
+        <legend>상담 분야</legend>
+        <div class="radios">
+          <label><input type="radio" name="area" value="개인사업자" checked><span>개인사업자</span></label>
+          <label><input type="radio" name="area" value="법인"><span>법인</span></label>
+          <label><input type="radio" name="area" value="상속·증여"><span>상속·증여</span></label>
+          <label><input type="radio" name="area" value="세무조사"><span>세무조사</span></label>
+          <label><input type="radio" name="area" value="기타"><span>기타</span></label>
+        </div>
+      </fieldset>
+      <fieldset class="fld">
+        <legend>상담 방식</legend>
+        <div class="radios">
+          <label><input type="radio" name="how" value="방문" checked><span>사무소 방문</span></label>
+          <label><input type="radio" name="how" value="전화"><span>전화</span></label>
+          <label><input type="radio" name="how" value="화상"><span>화상</span></label>
+        </div>
+      </fieldset>
+      <div class="fld"><label for="c-name">성함</label><input id="c-name" autocomplete="name" required></div>
+      <div class="fld"><label for="c-tel">연락처</label><input id="c-tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000" required></div>
+      <div class="fld"><label for="c-date">희망 날짜</label><input id="c-date" type="date"></div>
+      <div class="fld"><label for="c-time">희망 시간대</label><select id="c-time"><option>오전 (09~12시)</option><option>오후 (13~15시)</option><option>오후 (15~18시)</option></select></div>
+      <div class="fld full"><label for="c-msg">상황을 간단히 적어 주세요</label><textarea id="c-msg" placeholder="예) 올해 매출이 6억 원 정도 될 것 같은데 법인 전환을 고민 중입니다"></textarea></div>
+      <label class="agree"><input type="checkbox" required> 상담 예약을 위한 개인정보 수집·이용에 동의합니다. (성함, 연락처 / 상담 종료 후 1년 보관)</label>
+      <button class="btn btn-main" type="submit">상담 예약 신청</button>
+      <p class="form-msg" role="status" hidden></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="ft">
+  <div class="wrap ft-in">
+    <div>
+      <a class="logo" href="#top"><b>온길</b><span>세무회계</span></a>
+      <address style="margin-top:10px">
+        <span>상호 온길 세무회계</span><span>대표세무사 김서윤</span><span>서울특별시 서초구 서초대로 000, 5층</span><br>
+        <span>사업자등록번호 000-00-00000</span><span>전화 000-0000-0000</span>
+      </address>
+    </div>
+    <p style="margin:0;max-width:360px">© 2026 온길 세무회계. 홈페이지 제작 예시이며 사무소 정보, 인물, 사례는 가상입니다.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var btn=document.querySelector('.menu-btn'),nav=document.getElementById('nav');
+  function setMenu(o){btn.setAttribute('aria-expanded',o);btn.setAttribute('aria-label',o?'메뉴 닫기':'메뉴 열기');nav.classList.toggle('open',o)}
+  btn.addEventListener('click',function(){setMenu(btn.getAttribute('aria-expanded')!=='true')});
+  nav.addEventListener('click',function(e){if(e.target.closest('a'))setMenu(false)});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')setMenu(false)});
+
+  var tabs=[].slice.call(document.querySelectorAll('[role=tab]'));
+  function select(t){tabs.forEach(function(x){var on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on})}
+  tabs.forEach(function(t,i){
+    t.addEventListener('click',function(){select(t)});
+    t.addEventListener('keydown',function(e){var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d){var n=tabs[(i+d+tabs.length)%tabs.length];n.focus();select(n)}});
+  });
+
+  document.querySelectorAll('form[data-demo]').forEach(function(f){f.addEventListener('submit',function(e){e.preventDefault();var m=f.querySelector('.form-msg');m.textContent='미리보기 화면이라 실제로 접수되지 않아요.';m.hidden=false})});
+})();
+</script>
+<script src="/assets/preview-bar.js" data-slug="corp-consulting" data-name="세무·회계·컨설팅" defer></script>
+</body>
+</html>

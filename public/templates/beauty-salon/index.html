@@ -1,0 +1,533 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,follow">
+<title>헤어 아뜰리에 결 | 헤어·네일·피부샵 홈페이지 템플릿 · 비즈헬프</title>
+<meta name="description" content="시술 메뉴와 가격, 디자이너, 스타일 갤러리, 예약 버튼을 담은 뷰티샵 홈페이지">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{
+  --ac:#B4536E;--ac-d:#93405A;--ac-50:#FBF2F5;--ac-100:#F3DCE4;
+  --ink:#161616;--ink-2:#4B4B4B;--ink-3:#666;--line:#ECE6E8;--bg:#fff;--bg-alt:#FAF6F7;
+  --w:1200px;--hd:64px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;font-family:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:var(--ink);background:var(--bg);font-size:16px;line-height:1.7;word-break:keep-all;overflow-wrap:anywhere;letter-spacing:-.005em}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--ac);outline-offset:3px;border-radius:4px}
+h1,h2,h3{margin:0;line-height:1.2;letter-spacing:-.04em}
+p{margin:0}
+ul,ol{margin:0;padding:0;list-style:none}
+.wrap{max-width:var(--w);margin:0 auto;padding:0 24px}
+.skip{position:absolute;left:12px;top:-60px;background:var(--ink);color:#fff;padding:10px 14px;z-index:100;text-decoration:none;border-radius:999px}
+.skip:focus{top:12px}
+section{scroll-margin-top:calc(var(--hd) + 4px)}
+.sec{padding:112px 0}
+.sec.alt{background:var(--bg-alt)}
+.label{display:block;font-size:.75rem;font-weight:600;letter-spacing:.22em;color:var(--ac);margin-bottom:14px}
+.sec-title{font-size:clamp(1.9rem,4.4vw,3.25rem);font-weight:300}
+.sec-title b{font-weight:700}
+.sec-lead{margin-top:16px;color:var(--ink-2);max-width:540px}
+.head-row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:48px}
+.head-row>div{min-width:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 24px;border-radius:999px;font:inherit;font-weight:600;font-size:.975rem;text-decoration:none;border:1px solid var(--ink);cursor:pointer;transition:background .2s,color .2s,border-color .2s;background:#fff;color:var(--ink)}
+.btn:hover{background:var(--ink);color:#fff}
+.btn-dark{background:var(--ink);color:#fff}
+.btn-dark:hover{background:var(--ac);border-color:var(--ac)}
+.badge{flex:none;width:22px;height:22px;border-radius:6px;display:grid;place-items:center;font-size:.8125rem;font-weight:800;line-height:1}
+.badge.naver{background:#03C75A;color:#fff}
+.badge.kakao{background:#FEE500;color:#191919}
+/* header */
+.hd{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.hd .wrap{display:flex;align-items:center;height:var(--hd);gap:16px}
+.logo{text-decoration:none;display:flex;align-items:baseline;gap:8px;flex:none}
+.logo b{font-size:1.25rem;font-weight:800;letter-spacing:-.05em}
+.logo span{font-size:.6875rem;letter-spacing:.24em;color:var(--ink-3);font-weight:600}
+.nav{margin-left:auto}
+.nav ul{display:flex;gap:30px}
+.nav a{text-decoration:none;font-size:.9375rem;font-weight:500;color:var(--ink-2)}
+.nav a:hover{color:var(--ac)}
+.hd-cta{min-height:40px;padding:0 18px;font-size:.875rem}
+.nav-toggle{display:none;margin-left:auto;width:44px;height:44px;border:0;background:none;cursor:pointer;color:var(--ink);border-radius:999px}
+.nav-toggle span{display:block;width:20px;height:1.5px;background:currentColor;margin:5px auto;transition:transform .2s,opacity .2s}
+.nav-toggle[aria-expanded="true"] span:nth-child(1){transform:translateY(6.5px) rotate(45deg)}
+.nav-toggle[aria-expanded="true"] span:nth-child(2){opacity:0}
+.nav-toggle[aria-expanded="true"] span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
+.nav .m-only{display:none}
+@media (max-width:900px){
+  .nav-toggle{display:block}
+  .hd-cta{display:none}
+  .nav{position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);display:none}
+  .nav.is-open{display:block}
+  .nav ul{flex-direction:column;gap:0;padding:12px 24px 24px}
+  .nav a{display:block;padding:14px 0;font-size:1.375rem;font-weight:300;color:var(--ink)}
+  .nav .m-only{display:block}
+}
+/* hero */
+.hero{padding:64px 0 96px}
+.hero .wrap{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.hero .wrap>*{min-width:0}
+.hero h1{font-size:clamp(2.5rem,7vw,5.25rem);font-weight:200;line-height:1.1;letter-spacing:-.055em}
+.hero h1 b{font-weight:700}
+.hero h1 i{font-style:normal;color:var(--ac);font-weight:700}
+.hero-lead{margin-top:28px;font-size:1.0625rem;color:var(--ink-2);max-width:440px}
+.hero-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:32px}
+.quick{margin-top:40px;padding-top:24px;border-top:1px solid var(--line)}
+.quick p{font-size:.8125rem;color:var(--ink-3);margin-bottom:10px}
+.quick ul{display:flex;flex-wrap:wrap;gap:8px}
+.quick a{display:inline-flex;gap:8px;align-items:center;padding:8px 14px;border-radius:999px;background:var(--ac-50);text-decoration:none;font-size:.875rem;font-weight:500}
+.quick a b{color:var(--ac-d)}
+.quick a:hover{background:var(--ac-100)}
+.collage{position:relative;padding:0 0 14% 20%}
+.collage .big{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:220px 220px 16px 16px}
+.collage .small{position:absolute;left:0;bottom:0;width:44%;aspect-ratio:3/4;object-fit:cover;border-radius:16px;border:6px solid #fff}
+.collage .tagline{position:absolute;right:0;top:24px;background:#fff;padding:10px 16px;border-radius:999px;font-size:.8125rem;font-weight:600;box-shadow:0 6px 24px rgba(0,0,0,.08)}
+@media (max-width:900px){
+  .hero{padding:36px 0 72px}
+  .hero .wrap{grid-template-columns:1fr;gap:44px}
+  .collage{max-width:520px}
+}
+/* menu */
+.tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px;margin-bottom:36px}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;min-height:44px;padding:0 20px;border-radius:999px;border:1px solid var(--line);background:#fff;font:inherit;font-weight:600;font-size:.9375rem;color:var(--ink-2);cursor:pointer}
+.tab[aria-selected="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.prices{display:grid;grid-template-columns:1fr 1fr;column-gap:72px}
+.prices li{display:flex;align-items:baseline;gap:12px;padding:20px 0;border-bottom:1px solid var(--line);min-width:0}
+.prices .nm{flex:0 1 auto;min-width:0}
+.prices .nm b{display:block;font-weight:600;font-size:1.0625rem}
+.prices .nm small{display:block;color:var(--ink-3);font-size:.875rem}
+.prices .dots{flex:1 1 24px;min-width:16px;border-bottom:1px dotted #C9BFC3;transform:translateY(-6px)}
+.prices .pr{flex:none;font-weight:700;font-variant-numeric:tabular-nums}
+.price-note{margin-top:28px;font-size:.875rem;color:var(--ink-3)}
+@media (max-width:760px){.prices{grid-template-columns:1fr}}
+/* designers */
+.designers{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.dz{min-width:0;display:flex;flex-direction:column}
+.dz-ph{position:relative;aspect-ratio:3/4;border-radius:999px 999px 20px 20px;background:var(--ac-50);display:grid;place-items:center;overflow:hidden}
+.dz-ph::before{content:"";position:absolute;width:62%;aspect-ratio:1;border-radius:50%;top:20%;background:var(--ac-100)}
+.dz-ph::after{content:"";position:absolute;width:110%;height:46%;bottom:-12%;border-radius:50% 50% 0 0;background:var(--ac-100)}
+.dz-ph span{position:relative;z-index:1;font-size:2.25rem;font-weight:200;color:var(--ac-d);margin-top:-18%}
+.dz .role{margin-top:18px;font-size:.75rem;letter-spacing:.18em;font-weight:600;color:var(--ac)}
+.dz h3{font-size:1.375rem;font-weight:600;margin-top:4px}
+.dz p{color:var(--ink-2);font-size:.9375rem;margin-top:6px}
+.dz .yr{font-size:.875rem;color:var(--ink-3);margin-top:2px}
+.dz a{margin-top:14px;align-self:flex-start;font-size:.875rem;font-weight:600;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:2px}
+.dz a:hover{color:var(--ac)}
+@media (max-width:960px){
+  .designers{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(220px,62%);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;scrollbar-width:thin}
+  .dz{scroll-snap-align:start}
+}
+/* gallery */
+.gal{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:120px;gap:14px}
+.gal figure{margin:0;position:relative;overflow:hidden;border-radius:16px;min-width:0}
+.gal img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.gal figure:hover img{transform:scale(1.04)}
+.gal figcaption{position:absolute;left:12px;bottom:12px;background:rgba(255,255,255,.92);padding:6px 12px;border-radius:999px;font-size:.8125rem;font-weight:600;max-width:calc(100% - 24px)}
+.g1{grid-column:1/4;grid-row:span 4}
+.g2{grid-column:4/7;grid-row:span 2}
+.g3{grid-column:4/5;grid-row:span 2}
+.g4{grid-column:5/7;grid-row:span 2}
+@media (max-width:760px){
+  .gal{grid-template-columns:1fr 1fr;grid-auto-rows:110px;gap:10px}
+  .g1{grid-column:1/3;grid-row:span 3}
+  .g2{grid-column:1/3;grid-row:span 2}
+  .g3,.g4{grid-column:auto;grid-row:span 2}
+}
+.swatches{display:grid;grid-template-columns:repeat(4,1fr);gap:24px 20px}
+.sw{min-width:0}
+.sw i{display:block;aspect-ratio:1/1.15;border-radius:14px;background:var(--c);position:relative;overflow:hidden}
+.sw i::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(100deg,rgba(255,255,255,.14) 0 2px,transparent 2px 9px),linear-gradient(180deg,rgba(255,255,255,.22),transparent 40%,rgba(0,0,0,.18))}
+.sw b{display:block;margin-top:12px;font-weight:600}
+.sw span{font-size:.875rem;color:var(--ink-3)}
+@media (max-width:760px){.swatches{grid-template-columns:repeat(2,1fr);gap:20px 14px}}
+/* flow */
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:0;counter-reset:f}
+.flow li{counter-increment:f;padding:0 28px 0 0;min-width:0;position:relative}
+.flow li::before{content:"STEP 0" counter(f);display:block;font-size:.75rem;letter-spacing:.2em;font-weight:700;color:var(--ac);padding-bottom:18px;margin-bottom:22px;border-bottom:1px solid var(--ink)}
+.flow h3{font-size:1.25rem;font-weight:600;margin-bottom:8px}
+.flow p{color:var(--ink-2);font-size:.9375rem}
+@media (max-width:860px){.flow{grid-template-columns:1fr 1fr;gap:40px 24px}.flow li{padding:0}}
+@media (max-width:520px){.flow{grid-template-columns:1fr;gap:32px}}
+/* review */
+.reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;align-items:start}
+.rv{margin:0;background:#fff;border-radius:20px;padding:32px 28px;border:1px solid var(--line);min-width:0}
+.rv:nth-child(2){margin-top:48px}
+.rv .stars{color:var(--ac);letter-spacing:2px;font-size:.9375rem}
+.rv blockquote{margin:16px 0 22px;font-size:1.0625rem;line-height:1.75}
+.rv figcaption{font-size:.875rem;color:var(--ink-3)}
+.rv figcaption b{color:var(--ink);font-weight:600;margin-right:6px}
+@media (max-width:900px){.reviews{grid-template-columns:1fr}.rv:nth-child(2){margin-top:0}}
+/* faq */
+.faq-wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:64px}
+.faq-wrap>*{min-width:0}
+.faq details{border-bottom:1px solid var(--line)}
+.faq details:first-child{border-top:1px solid var(--line)}
+.faq summary{cursor:pointer;list-style:none;padding:22px 44px 22px 0;font-weight:600;font-size:1.0625rem;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";position:absolute;right:4px;top:50%;width:16px;height:16px;margin-top:-8px;background:linear-gradient(var(--ink),var(--ink)) center/16px 1.5px no-repeat,linear-gradient(var(--ink),var(--ink)) center/1.5px 16px no-repeat;transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq .ans{padding:0 0 24px;color:var(--ink-2)}
+@media (max-width:860px){.faq-wrap{grid-template-columns:1fr;gap:28px}}
+/* reserve */
+.cta{background:var(--ink);color:#fff;border-radius:32px;padding:72px 56px;display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:start}
+.cta>*{min-width:0}
+.cta .label{color:#F0B9C9}
+.cta h2{font-size:clamp(1.9rem,4.4vw,3rem);font-weight:300}
+.cta h2 b{font-weight:700}
+.cta p{color:#CFCFCF;margin-top:16px}
+.cta-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:32px}
+.cta .btn{border-color:#fff;background:#fff;color:var(--ink)}
+.cta .btn:hover{background:var(--ac-100)}
+.cta .btn.ghost{background:transparent;color:#fff}
+.cta .btn.ghost:hover{background:#fff;color:var(--ink)}
+.form{background:#fff;color:var(--ink);border-radius:20px;padding:28px;display:grid;gap:16px}
+.form h3{font-size:1.125rem;font-weight:700}
+.field{display:grid;gap:6px;min-width:0}
+.field label{font-size:.8125rem;font-weight:600;color:var(--ink-2)}
+input,select,textarea{width:100%;min-width:0;font:inherit;font-size:1rem;color:var(--ink);background:var(--bg-alt);border:1px solid transparent;border-radius:12px;padding:12px 14px;min-height:48px}
+textarea{min-height:88px;resize:vertical}
+input:focus-visible,select:focus-visible,textarea:focus-visible{outline:0;border-color:var(--ac);background:#fff}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.agree{display:flex;gap:10px;align-items:flex-start;font-size:.8125rem;color:var(--ink-2)}
+.agree input{width:18px;height:18px;min-height:0;flex:none;margin:2px 0 0;accent-color:var(--ac)}
+.form .btn-dark{width:100%}
+.form-msg{padding:12px 14px;border-radius:12px;background:var(--ac-50);color:var(--ac-d);font-weight:600;font-size:.9375rem}
+@media (max-width:900px){.cta{grid-template-columns:1fr;padding:48px 28px;gap:36px;border-radius:24px}}
+@media (max-width:420px){.two{grid-template-columns:1fr}.cta{padding:40px 20px}}
+/* visit */
+.visit{display:grid;grid-template-columns:1fr 1fr 1fr;gap:40px}
+.visit>*{min-width:0}
+.visit h3{font-size:.75rem;letter-spacing:.2em;color:var(--ac);font-weight:700;margin-bottom:16px}
+.hours li{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.hours li span:last-child{font-variant-numeric:tabular-nums;font-weight:600}
+.hours li.off span:last-child{color:var(--ac-d)}
+.addr p{color:var(--ink-2)}
+.addr p+p{margin-top:10px}
+.mapbox{position:relative;aspect-ratio:4/3;border-radius:20px;overflow:hidden;background:#F1ECEE}
+.mapbox svg{position:absolute;inset:0;width:100%;height:100%}
+.mapbox span{position:absolute;left:12px;bottom:12px;right:12px;background:rgba(255,255,255,.94);padding:8px 12px;border-radius:10px;font-size:.8125rem;color:var(--ink-2)}
+@media (max-width:900px){.visit{grid-template-columns:1fr;gap:36px}}
+/* footer */
+.ft{padding:56px 0 44px;border-top:1px solid var(--line);font-size:.875rem;color:var(--ink-2)}
+.ft-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;align-items:center}
+.ft-links{display:flex;flex-wrap:wrap;gap:6px 20px}
+.ft-links a{text-decoration:none;font-weight:600;color:var(--ink)}
+.ft-links a:hover{color:var(--ac)}
+.ft-info{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:24px}
+.ft small{display:block;margin-top:14px;color:var(--ink-3)}
+@media (max-width:600px){.wrap{padding:0 16px}.sec{padding:76px 0}}
+</style>
+<meta property="og:type" content="website">
+<meta property="og:title" content="헤어·네일·피부샵 홈페이지 템플릿 · 비즈헬프">
+<meta property="og:description" content="시술 메뉴와 가격, 디자이너, 스타일 갤러리, 예약 버튼을 담은 뷰티샵 홈페이지">
+<meta property="og:url" content="https://m.bizhelp.kr/templates/beauty-salon/">
+<meta property="og:image" content="https://m.bizhelp.kr/img/shots/beauty-salon-og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">본문 바로가기</a>
+
+<header class="hd">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="헤어 아뜰리에 결 홈"><b>결</b><span>HAIR ATELIER</span></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="메뉴 열기"><span></span><span></span><span></span></button>
+    <nav class="nav" id="site-nav" aria-label="주요 메뉴">
+      <ul>
+        <li><a href="#menu">메뉴·가격</a></li>
+        <li><a href="#designer">디자이너</a></li>
+        <li><a href="#gallery">갤러리</a></li>
+        <li><a href="#review">후기</a></li>
+        <li><a href="#visit">오시는 길</a></li>
+        <li class="m-only"><a href="#reserve">예약하기</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn-dark hd-cta" href="#reserve">예약하기</a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="wrap">
+      <div>
+        <h1 id="hero-title">매일 아침<br><b>손이 덜 가는</b><br><i>머리.</i></h1>
+        <p class="hero-lead">드라이 한 번이면 모양이 잡히는 컷, 머릿결 상태에 맞춘 약제 선택. 성수동 골목 2층, 시술보다 상담에 시간을 더 쓰는 1:1 예약제 살롱입니다.</p>
+        <div class="hero-btns">
+          <a class="btn btn-dark" href="#reserve"><span class="badge naver" aria-hidden="true">N</span>네이버 예약</a>
+          <a class="btn" href="#reserve"><span class="badge kakao" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24"><path fill="currentColor" d="M12 4C6.9 4 3 7.1 3 11c0 2.4 1.6 4.6 4 5.8l-.9 3.4 3.9-2.6c.6.1 1.3.2 2 .2 5.1 0 9-3.1 9-6.8S17.1 4 12 4z"/></svg></span>카카오톡 상담</a>
+        </div>
+        <div class="quick">
+          <p>이번 주 가장 빠른 예약 (예시)</p>
+          <ul>
+            <li><a href="#reserve"><b>목 14:30</b> 서하린 원장</a></li>
+            <li><a href="#reserve"><b>목 19:00</b> 윤채아 디자이너</a></li>
+            <li><a href="#reserve"><b>금 11:00</b> 문지호 실장</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="collage">
+        <img class="big" src="https://images.unsplash.com/photo-1626379501846-0df4067b8bb9?ixlib=rb-4.1.0&auto=format&fit=crop&w=1000&h=1250&q=75"
+             srcset="https://images.unsplash.com/photo-1626379501846-0df4067b8bb9?ixlib=rb-4.1.0&auto=format&fit=crop&w=600&h=750&q=75 600w, https://images.unsplash.com/photo-1626379501846-0df4067b8bb9?ixlib=rb-4.1.0&auto=format&fit=crop&w=1000&h=1250&q=75 1000w"
+             sizes="(max-width:900px) 80vw, 480px" width="1000" height="1250" alt="둥근 거울 옆에 놓인 살롱 의자와 제품 선반" fetchpriority="high">
+        <img class="small" src="https://images.unsplash.com/photo-1711274091943-5aae912e6985?ixlib=rb-4.1.0&auto=format&fit=crop&w=480&h=640&q=75" width="480" height="640" alt="커트 가위를 손에 든 모습">
+        <span class="tagline">좌석 4석 · 1:1 예약제</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec alt" id="menu" aria-labelledby="menu-title">
+    <div class="wrap">
+      <div class="head-row">
+        <div><span class="label">MENU &amp; PRICE</span><h2 class="sec-title" id="menu-title">시술 메뉴와 <b>가격</b></h2></div>
+        <p class="sec-lead">상담 뒤 금액이 달라지면 시술 전에 먼저 말씀드립니다. 모든 가격은 부가세 포함입니다.</p>
+      </div>
+      <div class="tabs" role="tablist" aria-label="시술 분류">
+        <button class="tab" role="tab" id="t-cut" aria-controls="p-cut" aria-selected="true">컷</button>
+        <button class="tab" role="tab" id="t-perm" aria-controls="p-perm" aria-selected="false" tabindex="-1">펌</button>
+        <button class="tab" role="tab" id="t-color" aria-controls="p-color" aria-selected="false" tabindex="-1">컬러</button>
+        <button class="tab" role="tab" id="t-care" aria-controls="p-care" aria-selected="false" tabindex="-1">클리닉·두피</button>
+        <button class="tab" role="tab" id="t-nail" aria-controls="p-nail" aria-selected="false" tabindex="-1">네일</button>
+      </div>
+      <div role="tabpanel" id="p-cut" aria-labelledby="t-cut">
+        <ul class="prices">
+          <li><span class="nm"><b>여성 컷</b><small>샴푸·드라이 포함</small></span><span class="dots" aria-hidden="true"></span><span class="pr">35,000원</span></li>
+          <li><span class="nm"><b>레이어드 컷</b><small>층 설계 상담 포함</small></span><span class="dots" aria-hidden="true"></span><span class="pr">40,000원</span></li>
+          <li><span class="nm"><b>남성 컷</b><small>샴푸·스타일링 포함</small></span><span class="dots" aria-hidden="true"></span><span class="pr">28,000원</span></li>
+          <li><span class="nm"><b>학생 컷</b><small>고등학생까지</small></span><span class="dots" aria-hidden="true"></span><span class="pr">22,000원</span></li>
+          <li><span class="nm"><b>앞머리 컷</b><small>기존 고객 무료</small></span><span class="dots" aria-hidden="true"></span><span class="pr">10,000원</span></li>
+          <li><span class="nm"><b>샴푸·드라이</b><small>행사·촬영 전 스타일링</small></span><span class="dots" aria-hidden="true"></span><span class="pr">25,000원</span></li>
+        </ul>
+      </div>
+      <div role="tabpanel" id="p-perm" aria-labelledby="t-perm" hidden>
+        <ul class="prices">
+          <li><span class="nm"><b>디자인 펌</b><small>컷 포함</small></span><span class="dots" aria-hidden="true"></span><span class="pr">120,000원~</span></li>
+          <li><span class="nm"><b>셋팅 펌</b><small>열펌, 컷 포함</small></span><span class="dots" aria-hidden="true"></span><span class="pr">160,000원~</span></li>
+          <li><span class="nm"><b>볼륨 매직</b><small>곱슬 완화 + 끝 볼륨</small></span><span class="dots" aria-hidden="true"></span><span class="pr">150,000원~</span></li>
+          <li><span class="nm"><b>뿌리 볼륨펌</b><small>정수리 볼륨</small></span><span class="dots" aria-hidden="true"></span><span class="pr">60,000원</span></li>
+          <li><span class="nm"><b>남성 펌</b><small>컷 포함</small></span><span class="dots" aria-hidden="true"></span><span class="pr">70,000원~</span></li>
+          <li><span class="nm"><b>다운펌</b><small>옆머리 눌림</small></span><span class="dots" aria-hidden="true"></span><span class="pr">25,000원</span></li>
+        </ul>
+      </div>
+      <div role="tabpanel" id="p-color" aria-labelledby="t-color" hidden>
+        <ul class="prices">
+          <li><span class="nm"><b>전체 염색</b><small>톤업·톤다운</small></span><span class="dots" aria-hidden="true"></span><span class="pr">100,000원~</span></li>
+          <li><span class="nm"><b>뿌리 염색</b><small>4cm 이내</small></span><span class="dots" aria-hidden="true"></span><span class="pr">60,000원</span></li>
+          <li><span class="nm"><b>탈색 1회</b><small>본드 케어 포함</small></span><span class="dots" aria-hidden="true"></span><span class="pr">80,000원~</span></li>
+          <li><span class="nm"><b>새치 커버</b><small>저자극 약제</small></span><span class="dots" aria-hidden="true"></span><span class="pr">70,000원~</span></li>
+          <li><span class="nm"><b>하이라이트</b><small>얼굴선·부분</small></span><span class="dots" aria-hidden="true"></span><span class="pr">150,000원~</span></li>
+          <li><span class="nm"><b>컬러 상담만</b><small>시술 시 금액 차감</small></span><span class="dots" aria-hidden="true"></span><span class="pr">10,000원</span></li>
+        </ul>
+      </div>
+      <div role="tabpanel" id="p-care" aria-labelledby="t-care" hidden>
+        <ul class="prices">
+          <li><span class="nm"><b>수분 클리닉</b><small>건조·푸석한 모발</small></span><span class="dots" aria-hidden="true"></span><span class="pr">40,000원</span></li>
+          <li><span class="nm"><b>단백질 케어</b><small>펌·탈색 후 손상모</small></span><span class="dots" aria-hidden="true"></span><span class="pr">50,000원</span></li>
+          <li><span class="nm"><b>손상모 집중 복구</b><small>3단계 케어</small></span><span class="dots" aria-hidden="true"></span><span class="pr">90,000원</span></li>
+          <li><span class="nm"><b>두피 스케일링</b><small>각질·피지 관리</small></span><span class="dots" aria-hidden="true"></span><span class="pr">35,000원</span></li>
+        </ul>
+      </div>
+      <div role="tabpanel" id="p-nail" aria-labelledby="t-nail" hidden>
+        <ul class="prices">
+          <li><span class="nm"><b>젤 원컬러</b><small>기본 케어 포함</small></span><span class="dots" aria-hidden="true"></span><span class="pr">45,000원</span></li>
+          <li><span class="nm"><b>그라데이션</b><small>기본 케어 포함</small></span><span class="dots" aria-hidden="true"></span><span class="pr">50,000원</span></li>
+          <li><span class="nm"><b>아트 추가</b><small>손톱 1개 기준</small></span><span class="dots" aria-hidden="true"></span><span class="pr">5,000원~</span></li>
+          <li><span class="nm"><b>케어만</b><small>큐티클 정리</small></span><span class="dots" aria-hidden="true"></span><span class="pr">20,000원</span></li>
+          <li><span class="nm"><b>젤 제거</b><small>타 숍 시술 포함</small></span><span class="dots" aria-hidden="true"></span><span class="pr">10,000원</span></li>
+        </ul>
+      </div>
+      <p class="price-note">어깨선 아래 기장은 펌·컬러에 20,000원부터 추가됩니다. 원장 지정 시 컷 5,000원이 추가됩니다.</p>
+    </div>
+  </section>
+
+  <section class="sec" id="designer" aria-labelledby="dz-title">
+    <div class="wrap">
+      <div class="head-row">
+        <div><span class="label">DESIGNER</span><h2 class="sec-title" id="dz-title">담당 <b>디자이너</b></h2></div>
+        <p class="sec-lead">처음 상담한 디자이너가 마무리까지 맡습니다. 잘하는 시술이 다르니 고르실 때 참고해 주세요.</p>
+      </div>
+      <div class="designers">
+        <article class="dz"><div class="dz-ph" aria-hidden="true"><span>서</span></div><span class="role">DIRECTOR</span><h3>서하린 원장</h3><p>레이어드 컷, 숏컷, 얼굴형에 맞춘 기장 설계</p><p class="yr">경력 14년</p><a href="#reserve">서하린 원장으로 예약</a></article>
+        <article class="dz"><div class="dz-ph" aria-hidden="true"><span>문</span></div><span class="role">MANAGER</span><h3>문지호 실장</h3><p>남성 컷, 다운펌, 손질 쉬운 남성 펌</p><p class="yr">경력 9년</p><a href="#reserve">문지호 실장으로 예약</a></article>
+        <article class="dz"><div class="dz-ph" aria-hidden="true"><span>윤</span></div><span class="role">COLORIST</span><h3>윤채아 디자이너</h3><p>탈색, 애쉬 계열 컬러, 손상 줄이는 톤다운</p><p class="yr">경력 6년</p><a href="#reserve">윤채아 디자이너로 예약</a></article>
+        <article class="dz"><div class="dz-ph" aria-hidden="true"><span>강</span></div><span class="role">NAIL ARTIST</span><h3>강수아 아티스트</h3><p>젤 원컬러, 계절 아트, 손톱이 얇은 분 케어</p><p class="yr">경력 5년</p><a href="#reserve">강수아 아티스트로 예약</a></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec alt" id="gallery" aria-labelledby="gal-title">
+    <div class="wrap">
+      <div class="head-row">
+        <div><span class="label">GALLERY</span><h2 class="sec-title" id="gal-title">공간과 <b>컬러</b></h2></div>
+        <div class="tabs" role="tablist" aria-label="갤러리 분류" style="margin:0">
+          <button class="tab" role="tab" id="t-space" aria-controls="p-space" aria-selected="true">공간</button>
+          <button class="tab" role="tab" id="t-chart" aria-controls="p-chart" aria-selected="false" tabindex="-1">이번 시즌 컬러</button>
+        </div>
+      </div>
+      <div role="tabpanel" id="p-space" aria-labelledby="t-space">
+        <div class="gal">
+          <figure class="g1"><img src="https://images.unsplash.com/photo-1600948836101-f9ffda59d250?ixlib=rb-4.1.0&auto=format&fit=crop&w=900&h=900&q=75" width="900" height="900" loading="lazy" alt="둥근 거울 앞에 놓인 검은 살롱 의자 세 개"><figcaption>시술석</figcaption></figure>
+          <figure class="g2"><img src="https://images.unsplash.com/photo-1787880172059-1c52decb1ca9?ixlib=rb-4.1.0&auto=format&fit=crop&w=900&h=500&q=75" width="900" height="500" loading="lazy" alt="크롬 수전이 달린 하얀 샴푸 볼"><figcaption>샴푸실</figcaption></figure>
+          <figure class="g3"><img src="https://images.unsplash.com/photo-1613754773306-532ec48b0de5?ixlib=rb-4.1.0&auto=format&fit=crop&w=500&h=600&q=75" width="500" height="600" loading="lazy" alt="고데기로 머리를 정리하는 모습"><figcaption>스타일링</figcaption></figure>
+          <figure class="g4"><img src="https://images.unsplash.com/photo-1626379501846-0df4067b8bb9?ixlib=rb-4.1.0&auto=format&fit=crop&crop=right&w=700&h=500&q=75" width="700" height="500" loading="lazy" alt="둥근 거울에 비친 시술석"><figcaption>상담석</figcaption></figure>
+        </div>
+      </div>
+      <div role="tabpanel" id="p-chart" aria-labelledby="t-chart" hidden>
+        <ul class="swatches">
+          <li class="sw"><i style="--c:linear-gradient(160deg,#8A6A55,#5E4636)" aria-hidden="true"></i><b>밀크브라운</b><span>7레벨 · 탈색 없이 가능</span></li>
+          <li class="sw"><i style="--c:linear-gradient(160deg,#9C846F,#6F5A49)" aria-hidden="true"></i><b>코코아베이지</b><span>7레벨 · 노란기 적은 갈색</span></li>
+          <li class="sw"><i style="--c:linear-gradient(160deg,#A9A6A3,#6E6C6B)" aria-hidden="true"></i><b>애쉬그레이</b><span>8레벨 · 탈색 1회 필요</span></li>
+          <li class="sw"><i style="--c:linear-gradient(160deg,#8E5B5B,#5A3536)" aria-hidden="true"></i><b>로즈브라운</b><span>6레벨 · 피부 톤 화사하게</span></li>
+          <li class="sw"><i style="--c:linear-gradient(160deg,#7A7458,#4C4935)" aria-hidden="true"></i><b>올리브카키</b><span>6레벨 · 붉은기 중화</span></li>
+          <li class="sw"><i style="--c:linear-gradient(160deg,#B3A8BE,#7D7088)" aria-hidden="true"></i><b>라벤더애쉬</b><span>9레벨 · 탈색 2회 필요</span></li>
+          <li class="sw"><i style="--c:linear-gradient(160deg,#4E3A30,#2B1F1A)" aria-hidden="true"></i><b>다크초코</b><span>4레벨 · 새치 커버 겸용</span></li>
+          <li class="sw"><i style="--c:linear-gradient(160deg,#2E3440,#14171D)" aria-hidden="true"></i><b>블루블랙</b><span>3레벨 · 빛 받으면 푸른 윤기</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="flow-title">
+    <div class="wrap">
+      <div class="head-row">
+        <div><span class="label">HOW TO BOOK</span><h2 class="sec-title" id="flow-title">예약부터 <b>시술까지</b></h2></div>
+      </div>
+      <ol class="flow">
+        <li><h3>디자이너·시간 선택</h3><p>네이버 예약에서 원하는 디자이너와 시간을 고르세요. 시술 시간은 메뉴마다 자동으로 잡힙니다.</p></li>
+        <li><h3>사진 보내기</h3><p>카카오톡으로 원하는 스타일 사진과 지금 머리 사진을 보내 주시면 미리 가능 여부를 알려 드립니다.</p></li>
+        <li><h3>방문 상담 10분</h3><p>모질과 손상도를 확인하고 약제와 디자인을 정합니다. 금액이 바뀌면 이때 말씀드립니다.</p></li>
+        <li><h3>홈케어 카드</h3><p>시술이 끝나면 드라이 방법과 다음 방문 시기를 적은 카드를 드립니다.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="sec alt" id="review" aria-labelledby="rv-title">
+    <div class="wrap">
+      <div class="head-row">
+        <div><span class="label">REVIEW</span><h2 class="sec-title" id="rv-title">다녀가신 분들의 <b>이야기</b></h2></div>
+        <p class="sec-lead">네이버 예약 방문자 리뷰에서 옮겨 왔습니다.</p>
+      </div>
+      <div class="reviews">
+        <figure class="rv"><p class="stars" aria-label="5점 만점에 5점">★★★★★</p><blockquote>“매번 드라이를 해도 뜨던 옆머리가 이제 그냥 말리기만 해도 차분해요. 왜 그렇게 잘라야 하는지 하나하나 설명해 주셔서 좋았습니다.”</blockquote><figcaption><b>김*연</b>레이어드 컷 · 서하린 원장</figcaption></figure>
+        <figure class="rv"><p class="stars" aria-label="5점 만점에 5점">★★★★★</p><blockquote>“다운펌만 하러 갔는데 두상에 맞게 옆을 정리해 주셔서 출근 준비 시간이 확 줄었어요. 남자 혼자 가기에도 편한 분위기입니다.”</blockquote><figcaption><b>박*준</b>남성 컷 + 다운펌 · 문지호 실장</figcaption></figure>
+        <figure class="rv"><p class="stars" aria-label="5점 만점에 5점">★★★★★</p><blockquote>“탈색 두 번이 걱정이었는데 끊김 없이 애쉬가 잘 나왔어요. 집에서 쓰는 보색 샴푸 쓰는 법까지 알려 주셨어요.”</blockquote><figcaption><b>이*희</b>애쉬그레이 · 윤채아 디자이너</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="faq" aria-labelledby="faq-title">
+    <div class="wrap faq-wrap">
+      <div><span class="label">FAQ</span><h2 class="sec-title" id="faq-title">자주 묻는 <b>질문</b></h2><p class="sec-lead">더 궁금한 점은 카카오톡으로 편하게 물어보세요. 영업시간 안에 답장드립니다.</p></div>
+      <div class="faq">
+        <details><summary>예약 변경이나 취소는 언제까지 되나요?</summary><p class="ans">시술 하루 전까지 네이버 예약이나 카카오톡으로 변경해 주세요. 당일 취소가 반복되면 이후 예약이 어려울 수 있습니다.</p></details>
+        <details><summary>조금 늦을 것 같아요.</summary><p class="ans">15분 이내라면 그대로 진행하고, 그보다 늦으시면 다음 고객 일정 때문에 시술 내용을 조정하거나 시간을 다시 잡아 드립니다.</p></details>
+        <details><summary>손상이 심해도 펌이나 탈색이 가능한가요?</summary><p class="ans">방문 상담에서 모발 상태를 먼저 확인합니다. 끊어질 위험이 크면 클리닉을 먼저 권하고, 무리한 시술은 진행하지 않습니다.</p></details>
+        <details><summary>아이와 함께 가도 되나요?</summary><p class="ans">대기 공간이 넓지 않아 보호자 시술 중에는 동반 1명까지 부탁드립니다. 아이 컷은 만 5세부터 가능합니다.</p></details>
+        <details><summary>주차할 곳이 있나요?</summary><p class="ans">건물 전용 주차는 없고, 50m 거리 공영주차장을 이용하시면 시술 고객께 2시간 주차비를 지원해 드립니다.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="reserve" aria-labelledby="rsv-title" style="padding-top:0">
+    <div class="wrap">
+      <div class="cta">
+        <div>
+          <span class="label">RESERVATION</span>
+          <h2 id="rsv-title">원하는 날, <b>원하는 디자이너로</b></h2>
+          <p>네이버 예약은 24시간 열려 있어요. 어떤 시술이 맞을지 모르겠다면 카카오톡으로 사진을 먼저 보내 주세요.</p>
+          <div class="cta-btns">
+            <a class="btn" href="#"><span class="badge naver" aria-hidden="true">N</span>네이버 예약</a>
+            <a class="btn" href="#"><span class="badge kakao" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24"><path fill="currentColor" d="M12 4C6.9 4 3 7.1 3 11c0 2.4 1.6 4.6 4 5.8l-.9 3.4 3.9-2.6c.6.1 1.3.2 2 .2 5.1 0 9-3.1 9-6.8S17.1 4 12 4z"/></svg></span>카카오톡 상담</a>
+            <a class="btn ghost" href="tel:00000000000">전화 000-0000-0000</a>
+          </div>
+        </div>
+        <form class="form" data-demo novalidate>
+          <h3>상담 요청 남기기</h3>
+          <div class="two">
+            <div class="field"><label for="f-name">이름</label><input id="f-name" name="name" autocomplete="name" required></div>
+            <div class="field"><label for="f-tel">연락처</label><input id="f-tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000" required></div>
+          </div>
+          <div class="field"><label for="f-menu">원하는 시술</label>
+            <select id="f-menu" name="menu"><option>컷</option><option>펌</option><option>컬러·탈색</option><option>클리닉·두피</option><option>네일</option><option>잘 모르겠어요 (상담 원해요)</option></select></div>
+          <div class="field"><label for="f-memo">하고 싶은 스타일</label><textarea id="f-memo" name="memo" placeholder="예) 어깨 길이 레이어드 컷, 최근 6개월 안에 탈색 1회"></textarea></div>
+          <label class="agree"><input type="checkbox" required> <span>상담 연락을 위한 개인정보 수집에 동의합니다. (6개월 보관)</span></label>
+          <button class="btn btn-dark" type="submit">상담 요청 보내기</button>
+          <p class="form-msg" role="status" hidden></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec alt" id="visit" aria-labelledby="visit-title">
+    <div class="wrap">
+      <div class="head-row"><div><span class="label">VISIT</span><h2 class="sec-title" id="visit-title">영업시간과 <b>오시는 길</b></h2></div></div>
+      <div class="visit">
+        <div>
+          <h3>HOURS</h3>
+          <ul class="hours">
+            <li><span>화 – 금</span><span>11:00 – 21:00</span></li>
+            <li><span>토 · 일</span><span>10:00 – 19:00</span></li>
+            <li class="off"><span>월요일</span><span>정기 휴무</span></li>
+            <li><span>마지막 예약</span><span>마감 2시간 전</span></li>
+          </ul>
+        </div>
+        <div class="addr">
+          <h3>ADDRESS</h3>
+          <p>서울특별시 성동구 연무장길 00, 2층</p>
+          <p>2호선 성수역 3번 출구에서 걸어서 6분. 1층 꽃집 옆 계단으로 올라오세요.</p>
+          <p>전화 000-0000-0000</p>
+        </div>
+        <div class="mapbox" role="img" aria-label="헤어 아뜰리에 결 위치 지도 자리">
+          <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <rect width="400" height="300" fill="#F1ECEE"/>
+            <g fill="#fff"><rect x="0" y="130" width="400" height="22"/><rect x="170" y="0" width="16" height="300"/><path d="M0 250 L400 210 L400 222 L0 262z"/></g>
+            <g fill="#E6DDE1"><rect x="20" y="20" width="130" height="92" rx="8"/><rect x="206" y="20" width="174" height="92" rx="8"/><rect x="20" y="170" width="130" height="60" rx="8"/><rect x="206" y="170" width="80" height="34" rx="8"/></g>
+            <circle cx="246" cy="141" r="9" fill="#B4536E"/><circle cx="246" cy="141" r="3.5" fill="#fff"/>
+          </svg>
+          <span>지도 영역 · 네이버/카카오 지도가 이 자리에 연결됩니다</span>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="ft">
+  <div class="wrap">
+    <div class="ft-top">
+      <a class="logo" href="#top"><b>결</b><span>HAIR ATELIER</span></a>
+      <nav class="ft-links" aria-label="정책 안내"><a href="#">개인정보처리방침</a><a href="#">이용약관</a><a href="#">인스타그램</a></nav>
+    </div>
+    <p class="ft-info"><span>상호 헤어 아뜰리에 결</span><span>대표 서하린</span><span>사업자등록번호 000-00-00000</span><span>전화 000-0000-0000</span><span>주소 서울특별시 성동구 연무장길 00, 2층</span></p>
+    <small>© 2026 헤어 아뜰리에 결. 표시된 가격은 기본 기장 기준이며 모발 상태에 따라 달라질 수 있습니다.</small>
+  </div>
+</footer>
+
+<script>
+(()=>{
+  const t=document.querySelector('.nav-toggle'),n=document.getElementById('site-nav');
+  const set=o=>{t.setAttribute('aria-expanded',o);t.setAttribute('aria-label',o?'메뉴 닫기':'메뉴 열기');n.classList.toggle('is-open',o)};
+  t.addEventListener('click',()=>set(t.getAttribute('aria-expanded')!=='true'));
+  n.addEventListener('click',e=>{if(e.target.closest('a'))set(false)});
+  addEventListener('keydown',e=>{if(e.key==='Escape'&&t.getAttribute('aria-expanded')==='true'){set(false);t.focus()}});
+  document.querySelectorAll('[role="tablist"]').forEach(list=>{
+    const tabs=[...list.querySelectorAll('[role="tab"]')];
+    const pick=(tab,focus)=>{tabs.forEach(x=>{const on=x===tab;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on});if(focus)tab.focus()};
+    tabs.forEach(x=>x.addEventListener('click',()=>pick(x)));
+    list.addEventListener('keydown',e=>{const i=tabs.indexOf(document.activeElement);if(i<0)return;const k={ArrowRight:i+1,ArrowLeft:i-1,Home:0,End:tabs.length-1}[e.key];if(k===undefined)return;e.preventDefault();pick(tabs[(k+tabs.length)%tabs.length],true)});
+  });
+  document.querySelectorAll('form[data-demo]').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();const m=f.querySelector('.form-msg');m.hidden=false;m.textContent='미리보기 화면이라 실제로 접수되지 않아요.'}));
+})();
+</script>
+<script src="/assets/preview-bar.js" data-slug="beauty-salon" data-name="헤어·네일·피부샵" defer></script>
+</body>
+</html>

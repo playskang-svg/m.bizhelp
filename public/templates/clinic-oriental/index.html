@@ -1,0 +1,578 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,follow">
+<title>본디한의원 | 한의원·한방병원 홈페이지 템플릿 · 비즈헬프</title>
+<meta name="description" content="체질별 진료, 대표 원장 소개, 치료 과정, 예약 안내를 담은 한의원 홈페이지">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{
+  --ac:#9C4A2B;--ac-d:#7A3820;--ac-50:#FBF3EF;--ac-100:#F1DED5;
+  --ink:#1C1A18;--ink-2:#4A4541;--ink-3:#625C56;--line:#E4E0DB;--bg:#fff;--bg-alt:#F5F4F2;
+  --serif:"Noto Serif KR","Nanum Myeongjo",serif;
+  --w:1180px;--hd:68px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;font-family:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:var(--ink);background:var(--bg);font-size:16px;line-height:1.75;word-break:keep-all;overflow-wrap:anywhere}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--ac);outline-offset:3px}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:600;line-height:1.35;margin:0;letter-spacing:-.02em}
+p{margin:0}
+ul,ol{margin:0;padding:0;list-style:none}
+.wrap{max-width:var(--w);margin:0 auto;padding:0 24px}
+.skip{position:absolute;left:12px;top:-60px;background:var(--ink);color:#fff;padding:10px 14px;z-index:100;text-decoration:none}
+.skip:focus{top:12px}
+section{scroll-margin-top:calc(var(--hd) + 4px)}
+.sec{padding:104px 0}
+.sec.alt{background:var(--bg-alt)}
+.kicker{display:flex;align-items:center;gap:12px;font-size:.8125rem;font-weight:600;letter-spacing:.12em;color:var(--ac);margin-bottom:18px}
+.kicker::before{content:"";width:28px;height:1px;background:currentColor}
+.sec-head{display:grid;grid-template-columns:1fr 1fr;gap:24px 64px;align-items:end;margin-bottom:56px}
+.sec-head h2{font-size:clamp(1.65rem,3.4vw,2.5rem)}
+.sec-head p{color:var(--ink-2)}
+.sec-head>*{min-width:0}
+@media (max-width:860px){.sec-head{grid-template-columns:1fr;margin-bottom:36px}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 26px;font:inherit;font-weight:600;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:background .2s,color .2s,border-color .2s;border-radius:2px}
+.btn-pri{background:var(--ac);color:#fff}
+.btn-pri:hover{background:var(--ac-d)}
+.btn-line{border-color:var(--ink);color:var(--ink);background:transparent}
+.btn-line:hover{background:var(--ink);color:#fff}
+/* header */
+.hd{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line)}
+.hd .wrap{display:flex;align-items:center;height:var(--hd);gap:16px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;flex:none}
+.seal{width:36px;height:36px;border:1.5px solid var(--ac);color:var(--ac);display:grid;place-items:center;font-family:var(--serif);font-weight:700;font-size:1.05rem;border-radius:3px}
+.logo b{font-family:var(--serif);font-size:1.2rem;font-weight:700;letter-spacing:-.01em}
+.logo small{display:block;font-size:.6875rem;color:var(--ink-3);letter-spacing:.14em;line-height:1}
+.nav{margin-left:auto}
+.nav ul{display:flex;gap:28px}
+.nav a{text-decoration:none;font-weight:500;font-size:.95rem;color:var(--ink-2);padding:6px 0;border-bottom:1px solid transparent}
+.nav a:hover{color:var(--ac);border-color:var(--ac)}
+.hd-cta{min-height:42px;padding:0 18px;font-size:.9rem}
+.nav-toggle{display:none;margin-left:auto;width:44px;height:44px;border:0;background:none;cursor:pointer;color:var(--ink)}
+.nav-toggle span{display:block;width:22px;height:1.5px;background:currentColor;margin:6px auto;transition:transform .2s,opacity .2s}
+.nav-toggle[aria-expanded="true"] span:nth-child(1){transform:translateY(7.5px) rotate(45deg)}
+.nav-toggle[aria-expanded="true"] span:nth-child(2){opacity:0}
+.nav-toggle[aria-expanded="true"] span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
+.nav .m-only{display:none}
+@media (max-width:960px){
+  .nav-toggle{display:block}
+  .hd-cta{display:none}
+  .nav{position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);display:none}
+  .nav.is-open{display:block}
+  .nav ul{flex-direction:column;gap:0;padding:8px 24px 20px}
+  .nav li{border-bottom:1px solid var(--line)}
+  .nav li:last-child{border-bottom:0}
+  .nav a{display:block;padding:16px 0;font-size:1.0625rem;color:var(--ink);border:0}
+  .nav .m-only{display:block}
+}
+/* hero */
+.hero{padding:72px 0 0}
+.hero-top{display:grid;grid-template-columns:1.4fr 1fr;gap:32px 64px;align-items:end}
+.hero-top>*{min-width:0}
+.hero h1{font-size:clamp(2.1rem,5.6vw,4rem);font-weight:600;letter-spacing:-.04em;line-height:1.25}
+.hero h1 span{color:var(--ac)}
+.hero-side p{color:var(--ink-2);font-size:1.0625rem}
+.hero-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.hero-fig{margin:56px 0 0;position:relative}
+.hero-fig img{width:100%;aspect-ratio:16/7;object-fit:cover}
+.hero-fig figcaption{position:absolute;right:0;bottom:0;background:#fff;padding:18px 24px;font-size:.875rem;color:var(--ink-2);max-width:min(360px,80%)}
+.strip{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--line)}
+.strip div{padding:28px 24px 28px 0;min-width:0}
+.strip div+div{padding-left:28px;border-left:1px solid var(--line)}
+.strip dt{font-size:.8125rem;color:var(--ink-3);letter-spacing:.04em}
+.strip dd{margin:4px 0 0;font-family:var(--serif);font-size:1.25rem;font-weight:600}
+@media (max-width:860px){
+  .hero{padding-top:40px}
+  .hero-top{grid-template-columns:1fr}
+  .hero-fig{margin-top:36px}
+  .hero-fig img{aspect-ratio:4/3}
+  .hero-fig figcaption{position:static;max-width:none;padding:12px 0 0}
+  .strip{grid-template-columns:1fr}
+  .strip div,.strip div+div{padding:18px 0;border-left:0;border-top:1px solid var(--line)}
+}
+/* about */
+.about{display:grid;grid-template-columns:1fr 1.25fr;gap:64px}
+.about>*{min-width:0}
+.about-lead{font-family:var(--serif);font-size:clamp(1.25rem,2.4vw,1.6rem);line-height:1.6}
+.about-lead em{font-style:normal;color:var(--ac)}
+.prin li{display:grid;grid-template-columns:64px 1fr;gap:20px;padding:28px 0;border-top:1px solid var(--line)}
+.prin li:last-child{border-bottom:1px solid var(--line)}
+.prin .n{font-family:var(--serif);font-size:1.75rem;color:var(--ac);line-height:1}
+.prin h3{font-size:1.2rem;margin-bottom:6px}
+.prin p{color:var(--ink-2)}
+@media (max-width:860px){.about{grid-template-columns:1fr;gap:32px}.prin li{grid-template-columns:44px 1fr;gap:14px}}
+/* constitution tabs */
+.tabs{display:flex;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;background:none;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;padding:16px 22px;font:inherit;font-family:var(--serif);font-size:1.125rem;font-weight:600;color:var(--ink-3);cursor:pointer}
+.tab[aria-selected="true"]{color:var(--ink);border-color:var(--ac)}
+.tab small{display:block;font-family:"Pretendard Variable",Pretendard,sans-serif;font-size:.75rem;font-weight:500;letter-spacing:.06em;color:var(--ink-3)}
+.panel{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:40px;padding:40px 0 0}
+.panel>*{min-width:0}
+.panel h3{font-size:1.5rem;margin-bottom:12px}
+.panel h4{font-family:"Pretendard Variable",Pretendard,sans-serif;font-size:.8125rem;font-weight:700;letter-spacing:.08em;color:var(--ac);margin-bottom:12px}
+.panel p{color:var(--ink-2)}
+.dash li{padding:10px 0;border-bottom:1px dashed var(--line);color:var(--ink-2)}
+.dash li:first-child{padding-top:0}
+.c-note{margin-top:40px;padding:20px 24px;background:#fff;border-left:2px solid var(--ac);color:var(--ink-2);font-size:.9375rem}
+@media (max-width:860px){.panel{grid-template-columns:1fr;gap:28px}.tab{padding:14px 16px}}
+/* clinic list */
+.clinic{display:grid;grid-template-columns:1fr 1fr;column-gap:64px}
+.clinic li{display:grid;grid-template-columns:auto 1fr;gap:4px 20px;padding:30px 0;border-top:1px solid var(--line);min-width:0}
+.clinic .n{grid-row:span 3;font-family:var(--serif);color:var(--ac);font-size:.95rem;padding-top:4px}
+.clinic h3{font-size:1.25rem}
+.clinic p{color:var(--ink-2)}
+.clinic .tr{font-size:.875rem;color:var(--ink-3);margin-top:6px}
+@media (max-width:860px){.clinic{grid-template-columns:1fr}}
+/* doctor */
+.doc{display:grid;grid-template-columns:.85fr 1.15fr;gap:72px;align-items:start}
+.doc>*{min-width:0}
+.portrait{position:relative;aspect-ratio:4/5;background:var(--ac-50);overflow:hidden;display:grid;place-items:center}
+.portrait::before{content:"";position:absolute;inset:14px;border:1px solid var(--ac-100)}
+.portrait .mono{font-family:var(--serif);font-size:clamp(5rem,12vw,8.5rem);color:var(--ac);line-height:1}
+.portrait .cap{position:absolute;left:28px;bottom:26px;right:28px;font-size:.8125rem;color:var(--ink-3)}
+.doc-name{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin-bottom:6px}
+.doc-name h3{font-size:clamp(1.75rem,3vw,2.25rem)}
+.doc-name span{color:var(--ac);font-weight:600}
+.doc-quote{font-family:var(--serif);font-size:1.15rem;line-height:1.7;margin:24px 0 36px;padding-left:20px;border-left:2px solid var(--ac)}
+.timeline li{display:grid;grid-template-columns:96px 1fr;gap:16px;padding:14px 0;border-top:1px solid var(--line)}
+.timeline li:last-child{border-bottom:1px solid var(--line)}
+.timeline time{font-weight:600;color:var(--ink-3);font-size:.9375rem}
+.sub-doc{margin-top:36px;display:flex;gap:18px;align-items:center;padding:22px;background:#fff;border:1px solid var(--line)}
+.sub-doc .seal{width:56px;height:56px;font-size:1.4rem;flex:none}
+.sub-doc b{font-family:var(--serif);font-size:1.1rem}
+.sub-doc p{color:var(--ink-2);font-size:.9375rem}
+@media (max-width:860px){.doc{grid-template-columns:1fr;gap:36px}.portrait{aspect-ratio:16/10}.timeline li{grid-template-columns:72px 1fr}}
+/* process */
+.proc{display:grid;grid-template-columns:repeat(5,1fr);gap:0;counter-reset:p;margin-bottom:72px}
+.proc li{counter-increment:p;padding:28px 24px 0 0;border-top:1px solid var(--ink);min-width:0}
+.proc li::before{content:"0" counter(p);display:block;font-family:var(--serif);font-size:2.25rem;color:var(--ac);line-height:1;margin-bottom:18px}
+.proc h3{font-size:1.15rem;margin-bottom:8px}
+.proc p{color:var(--ink-2);font-size:.9375rem}
+@media (max-width:960px){.proc{grid-template-columns:1fr 1fr;gap:0 24px}.proc li{padding-bottom:28px}}
+@media (max-width:600px){.proc{grid-template-columns:1fr}.proc li{display:grid;grid-template-columns:56px 1fr;padding:22px 0}.proc li::before{grid-row:span 2;font-size:1.75rem}}
+.treat{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.treat figure{margin:0;min-width:0}
+.treat img{width:100%;aspect-ratio:3/4;object-fit:cover}
+.treat figcaption{padding-top:14px}
+.treat b{font-family:var(--serif);font-size:1.15rem;display:block}
+.treat span{color:var(--ink-2);font-size:.9375rem}
+@media (max-width:860px){.treat{grid-template-columns:1fr 1fr;gap:28px 14px}}
+.herb{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:72px;background:#fff;border:1px solid var(--line)}
+.herb>*{min-width:0}
+.herb img{width:100%;height:100%;min-height:280px;object-fit:cover}
+.herb-txt{padding:44px}
+.herb-txt h3{font-size:1.5rem;margin-bottom:16px}
+.herb-txt li{padding:12px 0 12px 22px;border-top:1px solid var(--line);position:relative;color:var(--ink-2)}
+.herb-txt li::before{content:"";position:absolute;left:0;top:1.35em;width:8px;height:8px;border:1.5px solid var(--ac);transform:rotate(45deg)}
+@media (max-width:860px){.herb{grid-template-columns:1fr}.herb img{aspect-ratio:16/10;min-height:0}.herb-txt{padding:28px 22px}}
+/* hours */
+.hours{display:grid;grid-template-columns:1.25fr .75fr;gap:56px;align-items:start}
+.hours>*{min-width:0}
+.tbl-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:1rem}
+caption{text-align:left;font-family:var(--serif);font-weight:600;font-size:1.15rem;padding-bottom:14px}
+th,td{text-align:left;padding:16px 12px 16px 0;border-bottom:1px solid var(--line);white-space:nowrap}
+thead th{font-size:.8125rem;color:var(--ink-3);font-weight:600;border-bottom:1px solid var(--ink)}
+tbody th{font-weight:600}
+td.mark{color:var(--ac);font-weight:600}
+td.off{color:var(--ink-3)}
+.h-notes{display:grid;gap:0}
+.h-notes div{padding:20px 0;border-top:1px solid var(--line)}
+.h-notes div:last-child{border-bottom:1px solid var(--line)}
+.h-notes h3{font-size:1.05rem;margin-bottom:4px}
+.h-notes p{color:var(--ink-2);font-size:.9375rem}
+.more{display:inline-block;margin-top:8px;color:var(--ac);font-weight:600;text-decoration:none;border-bottom:1px solid currentColor;font-size:.9375rem}
+@media (max-width:860px){.hours{grid-template-columns:1fr;gap:36px}}
+/* reserve */
+.rsv{display:grid;grid-template-columns:.85fr 1.15fr;gap:72px;align-items:start}
+.rsv>*{min-width:0}
+.rsv-steps{margin-top:32px;counter-reset:r}
+.rsv-steps li{counter-increment:r;display:grid;grid-template-columns:40px 1fr;padding:16px 0;border-top:1px solid var(--line)}
+.rsv-steps li::before{content:counter(r) ".";font-family:var(--serif);color:var(--ac);font-weight:600}
+.rsv-steps li:last-child{border-bottom:1px solid var(--line)}
+.rsv-tel{margin-top:28px;font-family:var(--serif);font-size:1.6rem;font-weight:600}
+.rsv-tel a{text-decoration:none}
+.rsv-tel small{display:block;font-family:"Pretendard Variable",Pretendard,sans-serif;font-size:.8125rem;color:var(--ink-3);font-weight:500}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:22px 20px}
+.form .full{grid-column:1/-1}
+.field{display:grid;gap:8px;min-width:0;border:0;padding:0;margin:0}
+.field label,.field legend{font-size:.875rem;font-weight:600;padding:0}
+input,select,textarea{width:100%;min-width:0;font:inherit;font-size:1rem;color:var(--ink);background:#fff;border:0;border-bottom:1px solid #A9A29B;border-radius:0;padding:10px 2px;min-height:46px}
+textarea{min-height:100px;resize:vertical;border:1px solid #A9A29B;padding:12px}
+input:focus-visible,select:focus-visible,textarea:focus-visible{outline:0;border-color:var(--ac);box-shadow:0 1px 0 0 var(--ac)}
+.radios{display:flex;flex-wrap:wrap;gap:10px}
+.radios label{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border:1px solid var(--line);cursor:pointer;font-weight:500}
+.radios input{width:18px;height:18px;min-height:0;accent-color:var(--ac);margin:0}
+.radios label:has(input:checked){border-color:var(--ac);background:var(--ac-50)}
+.agree{display:flex;gap:10px;align-items:flex-start;font-size:.9rem;color:var(--ink-2)}
+.agree input{width:18px;height:18px;min-height:0;flex:none;margin:3px 0 0;accent-color:var(--ac)}
+.form-msg{grid-column:1/-1;padding:14px 18px;background:var(--ac-50);color:var(--ac-d);font-weight:600;border-left:2px solid var(--ac)}
+@media (max-width:860px){.rsv{grid-template-columns:1fr;gap:40px}}
+@media (max-width:600px){.form{grid-template-columns:1fr}}
+/* faq */
+.faq{border-top:1px solid var(--ink)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;list-style:none;display:grid;grid-template-columns:36px 1fr 24px;gap:12px;align-items:baseline;padding:24px 0;font-family:var(--serif);font-size:1.125rem;font-weight:600}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::before{content:"Q";color:var(--ac)}
+.faq summary::after{content:"+";font-family:"Pretendard Variable",Pretendard,sans-serif;font-weight:300;font-size:1.5rem;line-height:1;color:var(--ink-3);justify-self:end}
+.faq details[open] summary::after{content:"−"}
+.faq .ans{padding:0 36px 26px 48px;color:var(--ink-2)}
+@media (max-width:600px){.faq summary{grid-template-columns:24px 1fr 20px;font-size:1.0625rem}.faq .ans{padding:0 0 22px 36px}}
+/* location */
+.loc{display:grid;grid-template-columns:1.3fr .7fr;gap:48px}
+.loc>*{min-width:0}
+.map{position:relative;min-height:380px;background:#ECEAE6;overflow:hidden}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.pin{position:absolute;left:48%;top:44%;transform:translate(-50%,-100%);text-align:center}
+.pin b{display:block;background:var(--ac);color:#fff;font-size:.875rem;padding:8px 14px;white-space:nowrap}
+.pin i{display:block;width:2px;height:22px;background:var(--ac);margin:0 auto}
+.map-label{position:absolute;left:16px;bottom:16px;font-size:.8125rem;color:var(--ink-2);background:rgba(255,255,255,.92);padding:6px 10px;max-width:calc(100% - 32px)}
+.loc dl div{padding:18px 0;border-top:1px solid var(--line)}
+.loc dl div:last-child{border-bottom:1px solid var(--line)}
+.loc dt{font-size:.8125rem;color:var(--ink-3);font-weight:600}
+.loc dd{margin:4px 0 0}
+@media (max-width:860px){.loc{grid-template-columns:1fr}.map{min-height:280px}}
+/* footer */
+.ft{border-top:1px solid var(--line);padding:56px 0 44px;font-size:.875rem;color:var(--ink-2)}
+.ft-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;align-items:center}
+.ft-links{display:flex;flex-wrap:wrap;gap:6px 22px}
+.ft-links a{text-decoration:none;font-weight:600;color:var(--ink)}
+.ft-links a:hover{color:var(--ac)}
+.ft-info{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:28px}
+.ft small{display:block;margin-top:14px;color:var(--ink-3)}
+@media (max-width:600px){.wrap{padding:0 16px}.sec{padding:72px 0}}
+</style>
+<meta property="og:type" content="website">
+<meta property="og:title" content="한의원·한방병원 홈페이지 템플릿 · 비즈헬프">
+<meta property="og:description" content="체질별 진료, 대표 원장 소개, 치료 과정, 예약 안내를 담은 한의원 홈페이지">
+<meta property="og:url" content="https://m.bizhelp.kr/templates/clinic-oriental/">
+<meta property="og:image" content="https://m.bizhelp.kr/img/shots/clinic-oriental-og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">본문 바로가기</a>
+
+<header class="hd">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="본디한의원 홈">
+      <span class="seal" aria-hidden="true">本</span>
+      <span><b>본디한의원</b><small>BONDI KOREAN MEDICINE</small></span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="메뉴 열기"><span></span><span></span><span></span></button>
+    <nav class="nav" id="site-nav" aria-label="주요 메뉴">
+      <ul>
+        <li><a href="#about">한의원 소개</a></li>
+        <li><a href="#constitution">체질 진료</a></li>
+        <li><a href="#doctor">원장 소개</a></li>
+        <li><a href="#process">치료 과정</a></li>
+        <li><a href="#hours">진료시간</a></li>
+        <li><a href="#location">오시는 길</a></li>
+        <li class="m-only"><a href="#reserve">진료 예약</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn-pri hd-cta" href="#reserve">진료 예약</a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="wrap">
+      <div class="hero-top">
+        <div>
+          <p class="kicker">체질 진료 · 통증 · 소화 · 여성 한방</p>
+          <h1 id="hero-title">몸의 결을 먼저 읽고,<br><span>처방은 그다음입니다.</span></h1>
+        </div>
+        <div class="hero-side">
+          <p>같은 소화불량이라도 찬 음식에 약한 분과 스트레스에 약한 분은 치료가 다릅니다. 첫 진료에 30분을 들여 생활 습관부터 여쭙는 이유입니다.</p>
+          <div class="hero-btns">
+            <a class="btn btn-pri" href="#reserve">진료 예약</a>
+            <a class="btn btn-line" href="#constitution">체질 진료 알아보기</a>
+          </div>
+        </div>
+      </div>
+      <figure class="hero-fig">
+        <img src="https://images.unsplash.com/photo-1586768835949-e593c97c8967?ixlib=rb-4.1.0&auto=format&fit=crop&w=1600&h=700&q=75"
+             srcset="https://images.unsplash.com/photo-1586768835949-e593c97c8967?ixlib=rb-4.1.0&auto=format&fit=crop&w=800&h=600&q=75 800w, https://images.unsplash.com/photo-1586768835949-e593c97c8967?ixlib=rb-4.1.0&auto=format&fit=crop&w=1600&h=700&q=75 1600w"
+             sizes="100vw" width="1600" height="700" alt="약저울과 처방전 위에 놓인 한약재, 뒤편의 탕약 사발" fetchpriority="high">
+        <figcaption>탕전한 한약은 약재 원산지와 용량을 적은 조제 내역서와 함께 드립니다.</figcaption>
+      </figure>
+      <dl class="strip">
+        <div><dt>야간진료</dt><dd>화·목 20:30까지</dd></div>
+        <div><dt>토요일</dt><dd>09:00 – 14:00</dd></div>
+        <div><dt>자동차보험</dt><dd>교통사고 진료 가능</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="sec" id="about" aria-labelledby="about-title">
+    <div class="wrap about">
+      <div>
+        <p class="kicker">한의원 소개</p>
+        <h2 id="about-title" class="about-lead">‘본디’는 <em>본래 그대로</em>라는 뜻입니다. 아프기 전의 몸으로 돌아가는 길을 함께 찾습니다.</h2>
+      </div>
+      <ol class="prin">
+        <li><span class="n">一</span><div><h3>증상보다 사람을 먼저 봅니다</h3><p>잠은 몇 시에 드는지, 끼니는 어떻게 챙기는지 묻는 데서 진료를 시작합니다. 같은 증상도 원인이 다르면 처방이 달라집니다.</p></div></li>
+        <li><span class="n">二</span><div><h3>치료 기간과 비용을 먼저 말씀드립니다</h3><p>몇 주 정도 다니셔야 하는지, 한약이 꼭 필요한지, 비용은 얼마인지 치료 전에 알려 드립니다.</p></div></li>
+        <li><span class="n">三</span><div><h3>생활 처방까지 챙겨 드립니다</h3><p>체질에 맞는 식사와 운동법을 한 장으로 정리해 드립니다. 한의원에 오지 않는 날의 관리가 더 중요하기 때문입니다.</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="sec alt" id="constitution" aria-labelledby="con-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><p class="kicker">체질별 진료</p><h2 id="con-title">사상체질에 따라 관리법이 달라집니다</h2></div>
+        <p>사상의학은 사람을 네 가지 체질로 나눠 봅니다. 체질마다 약한 장부와 잘 맞는 음식, 생활 습관이 다릅니다.</p>
+      </div>
+      <div class="tabs" role="tablist" aria-label="사상체질">
+        <button class="tab" role="tab" id="t-1" aria-controls="p-1" aria-selected="true">태음인<small>太陰人</small></button>
+        <button class="tab" role="tab" id="t-2" aria-controls="p-2" aria-selected="false" tabindex="-1">소양인<small>少陽人</small></button>
+        <button class="tab" role="tab" id="t-3" aria-controls="p-3" aria-selected="false" tabindex="-1">소음인<small>少陰人</small></button>
+        <button class="tab" role="tab" id="t-4" aria-controls="p-4" aria-selected="false" tabindex="-1">태양인<small>太陽人</small></button>
+      </div>
+      <div class="panel" role="tabpanel" id="p-1" aria-labelledby="t-1">
+        <div><h3>태음인</h3><p>골격이 크고 체중이 쉽게 느는 편입니다. 꾸준하고 참을성이 있다는 이야기를 자주 듣습니다.</p></div>
+        <div><h4>자주 호소하는 불편</h4><ul class="dash"><li>땀이 많고 몸이 잘 붓는다</li><li>기침, 비염처럼 호흡기가 약하다</li><li>과식 뒤 더부룩함이 오래간다</li></ul></div>
+        <div><h4>생활 관리</h4><p>땀을 적당히 흘리는 유산소 운동이 잘 맞습니다. 기름진 음식과 늦은 야식을 줄이는 것부터 시작해 보세요.</p></div>
+      </div>
+      <div class="panel" role="tabpanel" id="p-2" aria-labelledby="t-2" hidden>
+        <div><h3>소양인</h3><p>상체가 발달하고 행동이 빠른 편입니다. 열이 위로 오르기 쉬워 얼굴이 자주 달아오릅니다.</p></div>
+        <div><h4>자주 호소하는 불편</h4><ul class="dash"><li>얼굴과 가슴에 열감이 있다</li><li>입이 마르고 변비가 잦다</li><li>쉽게 초조해지고 잠이 얕다</li></ul></div>
+        <div><h4>생활 관리</h4><p>맵고 뜨거운 음식보다 서늘한 성질의 채소와 과일이 편합니다. 잠자는 시간을 일정하게 지키는 것이 도움이 됩니다.</p></div>
+      </div>
+      <div class="panel" role="tabpanel" id="p-3" aria-labelledby="t-3" hidden>
+        <div><h3>소음인</h3><p>체구가 작고 소화 기능이 예민한 편입니다. 꼼꼼하고 차분하다는 말을 자주 듣습니다.</p></div>
+        <div><h4>자주 호소하는 불편</h4><ul class="dash"><li>손발이 차고 추위를 탄다</li><li>조금만 먹어도 체한다</li><li>긴장하면 배가 아프다</li></ul></div>
+        <div><h4>생활 관리</h4><p>찬 음식과 날음식은 줄이고 따뜻한 국물 위주로 드세요. 무리한 운동보다 가볍게 걷는 편이 잘 맞습니다.</p></div>
+      </div>
+      <div class="panel" role="tabpanel" id="p-4" aria-labelledby="t-4" hidden>
+        <div><h3>태양인</h3><p>네 체질 가운데 가장 드뭅니다. 머리와 목덜미 쪽이 발달하고 추진력이 강한 편입니다.</p></div>
+        <div><h4>자주 호소하는 불편</h4><ul class="dash"><li>오래 걸으면 다리에 힘이 빠진다</li><li>음식이 잘 넘어가지 않는다</li><li>쉽게 화가 치민다</li></ul></div>
+        <div><h4>생활 관리</h4><p>자극적인 음식과 과음은 피하고, 하체 근력 운동을 꾸준히 해 주세요. 담백한 해산물과 채소가 잘 맞습니다.</p></div>
+      </div>
+      <p class="c-note">체질은 문진, 설진(혀 관찰), 맥진과 체형을 함께 보고 판단합니다. 인터넷 설문 결과만으로 체질을 단정하지 않으셨으면 합니다.</p>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="clinic-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><p class="kicker">진료 과목</p><h2 id="clinic-title">이런 불편으로 많이 찾아오십니다</h2></div>
+        <p>증상에 따라 침, 뜸, 부항, 약침, 추나, 한약 가운데 필요한 치료를 골라 진행합니다.</p>
+      </div>
+      <ol class="clinic">
+        <li><span class="n">01</span><h3>통증·추나</h3><p>목과 허리 통증, 어깨 결림, 삐끗한 발목처럼 근육과 관절의 불편을 봅니다.</p><p class="tr">침 · 약침 · 추나요법 (근골격계 질환 건강보험 적용)</p></li>
+        <li><span class="n">02</span><h3>소화기</h3><p>자주 체하거나 더부룩한 경우, 긴장하면 배가 아픈 과민한 장 증상을 다룹니다.</p><p class="tr">침 · 뜸 · 한약</p></li>
+        <li><span class="n">03</span><h3>여성·산후</h3><p>생리통, 불규칙한 주기, 출산 뒤 회복이 더딘 경우 몸을 데우고 기력을 보합니다.</p><p class="tr">뜸 · 한약 · 산후 관리 프로그램</p></li>
+        <li><span class="n">04</span><h3>수면·피로</h3><p>잠들기 어렵거나 자주 깨는 경우, 쉬어도 풀리지 않는 피로를 함께 살핍니다.</p><p class="tr">침 · 한약 · 생활 처방</p></li>
+        <li><span class="n">05</span><h3>피부</h3><p>반복되는 여드름이나 습진을 식습관, 수면, 스트레스와 함께 봅니다.</p><p class="tr">약침 · 한약 · 외용제</p></li>
+        <li><span class="n">06</span><h3>교통사고 후유증</h3><p>사고 뒤 며칠 지나 나타나는 목·허리 통증과 두통을 치료합니다. 자동차보험 접수번호가 있으면 본인 부담 없이 진료받으실 수 있습니다.</p><p class="tr">침 · 약침 · 추나 · 한약</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="sec alt" id="doctor" aria-labelledby="doc-title">
+    <div class="wrap doc">
+      <div class="portrait" role="img" aria-label="대표원장 사진 자리">
+        <span class="mono" aria-hidden="true">韓</span>
+        <span class="cap">대표원장 프로필 사진이 들어갈 자리입니다</span>
+      </div>
+      <div>
+        <p class="kicker">대표 원장 소개</p>
+        <div class="doc-name"><h2 id="doc-title">한서윤 대표원장</h2><span>한방내과 전문의</span></div>
+        <p style="color:var(--ink-2)">소화기와 여성 질환, 체질 진료를 주로 봅니다.</p>
+        <blockquote class="doc-quote">“약을 오래 드시게 하는 것보다, 약 없이도 지낼 수 있는 몸을 만드는 것이 목표입니다.”</blockquote>
+        <ol class="timeline">
+          <li><time>2008</time><span>한의과대학 졸업</span></li>
+          <li><time>2012</time><span>한방병원 한방내과 수련, 전문의 취득</span></li>
+          <li><time>2013–2018</time><span>한방병원 한방내과 진료과장</span></li>
+          <li><time>2019–</time><span>본디한의원 개원, 대표원장</span></li>
+        </ol>
+        <div class="sub-doc">
+          <span class="seal" aria-hidden="true">吳</span>
+          <div><b>오지훈 부원장</b><p>한방재활의학과 전문의 · 척추·관절 통증, 추나, 교통사고 후유증</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="process" aria-labelledby="proc-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><p class="kicker">치료 과정</p><h2 id="proc-title">첫 진료부터 경과 확인까지</h2></div>
+        <p>처음 오시는 날은 진단과 설명에 시간을 충분히 씁니다. 치료는 동의하신 범위 안에서만 진행합니다.</p>
+      </div>
+      <ol class="proc">
+        <li><h3>예약·문진표</h3><p>예약하시면 문진표 링크를 보내 드립니다. 미리 쓰시면 대기 시간이 줄어듭니다.</p></li>
+        <li><h3>문진·설진·맥진</h3><p>식사, 수면, 불편한 시기를 자세히 여쭙니다. 첫 진료는 30분 정도 걸립니다.</p></li>
+        <li><h3>진단 설명</h3><p>체질과 지금 상태를 그림으로 설명드리고 치료 기간과 비용을 안내합니다.</p></li>
+        <li><h3>치료</h3><p>침, 뜸, 부항, 약침 가운데 필요한 치료를 하고, 한약이 필요하면 처방합니다.</p></li>
+        <li><h3>경과 확인</h3><p>2~4주 간격으로 변화를 기록하고 처방을 조정합니다.</p></li>
+      </ol>
+      <div class="treat">
+        <figure><img src="https://images.unsplash.com/photo-1598555763574-dca77e10427e?ixlib=rb-4.1.0&auto=format&fit=crop&w=600&h=800&q=75" width="600" height="800" loading="lazy" alt="피부에 놓인 가는 침"><figcaption><b>침</b><span>멸균된 일회용 침만 사용합니다.</span></figcaption></figure>
+        <figure><img src="https://images.unsplash.com/photo-1598555748505-ccca0d9b9f7b?ixlib=rb-4.1.0&auto=format&fit=crop&w=600&h=800&q=75" width="600" height="800" loading="lazy" alt="등에 부항 컵을 올린 모습"><figcaption><b>부항</b><span>뭉친 근육을 풀고 순환을 돕습니다.</span></figcaption></figure>
+        <figure><img src="https://images.unsplash.com/photo-1598555773577-8a7f55242b50?ixlib=rb-4.1.0&auto=format&fit=crop&w=600&h=800&q=75" width="600" height="800" loading="lazy" alt="뜸 치료를 위해 불을 붙이는 모습"><figcaption><b>뜸</b><span>따뜻한 자극으로 냉한 부위를 데웁니다.</span></figcaption></figure>
+        <figure><img src="https://images.unsplash.com/photo-1707037420546-5810b4f79cff?ixlib=rb-4.1.0&auto=format&fit=crop&w=600&h=800&q=75" width="600" height="800" loading="lazy" alt="그릇마다 담긴 여러 가지 약재"><figcaption><b>한약</b><span>체질과 증상에 맞춰 원내에서 처방합니다.</span></figcaption></figure>
+      </div>
+      <div class="herb">
+        <img src="https://images.unsplash.com/photo-1580913702955-6c3fcf6ddedc?ixlib=rb-4.1.0&auto=format&fit=crop&w=900&h=700&q=75" width="900" height="700" loading="lazy" alt="찻잔과 약재를 담은 유리병">
+        <div class="herb-txt">
+          <h3>한약은 이렇게 관리합니다</h3>
+          <ul>
+            <li>처음에는 15일분만 처방하고, 경과를 본 뒤 이어 갈지 정합니다.</li>
+            <li>약재 원산지와 용량을 적은 조제 내역서를 함께 드립니다.</li>
+            <li>드시는 양약이 있으면 함께 복용해도 되는지 먼저 확인합니다.</li>
+            <li>복용 중 속이 불편하면 바로 전화 주세요. 처방을 조정해 드립니다.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec alt" id="hours" aria-labelledby="hours-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><p class="kicker">진료시간</p><h2 id="hours-title">화·목은 저녁 8시 30분까지 진료합니다</h2></div>
+        <p>점심시간에는 진료를 쉽니다. 침 치료는 마감 30분 전까지 접수해 주세요.</p>
+      </div>
+      <div class="hours">
+        <div class="tbl-wrap">
+          <table>
+            <caption>요일별 진료시간</caption>
+            <thead><tr><th scope="col">요일</th><th scope="col">진료시간</th><th scope="col">비고</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">월 · 수 · 금</th><td>09:30 – 19:00</td><td></td></tr>
+              <tr><th scope="row">화 · 목</th><td>09:30 – 20:30</td><td class="mark">야간진료</td></tr>
+              <tr><th scope="row">토요일</th><td>09:00 – 14:00</td><td>점심시간 없음</td></tr>
+              <tr><th scope="row">점심시간</th><td>13:00 – 14:00</td><td>평일</td></tr>
+              <tr><th scope="row">일 · 공휴일</th><td class="off">휴진</td><td></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="h-notes">
+          <div><h3>초진 소요 시간</h3><p>문진과 진단 설명까지 30분, 첫 치료까지 하면 50분 정도 걸립니다.</p></div>
+          <div><h3>실손보험 서류</h3><p>진료비 영수증과 세부내역서는 데스크에서 바로 발급해 드립니다.</p></div>
+          <div><h3>진료비 안내</h3><p>한약, 약침 등 비급여 항목 가격을 공개하고 있습니다.</p><a class="more" href="#">비급여 진료비용 안내 보기</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="reserve" aria-labelledby="rsv-title">
+    <div class="wrap rsv">
+      <div>
+        <p class="kicker">예약 안내</p>
+        <h2 id="rsv-title" style="font-size:clamp(1.65rem,3.4vw,2.5rem)">예약하고 오시면 기다리지 않으셔도 됩니다</h2>
+        <ol class="rsv-steps">
+          <li><span>아래 양식이나 전화로 원하시는 날짜를 남겨 주세요.</span></li>
+          <li><span>진료 시간 안에 확인 문자와 문진표 링크를 보내 드립니다.</span></li>
+          <li><span>예약 시간 10분 전에 도착해 주세요. 편한 옷차림을 권합니다.</span></li>
+        </ol>
+        <p class="rsv-tel"><small>전화 예약</small><a href="tel:00000000000">000-0000-0000</a></p>
+      </div>
+      <form class="form" data-demo novalidate>
+        <div class="field"><label for="f-name">이름</label><input id="f-name" name="name" autocomplete="name" required></div>
+        <div class="field"><label for="f-tel">연락처</label><input id="f-tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000" required></div>
+        <fieldset class="field full"><legend>진료 구분</legend>
+          <div class="radios"><label><input type="radio" name="visit" value="first" checked> 처음 방문(초진)</label><label><input type="radio" name="visit" value="again"> 다시 방문(재진)</label><label><input type="radio" name="visit" value="car"> 교통사고</label></div>
+        </fieldset>
+        <div class="field"><label for="f-care">진료 과목</label>
+          <select id="f-care" name="care"><option>통증·추나</option><option>소화기</option><option>여성·산후</option><option>수면·피로</option><option>피부</option><option>체질 상담</option></select></div>
+        <div class="field"><label for="f-date">희망 날짜</label><input id="f-date" name="date" type="date"></div>
+        <div class="field full"><label for="f-memo">불편한 점</label><textarea id="f-memo" name="memo" placeholder="예) 한 달째 밥만 먹으면 더부룩하고 잠을 자주 깹니다"></textarea></div>
+        <label class="agree full"><input type="checkbox" required> <span>개인정보 수집·이용에 동의합니다. (예약 확인 목적, 1년 보관 후 파기)</span></label>
+        <div class="full"><button class="btn btn-pri" type="submit">예약 요청하기</button></div>
+        <p class="form-msg" role="status" hidden></p>
+      </form>
+    </div>
+  </section>
+
+  <section class="sec alt" id="faq" aria-labelledby="faq-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><p class="kicker">자주 묻는 질문</p><h2 id="faq-title">진료 전에 궁금하신 것들</h2></div>
+      </div>
+      <div class="faq">
+        <details><summary>한약은 얼마나 먹어야 하나요?</summary><p class="ans">보통 15일분을 먼저 처방하고 경과를 보며 조정합니다. 처음부터 몇 달치를 권하지 않습니다.</p></details>
+        <details><summary>침이 무서운데 괜찮을까요?</summary><p class="ans">가장 가는 침부터 시작하고, 원하지 않으시면 뜸·부항·한약 위주로 치료할 수 있습니다. 진료 중에 언제든 멈춰 달라고 말씀하셔도 됩니다.</p></details>
+        <details><summary>실손보험 청구가 되나요?</summary><p class="ans">침, 뜸, 부항 같은 급여 항목은 청구할 수 있는 경우가 많습니다. 한약은 가입하신 상품 약관에 따라 다르니 보험사에 확인해 주세요.</p></details>
+        <details><summary>임신 중에도 진료받을 수 있나요?</summary><p class="ans">가능합니다. 임신 주수를 알려 주시면 피해야 할 혈자리와 약재를 빼고 치료합니다.</p></details>
+        <details><summary>양약과 한약을 같이 먹어도 되나요?</summary><p class="ans">드시는 약 이름을 알려 주시면 함께 복용해도 되는지 확인한 뒤 처방합니다. 복용 시간은 1~2시간 간격을 두시길 권합니다.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="location" aria-labelledby="loc-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><p class="kicker">오시는 길</p><h2 id="loc-title">상수역 1번 출구에서 걸어서 4분</h2></div>
+      </div>
+      <div class="loc">
+        <div class="map" role="img" aria-label="본디한의원 위치 지도 자리">
+          <svg viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <rect width="600" height="400" fill="#ECEAE6"/>
+            <path d="M0 250 C160 230 260 260 600 200" stroke="#fff" stroke-width="30" fill="none"/>
+            <g fill="#fff"><rect x="270" y="0" width="22" height="400"/><rect x="0" y="110" width="600" height="14"/><rect x="450" y="0" width="14" height="400"/></g>
+            <g fill="#E0DCD6"><rect x="40" y="20" width="200" height="74"/><rect x="310" y="20" width="120" height="74"/><rect x="480" y="20" width="120" height="74"/><rect x="40" y="140" width="200" height="70"/><rect x="310" y="140" width="120" height="50"/><rect x="40" y="290" width="210" height="110"/><rect x="310" y="270" width="270" height="130"/></g>
+          </svg>
+          <div class="pin"><b>본디한의원 2층</b><i></i></div>
+          <p class="map-label">지도 영역 · 네이버/카카오 지도가 이 자리에 연결됩니다</p>
+        </div>
+        <dl>
+          <div><dt>주소</dt><dd>서울특별시 마포구 독막로 00, 2층</dd></div>
+          <div><dt>지하철</dt><dd>6호선 상수역 1번 출구, 도보 4분</dd></div>
+          <div><dt>주차</dt><dd>건물 뒤편 공영주차장 이용, 1시간 주차권 지원</dd></div>
+          <div><dt>전화</dt><dd>000-0000-0000</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="ft">
+  <div class="wrap">
+    <div class="ft-top">
+      <a class="logo" href="#top"><span class="seal" aria-hidden="true">本</span><span><b>본디한의원</b></span></a>
+      <nav class="ft-links" aria-label="정책 안내"><a href="#">개인정보처리방침</a><a href="#">비급여 진료비용</a><a href="#">환자 권리와 의무</a></nav>
+    </div>
+    <p class="ft-info"><span>상호 본디한의원</span><span>대표 한서윤</span><span>사업자등록번호 000-00-00000</span><span>전화 000-0000-0000</span><span>주소 서울특별시 마포구 독막로 00, 2층</span></p>
+    <small>이 페이지의 내용은 일반적인 건강 정보이며, 진단과 치료는 한의사의 진료 후 결정됩니다. © 2026 본디한의원</small>
+  </div>
+</footer>
+
+<script>
+(()=>{
+  const t=document.querySelector('.nav-toggle'),n=document.getElementById('site-nav');
+  const set=o=>{t.setAttribute('aria-expanded',o);t.setAttribute('aria-label',o?'메뉴 닫기':'메뉴 열기');n.classList.toggle('is-open',o)};
+  t.addEventListener('click',()=>set(t.getAttribute('aria-expanded')!=='true'));
+  n.addEventListener('click',e=>{if(e.target.closest('a'))set(false)});
+  addEventListener('keydown',e=>{if(e.key==='Escape'&&t.getAttribute('aria-expanded')==='true'){set(false);t.focus()}});
+  document.querySelectorAll('[role="tablist"]').forEach(list=>{
+    const tabs=[...list.querySelectorAll('[role="tab"]')];
+    const pick=(tab,focus)=>{tabs.forEach(x=>{const on=x===tab;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on});if(focus)tab.focus()};
+    tabs.forEach(x=>x.addEventListener('click',()=>pick(x)));
+    list.addEventListener('keydown',e=>{const i=tabs.indexOf(document.activeElement);if(i<0)return;const k={ArrowRight:i+1,ArrowLeft:i-1,Home:0,End:tabs.length-1}[e.key];if(k===undefined)return;e.preventDefault();pick(tabs[(k+tabs.length)%tabs.length],true)});
+  });
+  document.querySelectorAll('form[data-demo]').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();const m=f.querySelector('.form-msg');m.hidden=false;m.textContent='미리보기 화면이라 실제로 접수되지 않아요.'}));
+})();
+</script>
+<script src="/assets/preview-bar.js" data-slug="clinic-oriental" data-name="한의원·한방병원" defer></script>
+</body>
+</html>

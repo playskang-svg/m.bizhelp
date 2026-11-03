@@ -1,0 +1,76 @@
+// m.bizhelp.kr — 정적 페이지 + 상담 신청 API. 접수는 on.bizhelp.kr과 같은 D1(bizhelp-leads)에 쌓여 db.bizhelp.kr에서 본다.
+const MAX_BODY_BYTES = 12_000;
+
+function json(data, status = 200) {
+  return new Response(JSON.stringify(data), {
+    status,
+    headers: {
+      'content-type': 'application/json; charset=utf-8',
+      'cache-control': 'no-store',
+      'x-content-type-options': 'nosniff',
+      'x-robots-tag': 'noindex',
+    },
+  });
+}
+
+async function readSmallBody(request) {
+  if (!request.body) return '';
+  const reader = request.body.getReader();
+  const chunks = [];
+  let size = 0;
+  while (true) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    size += value.byteLength;
+    if (size > MAX_BODY_BYTES) {
+      await reader.cancel();
+      return null;
+    }
+    chunks.push(value);
+  }
+  const bytes = new Uint8Array(size);
+  let offset = 0;
+  for (const chunk of chunks) {
+    bytes.set(chunk, offset);
+    offset += chunk.byteLength;
+  }
+  return new TextDecoder().decode(bytes);
+}
+
+const clip = (v, n) => (typeof v === 'string' ? v.trim().slice(0, n) : '');
+
+async function lead(request, env, url) {
+  if (!env.LEADS) return json({ error: '접수 저장소를 준비 중이에요.' }, 503);
+  if (request.headers.get('origin') !== url.origin) return json({ error: '허용되지 않은 요청이에요.' }, 403);
+  const raw = await readSmallBody(request);
+  if (raw === null) return json({ error: '문의 내용이 너무 길어요.' }, 413);
+  let body;
+  try { body = JSON.parse(raw); } catch { return json({ error: '요청 형식을 확인해 주세요.' }, 400); }
+  if (body?.website) return json({ ok: true }); // 봇용 숨김 칸
+  const phone = clip(body?.phone, 30);
+  if (!/^[0-9+\-\s()]{9,20}$/.test(phone) || phone.replace(/\D/g, '').length < 9) {
+    return json({ error: '연락처를 정확히 적어 주세요.' }, 400);
+  }
+  const email = clip(body?.email, 100);
+  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return json({ error: '이메일 형식을 확인해 주세요.' }, 400);
+  const ip = request.headers.get('cf-connecting-ip') || 'unknown';
+  if (env.LEAD_RATE_LIMITER) {
+    const { success } = await env.LEAD_RATE_LIMITER.limit({ key: `lead:${ip}` });
+    if (!success) return json({ error: '잠시 뒤 다시 시도해 주세요.' }, 429);
+  }
+  await env.LEADS.prepare('INSERT INTO leads (name, phone, email, message, page) VALUES (?, ?, ?, ?, ?)')
+    .bind(clip(body?.name, 50), phone, email, clip(body?.message, 1000), clip(body?.page, 200)).run();
+  return json({ ok: true });
+}
+
+export default {
+  async fetch(request, env) {
+    const url = new URL(request.url);
+    if (url.pathname === '/api/lead') {
+      return request.method === 'POST' ? lead(request, env, url) : json({ error: '허용되지 않은 요청이에요.' }, 405);
+    }
+    // 템플릿 목록은 홈에 있다
+    if (url.pathname === '/templates' || url.pathname === '/templates/') return Response.redirect(new URL('/#templates', url), 302);
+    return env.ASSETS.fetch(request);
+  },
+};

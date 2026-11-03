@@ -1,0 +1,26 @@
+{
+  "$schema": "https://unpkg.com/wrangler@4/config-schema.json",
+  "name": "m-bizhelp",
+  "main": "worker.js",
+  "compatibility_date": "2026-10-20",
+  "workers_dev": false,
+  "ratelimits": [{
+    "name": "LEAD_RATE_LIMITER",
+    "namespace_id": "2026110301",
+    "simple": { "limit": 5, "period": 60 }
+  }],
+  "d1_databases": [{
+    "binding": "LEADS",
+    "database_name": "bizhelp-leads",
+    "database_id": "ed492444-3620-4ba1-bbb0-53e86402b5d4"
+  }],
+  "routes": [
+    { "pattern": "m.bizhelp.kr", "custom_domain": true }
+  ],
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*", "/templates", "/templates/"]
+  }
+}

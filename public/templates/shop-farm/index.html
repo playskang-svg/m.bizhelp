@@ -1,0 +1,600 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,follow">
+<title>들녘상회 | 농산물·지역 특산품몰 홈페이지 템플릿 · 비즈헬프</title>
+<meta name="description" content="카테고리 아이콘, 베스트·특가, 산지 이야기, 구매 후기를 담은 산지 직송몰">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{--ink:#1f1e1c;--sub:#64625d;--line:#e7e6e2;--soft:#f5f5f2;--ac:#bf4a17;--ac-soft:#fdf4ef;--r:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{font-family:"Pretendard Variable",Pretendard,system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:var(--ink);background:#fff;font-size:15px;line-height:1.6;overflow-x:clip;word-break:keep-all;overflow-wrap:anywhere}
+body:has(dialog[open]){overflow:hidden}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer}
+ul,ol{list-style:none}
+:focus-visible{outline:3px solid var(--ac);outline-offset:2px;border-radius:4px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wrap{width:min(1200px,100% - 32px);margin-inline:auto}
+.serif{font-family:"Gowun Batang",serif}
+.ic{display:inline-grid;place-items:center;width:42px;height:42px;position:relative;border-radius:50%}
+.ic svg{width:23px;height:23px}
+section{scroll-margin-top:140px}
+
+.notice{background:var(--ac);color:#fff;font-size:13px;text-align:center;padding:8px 16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hd{position:sticky;top:0;z-index:40;background:#fff;box-shadow:0 1px 0 var(--line)}
+.hd-row{display:grid;grid-template-columns:auto 1fr auto;grid-template-areas:"l . c" "s s s";align-items:center;gap:8px 12px;padding:10px 0}
+.logo{grid-area:l;display:flex;align-items:baseline;gap:8px}
+.logo b{font-family:"Gowun Batang",serif;font-size:24px;letter-spacing:-.02em}
+.logo small{font-size:11.5px;color:var(--sub);white-space:nowrap}
+.search{grid-area:s;display:flex;align-items:center;background:var(--soft);border:1.5px solid transparent;border-radius:999px;padding:0 6px 0 18px;min-width:0}
+.search:focus-within{border-color:var(--ac);background:#fff}
+.search input{flex:1;min-width:0;border:0;background:none;height:44px;font-size:14.5px}
+.search input:focus{outline:none}
+.tools{grid-area:c;display:flex;align-items:center}
+.tools .t{display:none;font-size:13px;color:var(--sub);padding:0 10px}
+.cart-n{position:absolute;top:2px;right:0;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--ac);color:#fff;font-size:10.5px;font-weight:700;line-height:18px;text-align:center}
+.cnav{border-top:1px solid var(--line)}
+.cnav .wrap{display:flex;align-items:center;gap:4px}
+.all-btn{flex:none;display:flex;align-items:center;gap:6px;font-weight:700;font-size:14px;padding:12px 14px 12px 0}
+.all-btn svg{width:20px;height:20px}
+.cnav ul{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;min-width:0}
+.cnav ul::-webkit-scrollbar{display:none}
+.cnav li button,.cnav li a{display:block;white-space:nowrap;font-size:14px;font-weight:600;padding:12px 10px;color:#3c3b38}
+.cnav li button:hover,.cnav li a:hover{color:var(--ac)}
+@media (min-width:960px){
+ .hd-row{grid-template-columns:auto minmax(0,520px) 1fr auto;grid-template-areas:"l s . c";padding:16px 0;gap:32px}
+ .tools .t{display:inline}
+}
+
+/* hero */
+.hero{position:relative;overflow:hidden;margin-top:16px}
+.hero .wrap{position:relative;border-radius:20px;overflow:hidden}
+.track{display:flex;transition:transform .7s ease}
+.slide{flex:0 0 100%;min-width:0;position:relative;aspect-ratio:4/5;max-height:560px;width:100%;color:#fff}
+.slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.slide::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(20,16,10,.78) 0%,rgba(20,16,10,.25) 55%,rgba(20,16,10,0) 80%)}
+.s-txt{position:absolute;left:0;right:0;bottom:0;z-index:1;padding:28px 22px 64px}
+.s-txt .tag{display:inline-block;background:#fff;color:var(--ac);font-size:12.5px;font-weight:700;padding:4px 10px;border-radius:999px}
+.s-txt h2{font-family:"Gowun Batang",serif;font-size:clamp(26px,6.4vw,46px);line-height:1.25;margin:12px 0 8px;letter-spacing:-.02em}
+.s-txt p{font-size:15px;opacity:.92;max-width:30em}
+.s-txt .go{display:inline-flex;margin-top:18px;background:#fff;color:var(--ink);font-weight:700;font-size:14px;padding:12px 20px;border-radius:999px}
+.s-txt .go:hover{background:var(--ac);color:#fff}
+.h-ctrl{position:absolute;right:16px;bottom:18px;z-index:2;display:flex;align-items:center;gap:4px;background:rgba(0,0,0,.64);color:#fff;border-radius:999px;padding:2px 4px;font-size:12.5px;font-variant-numeric:tabular-nums}
+.h-ctrl .ic{width:32px;height:32px}
+.h-ctrl .ic svg{width:16px;height:16px}
+.h-ctrl button[aria-pressed]{font-size:11px;width:auto;padding:0 8px;border-radius:999px}
+@media (min-width:720px){.slide{aspect-ratio:21/9;max-height:520px}.s-txt{padding:48px 56px;right:auto;max-width:640px;top:0;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}.slide::after{background:linear-gradient(90deg,rgba(20,16,10,.72),rgba(20,16,10,.15) 60%,rgba(20,16,10,0))}}
+
+/* category icons */
+.icons{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 8px;padding:32px 0 8px}
+.icons button,.icons a{display:grid;justify-items:center;gap:8px;width:100%;font-size:13px;font-weight:600;text-align:center}
+.icons .ph{width:min(76px,100%);aspect-ratio:1;border-radius:50%;overflow:hidden;background:var(--soft);outline:1px solid var(--line);outline-offset:3px;transition:outline-color .2s}
+.icons img{width:100%;height:100%;object-fit:cover}
+.icons button:hover .ph,.icons a:hover .ph{outline-color:var(--ac)}
+@media (min-width:720px){.icons{grid-template-columns:repeat(8,minmax(0,1fr))}.icons .ph{width:88px}}
+
+.sec{padding:64px 0}
+.sec.soft{background:var(--soft)}
+.sec-hd{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:22px}
+.sec-hd h2{font-family:"Gowun Batang",serif;font-size:clamp(22px,4.6vw,30px);line-height:1.3;letter-spacing:-.02em}
+.sec-hd .k{display:block;font-family:"Pretendard Variable",Pretendard,sans-serif;font-size:13px;font-weight:700;color:var(--ac);margin-bottom:4px;letter-spacing:0}
+.sec-hd p{font-size:14px;color:var(--sub)}
+.sec-hd .timer,.timer{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:#fff;border-radius:999px;padding:6px 14px;font-size:13px;font-weight:600}
+.timer b{font-variant-numeric:tabular-nums;font-size:15px;letter-spacing:.02em}
+
+/* cards */
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 12px}
+@media (min-width:720px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 18px}}
+@media (min-width:1024px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.card{position:relative;min-width:0;display:flex;flex-direction:column}
+.thumb{position:relative;aspect-ratio:1;border-radius:var(--r);overflow:hidden;background:var(--soft)}
+.thumb img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.card:hover .thumb img{transform:scale(1.05)}
+.badges{position:absolute;left:8px;top:8px;display:flex;flex-wrap:wrap;gap:4px;z-index:1}
+.badges span{background:#fff;color:var(--ink);font-size:11px;font-weight:700;padding:3px 7px;border-radius:6px}
+.badges span:first-child{background:var(--ac);color:#fff}
+.from{font-size:12px;color:var(--sub);margin-top:12px}
+.nm{font-size:15px;font-weight:600;line-height:1.4;margin-top:2px}
+.nm button{text-align:left;padding:0}
+.nm button::after{content:"";position:absolute;inset:0;z-index:1}
+.pr{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 6px;margin-top:6px}
+.pr .off{color:var(--ac);font-size:17px;font-weight:800}
+.pr .now{font-size:17px;font-weight:800}
+.pr s{width:100%;color:#767676;font-size:12.5px;order:-1}
+.meta{font-size:12.5px;color:var(--sub);margin-top:4px}
+.meta i{font-style:normal;color:var(--ac)}
+.stock{margin-top:10px;font-size:12px;color:var(--sub)}
+.stock .bar{height:6px;border-radius:3px;background:var(--line);margin-top:4px;overflow:hidden}
+.stock .bar i{display:block;height:100%;background:var(--ac);border-radius:3px}
+.put{position:relative;z-index:2;margin-top:auto;padding-top:12px}
+.put button{width:100%;height:40px;border:1px solid #d5d3cd;border-radius:10px;font-size:13.5px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:6px}
+.put button:hover{border-color:var(--ac);color:var(--ac)}
+.put svg{width:17px;height:17px}
+.tabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin-bottom:22px;padding:2px}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;padding:9px 16px;border-radius:999px;background:var(--soft);font-size:14px;font-weight:600}
+.tabs button[aria-pressed=true]{background:var(--ink);color:#fff}
+.result{font-size:14px;color:var(--sub);margin:-8px 0 16px;min-height:1.5em}
+.none{grid-column:1/-1;text-align:center;color:var(--sub);padding:48px 0}
+
+/* gift */
+.gift{display:grid;border-radius:20px;overflow:hidden;background:#fff;border:1px solid var(--line)}
+.gift .ph{aspect-ratio:16/10;overflow:hidden}
+.gift .ph img{width:100%;height:100%;object-fit:cover}
+.gift .tx{padding:28px 22px}
+.gift h2{font-family:"Gowun Batang",serif;font-size:clamp(22px,4.4vw,32px);line-height:1.35}
+.gift ul.pt{display:grid;gap:8px;margin:16px 0 22px;font-size:14.5px}
+.gift ul.pt li{display:flex;gap:10px}
+.gift ul.pt b{color:var(--ac);flex:none}
+.mini{display:grid;gap:10px}
+.mini li{position:relative;display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px;border-radius:12px;background:var(--soft)}
+.mini img{width:64px;height:64px;border-radius:10px;object-fit:cover}
+.mini p{font-size:14px;font-weight:600;line-height:1.35}
+.mini small{display:block;font-weight:400;color:var(--sub);font-size:12.5px}
+.mini .p{font-weight:800;font-size:14px;white-space:nowrap}
+.mini button{text-align:left;padding:0}
+.mini button::after{content:"";position:absolute;inset:0}
+@media (min-width:900px){.gift{grid-template-columns:1.1fr 1fr}.gift .ph{aspect-ratio:auto;height:100%}.gift .tx{padding:44px}}
+
+/* story */
+.story{display:grid;gap:40px}
+.st{display:grid;gap:18px;align-items:center}
+.st .ph{border-radius:var(--r);overflow:hidden;aspect-ratio:4/3}
+.st .ph img{width:100%;height:100%;object-fit:cover}
+.st .no{font-size:13px;font-weight:700;color:var(--ac)}
+.st h3{font-family:"Gowun Batang",serif;font-size:clamp(20px,4vw,26px);line-height:1.4;margin:6px 0 10px}
+.st p{color:#45433f;font-size:15px}
+.st dl{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:14px;font-size:13px}
+.st dt{color:var(--sub)}
+.st dd{font-weight:700}
+@media (min-width:860px){.st{grid-template-columns:1fr 1fr;gap:56px}.st:nth-child(even) .ph{order:2}}
+
+/* producers */
+.farmers{display:grid;gap:16px}
+.farmers li{background:#fff;border-radius:var(--r);overflow:hidden;border:1px solid var(--line)}
+.farmers .ph{aspect-ratio:3/2;overflow:hidden}
+.farmers img{width:100%;height:100%;object-fit:cover}
+.farmers .tx{padding:18px 20px 22px}
+.farmers .who{font-size:13px;color:var(--sub)}
+.farmers h3{font-family:"Gowun Batang",serif;font-size:20px;margin:2px 0 8px}
+.farmers q{display:block;font-size:14.5px;color:#3d3b37}
+.farmers .link{display:inline-block;margin-top:12px;font-size:13.5px;font-weight:700;color:var(--ac)}
+@media (min-width:860px){.farmers{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* reviews */
+.rv-wrap{display:grid;gap:28px}
+.score{background:var(--soft);border-radius:var(--r);padding:24px}
+.score b{font-size:44px;line-height:1;font-weight:800}
+.score .stars{color:var(--ac);letter-spacing:2px;margin:6px 0 2px}
+.score small{color:var(--sub);font-size:13px}
+.score ul{display:grid;gap:6px;margin-top:18px;font-size:12.5px}
+.score li{display:grid;grid-template-columns:28px 1fr 34px;gap:8px;align-items:center}
+.score li i{display:block;height:6px;border-radius:3px;background:var(--line);overflow:hidden}
+.score li i::before{content:"";display:block;height:100%;width:var(--w);background:var(--ac)}
+.rv{display:grid;gap:12px}
+.rv li{display:grid;grid-template-columns:minmax(0,1fr) 84px;gap:14px;padding:18px;border:1px solid var(--line);border-radius:var(--r)}
+.rv img{width:84px;height:84px;border-radius:10px;object-fit:cover}
+.rv .h{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:12.5px;color:var(--sub)}
+.rv .h b{color:var(--ac);letter-spacing:1px}
+.rv .item{font-size:13px;font-weight:700;margin:6px 0 4px}
+.rv p{font-size:14.5px}
+@media (min-width:900px){.rv-wrap{grid-template-columns:300px 1fr;align-items:start}.rv{grid-template-columns:1fr 1fr}}
+
+/* shipping */
+.ship-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px}
+.ship-grid li{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:22px}
+.ship-grid h3{font-size:16px;display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.ship-grid h3 span{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--ac-soft);color:var(--ac);font-size:13px}
+.ship-grid p{font-size:14px;color:#45433f}
+.ship-grid b{color:var(--ink)}
+
+/* footer */
+.ft{background:#1f1e1c;color:#c9c7c1;font-size:13px;padding:44px 0 40px}
+.ft .logo b{color:#fff}
+.ft .cs{margin:18px 0;color:#fff}
+.ft .cs b{display:block;font-size:22px}
+.ft dl{display:flex;flex-wrap:wrap;gap:2px 14px}
+.ft dt{display:inline;color:#9d9a93}
+.ft dd{display:inline}
+.ft .links{display:flex;flex-wrap:wrap;gap:6px 18px;margin-bottom:16px;color:#fff;font-weight:600}
+
+/* dialogs */
+dialog{border:0;padding:0;max-width:none;max-height:none;color:inherit;background:#fff}
+dialog::backdrop{background:rgba(25,20,14,.5)}
+.drawer{margin:0 0 0 auto;width:min(420px,100%);height:100%;display:none;flex-direction:column}
+.drawer[open]{display:flex;animation:inR .3s ease-out}
+.side{margin:0 auto 0 0;width:min(320px,88%);height:100%}
+.side[open]{animation:inL .3s ease-out}
+@keyframes inR{from{transform:translateX(100%)}}
+@keyframes inL{from{transform:translateX(-100%)}}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:10px 10px 10px 20px;border-bottom:1px solid var(--line)}
+.dh h2{font-size:17px}
+.side ul{padding:8px 12px}
+.side li button,.side li a{display:flex;justify-content:space-between;width:100%;padding:14px 8px;border-bottom:1px solid var(--line);font-weight:600;text-align:left}
+.side .cs{padding:18px 20px;font-size:13px;color:var(--sub)}
+.free{padding:14px 20px;background:var(--ac-soft);font-size:13.5px}
+.free b{color:var(--ac)}
+.free .bar{height:6px;border-radius:3px;background:#fff;margin-top:8px;overflow:hidden}
+.free .bar i{display:block;height:100%;width:0;background:var(--ac);transition:width .3s}
+.cl{flex:1;overflow:auto;padding:0 20px}
+.cl li{display:grid;grid-template-columns:68px minmax(0,1fr) auto;gap:12px;padding:16px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+.cl img{width:68px;height:68px;border-radius:10px;object-fit:cover}
+.cl .o{color:var(--sub);font-size:12.5px}
+.cl .lp{font-weight:800;margin-top:6px}
+.cl .rm{width:30px;height:30px;border-radius:50%;background:var(--soft);display:grid;place-items:center;align-self:start}
+.cl .rm svg{width:15px;height:15px}
+.step{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:8px;margin-top:8px;overflow:hidden}
+.step button{width:32px;height:32px}
+.step output{min-width:30px;text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
+.cl .empty{display:block;text-align:center;color:var(--sub);padding:60px 0;border:0}
+.df{border-top:1px solid var(--line);padding:16px 20px 20px}
+.df dl{display:grid;grid-template-columns:1fr auto;gap:6px;font-size:14px}
+.df dt{color:var(--sub)}
+.df .tot{font-size:18px;font-weight:800;color:var(--ink);padding-top:10px;margin-top:4px;border-top:1px dashed var(--line)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 22px;border-radius:12px;font-weight:700;font-size:15px;border:1.5px solid var(--ink)}
+.btn.solid{background:var(--ac);border-color:var(--ac);color:#fff}
+.btn.solid:hover{background:#a63e11}
+.btn.line:hover{background:var(--soft)}
+.df .btn{width:100%;margin-top:14px}
+.note{font-size:13.5px;color:var(--ac);font-weight:700;margin-top:10px;min-height:1.4em}
+.pd{width:min(960px,100% - 24px);max-height:calc(100% - 24px);margin:auto;border-radius:18px;overflow:auto}
+.pd[open]{animation:up .28s ease-out}
+@keyframes up{from{opacity:0;transform:translateY(14px)}}
+.pd-in{display:grid;position:relative}
+.pd-x{position:absolute;right:10px;top:10px;z-index:2;background:#fff;box-shadow:0 1px 6px rgba(0,0,0,.12)}
+.gal{padding:12px}
+.gal .main{aspect-ratio:1;border-radius:12px;overflow:hidden;background:var(--soft)}
+.gal .main img{width:100%;height:100%;object-fit:cover}
+.ths{display:flex;gap:8px;margin-top:8px}
+.ths button{width:60px;height:60px;border-radius:10px;overflow:hidden;opacity:.6;outline:2px solid transparent}
+.ths button[aria-current=true]{opacity:1;outline-color:var(--ac)}
+.ths img{width:100%;height:100%;object-fit:cover}
+.pi{padding:8px 20px 26px;min-width:0}
+.pi .from{margin:0}
+.pi h2{font-size:22px;line-height:1.35;margin:4px 0 6px}
+.pi .pr{margin:12px 0}
+.pi .pr .off,.pi .pr .now{font-size:24px}
+.pi .desc{font-size:14.5px;color:#45433f;background:var(--soft);border-radius:12px;padding:14px 16px}
+.ship{display:grid;gap:4px;font-size:13.5px;margin:14px 0}
+.ship b{display:inline-block;min-width:60px;color:var(--sub);font-weight:500}
+.ship em{font-style:normal;color:var(--ac);font-weight:700}
+.opts{display:grid;gap:10px;margin:14px 0}
+.opts label{display:grid;gap:6px;font-size:13.5px;font-weight:700}
+.opts select{height:48px;border:1px solid #d5d3cd;border-radius:10px;padding:0 12px;background:#fff;width:100%}
+.qrow{display:flex;justify-content:space-between;align-items:center}
+.qrow .step{margin:0}
+.sum{display:flex;justify-content:space-between;align-items:baseline;margin:16px 0;font-size:14px;border-top:1px solid var(--line);padding-top:14px}
+.sum b{font-size:24px;color:var(--ac)}
+.pd-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media (min-width:860px){.pd-in{grid-template-columns:1fr 1fr}.gal{padding:20px}.pi{padding:40px 32px 32px 12px}}
+.toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,10px);background:var(--ink);color:#fff;font-size:14px;padding:12px 20px;border-radius:999px;opacity:0;pointer-events:none;transition:.25s;z-index:60;max-width:calc(100% - 32px);text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+<meta property="og:type" content="website">
+<meta property="og:title" content="농산물·지역 특산품몰 홈페이지 템플릿 · 비즈헬프">
+<meta property="og:description" content="카테고리 아이콘, 베스트·특가, 산지 이야기, 구매 후기를 담은 산지 직송몰">
+<meta property="og:url" content="https://m.bizhelp.kr/templates/shop-farm/">
+<meta property="og:image" content="https://m.bizhelp.kr/img/shots/shop-farm-og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+</head>
+<body id="top">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+<symbol id="i-cart" viewBox="0 0 24 24"><path d="M3 4h2.2l2.3 11h10.8l2-8H6.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/><circle cx="9.5" cy="19.5" r="1.4" fill="currentColor"/><circle cx="16.5" cy="19.5" r="1.4" fill="currentColor"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+<symbol id="i-l" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+<symbol id="i-r" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+</svg>
+
+<div class="notice">11월 햅쌀 출하 시작 · 3만원 이상 무료배송 · 오후 1시 전 주문하면 오늘 수확해서 보내요</div>
+<header class="hd">
+ <div class="wrap hd-row">
+  <h1 class="logo"><a href="#top"><b>들녘상회</b></a> <small>산지에서 바로 보내는 장터</small></h1>
+  <form class="search" role="search" id="sform"><label class="sr" for="q">상품 검색</label><input id="q" type="search" placeholder="햅쌀, 감귤, 한우를 찾아보세요" autocomplete="off"><button class="ic" aria-label="검색"><svg aria-hidden="true"><use href="#i-search"/></svg></button></form>
+  <div class="tools"><a class="t" href="#review">구매 후기</a><a class="t" href="#ship">배송 안내</a><button class="ic" type="button" data-show="#cart" id="cart-btn" aria-haspopup="dialog" aria-label="장바구니 열기, 담긴 상품 0개"><svg aria-hidden="true"><use href="#i-cart"/></svg><span class="cart-n" aria-hidden="true">0</span></button></div>
+ </div>
+ <nav class="cnav" aria-label="카테고리">
+  <div class="wrap">
+   <button class="all-btn" type="button" data-show="#menu" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#i-menu"/></svg>전체 카테고리</button>
+   <ul>
+    <li><button type="button" data-cat="rice">쌀·잡곡</button></li><li><button type="button" data-cat="fruit">과일</button></li><li><button type="button" data-cat="beef">한우</button></li><li><button type="button" data-cat="food">김치·가공식품</button></li><li><button type="button" data-cat="veg">채소·버섯</button></li><li><button type="button" data-cat="gift">선물세트</button></li><li><a href="#story">산지 이야기</a></li><li><a href="#farmers">생산자</a></li>
+   </ul>
+  </div>
+ </nav>
+</header>
+
+<main>
+<section class="hero" aria-roledescription="carousel" aria-label="이달의 기획">
+ <div class="wrap">
+  <div class="track" id="track">
+   <article class="slide" aria-roledescription="slide" aria-label="1 / 3"><img src="https://images.unsplash.com/photo-1788994468264-31e36b9554e9?w=1600&h=900&q=75&auto=format&fit=crop" alt="노랗게 익은 계단식 논" width="1600" height="900" fetchpriority="high"><div class="s-txt"><span class="tag">2026 햅쌀 출하</span><h2>올해 첫 햅쌀,<br>도정한 날 바로 보내요</h2><p>김제 만경평야 신동진 10kg. 주문이 들어온 다음 날 아침에 찧어서 포장해요.</p><button class="go" type="button" data-open="1">햅쌀 보러 가기</button></div></article>
+   <article class="slide" aria-roledescription="slide" aria-label="2 / 3"><img src="https://images.unsplash.com/photo-1579169326371-ccb4e63f7889?w=1600&h=900&q=75&auto=format&fit=crop" alt="나무에 매달린 주황빛 감귤" width="1600" height="900"><div class="s-txt"><span class="tag">이번 주 특가</span><h2>노지 감귤 5kg<br>19,900원</h2><p>비닐하우스 없이 바닷바람 맞고 자란 귤이라 껍질이 얇고 새콤달콤해요.</p><button class="go" type="button" data-open="8">특가 상품 보기</button></div></article>
+   <article class="slide" aria-roledescription="slide" aria-label="3 / 3"><img src="https://images.unsplash.com/photo-1696650501020-d724b938726f?w=1600&h=900&q=75&auto=format&fit=crop" alt="나무 상자에 담긴 노란 배" width="1600" height="900"><div class="s-txt"><span class="tag">설 선물 사전 예약</span><h2>배 선물세트<br>미리 주문하면 18% 할인</h2><p>12월 31일까지 예약하면 보자기 포장과 손글씨 카드를 무료로 넣어 드려요.</p><a class="go" href="#gift">선물세트 보기</a></div></article>
+  </div>
+  <div class="h-ctrl">
+   <button class="ic" type="button" id="prev" aria-label="이전 배너"><svg aria-hidden="true"><use href="#i-l"/></svg></button>
+   <span id="hcount" aria-hidden="true">1 / 3</span>
+   <button class="ic" type="button" id="next" aria-label="다음 배너"><svg aria-hidden="true"><use href="#i-r"/></svg></button>
+   <button class="ic" type="button" id="pause" aria-pressed="false">정지</button>
+  </div>
+ </div>
+</section>
+
+<nav class="wrap" aria-label="카테고리 바로가기">
+ <ul class="icons">
+  <li><button type="button" data-cat="rice"><span class="ph"><img src="https://images.unsplash.com/photo-1686820740687-426a7b9b2043?w=200&h=200&q=70&auto=format&fit=crop" alt="" width="88" height="88" loading="lazy"></span>쌀·잡곡</button></li>
+  <li><button type="button" data-cat="fruit"><span class="ph"><img src="https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?w=200&h=200&q=70&auto=format&fit=crop" alt="" width="88" height="88" loading="lazy"></span>과일</button></li>
+  <li><button type="button" data-cat="beef"><span class="ph"><img src="https://images.unsplash.com/photo-1690983322025-aab4f95a0269?w=200&h=200&q=70&auto=format&fit=crop" alt="" width="88" height="88" loading="lazy"></span>한우</button></li>
+  <li><button type="button" data-cat="food"><span class="ph"><img src="https://images.unsplash.com/photo-1583224964978-2257b960c3d3?w=200&h=200&q=70&auto=format&fit=crop" alt="" width="88" height="88" loading="lazy"></span>김치·반찬</button></li>
+  <li><button type="button" data-cat="food"><span class="ph"><img src="https://images.unsplash.com/photo-1587049352851-8d4e89133924?w=200&h=200&q=70&auto=format&fit=crop" alt="" width="88" height="88" loading="lazy"></span>꿀·참기름</button></li>
+  <li><button type="button" data-cat="veg"><span class="ph"><img src="https://images.unsplash.com/photo-1629665001701-a232a0ba4eec?w=200&h=200&q=70&auto=format&fit=crop" alt="" width="88" height="88" loading="lazy"></span>채소·버섯</button></li>
+  <li><button type="button" data-cat="gift"><span class="ph"><img src="https://images.unsplash.com/photo-1672887928631-4b8f2d0abef4?w=200&h=200&q=70&auto=format&fit=crop" alt="" width="88" height="88" loading="lazy"></span>선물세트</button></li>
+  <li><a href="#deal"><span class="ph"><img src="https://images.unsplash.com/photo-1770678817191-c3f8d0c52496?w=200&h=200&q=70&auto=format&fit=crop" alt="" width="88" height="88" loading="lazy"></span>오늘 특가</a></li>
+ </ul>
+</nav>
+
+<section class="sec" id="deal" aria-labelledby="t-deal">
+ <div class="wrap">
+  <div class="sec-hd"><h2 id="t-deal"><span class="k">하루 한정</span>오늘의 산지 특가</h2><p class="timer">마감까지 <b id="deal-t">00:00:00</b></p></div>
+  <ul class="grid" id="deal-list"></ul>
+ </div>
+</section>
+
+<section class="sec soft" id="best" aria-labelledby="t-best">
+ <div class="wrap">
+  <div class="sec-hd"><h2 id="t-best"><span class="k">많이 찾는 순</span>들녘상회 베스트</h2><p>최근 30일 주문 수 기준</p></div>
+  <div class="tabs" id="tabs" aria-label="상품 분류">
+   <button type="button" data-cat="all">전체</button><button type="button" data-cat="rice">쌀·잡곡</button><button type="button" data-cat="fruit">과일</button><button type="button" data-cat="beef">한우</button><button type="button" data-cat="food">김치·가공식품</button><button type="button" data-cat="veg">채소·버섯</button><button type="button" data-cat="gift">선물세트</button>
+  </div>
+  <p class="result" id="result" aria-live="polite"></p>
+  <ul class="grid" id="grid"></ul>
+ </div>
+</section>
+
+<section class="sec" id="gift" aria-labelledby="t-gift">
+ <div class="wrap gift">
+  <div class="ph"><img src="https://images.unsplash.com/photo-1672887928631-4b8f2d0abef4?w=1200&h=900&q=72&auto=format&fit=crop" alt="세 가지 색 보자기로 싼 선물 꾸러미" width="1200" height="900" loading="lazy"></div>
+  <div class="tx">
+   <p class="sec-hd" style="margin:0"><span class="k" style="font-size:13px;font-weight:700;color:var(--ac)">명절·답례 선물</span></p>
+   <h2 id="t-gift">정성은 그대로,<br>포장은 저희가 할게요</h2>
+   <ul class="pt">
+    <li><b>무료</b>보자기 포장과 손글씨 카드</li>
+    <li><b>10%</b>30세트 이상 단체 주문 추가 할인</li>
+    <li><b>지정일</b>받는 날짜를 골라 한 번에 발송</li>
+   </ul>
+   <ul class="mini" id="gift-list"></ul>
+  </div>
+ </div>
+</section>
+
+<section class="sec soft" id="story" aria-labelledby="t-story">
+ <div class="wrap">
+  <div class="sec-hd"><h2 id="t-story"><span class="k">산지 이야기</span>어디서, 누가, 어떻게 키웠는지</h2></div>
+  <div class="story">
+   <article class="st"><div class="ph"><img src="https://images.unsplash.com/photo-1764260664499-069c9b74338c?w=1000&h=750&q=72&auto=format&fit=crop" alt="안개 낀 아침, 추수를 마친 논과 작은 농막" width="1000" height="750" loading="lazy"></div><div><p class="no">01 · 전북 김제</p><h3>지평선이 보이는 들판에서<br>한 해 한 번 거두는 쌀</h3><p>만경평야의 논은 바다와 가까워 일교차가 커요. 낮에 영근 쌀알이 밤에 단단해져서, 밥을 지으면 찰기가 오래 갑니다. 수확한 벼는 저온 창고에 두었다가 주문이 들어오면 그때 찧어요.</p><dl><div><dt>재배 면적</dt> <dd>약 12만㎡</dd></div><div><dt>품종</dt> <dd>신동진</dd></div><div><dt>도정</dt> <dd>주문 다음 날</dd></div></dl></div></article>
+   <article class="st"><div class="ph"><img src="https://images.unsplash.com/photo-1600917016506-556622b74303?w=1000&h=750&q=72&auto=format&fit=crop" alt="사과가 주렁주렁 달린 과수원" width="1000" height="750" loading="lazy"></div><div><p class="no">02 · 경북 청송</p><h3>해발 250m 비탈 과원,<br>꿀이 박히는 부사</h3><p>산비탈이라 해가 오래 들고 밤에는 서늘해요. 그래서 과육 가운데에 노랗게 꿀이 들어찹니다. 나무에서 충분히 익힌 뒤 11월 둘째 주부터 따기 시작해요.</p><dl><div><dt>평균 당도</dt> <dd>14.5 Brix</dd></div><div><dt>수확</dt> <dd>11월 ~ 12월</dd></div><div><dt>선별</dt> <dd>광센서 비파괴</dd></div></dl></div></article>
+   <article class="st"><div class="ph"><img src="https://images.unsplash.com/photo-1762980623813-19a736677bcc?w=1000&h=750&q=72&auto=format&fit=crop" alt="실에 꿰어 말리는 주황빛 감" width="1000" height="750" loading="lazy"></div><div><p class="no">03 · 경북 상주</p><h3>찬바람에 45일,<br>천천히 말린 곶감</h3><p>껍질을 깎은 감을 하나하나 실에 꿰어 덕장에 걸어요. 기계 건조 없이 자연 바람으로만 45일을 말리면 겉은 쫀득하고 속은 말랑한 반건시가 됩니다.</p><dl><div><dt>건조</dt> <dd>자연 건조 45일</dd></div><div><dt>원료</dt> <dd>둥시감 100%</dd></div><div><dt>보관</dt> <dd>냉동 6개월</dd></div></dl></div></article>
+  </div>
+ </div>
+</section>
+
+<section class="sec" id="farmers" aria-labelledby="t-farm">
+ <div class="wrap">
+  <div class="sec-hd"><h2 id="t-farm"><span class="k">생산자 소개</span>이름을 걸고 보내는 분들</h2><p>현재 입점 농가 47곳</p></div>
+  <ul class="farmers">
+   <li><div class="ph"><img src="https://images.unsplash.com/photo-1505471768190-275e2ad7b3f9?w=800&h=530&q=72&auto=format&fit=crop" alt="밀짚모자를 쓰고 논에 모를 심는 농부" width="800" height="530" loading="lazy"></div><div class="tx"><p class="who">전북 김제 · 쌀 농사 31년</p><h3>정만석 농부</h3><q>논에 물 대는 시간만 지켜도 밥맛이 달라요. 그걸 31년째 지키고 있습니다.</q><button class="link" type="button" data-open="1">이 농가 상품 보기 →</button></div></li>
+   <li><div class="ph"><img src="https://images.unsplash.com/photo-1583224944844-5b268c057b72?w=800&h=530&q=72&auto=format&fit=crop" alt="앞치마를 두르고 김치 그릇을 든 손" width="800" height="530" loading="lazy"></div><div class="tx"><p class="who">전남 해남 · 김치 담근 지 40년</p><h3>윤순례 명인</h3><q>해남 배추에 직접 말린 고춧가루만 써요. 젓갈은 3년 묵힌 것만 넣고요.</q><button class="link" type="button" data-open="11">이 농가 상품 보기 →</button></div></li>
+   <li><div class="ph"><img src="https://images.unsplash.com/photo-1760640371080-e61fdc2851e8?w=800&h=530&q=72&auto=format&fit=crop" alt="파란 하늘 아래 가지에 달린 빨간 사과" width="800" height="530" loading="lazy"></div><div class="tx"><p class="who">경북 청송 · 사과 농사 2대째</p><h3>배도현 농부</h3><q>아버지 때부터 쓰던 나무 280그루를 그대로 돌봐요. 잎을 따지 않고 키워서 맛이 진해요.</q><button class="link" type="button" data-open="5">이 농가 상품 보기 →</button></div></li>
+  </ul>
+ </div>
+</section>
+
+<section class="sec soft" id="review" aria-labelledby="t-rv">
+ <div class="wrap">
+  <div class="sec-hd"><h2 id="t-rv"><span class="k">구매 후기</span>먹어 본 분들이 남긴 이야기</h2></div>
+  <div class="rv-wrap">
+   <div class="score" style="background:#fff">
+    <b>4.9</b><p class="stars" aria-hidden="true">★★★★★</p><small>구매 후기 18,402개</small>
+    <ul>
+     <li><span>5점</span><i style="--w:89%"></i><span>89%</span></li>
+     <li><span>4점</span><i style="--w:8%"></i><span>8%</span></li>
+     <li><span>3점</span><i style="--w:2%"></i><span>2%</span></li>
+     <li><span>2점</span><i style="--w:1%"></i><span>1%</span></li>
+     <li><span>1점</span><i style="--w:0%"></i><span>0%</span></li>
+    </ul>
+   </div>
+   <ul class="rv" style="background:none">
+    <li style="background:#fff"><div><p class="h"><b aria-label="별점 5점">★★★★★</b><span>sun*** · 10.29</span></p><p class="item">김제 신동진 햅쌀 10kg · 백미</p><p>도정 날짜가 포대에 찍혀 와요. 밥솥 뚜껑 열자마자 냄새부터 다르네요. 다섯 식구라 한 달에 두 포씩 주문합니다.</p></div><img src="https://images.unsplash.com/photo-1625980319455-985e5442c5ae?w=200&h=200&q=70&auto=format&fit=crop" alt="반찬과 함께 차린 흰쌀밥" width="84" height="84" loading="lazy"></li>
+    <li style="background:#fff"><div><p class="h"><b aria-label="별점 5점">★★★★★</b><span>hjk*** · 10.24</span></p><p class="item">청송 부사 사과 5kg · 16~18과</p><p>반으로 잘랐더니 가운데 꿀이 가득해요. 한 박스에 상처 난 게 하나 있었는데 사진 보냈더니 바로 두 개 더 보내 주셨어요.</p></div><img src="https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?w=200&h=200&q=70&auto=format&fit=crop" alt="빨간 사과 여러 개" width="84" height="84" loading="lazy"></li>
+    <li style="background:#fff"><div><p class="h"><b aria-label="별점 5점">★★★★★</b><span>moo*** · 10.18</span></p><p class="item">한우 1++ 등심 500g · 구이용</p><p>아이스박스에 아이스팩이 네 개나 들어 있어서 받았을 때 고기가 아직 차가웠어요. 마블링이 사진이랑 똑같습니다.</p></div><img src="https://images.unsplash.com/photo-1690983322025-aab4f95a0269?w=200&h=200&q=70&auto=format&fit=crop" alt="마블링이 보이는 생 소고기" width="84" height="84" loading="lazy"></li>
+    <li style="background:#fff"><div><p class="h"><b aria-label="별점 4점">★★★★☆</b><span>ara*** · 10.11</span></p><p class="item">해남 포기김치 5kg · 보통맛</p><p>젓갈 향이 진하고 시원해요. 보통맛도 저희 집 기준엔 조금 매웠어요. 다음엔 1kg 소포장으로 여러 번 받아 볼게요.</p></div><img src="https://images.unsplash.com/photo-1583224964978-2257b960c3d3?w=200&h=200&q=70&auto=format&fit=crop" alt="그릇에 담긴 배추김치" width="84" height="84" loading="lazy"></li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+<section class="sec" id="ship" aria-labelledby="t-ship">
+ <div class="wrap">
+  <div class="sec-hd"><h2 id="t-ship"><span class="k">꼭 읽어 주세요</span>배송·교환 안내</h2></div>
+  <ul class="ship-grid">
+   <li><h3><span>1</span>발송 시간</h3><p>평일 <b>오후 1시 전</b> 주문은 당일 수확·포장해서 보내요. 토요일 도착을 막기 위해 금요일은 쉬어요.</p></li>
+   <li><h3><span>2</span>배송비</h3><p><b>3만원 이상 무료</b>, 미만은 3,500원이에요. 제주·도서산간은 4,000원이 추가되고, 한우는 일부 섬 지역 배송이 어려워요.</p></li>
+   <li><h3><span>3</span>신선 포장</h3><p>한우·김치는 <b>아이스박스와 아이스팩</b>으로 보내요. 과일은 하나씩 완충 그물에 싸서 넣어요.</p></li>
+   <li><h3><span>4</span>교환·환불</h3><p>신선식품은 단순 변심 반품이 어려워요. 상한 상품은 <b>받은 날부터 24시간 안에</b> 사진과 함께 알려 주시면 다시 보내거나 환불해 드려요.</p></li>
+  </ul>
+ </div>
+</section>
+</main>
+
+<footer class="ft">
+ <div class="wrap">
+  <p class="logo"><b class="serif" style="font-size:22px">들녘상회</b></p>
+  <p class="cs"><b>1600-0000</b>평일 09:00~18:00 · 점심 12:00~13:00 · 주말 휴무</p>
+  <p class="links"><a href="#ship">이용약관</a><a href="#ship">개인정보처리방침</a><a href="#farmers">입점 문의</a><a href="#gift">단체 주문</a></p>
+  <dl>
+   <div><dt>상호</dt> <dd>농업회사법인 들녘상회(주)</dd></div><div><dt>대표</dt> <dd>오세린</dd></div><div><dt>사업자등록번호</dt> <dd>000-00-00000</dd></div><div><dt>통신판매업신고</dt> <dd>제2026-전북김제-0000호</dd></div><div><dt>주소</dt> <dd>전북특별자치도 김제시 만경읍 00길 00</dd></div>
+  </dl>
+  <p style="margin-top:16px">© 2026 들녘상회. 이 페이지는 홈페이지 제작 예시용 가상 쇼핑몰이에요.</p>
+ </div>
+</footer>
+
+<dialog class="side" id="menu" aria-label="전체 카테고리">
+ <div class="dh"><h2>전체 카테고리</h2><button class="ic" type="button" data-close aria-label="메뉴 닫기"><svg aria-hidden="true"><use href="#i-x"/></svg></button></div>
+ <ul>
+  <li><button type="button" data-cat="all">전체 상품 <span aria-hidden="true">›</span></button></li><li><button type="button" data-cat="rice">쌀·잡곡 <span aria-hidden="true">›</span></button></li><li><button type="button" data-cat="fruit">과일 <span aria-hidden="true">›</span></button></li><li><button type="button" data-cat="beef">한우 <span aria-hidden="true">›</span></button></li><li><button type="button" data-cat="food">김치·가공식품 <span aria-hidden="true">›</span></button></li><li><button type="button" data-cat="veg">채소·버섯 <span aria-hidden="true">›</span></button></li><li><button type="button" data-cat="gift">선물세트 <span aria-hidden="true">›</span></button></li>
+  <li><a href="#deal">오늘의 특가</a></li><li><a href="#story">산지 이야기</a></li><li><a href="#farmers">생산자 소개</a></li><li><a href="#review">구매 후기</a></li><li><a href="#ship">배송·교환 안내</a></li>
+ </ul>
+ <p class="cs">고객센터 1600-0000<br>평일 09:00~18:00</p>
+</dialog>
+
+<dialog class="drawer" id="cart" aria-labelledby="cart-t">
+ <div class="dh"><h2 id="cart-t">장바구니 (<span id="cart-c">0</span>)</h2><button class="ic" type="button" data-close aria-label="장바구니 닫기"><svg aria-hidden="true"><use href="#i-x"/></svg></button></div>
+ <div class="free"><p id="free-msg"></p><div class="bar"><i id="free-bar"></i></div></div>
+ <ul class="cl" id="cart-list"></ul>
+ <div class="df">
+  <dl><dt>상품 금액</dt><dd id="c-sub">0원</dd><dt>배송비</dt><dd id="c-ship">0원</dd><dt class="tot">결제 예정 금액</dt><dd class="tot" id="c-tot">0원</dd></dl>
+  <button class="btn solid" type="button" id="checkout">주문하기</button>
+  <p class="note" id="co-note" role="status"></p>
+ </div>
+</dialog>
+
+<dialog class="pd" id="pd" aria-labelledby="pd-t">
+ <div class="pd-in">
+  <button class="ic pd-x" type="button" data-close aria-label="상품 상세 닫기"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
+  <div class="gal"><div class="main"><img id="pd-img" src="https://images.unsplash.com/photo-1686820740687-426a7b9b2043?w=900&h=900&q=75&auto=format&fit=crop" alt="김제 신동진 햅쌀" width="900" height="900"></div><div class="ths" id="pd-th"></div></div>
+  <div class="pi">
+   <p class="from" id="pd-from"></p>
+   <h2 id="pd-t"></h2>
+   <p class="meta" id="pd-meta"></p>
+   <p class="pr" id="pd-pr"></p>
+   <p class="desc" id="pd-desc"></p>
+   <div class="ship"><p><b>배송</b><em id="pd-eta"></em> 도착 예정 (오후 1시 전 주문)</p><p><b>배송비</b>3,500원 · 3만원 이상 무료</p><p><b>원산지</b><span id="pd-origin"></span></p></div>
+   <div class="opts" id="pd-opts"></div>
+   <div class="qrow"><span>수량</span><div class="step"><button type="button" data-q="-1" aria-label="수량 줄이기">−</button><output id="pd-q">1</output><button type="button" data-q="1" aria-label="수량 늘리기">+</button></div></div>
+   <p class="sum"><span>총 상품 금액</span><b id="pd-sum">0원</b></p>
+   <div class="pd-btns"><button class="btn line" type="button" id="pd-add">장바구니 담기</button><button class="btn solid" type="button" id="pd-buy">바로 구매</button></div>
+   <p class="note" id="pd-note" role="status"></p>
+  </div>
+ </div>
+</dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const won=n=>n.toLocaleString('ko-KR')+'원';
+const IMG=(id,w,h,x='')=>`https://images.unsplash.com/${id}?w=${w}&h=${h}&q=75&auto=format&fit=crop${x}`;
+const FREE=30000,FEE=3500;
+const CAT={rice:'쌀·잡곡',fruit:'과일',beef:'한우',food:'김치·가공식품',veg:'채소·버섯',gift:'선물세트'};
+const ORIGIN_IMG={rice:'photo-1764260664499-069c9b74338c',fruit:'photo-1600917016506-556622b74303',food:'photo-1583224944844-5b268c057b72',gift:'photo-1672887928631-4b8f2d0abef4'};
+const P=[
+ {id:1,n:'김제 신동진 햅쌀 10kg',c:'rice',p:38900,o:45000,r:4821,s:4.9,i:'photo-1686820740687-426a7b9b2043',f:'전북 김제 · 정만석 농부',b:['당일도정','무료배송'],opt:[['도정',['백미','7분도미','5분도미']]],d:'2026년 10월에 수확한 햅쌀이에요. 주문 다음 날 아침 도정해서 포대에 도정일을 찍어 보내요.'},
+ {id:2,n:'김제 찹쌀 4kg',c:'rice',p:21900,o:25900,r:1306,s:4.8,i:'photo-1568347355280-d33fdf77d42a',f:'전북 김제 · 정만석 농부',b:['당일도정'],opt:[['포장',['4kg 1포','2kg 2포 나눔']]],d:'멥쌀에 2:1로 섞어 밥을 지으면 찰기가 확 살아나요. 약밥, 찰밥용으로도 좋아요.'},
+ {id:3,n:'흑미 섞은 잡곡 2kg',c:'rice',p:16900,o:19900,r:842,s:4.7,i:'photo-1644131447497-8723db691320',f:'전북 김제 · 들녘 공동선별장',b:['소포장'],opt:[['구성',['흑미+찰현미','12곡 혼합']]],d:'쌀 씻을 때 한 줌만 넣으면 돼요. 밥 짓기 30분 전에 불려 두면 식감이 더 부드러워요.'},
+ {id:4,n:'나주 신고배 7.5kg',c:'fruit',p:54900,o:69000,r:2210,s:4.9,i:'photo-1696650501503-2f8ff604c53e',f:'전남 나주 · 해올배농원',b:['산지직송','무료배송'],opt:[['크기',['11~13과','14~16과']]],d:'과즙이 많고 아삭한 신고배예요. 받은 뒤 신문지에 싸서 냉장 보관하면 한 달까지 맛이 유지돼요.'},
+ {id:5,n:'청송 부사 사과 5kg',c:'fruit',p:42900,o:55000,r:3804,s:4.9,i:'photo-1560806887-1e4cd0b6cbd6',f:'경북 청송 · 배도현 농부',b:['꿀사과','무료배송'],opt:[['크기',['16~18과','19~22과']]],d:'해발 250m 과원에서 자란 부사예요. 광센서로 당도 14 Brix 이상만 골라 담았어요.'},
+ {id:6,n:'못난이 사과 가정용 5kg',c:'fruit',p:24900,o:32000,r:5310,s:4.7,i:'photo-1760640371080-e61fdc2851e8',f:'경북 청송 · 배도현 농부',b:['특가','흠과'],opt:[['크기',['랜덤 (18~25과)']]],d:'우박 자국이나 긁힘이 있지만 맛은 정품과 같아요. 주스, 잼, 깎아 먹기 모두 좋아요.',st:[612,800]},
+ {id:7,n:'진영 단감 5kg',c:'fruit',p:27900,o:34000,r:1124,s:4.8,i:'photo-1576714047433-c5f32378a30b',f:'경남 김해 · 단감나무집',b:['제철'],opt:[['크기',['20~24과','25~30과']]],d:'아삭하게 씹히는 단단한 단감이에요. 말랑한 홍시를 좋아하시면 실온에 일주일 두세요.'},
+ {id:8,n:'노지 감귤 5kg',c:'fruit',p:19900,o:26000,r:6215,s:4.8,i:'photo-1770678817191-c3f8d0c52496',f:'제주 서귀포 · 한라밭',b:['특가','산지직송'],opt:[['크기',['S~M (혼합)','L']]],d:'바닷바람 맞고 자란 노지 귤이라 껍질이 얇고 새콤달콤해요. 상자를 열어 서늘한 곳에 두세요.',st:[812,1000]},
+ {id:9,n:'한우 1++ 등심 500g',c:'beef',p:89000,o:110000,r:931,s:4.9,i:'photo-1690983322025-aab4f95a0269',f:'전북 정읍 · 한마음한우',b:['냉장','당일손질'],opt:[['두께',['구이용 1.5cm','스테이크용 2.5cm']]],d:'도축 후 7일 숙성한 1++ 등급 등심이에요. 주문 당일 손질해 진공 포장하고 아이스박스에 담아 보내요.'},
+ {id:10,n:'한우 구이 모둠 1.2kg',c:'beef',p:139000,o:168000,r:418,s:4.9,i:'photo-1690983330536-3b0089d07cf9',f:'전북 정읍 · 한마음한우',b:['냉장','선물추천'],opt:[['구성',['등심+채끝+부채살','등심+안심+살치살']]],d:'부위별 400g씩 세 팩으로 나눠 담았어요. 가족 모임이나 집들이 상에 올리기 좋아요.'},
+ {id:11,n:'해남 포기김치 5kg',c:'food',p:39900,o:45000,r:2741,s:4.8,i:'photo-1583224964978-2257b960c3d3',f:'전남 해남 · 윤순례 명인',b:['냉장','국내산100%'],opt:[['맛',['보통맛','매운맛']]],d:'해남 배추, 직접 말린 고춧가루, 3년 묵힌 젓갈로 담가요. 받은 날부터 3일이 가장 아삭해요.',st:[188,300]},
+ {id:12,n:'지리산 야생화 꿀 1.2kg',c:'food',p:34900,o:42000,r:1588,s:4.9,i:'photo-1587049352851-8d4e89133924',f:'경남 산청 · 지리산 벌집',b:['무가당'],opt:[['포장',['기본 포장','선물 포장 (무료)']]],d:'봄부터 초여름까지 핀 들꽃에서 모은 꿀이에요. 겨울에 하얗게 굳는 것은 자연스러운 결정화예요.'},
+ {id:13,n:'저온압착 참기름 350ml',c:'food',p:18900,o:22000,r:2093,s:4.8,i:'photo-1671493235081-5842463637cd',f:'충남 예산 · 방앗간 3대',b:['국산참깨'],opt:[['포장',['기본 포장','선물 포장 (무료)']]],d:'국산 참깨를 낮은 온도에서 짜서 고소한 향이 오래가요. 개봉 후에는 냉장 보관해 주세요.'},
+ {id:14,n:'원목 재배 표고버섯 1kg',c:'veg',p:23900,o:29000,r:764,s:4.8,i:'photo-1629665001701-a232a0ba4eec',f:'충북 괴산 · 참나무골',b:['특가','무농약'],opt:[['종류',['생표고','건표고 300g']]],d:'참나무 원목에서 1년 넘게 키운 표고라 갓이 두껍고 향이 진해요. 생표고는 받은 날부터 5일 안에 드세요.',st:[143,250]},
+ {id:15,n:'상주 반건시 곶감 선물세트',c:'gift',p:59000,o:72000,r:687,s:4.9,i:'photo-1762980623813-19a736677bcc',f:'경북 상주 · 덕장마을',b:['보자기포장','냉동'],opt:[['구성',['24입 (1.2kg)','36입 (1.8kg)']]],d:'자연 바람으로 45일 말린 반건시예요. 냉동 보관하고 드시기 30분 전에 꺼내 두면 가장 말랑해요.'},
+ {id:16,n:'나주 배 선물세트 7.5kg',c:'gift',p:69000,o:85000,r:512,s:4.9,i:'photo-1696650501020-d724b938726f',f:'전남 나주 · 해올배농원',b:['보자기포장','무료배송'],opt:[['구성',['특대 9~10과','대 11~12과']]],d:'선물용으로 크기가 고른 배만 골라 나무 상자에 담아요. 손글씨 카드 문구는 주문 메모에 적어 주세요.'}
+];
+const by=id=>P.find(p=>p.id===id),pct=p=>Math.round((1-p.p/p.o)*100);
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const card=p=>`<li class="card"><div class="thumb"><img src="${IMG(p.i,600,600)}" alt="${p.n}" width="600" height="600" loading="lazy"><p class="badges">${p.b.map(t=>`<span>${t}</span>`).join('')}</p></div><p class="from">${p.f}</p><h3 class="nm"><button type="button" data-open="${p.id}">${p.n}</button></h3><p class="pr"><s><span class="sr">정가 </span>${won(p.o)}</s><b class="off"><span class="sr">할인율 </span>${pct(p)}%</b><b class="now">${won(p.p)}</b></p><p class="meta"><i>★ ${p.s}</i> · 후기 ${p.r.toLocaleString()}</p>${p.st?`<div class="stock">${p.st[0]}개 판매 · ${p.st[1]-p.st[0]}개 남음<div class="bar"><i style="width:${p.st[0]/p.st[1]*100}%"></i></div></div>`:''}<div class="put"><button type="button" data-add="${p.id}" aria-label="${p.n} 장바구니 담기"><svg aria-hidden="true"><use href="#i-cart"/></svg>담기</button></div></li>`;
+
+let cat='all',qs='';
+function draw(){
+ const L=P.filter(p=>(cat==='all'||p.c===cat)&&(!qs||(p.n+p.f+CAT[p.c]).includes(qs)));
+ $('#grid').innerHTML=L.length?L.map(card).join(''):`<li class="none">‘${esc(qs)}’에 맞는 상품이 없어요. 다른 단어로 찾아보세요.</li>`;
+ $('#result').textContent=qs?`‘${qs}’ 검색 결과 ${L.length}개`:'';
+ $$('#tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.cat===cat));
+}
+function setCat(c){cat=c;qs='';$('#q').value='';draw()}
+$('#sform').addEventListener('submit',e=>{e.preventDefault();qs=$('#q').value.trim();cat='all';draw();$('#best').scrollIntoView()});
+$('#deal-list').innerHTML=P.filter(p=>p.st).map(card).join('');
+$('#gift-list').innerHTML=[15,16,10].map(id=>{const p=by(id);return `<li><img src="${IMG(p.i,160,160)}" alt="" width="64" height="64" loading="lazy"><p><button type="button" data-open="${p.id}">${p.n}</button><small>${p.opt[0][1][0]}</small></p><span class="p">${won(p.p)}</span></li>`}).join('');
+
+/* deal timer: until midnight */
+(()=>{const el=$('#deal-t'),pad=n=>String(n).padStart(2,'0');
+ const tick=()=>{const now=new Date(),end=new Date(now);end.setHours(24,0,0,0);const s=Math.floor((end-now)/1000);el.textContent=`${pad(s/3600|0)}:${pad(s%3600/60|0)}:${pad(s%60)}`};
+ tick();setInterval(tick,1000)})();
+
+/* hero slider */
+(()=>{const tr=$('#track'),S=[...tr.children],n=S.length;let i=0,t,stop=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const go=k=>{i=(k+n)%n;tr.style.transform=`translateX(${-i*100}%)`;S.forEach((s,j)=>s.inert=j!==i);$('#hcount').textContent=`${i+1} / ${n}`};
+ const play=()=>{clearInterval(t);if(!stop)t=setInterval(()=>go(i+1),5500)};
+ $('#prev').onclick=()=>{go(i-1);play()};$('#next').onclick=()=>{go(i+1);play()};
+ const pb=$('#pause');pb.textContent=stop?'재생':'정지';pb.setAttribute('aria-pressed',stop);
+ pb.onclick=()=>{stop=!stop;pb.textContent=stop?'재생':'정지';pb.setAttribute('aria-pressed',stop);stop?clearInterval(t):play()};
+ go(0);play()})();
+
+/* product detail */
+const pd=$('#pd');let cur,q=1;
+function openP(id){cur=by(id);q=1;
+ const shots=[IMG(cur.i,900,900),IMG(cur.i,900,900,'&crop=focalpoint&fp-x=.5&fp-y=.5&fp-z=1.8'),IMG(ORIGIN_IMG[cur.c]||'photo-1659886767446-7af527aa3e69',900,900)];
+ $('#pd-img').src=shots[0];$('#pd-img').alt=cur.n;
+ $('#pd-th').innerHTML=shots.map((s,j)=>`<button type="button" data-shot="${s}" aria-label="${j+1}번째 사진 보기" aria-current="${j===0}"><img src="${s.replace('w=900&h=900','w=140&h=140')}" alt="" width="60" height="60"></button>`).join('');
+ $('#pd-from').textContent=cur.f;$('#pd-t').textContent=cur.n;
+ $('#pd-meta').textContent=`★ ${cur.s} · 후기 ${cur.r.toLocaleString()}개`;
+ $('#pd-pr').innerHTML=`<s><span class="sr">정가 </span>${won(cur.o)}</s><b class="off">${pct(cur)}%</b><b class="now">${won(cur.p)}</b>`;
+ $('#pd-desc').textContent=cur.d;$('#pd-origin').textContent='국내산 ('+cur.f.split(' · ')[0]+')';
+ const d=new Date();d.setDate(d.getDate()+(d.getHours()<13?1:2));$('#pd-eta').textContent=`${d.getMonth()+1}월 ${d.getDate()}일(${'일월화수목금토'[d.getDay()]})`;
+ $('#pd-opts').innerHTML=cur.opt.map(([l,v])=>`<label>${l}<select>${v.map(x=>`<option>${x}</option>`).join('')}</select></label>`).join('');
+ $('#pd-note').textContent='';sum();pd.showModal()}
+function sum(){$('#pd-q').textContent=q;$('#pd-sum').textContent=won(cur.p*q)}
+$('#pd-th').onclick=e=>{const b=e.target.closest('button');if(!b)return;$('#pd-img').src=b.dataset.shot;$$('#pd-th button').forEach(x=>x.setAttribute('aria-current',x===b))};
+pd.addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(b){q=Math.max(1,Math.min(20,q+ +b.dataset.q));sum()}});
+$('#pd-add').onclick=()=>{add(cur.id,$$('#pd-opts select').map(s=>s.value).join(' / '),q);pd.close();cartD.showModal()};
+$('#pd-buy').onclick=()=>{$('#pd-note').textContent='미리보기 화면이라 결제되지 않아요.'};
+
+/* cart */
+const cartD=$('#cart');let cart=[];
+function add(id,opt,n){const k=id+'|'+opt,it=cart.find(x=>x.k===k);it?it.q+=n:cart.push({k,id,opt,q:n});drawCart()}
+function drawCart(){
+ const n=cart.reduce((a,x)=>a+x.q,0),sub=cart.reduce((a,x)=>a+by(x.id).p*x.q,0),ship=!sub||sub>=FREE?0:FEE;
+ $('.cart-n').textContent=n;$('#cart-c').textContent=n;$('#cart-btn').setAttribute('aria-label',`장바구니 열기, 담긴 상품 ${n}개`);
+ $('#cart-list').innerHTML=cart.length?cart.map(x=>{const p=by(x.id);return `<li><img src="${IMG(p.i,140,140)}" alt="" width="68" height="68"><div><p>${p.n}</p><p class="o">${x.opt}</p><div class="step"><button type="button" data-k="${x.k}" data-d="-1" aria-label="${p.n} 수량 줄이기">−</button><output>${x.q}</output><button type="button" data-k="${x.k}" data-d="1" aria-label="${p.n} 수량 늘리기">+</button></div><p class="lp">${won(p.p*x.q)}</p></div><button class="rm" type="button" data-k="${x.k}" aria-label="${p.n} 삭제"><svg aria-hidden="true"><use href="#i-x"/></svg></button></li>`}).join(''):'<li class="empty">장바구니가 비어 있어요.<br>오늘 수확한 상품을 담아 보세요.</li>';
+ $('#c-sub').textContent=won(sub);$('#c-ship').textContent=ship?won(ship):'무료';$('#c-tot').textContent=won(sub+ship);
+ $('#free-msg').innerHTML=sub>=FREE?'<b>무료배송</b> 조건을 채웠어요.':`<b>${won(FREE-sub)}</b> 더 담으면 무료배송이에요.`;
+ $('#free-bar').style.width=Math.min(100,sub/FREE*100)+'%';$('#co-note').textContent='';
+}
+$('#cart-list').onclick=e=>{const b=e.target.closest('button');if(!b)return;const it=cart.find(x=>x.k===b.dataset.k);if(!it)return;
+ if(b.dataset.d){it.q=Math.max(1,Math.min(20,it.q+ +b.dataset.d))}else cart=cart.filter(x=>x!==it);drawCart()};
+$('#checkout').onclick=()=>{$('#co-note').textContent=cart.length?'미리보기 화면이라 결제되지 않아요.':'장바구니가 비어 있어요.'};
+let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2200)}
+
+document.addEventListener('click',e=>{const t=e.target,d=t.closest('dialog');
+ const c=t.closest('[data-cat]');if(c){d&&d.close();setCat(c.dataset.cat);$('#best').scrollIntoView();return}
+ const o=t.closest('[data-open]');if(o){openP(+o.dataset.open);return}
+ const a=t.closest('[data-add]');if(a){const p=by(+a.dataset.add);add(p.id,p.opt.map(x=>x[1][0]).join(' / '),1);toast(`‘${p.n}’을 장바구니에 담았어요.`);return}
+ const s=t.closest('[data-show]');if(s){$(s.dataset.show).showModal();return}
+ if(t.closest('[data-close]')){d.close();return}
+ if(t===d)d.close();
+ if(d&&d.id==='menu'&&t.closest('a'))d.close();
+});
+draw();drawCart();
+</script>
+<script src="/assets/preview-bar.js" data-slug="shop-farm" data-name="농산물·지역 특산품몰" defer></script>
+</body>
+</html>

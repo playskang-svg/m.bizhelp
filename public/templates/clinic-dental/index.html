@@ -1,0 +1,691 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,follow">
+<title>밝은미소치과 | 치과·병의원 홈페이지 템플릿 · 비즈헬프</title>
+<meta name="description" content="진료 과목, 의료진, 장비, 진료시간, 오시는 길을 담은 병원 홈페이지">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{
+  --ac:#1668DC;--ac-d:#0F4FA8;--ac-50:#F1F6FE;--ac-100:#DDE9FC;
+  --ink:#0F1B2D;--ink-2:#46546B;--ink-3:#5B6678;--line:#E2E8F0;--bg:#fff;--bg-alt:#F6F8FB;
+  --r:18px;--r-s:12px;--shadow:0 10px 30px rgba(15,27,45,.08);
+  --w:1160px;--hd:64px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:var(--ink);background:var(--bg);font-size:16px;line-height:1.65;word-break:keep-all;overflow-wrap:anywhere}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--ac);outline-offset:3px;border-radius:6px}
+h1,h2,h3,h4{line-height:1.3;margin:0;letter-spacing:-.02em}
+p{margin:0}
+ul,ol{margin:0;padding:0;list-style:none}
+.wrap{max-width:var(--w);margin:0 auto;padding:0 20px}
+.skip{position:absolute;left:12px;top:-60px;background:var(--ink);color:#fff;padding:10px 14px;border-radius:8px;z-index:100;text-decoration:none}
+.skip:focus{top:12px}
+section{scroll-margin-top:calc(var(--hd) + 8px)}
+.sec{padding:88px 0}
+.sec.alt{background:var(--bg-alt)}
+.eyebrow{display:inline-block;font-size:.875rem;font-weight:600;color:var(--ac);letter-spacing:.02em;margin-bottom:12px}
+.sec-head{max-width:640px;margin-bottom:40px}
+.sec-head h2{font-size:clamp(1.6rem,3.4vw,2.25rem);font-weight:700}
+.sec-head p{margin-top:12px;color:var(--ink-2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:600;font-size:1rem;text-decoration:none;border:1.5px solid transparent;cursor:pointer;transition:background .2s,border-color .2s,color .2s;font-family:inherit}
+.btn-pri{background:var(--ac);color:#fff}
+.btn-pri:hover{background:var(--ac-d)}
+.btn-line{background:#fff;color:var(--ink);border-color:var(--line)}
+.btn-line:hover{border-color:var(--ac);color:var(--ac)}
+/* header */
+.hd{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
+.hd .wrap{display:flex;align-items:center;gap:16px;height:var(--hd)}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-size:1.125rem;flex:none}
+.logo svg{flex:none}
+.nav{margin-left:auto}
+.nav ul{display:flex;gap:4px}
+.nav a{display:block;padding:8px 12px;border-radius:8px;text-decoration:none;color:var(--ink-2);font-weight:500;font-size:.95rem}
+.nav a:hover{color:var(--ac);background:var(--ac-50)}
+.hd-cta{min-height:40px;padding:0 18px;font-size:.9rem}
+.nav-toggle{display:none;margin-left:auto;width:44px;height:44px;border:0;background:none;border-radius:10px;cursor:pointer;color:var(--ink)}
+.nav-toggle span{display:block;width:22px;height:2px;background:currentColor;margin:5px auto;border-radius:2px;transition:transform .2s,opacity .2s}
+.nav-toggle[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.nav-toggle[aria-expanded="true"] span:nth-child(2){opacity:0}
+.nav-toggle[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+@media (max-width:900px){
+  .nav-toggle{display:block}
+  .hd-cta{display:none}
+  .nav{position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);box-shadow:var(--shadow);display:none}
+  .nav.is-open{display:block}
+  .nav ul{flex-direction:column;padding:8px 12px 16px}
+  .nav a{padding:14px 12px;font-size:1rem;color:var(--ink)}
+  .nav .m-only{display:block}
+}
+.nav .m-only{display:none}
+/* hero */
+.hero{padding:56px 0 72px;background:linear-gradient(180deg,var(--ac-50) 0,#fff 78%)}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+.hero-txt{min-width:0}
+.status{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:#fff;border:1px solid var(--ac-100);font-size:.875rem;font-weight:500;color:var(--ink-2);max-width:100%}
+.status .dot{width:8px;height:8px;border-radius:50%;background:var(--ac);flex:none;box-shadow:0 0 0 4px var(--ac-100)}
+.hero h1{font-size:clamp(2rem,5vw,3.25rem);font-weight:800;margin:20px 0 18px;letter-spacing:-.035em}
+.hero h1 em{font-style:normal;color:var(--ac)}
+.hero-lead{font-size:1.0625rem;color:var(--ink-2);max-width:520px}
+.hero-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:36px 0 0;padding:0}
+.facts div{padding:14px 16px;border-radius:var(--r-s);background:#fff;border:1px solid var(--line);min-width:0}
+.facts dt{font-size:.8125rem;color:var(--ink-3)}
+.facts dd{margin:2px 0 0;font-weight:700}
+.hero-fig{position:relative;margin:0;min-width:0}
+.hero-fig img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:28px}
+.float{position:absolute;left:16px;bottom:16px;right:16px;max-width:300px;background:#fff;border-radius:16px;padding:14px 16px;box-shadow:var(--shadow);display:flex;gap:12px;align-items:center}
+.float b{display:block;font-size:.95rem}
+.float small{color:var(--ink-3);font-size:.8125rem}
+.float .ic{flex:none;width:40px;height:40px;border-radius:12px;background:var(--ac-50);display:grid;place-items:center;color:var(--ac)}
+@media (max-width:900px){
+  .hero{padding:32px 0 56px}
+  .hero .wrap{grid-template-columns:1fr;gap:36px}
+  .hero-fig img{aspect-ratio:4/3}
+}
+/* tabs */
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 12px;margin-bottom:20px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:#fff;font:inherit;font-weight:600;font-size:.95rem;color:var(--ink-2);cursor:pointer}
+.tab[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.panel{display:grid;grid-template-columns:1.15fr .85fr;gap:28px;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:36px}
+.panel>*{min-width:0}
+.panel h3{font-size:1.5rem;margin-bottom:12px}
+.panel p{color:var(--ink-2)}
+.checks{margin-top:22px;display:grid;gap:10px}
+.checks li{position:relative;padding-left:28px}
+.checks li::before{content:"";position:absolute;left:0;top:.35em;width:18px;height:18px;border-radius:50%;background:var(--ac-100) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3 3 7-7' fill='none' stroke='%231668DC' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat}
+.flow{background:var(--ac-50);border-radius:var(--r-s);padding:22px}
+.flow h4{font-size:.95rem;margin-bottom:14px}
+.flow ol{counter-reset:f;display:grid;gap:12px}
+.flow li{counter-increment:f;display:flex;gap:12px;align-items:flex-start;font-weight:500}
+.flow li::before{content:counter(f);flex:none;width:26px;height:26px;border-radius:50%;background:var(--ac);color:#fff;font-size:.8125rem;font-weight:700;display:grid;place-items:center}
+.note{margin-top:16px;font-size:.875rem;color:var(--ink-3);border-top:1px dashed var(--ac-100);padding-top:14px}
+.panel-img{grid-column:1/-1;display:grid;grid-template-columns:200px 1fr;gap:20px;align-items:center;border-top:1px solid var(--line);padding-top:24px}
+.panel-img img{border-radius:var(--r-s);aspect-ratio:4/3;object-fit:cover}
+@media (max-width:760px){
+  .panel{grid-template-columns:1fr;padding:24px 20px}
+  .panel-img{grid-template-columns:1fr}
+}
+/* principles */
+.prin{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+.prin li{border-top:2px solid var(--ink);padding-top:20px;min-width:0}
+.prin .n{font-size:.875rem;font-weight:700;color:var(--ac)}
+.prin h3{font-size:1.25rem;margin:8px 0 10px}
+.prin p{color:var(--ink-2)}
+@media (max-width:760px){.prin{grid-template-columns:1fr;gap:28px}}
+/* doctors */
+.docs{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.doc{background:#fff;border-radius:var(--r);border:1px solid var(--line);padding:28px;min-width:0;display:flex;flex-direction:column}
+.doc.lead{grid-column:span 3;display:grid;grid-template-columns:auto 1fr 1fr;gap:28px;align-items:start}
+.ava{width:88px;height:88px;border-radius:24px;background:var(--ac-50);color:var(--ac);display:grid;place-items:center;font-size:2rem;font-weight:700;flex:none;position:relative;overflow:hidden}
+.ava::after{content:"";position:absolute;inset:auto -20% -40% -20%;height:60%;border-radius:50%;background:var(--ac-100)}
+.ava span{position:relative;z-index:1}
+.doc .role{font-size:.875rem;color:var(--ac);font-weight:600;margin-top:18px}
+.doc.lead .role{margin-top:0}
+.doc h3{font-size:1.25rem;margin:4px 0 6px}
+.doc .spec{color:var(--ink-2);font-size:.95rem}
+.hist{margin-top:16px;display:grid;gap:6px;font-size:.9375rem;color:var(--ink-2)}
+.hist li{padding-left:14px;position:relative}
+.hist li::before{content:"";position:absolute;left:0;top:.75em;width:5px;height:5px;border-radius:50%;background:var(--ink-3)}
+.quote{background:var(--ac-50);border-radius:var(--r-s);padding:20px;color:var(--ink);font-size:1rem}
+.quote small{display:block;margin-top:10px;color:var(--ink-3)}
+@media (max-width:900px){
+  .docs{grid-template-columns:1fr 1fr}
+  .doc.lead{grid-column:1/-1;grid-template-columns:auto 1fr}
+  .doc.lead .quote{grid-column:1/-1}
+}
+@media (max-width:600px){
+  .docs{grid-template-columns:1fr}
+  .doc.lead{grid-template-columns:1fr}
+}
+/* equipment */
+.equip{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.equip>*{min-width:0}
+.equip-fig{margin:0;display:grid;gap:12px;grid-template-columns:1fr 1fr}
+.equip-fig img{border-radius:var(--r);width:100%;aspect-ratio:3/4;object-fit:cover}
+.equip-fig img:last-child{margin-top:40px}
+.equip-list{display:grid;gap:4px}
+.equip-list li{display:grid;grid-template-columns:44px 1fr;gap:16px;padding:18px 0;border-bottom:1px solid var(--line)}
+.equip-list li:last-child{border-bottom:0}
+.equip-list .ic{width:44px;height:44px;border-radius:12px;background:var(--ac-50);color:var(--ac);display:grid;place-items:center}
+.equip-list h3{font-size:1.0625rem;margin-bottom:4px}
+.equip-list p{color:var(--ink-2);font-size:.9375rem}
+@media (max-width:900px){.equip{grid-template-columns:1fr;gap:32px}.equip-fig img{aspect-ratio:4/5}}
+/* hours */
+.hours{display:grid;grid-template-columns:1.3fr .7fr;gap:24px;align-items:start}
+.hours>*{min-width:0}
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r);background:#fff}
+table{width:100%;border-collapse:collapse;font-size:.975rem}
+caption{text-align:left;padding:18px 20px 0;font-weight:700}
+th,td{padding:14px 20px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+thead th{font-size:.8125rem;color:var(--ink-3);font-weight:600}
+tbody tr:last-child th,tbody tr:last-child td{border-bottom:0}
+tbody th{font-weight:600}
+td.tag span{display:inline-block;font-size:.8125rem;padding:3px 10px;border-radius:999px;background:var(--ac-50);color:var(--ac-d);font-weight:600}
+td.off{color:var(--ink-3)}
+tr.is-today{background:var(--ac-50)}
+tr.is-today th::after{content:"오늘";margin-left:8px;font-size:.75rem;padding:2px 8px;border-radius:999px;background:var(--ac);color:#fff;vertical-align:1px}
+.side{display:grid;gap:12px}
+.side-card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:20px 22px}
+.side-card h3{font-size:1rem;margin-bottom:6px}
+.side-card p{color:var(--ink-2);font-size:.9375rem}
+.link-arrow{display:inline-flex;align-items:center;gap:6px;margin-top:10px;color:var(--ac);font-weight:600;text-decoration:none;font-size:.9375rem}
+.link-arrow:hover{text-decoration:underline}
+@media (max-width:900px){.hours{grid-template-columns:1fr}}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:0;counter-reset:s;position:relative}
+.steps li{counter-increment:s;position:relative;padding:0 16px 0 0;min-width:0}
+.steps li::before{content:"0" counter(s);display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:#fff;border:2px solid var(--ac);color:var(--ac);font-weight:700;position:relative;z-index:1}
+.steps li::after{content:"";position:absolute;left:52px;right:0;top:25px;height:2px;background:var(--ac-100)}
+.steps li:last-child::after{display:none}
+.steps h3{font-size:1.0625rem;margin:16px 0 6px}
+.steps p{font-size:.9375rem;color:var(--ink-2)}
+.steps-note{margin-top:32px;padding:18px 22px;border-radius:var(--r-s);background:#fff;border:1px solid var(--line);color:var(--ink-2)}
+@media (max-width:900px){
+  .steps{grid-template-columns:1fr;gap:24px}
+  .steps li{display:grid;grid-template-columns:52px 1fr;column-gap:16px;padding:0}
+  .steps li::before{grid-row:span 2}
+  .steps li::after{left:25px;top:52px;bottom:-24px;right:auto;width:2px;height:auto}
+  .steps h3{margin:4px 0 4px}
+}
+/* faq */
+.faq{display:grid;gap:10px;max-width:860px}
+.faq details{background:#fff;border:1px solid var(--line);border-radius:var(--r-s)}
+.faq summary{cursor:pointer;list-style:none;padding:20px 56px 20px 22px;font-weight:600;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";position:absolute;right:22px;top:50%;width:10px;height:10px;border-right:2px solid var(--ink-3);border-bottom:2px solid var(--ink-3);transform:translateY(-70%) rotate(45deg);transition:transform .2s}
+.faq details[open] summary::after{transform:translateY(-30%) rotate(-135deg)}
+.faq details[open] summary{color:var(--ac)}
+.faq .ans{padding:0 22px 22px;color:var(--ink-2)}
+/* location */
+.loc{display:grid;grid-template-columns:1.2fr .8fr;gap:32px;align-items:stretch}
+.loc>*{min-width:0}
+.map{position:relative;min-height:360px;border-radius:var(--r);overflow:hidden;background:#EDF2F8;border:1px solid var(--line)}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.map-pin{position:absolute;left:50%;top:46%;transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center}
+.map-pin b{background:var(--ink);color:#fff;font-size:.875rem;padding:8px 12px;border-radius:10px;white-space:nowrap}
+.map-pin i{width:16px;height:16px;background:var(--ac);border:3px solid #fff;border-radius:50%;margin-top:6px;box-shadow:0 0 0 6px rgba(22,104,220,.2)}
+.map-label{position:absolute;left:14px;bottom:14px;right:14px;font-size:.8125rem;color:var(--ink-3);background:rgba(255,255,255,.9);padding:8px 12px;border-radius:8px;width:max-content;max-width:calc(100% - 28px)}
+.loc-info{display:grid;gap:0;align-content:start}
+.loc-info div{padding:18px 0;border-bottom:1px solid var(--line)}
+.loc-info dt{font-size:.8125rem;color:var(--ink-3);font-weight:600}
+.loc-info dd{margin:4px 0 0;font-weight:500}
+.loc-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+@media (max-width:900px){.loc{grid-template-columns:1fr}.map{min-height:280px}}
+/* form */
+.rsv{display:grid;grid-template-columns:.8fr 1.2fr;gap:48px;align-items:start}
+.rsv>*{min-width:0}
+.rsv-aside .btn{margin-top:24px}
+.rsv-aside ul{margin-top:24px;display:grid;gap:10px;color:var(--ink-2)}
+.rsv-aside li{padding-left:16px;position:relative}
+.rsv-aside li::before{content:"·";position:absolute;left:2px;font-weight:700}
+.form{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:32px;display:grid;grid-template-columns:1fr 1fr;gap:16px 16px}
+.form .full{grid-column:1/-1}
+.field{display:grid;gap:6px;min-width:0}
+.field label,.field legend{font-size:.875rem;font-weight:600}
+.field .req{color:var(--ac)}
+input,select,textarea{width:100%;min-width:0;font:inherit;font-size:1rem;color:var(--ink);background:#fff;border:1px solid #CBD3DF;border-radius:10px;padding:12px 14px;min-height:48px}
+textarea{min-height:110px;resize:vertical}
+input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--ac-100);border-color:var(--ac);outline-offset:0}
+.agree{display:flex;gap:10px;align-items:flex-start;font-size:.9rem;color:var(--ink-2)}
+.agree input{width:20px;height:20px;min-height:0;flex:none;margin:2px 0 0;accent-color:var(--ac)}
+.form .btn{width:100%}
+.form-msg{grid-column:1/-1;padding:14px 16px;border-radius:10px;background:var(--ac-50);color:var(--ac-d);font-weight:600}
+@media (max-width:900px){.rsv{grid-template-columns:1fr;gap:28px}}
+@media (max-width:600px){.form{grid-template-columns:1fr;padding:22px 18px}}
+/* footer */
+.ft{background:#F1F4F8;padding:48px 0 40px;font-size:.875rem;color:var(--ink-2)}
+.ft-top{display:flex;flex-wrap:wrap;gap:16px 32px;justify-content:space-between;align-items:center;padding-bottom:24px;border-bottom:1px solid var(--line)}
+.ft-links{display:flex;flex-wrap:wrap;gap:6px 18px}
+.ft-links a{text-decoration:none;font-weight:600;color:var(--ink)}
+.ft-links a:hover{color:var(--ac)}
+.ft-info{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:20px}
+.ft-info span{white-space:nowrap}
+.ft small{display:block;margin-top:16px;color:var(--ink-3)}
+@media (max-width:600px){.wrap{padding:0 16px}.sec{padding:64px 0}.ft-info span{white-space:normal}}
+</style>
+<meta property="og:type" content="website">
+<meta property="og:title" content="치과·병의원 홈페이지 템플릿 · 비즈헬프">
+<meta property="og:description" content="진료 과목, 의료진, 장비, 진료시간, 오시는 길을 담은 병원 홈페이지">
+<meta property="og:url" content="https://m.bizhelp.kr/templates/clinic-dental/">
+<meta property="og:image" content="https://m.bizhelp.kr/img/shots/clinic-dental-og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">본문 바로가기</a>
+
+<header class="hd">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="밝은미소치과 홈">
+      <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="10" fill="#1668DC"/><path d="M10 15c0-3 2.2-5 4.6-5 1.1 0 1.7.5 2.4.5s1.3-.5 2.4-.5c2.4 0 4.6 2 4.6 5 0 2.6-1 4.3-1.7 6.6-.5 1.7-.9 3.4-2 3.4-1.3 0-1.4-3.6-3.3-3.6s-2 3.6-3.3 3.6c-1.1 0-1.5-1.7-2-3.4C11 19.3 10 17.6 10 15z" fill="#fff"/></svg>
+      <span>밝은미소치과</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="메뉴 열기"><span></span><span></span><span></span></button>
+    <nav class="nav" id="site-nav" aria-label="주요 메뉴">
+      <ul>
+        <li><a href="#care">진료안내</a></li>
+        <li><a href="#doctors">의료진</a></li>
+        <li><a href="#equip">장비·시설</a></li>
+        <li><a href="#hours">진료시간</a></li>
+        <li><a href="#location">오시는 길</a></li>
+        <li class="m-only"><a href="#reserve">진료 예약</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn-pri hd-cta" href="#reserve">진료 예약</a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="wrap">
+      <div class="hero-txt">
+        <p class="status" aria-live="polite"><span class="dot" aria-hidden="true"></span><span id="today-status">오늘 진료시간을 확인하고 있어요</span></p>
+        <h1 id="hero-title">치료는 필요한 만큼만,<br><em>설명은 충분하게.</em></h1>
+        <p class="hero-lead">충치 하나도 구강 사진과 엑스레이를 함께 보며 이야기합니다. 치료 계획과 예상 비용을 먼저 받아 보시고, 결정은 천천히 하셔도 괜찮습니다.</p>
+        <div class="hero-btns">
+          <a class="btn btn-pri" href="#reserve">진료 예약하기</a>
+          <a class="btn btn-line" href="tel:00000000000">전화 000-0000-0000</a>
+        </div>
+        <dl class="facts">
+          <div><dt>야간진료</dt><dd>화·목 21:00까지</dd></div>
+          <div><dt>토요일</dt><dd>09:30–14:00</dd></div>
+          <div><dt>주차</dt><dd>지하 2시간 무료</dd></div>
+        </dl>
+      </div>
+      <figure class="hero-fig">
+        <img src="https://images.unsplash.com/photo-1704455306251-b4634215d98f?ixlib=rb-4.1.0&auto=format&fit=crop&w=1200&h=1500&q=75"
+             srcset="https://images.unsplash.com/photo-1704455306251-b4634215d98f?ixlib=rb-4.1.0&auto=format&fit=crop&w=700&h=875&q=75 700w, https://images.unsplash.com/photo-1704455306251-b4634215d98f?ixlib=rb-4.1.0&auto=format&fit=crop&w=1200&h=1500&q=75 1200w"
+             sizes="(max-width:900px) 100vw, 520px" width="1200" height="1500" alt="밝은 조명의 개별 진료실과 진료 의자" fetchpriority="high">
+        <figcaption class="float">
+          <span class="ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M12 4v16M3 12h9"/></svg></span>
+          <span><b>진료실 6곳 모두 개별실</b><small>대기 공간과 상담실을 따로 두었습니다</small></span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="sec" id="care" aria-labelledby="care-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">진료 안내</span>
+        <h2 id="care-title">불편한 곳부터 골라 보세요</h2>
+        <p>진료 과목마다 어떤 순서로 진행되는지, 몇 번쯤 오셔야 하는지 미리 정리했습니다.</p>
+      </div>
+      <div class="tabs" role="tablist" aria-label="진료 과목">
+        <button class="tab" role="tab" id="t-1" aria-controls="p-1" aria-selected="true">충치·신경치료</button>
+        <button class="tab" role="tab" id="t-2" aria-controls="p-2" aria-selected="false" tabindex="-1">임플란트</button>
+        <button class="tab" role="tab" id="t-3" aria-controls="p-3" aria-selected="false" tabindex="-1">치아교정</button>
+        <button class="tab" role="tab" id="t-4" aria-controls="p-4" aria-selected="false" tabindex="-1">소아치과</button>
+        <button class="tab" role="tab" id="t-5" aria-controls="p-5" aria-selected="false" tabindex="-1">스케일링·예방</button>
+      </div>
+
+      <div class="panel" role="tabpanel" id="p-1" aria-labelledby="t-1">
+        <div>
+          <h3>충치·신경치료</h3>
+          <p>시린 이, 씹을 때 생기는 통증, 오래전에 때운 자리가 떨어진 경우가 여기에 해당합니다. 자연치아를 최대한 남기는 방향으로 치료 범위를 정합니다.</p>
+          <ul class="checks">
+            <li>찬물을 마시면 이가 시리다</li>
+            <li>씹을 때 특정 부위가 찌릿하다</li>
+            <li>예전에 때운 레진이나 아말감이 깨졌다</li>
+          </ul>
+        </div>
+        <div class="flow">
+          <h4>진료 흐름</h4>
+          <ol><li>검진·엑스레이</li><li>치료 범위 설명</li><li>치료 1~3회</li><li>6개월 뒤 점검</li></ol>
+          <p class="note">신경치료는 염증 상태에 따라 3~4회 내원이 필요할 수 있습니다.</p>
+        </div>
+        <div class="panel-img">
+          <img src="https://images.unsplash.com/photo-1777793389944-f7165259a05c?ixlib=rb-4.1.0&auto=format&fit=crop&w=600&h=450&q=75" width="600" height="450" loading="lazy" alt="충치가 생긴 치아 단면 모형을 기구로 가리키는 모습">
+          <p>치아 단면 모형으로 충치가 어디까지 진행됐는지 먼저 보여 드립니다. 법랑질에서 멈춘 충치는 한 번에 끝나는 경우가 많고, 신경까지 닿았다면 치료 횟수가 늘어납니다.</p>
+        </div>
+      </div>
+
+      <div class="panel" role="tabpanel" id="p-2" aria-labelledby="t-2" hidden>
+        <div>
+          <h3>임플란트</h3>
+          <p>CT로 잇몸뼈 높이와 신경 위치를 확인한 뒤 심을 자리를 계획합니다. 뼈가 부족하면 뼈이식 여부부터 상의드리고, 필요하지 않은 시술은 권하지 않습니다.</p>
+          <ul class="checks">
+            <li>치아를 뺀 지 오래되어 옆 치아가 기울었다</li>
+            <li>틀니가 헐거워 씹기 불편하다</li>
+            <li>만 65세 이상 건강보험 적용 대상인지 궁금하다</li>
+          </ul>
+        </div>
+        <div class="flow">
+          <h4>진료 흐름</h4>
+          <ol><li>CT 정밀 진단</li><li>수술 계획·비용 안내</li><li>식립 수술</li><li>3~6개월 뒤 보철</li></ol>
+          <p class="note">만 65세 이상은 평생 2개까지 건강보험이 적용됩니다. 적용 조건은 상담 때 확인해 드립니다.</p>
+        </div>
+      </div>
+
+      <div class="panel" role="tabpanel" id="p-3" aria-labelledby="t-3" hidden>
+        <div>
+          <h3>치아교정</h3>
+          <p>얼굴 사진, 구강 스캔, 두부 방사선 사진을 분석한 뒤 교정 장치를 고릅니다. 투명교정이 맞지 않는 치열이라면 그 이유를 솔직하게 말씀드립니다.</p>
+          <ul class="checks">
+            <li>앞니가 겹쳐 보이거나 벌어져 있다</li>
+            <li>덧니 때문에 양치가 잘 안 된다</li>
+            <li>성인이 되어 교정을 고민하고 있다</li>
+          </ul>
+        </div>
+        <div class="flow">
+          <h4>진료 흐름</h4>
+          <ol><li>정밀 진단 촬영</li><li>분석 결과 상담</li><li>장치 부착</li><li>4~6주 간격 조정</li></ol>
+          <p class="note">교정 기간은 보통 1년 6개월에서 2년 정도지만 치열 상태에 따라 차이가 큽니다.</p>
+        </div>
+      </div>
+
+      <div class="panel" role="tabpanel" id="p-4" aria-labelledby="t-4" hidden>
+        <div>
+          <h3>소아치과</h3>
+          <p>아이가 진료 의자에 익숙해지도록 첫 방문은 구경하고 검진만 하는 날로 잡습니다. 보호자분이 바로 옆에서 진료 과정을 보실 수 있습니다.</p>
+          <ul class="checks">
+            <li>첫 영구 어금니가 나는 만 6세 전후</li>
+            <li>실란트·불소도포를 알아보는 중</li>
+            <li>젖니에 까만 점이 보인다</li>
+          </ul>
+        </div>
+        <div class="flow">
+          <h4>진료 흐름</h4>
+          <ol><li>적응 방문</li><li>검진·불소도포</li><li>필요하면 치료</li><li>3~6개월 정기 검진</li></ol>
+          <p class="note">만 18세 이하 영구 어금니 실란트는 건강보험이 적용됩니다.</p>
+        </div>
+      </div>
+
+      <div class="panel" role="tabpanel" id="p-5" aria-labelledby="t-5" hidden>
+        <div>
+          <h3>스케일링·예방</h3>
+          <p>만 19세 이상은 해마다 1회 건강보험으로 스케일링을 받으실 수 있습니다. 잇몸 상태를 기록해 두었다가 다음 방문 때 비교해 드립니다.</p>
+          <ul class="checks">
+            <li>양치할 때 피가 난다</li>
+            <li>입 냄새가 신경 쓰인다</li>
+            <li>마지막 스케일링이 1년이 넘었다</li>
+          </ul>
+        </div>
+        <div class="flow">
+          <h4>진료 흐름</h4>
+          <ol><li>잇몸 검사</li><li>스케일링</li><li>칫솔질 교육</li><li>6개월 뒤 점검</li></ol>
+          <p class="note">보험 스케일링 횟수는 매년 1월 1일에 새로 시작됩니다. 잇몸 염증이 깊으면 잇몸 치료가 따로 필요할 수 있습니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec alt" aria-labelledby="prin-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">진료 원칙</span>
+        <h2 id="prin-title">처음 오신 분께 꼭 드리는 약속 세 가지</h2>
+      </div>
+      <ol class="prin">
+        <li><span class="n">01</span><h3>보신 것을 기준으로 설명합니다</h3><p>구강 카메라 사진과 엑스레이를 모니터에 띄워 놓고, 어느 치아가 왜 치료가 필요한지 짚어 드립니다.</p></li>
+        <li><span class="n">02</span><h3>비용은 치료 전에 종이로</h3><p>치료 항목, 건강보험 적용 여부, 예상 금액을 적은 안내서를 먼저 드립니다. 중간에 계획이 바뀌면 다시 설명드립니다.</p></li>
+        <li><span class="n">03</span><h3>살릴 수 있으면 살립니다</h3><p>뽑고 새로 하는 것보다 지금 치아를 지킬 방법이 있다면 그 방법부터 권합니다.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="sec" id="doctors" aria-labelledby="doc-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">의료진</span>
+        <h2 id="doc-title">진료 과목별로 전문의가 직접 봅니다</h2>
+        <p>초진부터 치료가 끝날 때까지 같은 원장이 맡습니다.</p>
+      </div>
+      <div class="docs">
+        <article class="doc lead">
+          <div class="ava" aria-hidden="true"><span>김</span></div>
+          <div>
+            <p class="role">대표원장 · 통합치의학과 전문의</p>
+            <h3>김도윤</h3>
+            <p class="spec">충치·신경치료, 임플란트</p>
+            <ul class="hist">
+              <li>치과대학 졸업, 동 대학원 석사</li>
+              <li>대학병원 보존과 수련</li>
+              <li>종합병원 치과 7년 근무</li>
+              <li>현 밝은미소치과 대표원장</li>
+            </ul>
+          </div>
+          <blockquote class="quote">“아픈 이를 참고 오시는 분이 많습니다. 오늘 꼭 해야 할 치료와 미뤄도 되는 치료를 나눠서 말씀드리는 것부터 시작합니다.”<small>— 김도윤 대표원장</small></blockquote>
+        </article>
+        <article class="doc">
+          <div class="ava" aria-hidden="true"><span>이</span></div>
+          <p class="role">원장 · 치과교정과 전문의</p>
+          <h3>이서진</h3>
+          <p class="spec">성인·청소년 교정, 투명교정</p>
+          <ul class="hist">
+            <li>치과대학 졸업</li>
+            <li>치과교정과 전공의 수료</li>
+            <li>투명교정 임상 연수 수료</li>
+          </ul>
+        </article>
+        <article class="doc">
+          <div class="ava" aria-hidden="true"><span>박</span></div>
+          <p class="role">원장 · 소아치과 전문의</p>
+          <h3>박하은</h3>
+          <p class="spec">소아·청소년 진료, 예방</p>
+          <ul class="hist">
+            <li>치과대학 졸업</li>
+            <li>소아치과 전공의 수료</li>
+            <li>장애인 치과진료 교육 이수</li>
+          </ul>
+        </article>
+        <article class="doc">
+          <div class="ava" aria-hidden="true"><span>정</span></div>
+          <p class="role">치과위생사 팀장</p>
+          <h3>정유나</h3>
+          <p class="spec">스케일링, 잇몸 관리 상담</p>
+          <ul class="hist">
+            <li>치위생학과 졸업</li>
+            <li>임상 경력 11년</li>
+            <li>구강보건교육 담당</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec alt" id="equip" aria-labelledby="equip-title">
+    <div class="wrap equip">
+      <figure class="equip-fig">
+        <img src="https://images.unsplash.com/photo-1704455306925-1401c3012117?ixlib=rb-4.1.0&auto=format&fit=crop&w=600&h=800&q=75" width="600" height="800" loading="lazy" alt="진료 장비가 놓인 깔끔한 진료실 내부">
+        <img src="https://images.unsplash.com/photo-1704455306251-b4634215d98f?ixlib=rb-4.1.0&auto=format&fit=crop&crop=left&w=600&h=800&q=75" width="600" height="800" loading="lazy" alt="상담 책상과 의자가 있는 진료 공간">
+      </figure>
+      <div>
+        <div class="sec-head">
+          <span class="eyebrow">장비·시설</span>
+          <h2 id="equip-title">정확히 보고, 깨끗하게 관리합니다</h2>
+        </div>
+        <ul class="equip-list">
+          <li><span class="ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><path d="M12 4v16M4 12h16"/></svg></span><div><h3>콘빔 CT</h3><p>잇몸뼈 두께와 신경관 위치를 3차원으로 확인합니다. 촬영은 15초 안팎이면 끝납니다.</p></div></li>
+          <li><span class="ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="7" y="3" width="10" height="18" rx="3"/><path d="M10 7h4"/></svg></span><div><h3>구강 스캐너</h3><p>고무 재료로 본을 뜨는 대신 스캔으로 치아 모양을 기록합니다. 헛구역질이 심한 분께 특히 편합니다.</p></div></li>
+          <li><span class="ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span><div><h3>디지털 엑스레이</h3><p>촬영 즉시 진료실 모니터에서 함께 볼 수 있어, 설명을 들으며 바로 확인하실 수 있습니다.</p></div></li>
+          <li><span class="ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><div><h3>환자별 멸균 파우치</h3><p>사용한 기구는 세척, 포장, 고압 멸균을 거쳐 환자별로 보관하고 진료 직전에 개봉합니다.</p></div></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="hours" aria-labelledby="hours-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">진료시간</span>
+        <h2 id="hours-title">퇴근 후에도 진료받으실 수 있어요</h2>
+        <p>화요일과 목요일은 저녁 9시까지 야간진료를 합니다.</p>
+      </div>
+      <div class="hours">
+        <div class="tbl-wrap">
+          <table>
+            <caption>요일별 진료시간</caption>
+            <thead><tr><th scope="col">요일</th><th scope="col">진료시간</th><th scope="col">비고</th></tr></thead>
+            <tbody>
+              <tr data-day="1"><th scope="row">월요일</th><td>09:30 – 18:30</td><td></td></tr>
+              <tr data-day="2"><th scope="row">화요일</th><td>09:30 – 21:00</td><td class="tag"><span>야간진료</span></td></tr>
+              <tr data-day="3"><th scope="row">수요일</th><td>09:30 – 18:30</td><td></td></tr>
+              <tr data-day="4"><th scope="row">목요일</th><td>09:30 – 21:00</td><td class="tag"><span>야간진료</span></td></tr>
+              <tr data-day="5"><th scope="row">금요일</th><td>09:30 – 18:30</td><td></td></tr>
+              <tr data-day="6"><th scope="row">토요일</th><td>09:30 – 14:00</td><td>점심시간 없음</td></tr>
+              <tr data-day="0"><th scope="row">일·공휴일</th><td class="off">휴진</td><td></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="side">
+          <div class="side-card"><h3>점심시간</h3><p>평일 13:00 – 14:00<br>토요일은 점심시간 없이 진료합니다.</p></div>
+          <div class="side-card"><h3>접수 마감</h3><p>진료 종료 30분 전까지 접수해 주세요. 신경치료·수술은 마감 1시간 전까지 예약을 권합니다.</p></div>
+          <div class="side-card"><h3>진료비 안내</h3><p>비급여 항목 가격은 의료법에 따라 공개하고 있습니다.</p><a class="link-arrow" href="#">비급여 진료비용 안내 보기 <span aria-hidden="true">→</span></a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec alt" aria-labelledby="first-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">첫 방문 안내</span>
+        <h2 id="first-title">처음 오시면 이렇게 진행됩니다</h2>
+      </div>
+      <ol class="steps">
+        <li><h3>접수·문진표</h3><p>복용 중인 약과 불편한 곳을 적어 주세요. 5분 정도 걸립니다.</p></li>
+        <li><h3>사진·엑스레이</h3><p>구강 카메라와 파노라마 촬영으로 전체 상태를 기록합니다.</p></li>
+        <li><h3>원장 진단</h3><p>촬영 결과를 모니터로 함께 보며 상태를 설명드립니다.</p></li>
+        <li><h3>계획·비용 안내</h3><p>치료 순서와 예상 비용을 적은 안내서를 드립니다.</p></li>
+        <li><h3>치료 또는 예약</h3><p>원하시면 당일 치료를, 아니면 편한 날로 예약합니다.</p></li>
+      </ol>
+      <p class="steps-note">첫 방문은 보통 40분쯤 걸립니다. 다른 치과에서 찍은 엑스레이가 있다면 가져오셔도 좋습니다.</p>
+    </div>
+  </section>
+
+  <section class="sec" id="faq" aria-labelledby="faq-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">자주 묻는 질문</span>
+        <h2 id="faq-title">진료 전에 많이 물어보세요</h2>
+      </div>
+      <div class="faq">
+        <details><summary>예약 없이 가도 진료받을 수 있나요?</summary><p class="ans">가능합니다. 다만 예약하신 분이 먼저라 대기가 길어질 수 있어요. 통증이 심하면 전화 주세요. 가장 빠른 시간을 먼저 안내해 드립니다.</p></details>
+        <details><summary>치료 비용은 언제 알 수 있나요?</summary><p class="ans">진단이 끝나면 치료 항목과 예상 금액을 적은 안내서를 드립니다. 동의하신 뒤에 치료를 시작하고, 계획이 바뀌면 다시 설명드립니다.</p></details>
+        <details><summary>임신 중인데 치과 치료를 받아도 되나요?</summary><p class="ans">임신 4~6개월에는 대부분의 일반 치료를 받으실 수 있습니다. 엑스레이는 꼭 필요할 때만 방호복을 입고 촬영합니다. 다니시는 산부인과 진료 내용을 알려 주시면 함께 검토합니다.</p></details>
+        <details><summary>아이가 겁이 많은데 괜찮을까요?</summary><p class="ans">첫날은 치료 없이 진료실을 구경하고 검진만 합니다. 아이가 준비되지 않았다면 억지로 진행하지 않고 다음 방문으로 미룹니다.</p></details>
+        <details><summary>주차는 어떻게 하나요?</summary><p class="ans">건물 지하 2~4층 주차장을 이용하실 수 있고, 진료받으시면 2시간 무료입니다. 접수 데스크에서 차량 번호를 말씀해 주세요.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec alt" id="location" aria-labelledby="loc-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">오시는 길</span>
+        <h2 id="loc-title">정자역 3번 출구에서 걸어서 2분</h2>
+      </div>
+      <div class="loc">
+        <div class="map" role="img" aria-label="밝은미소치과 위치 지도 자리">
+          <svg viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <rect width="600" height="400" fill="#EDF2F8"/>
+            <g fill="#fff"><rect x="0" y="170" width="600" height="34"/><rect x="250" y="0" width="30" height="400"/><rect x="0" y="300" width="600" height="18"/><rect x="460" y="0" width="16" height="400"/><rect x="80" y="0" width="16" height="400"/></g>
+            <g fill="#DCE5F0"><rect x="110" y="30" width="120" height="120" rx="8"/><rect x="300" y="30" width="140" height="120" rx="8"/><rect x="110" y="220" width="120" height="66" rx="8"/><rect x="300" y="220" width="140" height="66" rx="8"/><rect x="490" y="30" width="110" height="120" rx="8"/><rect x="0" y="30" width="64" height="120" rx="8"/></g>
+            <rect x="330" y="180" width="70" height="14" rx="7" fill="#1668DC" opacity=".25"/>
+          </svg>
+          <div class="map-pin"><b>밝은미소치과 3층</b><i></i></div>
+          <p class="map-label">지도 영역 · 네이버/카카오 지도가 이 자리에 연결됩니다</p>
+        </div>
+        <div>
+          <dl class="loc-info">
+            <div><dt>주소</dt><dd>경기도 성남시 분당구 정자일로 00, 메디컬타워 3층</dd></div>
+            <div><dt>지하철</dt><dd>신분당선·수인분당선 정자역 3번 출구, 도보 2분</dd></div>
+            <div><dt>버스</dt><dd>정자역 정류장 하차 후 맞은편 건물</dd></div>
+            <div><dt>주차</dt><dd>건물 지하 2~4층, 진료 시 2시간 무료</dd></div>
+            <div><dt>대표전화</dt><dd>000-0000-0000</dd></div>
+          </dl>
+          <div class="loc-btns">
+            <a class="btn btn-line" href="#">지도 앱으로 보기</a>
+            <a class="btn btn-line" href="tel:00000000000">전화 걸기</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="reserve" aria-labelledby="rsv-title">
+    <div class="wrap rsv">
+      <div class="rsv-aside">
+        <span class="eyebrow">진료 예약</span>
+        <h2 id="rsv-title" style="font-size:clamp(1.6rem,3.4vw,2.25rem)">원하시는 시간을 남겨 주세요</h2>
+        <p style="margin-top:12px;color:var(--ink-2)">진료 시간 안에 확인 전화를 드립니다. 급한 통증은 전화 예약이 더 빠릅니다.</p>
+        <ul>
+          <li>예약 변경은 하루 전까지 전화로 부탁드립니다</li>
+          <li>야간진료(화·목)는 18:30 이후 시간으로 선택해 주세요</li>
+          <li>보호자 동반이 필요한 경우 메모에 적어 주세요</li>
+        </ul>
+        <a class="btn btn-line" href="tel:00000000000">전화 예약 000-0000-0000</a>
+      </div>
+      <form class="form" data-demo novalidate>
+        <div class="field"><label for="f-name">이름 <span class="req" aria-hidden="true">*</span></label><input id="f-name" name="name" autocomplete="name" required></div>
+        <div class="field"><label for="f-tel">연락처 <span class="req" aria-hidden="true">*</span></label><input id="f-tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000" required></div>
+        <div class="field"><label for="f-care">희망 진료</label>
+          <select id="f-care" name="care"><option>충치·신경치료</option><option>임플란트</option><option>치아교정</option><option>소아치과</option><option>스케일링·검진</option><option>기타 상담</option></select></div>
+        <div class="field"><label for="f-date">희망 날짜</label><input id="f-date" name="date" type="date"></div>
+        <div class="field full"><label for="f-time">희망 시간대</label>
+          <select id="f-time" name="time"><option>오전 (09:30–13:00)</option><option>오후 (14:00–18:30)</option><option>야간 (화·목 18:30–21:00)</option><option>토요일 (09:30–14:00)</option></select></div>
+        <div class="field full"><label for="f-memo">증상이나 문의 내용</label><textarea id="f-memo" name="memo" placeholder="예) 오른쪽 아래 어금니가 씹을 때 아파요"></textarea></div>
+        <label class="agree full"><input type="checkbox" required> <span>개인정보 수집·이용에 동의합니다. (예약 확인 목적, 1년 보관 후 파기)</span></label>
+        <div class="full"><button class="btn btn-pri" type="submit">예약 요청 보내기</button></div>
+        <p class="form-msg" role="status" hidden></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="ft">
+  <div class="wrap">
+    <div class="ft-top">
+      <a class="logo" href="#top"><svg width="28" height="28" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="10" fill="#1668DC"/><path d="M10 15c0-3 2.2-5 4.6-5 1.1 0 1.7.5 2.4.5s1.3-.5 2.4-.5c2.4 0 4.6 2 4.6 5 0 2.6-1 4.3-1.7 6.6-.5 1.7-.9 3.4-2 3.4-1.3 0-1.4-3.6-3.3-3.6s-2 3.6-3.3 3.6c-1.1 0-1.5-1.7-2-3.4C11 19.3 10 17.6 10 15z" fill="#fff"/></svg><span>밝은미소치과</span></a>
+      <nav class="ft-links" aria-label="정책 안내"><a href="#">개인정보처리방침</a><a href="#">비급여 진료비용</a><a href="#">환자 권리와 의무</a></nav>
+    </div>
+    <p class="ft-info"><span>상호 밝은미소치과의원</span><span>대표 김도윤</span><span>사업자등록번호 000-00-00000</span><span>전화 000-0000-0000</span><span>주소 경기도 성남시 분당구 정자일로 00, 메디컬타워 3층</span></p>
+    <small>이 페이지의 진료 정보는 일반적인 안내이며, 정확한 진단은 내원 진료 후 가능합니다. © 2026 밝은미소치과의원</small>
+  </div>
+</footer>
+
+<script>
+(()=>{
+  const t=document.querySelector('.nav-toggle'),n=document.getElementById('site-nav');
+  const set=o=>{t.setAttribute('aria-expanded',o);t.setAttribute('aria-label',o?'메뉴 닫기':'메뉴 열기');n.classList.toggle('is-open',o)};
+  t.addEventListener('click',()=>set(t.getAttribute('aria-expanded')!=='true'));
+  n.addEventListener('click',e=>{if(e.target.closest('a'))set(false)});
+  addEventListener('keydown',e=>{if(e.key==='Escape'&&t.getAttribute('aria-expanded')==='true'){set(false);t.focus()}});
+
+  document.querySelectorAll('[role="tablist"]').forEach(list=>{
+    const tabs=[...list.querySelectorAll('[role="tab"]')];
+    const pick=(tab,focus)=>{tabs.forEach(x=>{const on=x===tab;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on});if(focus)tab.focus()};
+    tabs.forEach(x=>x.addEventListener('click',()=>pick(x)));
+    list.addEventListener('keydown',e=>{const i=tabs.indexOf(document.activeElement);if(i<0)return;const k={ArrowRight:i+1,ArrowLeft:i-1,Home:0,End:tabs.length-1}[e.key];if(k===undefined)return;e.preventDefault();pick(tabs[(k+tabs.length)%tabs.length],true)});
+  });
+
+  document.querySelectorAll('form[data-demo]').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();const m=f.querySelector('.form-msg');m.hidden=false;m.textContent='미리보기 화면이라 실제로 접수되지 않아요.'}));
+
+  // 오늘 진료 상태: [시작, 종료] HHMM, 0=일요일
+  const H={0:null,1:[930,1830],2:[930,2100],3:[930,1830],4:[930,2100],5:[930,1830],6:[930,1400]};
+  const now=new Date(),d=now.getDay(),hm=now.getHours()*100+now.getMinutes(),h=H[d];
+  const f=v=>String(Math.floor(v/100)).padStart(2,'0')+':'+String(v%100).padStart(2,'0');
+  let s;
+  if(!h)s='오늘은 휴진입니다 · 월요일 09:30부터 진료';
+  else{const lunch=d!==6&&hm>=1300&&hm<1400;s='오늘 '+f(h[0])+'–'+f(h[1])+' · '+(hm<h[0]?'진료 시작 전':hm>=h[1]?'오늘 진료 마감':lunch?'점심시간 (14:00 재개)':'지금 진료 중')}
+  document.getElementById('today-status').textContent=s;
+  const row=document.querySelector('tr[data-day="'+d+'"]');if(row)row.classList.add('is-today');
+})();
+</script>
+<script src="/assets/preview-bar.js" data-slug="clinic-dental" data-name="치과·병의원" defer></script>
+</body>
+</html>

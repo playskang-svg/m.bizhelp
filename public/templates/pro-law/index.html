@@ -1,0 +1,456 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,follow">
+<title>바른길 법률사무소 | 법률·노무·행정사 홈페이지 템플릿 · 비즈헬프</title>
+<meta name="description" content="업무 분야, 변호사 소개, 해결 사례, 비공개 상담 신청을 담은 전문직 홈페이지">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{
+  --ink:#151a22; --text:#2b313b; --muted:#5d6572; --line:#e2e5ea; --soft:#f4f6f9;
+  --bg:#fff; --accent:#1c3d6e; --accent-ink:#fff; --accent-soft:#e8eef7;
+  --serif:"Noto Serif KR",serif;
+  --sans:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --w:1180px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html,body{overflow-x:clip}
+body{margin:0;font-family:var(--sans);color:var(--text);background:var(--bg);font-size:16px;line-height:1.7;word-break:keep-all;overflow-wrap:anywhere}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3,h4{color:var(--ink);margin:0;line-height:1.3;font-weight:700}
+p{margin:0}
+ul{margin:0;padding:0;list-style:none}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+.wrap{width:100%;max-width:var(--w);margin:0 auto;padding:0 20px}
+section{scroll-margin-top:72px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--accent);color:#fff;padding:8px 12px;z-index:100}
+.skip:focus{left:8px}
+
+/* header */
+.hd{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.hd .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;min-width:0}
+.logo-mark{width:30px;height:30px;flex:none;border:1.5px solid var(--accent);display:grid;place-items:center;font-family:var(--serif);font-weight:700;color:var(--accent);font-size:15px}
+.logo-txt{font-family:var(--serif);font-weight:700;font-size:18px;color:var(--ink);white-space:nowrap}
+.nav{display:flex;align-items:center;gap:28px}
+.nav a{text-decoration:none;font-size:15px;color:var(--text);font-weight:500}
+.nav a:hover{color:var(--accent)}
+.nav .cta{background:var(--accent);color:#fff;padding:9px 16px;border-radius:2px;font-weight:600}
+.nav .cta:hover{color:#fff;background:#152f55}
+.burger{display:none;width:44px;height:44px;border:0;background:transparent;cursor:pointer;padding:10px;margin-right:-10px}
+.burger span{display:block;height:2px;background:var(--ink);margin:5px 0;transition:transform .2s,opacity .2s}
+.burger[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+.burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+@media (max-width:900px){
+  .burger{display:block}
+  .nav{position:fixed;inset:64px 0 auto 0;background:#fff;flex-direction:column;align-items:stretch;gap:0;padding:8px 20px 20px;border-bottom:1px solid var(--line);box-shadow:0 12px 24px rgba(20,26,34,.08);display:none}
+  .nav.open{display:flex}
+  .nav a{padding:14px 2px;border-bottom:1px solid var(--line);font-size:16px}
+  .nav .cta{margin-top:14px;text-align:center;border:0;padding:14px}
+}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:2px;font-weight:600;font-size:15px;text-decoration:none;border:1.5px solid var(--accent);cursor:pointer;font-family:inherit}
+.btn-fill{background:var(--accent);color:#fff}
+.btn-fill:hover{background:#152f55;border-color:#152f55}
+.btn-line{background:#fff;color:var(--accent)}
+.btn-line:hover{background:var(--accent-soft)}
+
+/* hero */
+.hero{padding:64px 0 72px;border-bottom:1px solid var(--line)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:56px;align-items:center}
+.eyebrow{font-size:15px;color:var(--muted);font-weight:500}
+
+.hero h1{font-family:var(--serif);font-size:clamp(32px,5.2vw,56px);font-weight:600;letter-spacing:-.02em;margin:22px 0 22px;line-height:1.25}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero .lead{font-size:17px;color:var(--muted);max-width:34em}
+.hero .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:32px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:44px;border-top:1px solid var(--line)}
+.facts li{padding:16px 14px 0 0}
+.facts li+li{padding-left:14px;border-left:1px solid var(--line)}
+.facts b{display:block;font-family:var(--serif);font-size:15px;color:var(--ink)}
+.facts span{font-size:13px;color:var(--muted)}
+.hero-fig{position:relative;margin:0}
+.hero-fig img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.hero-fig figcaption{position:absolute;left:-24px;bottom:28px;background:#fff;padding:18px 22px;max-width:270px;box-shadow:0 10px 30px rgba(20,26,34,.12)}
+.hero-fig figcaption b{display:block;font-family:var(--serif);color:var(--ink);font-size:16px}
+.hero-fig figcaption span{font-size:13px;color:var(--muted)}
+@media (max-width:900px){
+  .hero{padding:36px 0 48px}
+  .hero .wrap{grid-template-columns:1fr;gap:36px}
+  .hero-fig img{aspect-ratio:4/3}
+  .hero-fig figcaption{left:12px;right:12px;bottom:12px;max-width:none}
+}
+@media (max-width:480px){
+  .facts{grid-template-columns:1fr}
+  .facts li,.facts li+li{padding:14px 0;border-left:0;border-bottom:1px solid var(--line)}
+}
+
+/* section head */
+.sec{padding:96px 0}
+.sec-alt{background:var(--soft)}
+.sh{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:40px;align-items:end;margin-bottom:48px}
+.sh .no{font-family:var(--serif);color:var(--accent);font-size:14px;font-weight:600;letter-spacing:.06em}
+.sh h2{font-family:var(--serif);font-size:clamp(26px,3.6vw,38px);font-weight:600;letter-spacing:-.01em;margin-top:10px}
+.sh p{color:var(--muted);font-size:16px}
+@media (max-width:900px){.sec{padding:64px 0}.sh{grid-template-columns:1fr;gap:14px;margin-bottom:32px}}
+
+/* areas */
+.areas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--ink)}
+.area{padding:30px 28px 32px 0;border-bottom:1px solid var(--line);position:relative}
+.area:not(:nth-child(3n+1)){padding-left:28px;border-left:1px solid var(--line)}
+.area .n{font-family:var(--serif);font-size:13px;color:var(--muted)}
+.area h3{font-family:var(--serif);font-size:21px;font-weight:600;margin:8px 0 10px}
+.area p{font-size:15px;color:var(--muted)}
+.area ul{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.area li{font-size:13px;padding:3px 9px;background:var(--accent-soft);color:var(--accent);border-radius:2px}
+@media (max-width:900px){
+  .areas{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .area,.area:not(:nth-child(3n+1)){padding:26px 20px 28px 0;border-left:0}
+  .area:nth-child(2n){padding-left:20px;border-left:1px solid var(--line)}
+}
+@media (max-width:600px){
+  .areas{grid-template-columns:1fr}
+  .area,.area:nth-child(2n){padding:24px 0;border-left:0}
+}
+
+/* lawyers */
+.lawyer{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:56px;align-items:start;padding:48px 0;border-top:1px solid var(--line)}
+.lawyer:first-of-type{border-top:0;padding-top:0}
+.lawyer img{width:100%;aspect-ratio:4/5;object-fit:cover;background:#e9ecf0}
+.lawyer .role{font-size:14px;color:var(--accent);font-weight:600}
+.lawyer h3{font-family:var(--serif);font-size:30px;font-weight:600;margin:6px 0 18px}
+.lawyer h3 small{font-size:16px;color:var(--muted);font-weight:500;margin-left:8px}
+.lawyer blockquote{margin:0 0 28px;padding:0 0 0 18px;border-left:2px solid var(--accent);font-family:var(--serif);font-size:18px;color:var(--ink);line-height:1.65}
+.cv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.cv h4{font-size:14px;color:var(--muted);font-weight:600;margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.cv li{font-size:15px;padding:4px 0 4px 14px;position:relative}
+.cv li::before{content:"";position:absolute;left:0;top:14px;width:5px;height:1px;background:var(--muted)}
+@media (max-width:900px){.lawyer{grid-template-columns:1fr;gap:24px}.lawyer img{max-width:360px;aspect-ratio:1/1}}
+@media (max-width:600px){.cv{grid-template-columns:1fr;gap:20px}}
+
+/* cases */
+.cases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.case{background:#fff;border:1px solid var(--line);padding:28px;display:flex;flex-direction:column;gap:14px}
+.case .tag{display:flex;flex-wrap:wrap;gap:8px;font-size:13px;color:var(--muted)}
+.case .tag b{color:var(--accent);font-weight:600}
+.case h3{font-family:var(--serif);font-size:19px;font-weight:600;line-height:1.45}
+.case dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 16px;font-size:15px}
+.case dt{color:var(--muted);font-weight:500}
+.case dd{margin:0}
+.case .res{margin-top:auto;padding-top:14px;border-top:1px dashed var(--line);font-size:15px;color:var(--ink);font-weight:600}
+.notice{margin-top:24px;font-size:13px;color:var(--muted);padding:14px 16px;background:#fff;border:1px solid var(--line)}
+@media (max-width:800px){.cases{grid-template-columns:1fr}.case{padding:22px}}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;counter-reset:s}
+.step{padding:0 24px 0 0;position:relative}
+.step::before{counter-increment:s;content:"0" counter(s);display:grid;place-items:center;width:44px;height:44px;border:1.5px solid var(--accent);border-radius:50%;font-family:var(--serif);font-weight:600;color:var(--accent);background:#fff;position:relative;z-index:1}
+.step::after{content:"";position:absolute;left:44px;right:0;top:22px;height:1px;background:var(--line)}
+.step:last-child::after{display:none}
+.step h3{font-size:18px;margin:18px 0 8px}
+.step p{font-size:15px;color:var(--muted)}
+.step .t{display:inline-block;margin-top:10px;font-size:13px;color:var(--accent);font-weight:600}
+.steps-fig{margin:56px 0 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;background:var(--accent);color:#fff}
+.steps-fig div{padding:40px}
+.steps-fig div+div{border-left:1px solid rgba(255,255,255,.18)}
+.steps-fig h3{color:#fff;font-family:var(--serif);font-weight:600;font-size:22px;margin-bottom:12px}
+.steps-fig p{color:#d6dfec;font-size:15px}
+.steps-fig ul{margin-top:18px;display:grid;gap:8px}
+.steps-fig li{font-size:15px;padding-left:20px;position:relative}
+.steps-fig li::before{content:"";position:absolute;left:0;top:10px;width:10px;height:6px;border-left:1.5px solid #fff;border-bottom:1.5px solid #fff;transform:rotate(-45deg)}
+@media (max-width:900px){
+  .steps{grid-template-columns:1fr;gap:0}
+  .step{padding:0 0 28px 64px}
+  .step::before{position:absolute;left:0;top:0}
+  .step::after{left:22px;right:auto;top:44px;bottom:0;width:1px;height:auto}
+  .step h3{margin-top:8px}
+  .steps-fig{grid-template-columns:1fr}
+  .steps-fig div{padding:28px 22px}
+  .steps-fig div+div{border-left:0;border-top:1px solid rgba(255,255,255,.18)}
+}
+
+/* faq */
+.faq{border-top:1px solid var(--ink)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;padding:22px 40px 22px 0;font-size:17px;font-weight:600;color:var(--ink);position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";position:absolute;right:6px;top:50%;width:10px;height:10px;border-right:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink);transform:translateY(-70%) rotate(45deg);transition:transform .2s}
+.faq details[open] summary::after{transform:translateY(-30%) rotate(-135deg)}
+.faq details p{padding:0 0 22px;color:var(--muted);font-size:15px;max-width:52em}
+
+/* contact */
+.contact{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:56px}
+.c-info h2{font-family:var(--serif);font-size:clamp(26px,3.6vw,36px);font-weight:600;margin:10px 0 16px}
+.c-info>p{color:var(--muted)}
+.c-list{margin-top:32px;border-top:1px solid var(--line)}
+.c-list li{display:grid;grid-template-columns:88px minmax(0,1fr);gap:12px;padding:14px 0;border-bottom:1px solid var(--line);font-size:15px}
+.c-list span{color:var(--muted)}
+.lock{margin-top:24px;display:flex;gap:12px;align-items:flex-start;padding:16px;background:var(--accent-soft);font-size:14px;color:var(--accent)}
+.lock svg{flex:none;margin-top:2px}
+form.f{background:#fff;border:1px solid var(--line);padding:36px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 16px}
+.fld{display:flex;flex-direction:column;gap:6px;min-width:0}
+.fld.full{grid-column:1/-1}
+.fld label,.fld legend{font-size:14px;font-weight:600;color:var(--ink)}
+.fld input,.fld select,.fld textarea{width:100%;min-width:0;font:inherit;font-size:15px;padding:12px 14px;border:1px solid #cfd4db;border-radius:2px;background:#fff;color:var(--ink)}
+.fld textarea{min-height:140px;resize:vertical}
+.fld input:focus,.fld select:focus,.fld textarea:focus{outline:2px solid var(--accent);outline-offset:0;border-color:var(--accent)}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--muted)}
+.chk input{width:18px;height:18px;margin-top:3px;accent-color:var(--accent);flex:none}
+.f .btn{width:100%}
+.f-msg{grid-column:1/-1;display:none;padding:14px 16px;background:var(--accent-soft);color:var(--accent);font-weight:600;font-size:15px}
+.f-msg.show{display:block}
+@media (max-width:900px){.contact{grid-template-columns:1fr;gap:36px}form.f{padding:22px}}
+@media (max-width:560px){form.f{grid-template-columns:1fr}}
+
+/* footer */
+.ft{background:#10151d;color:#aab2bf;padding:56px 0 40px;font-size:14px}
+.ft .top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px;padding-bottom:28px;border-bottom:1px solid #263040}
+.ft .logo-txt{color:#fff}
+.ft .logo-mark{border-color:#fff;color:#fff}
+.ft nav{display:flex;flex-wrap:wrap;gap:20px}
+.ft nav a{text-decoration:none;color:#d3d9e2}
+.ft address{font-style:normal;margin-top:24px;line-height:1.9}
+.ft address span{display:inline-block;margin-right:16px}
+.ft small{display:block;margin-top:18px;color:#7c8696;font-size:12.5px;line-height:1.7}
+</style>
+<meta property="og:type" content="website">
+<meta property="og:title" content="법률·노무·행정사 홈페이지 템플릿 · 비즈헬프">
+<meta property="og:description" content="업무 분야, 변호사 소개, 해결 사례, 비공개 상담 신청을 담은 전문직 홈페이지">
+<meta property="og:url" content="https://m.bizhelp.kr/templates/pro-law/">
+<meta property="og:image" content="https://m.bizhelp.kr/img/shots/pro-law-og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">본문 바로가기</a>
+<header class="hd">
+  <div class="wrap">
+    <a href="#top" class="logo" aria-label="바른길 법률사무소 처음으로"><span class="logo-mark" aria-hidden="true">바</span><span class="logo-txt">바른길 법률사무소</span></a>
+    <button class="burger" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
+    <nav class="nav" id="nav" aria-label="주요 메뉴">
+      <a href="#areas">업무 분야</a>
+      <a href="#lawyers">변호사 소개</a>
+      <a href="#cases">해결 사례</a>
+      <a href="#process">상담 절차</a>
+      <a href="#faq">자주 묻는 질문</a>
+      <a href="#consult" class="cta">비공개 상담 신청</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">서울 서초 · 민사 · 가사 · 형사 · 기업 자문</p>
+      <h1>사건의 무게를<br><em>함께 나누어</em> 듭니다</h1>
+      <p class="lead">처음 법률 문제를 마주하면 무엇부터 해야 할지 막막합니다. 바른길 법률사무소는 사건을 맡기 전에 지금 상황에서 할 수 있는 일과 하지 말아야 할 일부터 정리해 드립니다.</p>
+      <div class="acts">
+        <a class="btn btn-fill" href="#consult">비공개 상담 신청</a>
+        <a class="btn btn-line" href="#areas">업무 분야 보기</a>
+      </div>
+      <ul class="facts">
+        <li><b>변호사 직접 상담</b><span>사무장 상담 없이 담당 변호사가 응대</span></li>
+        <li><b>평일 당일 회신</b><span>오후 4시 이전 신청 기준</span></li>
+        <li><b>비용 사전 고지</b><span>착수금·성공보수 서면 안내</span></li>
+      </ul>
+    </div>
+    <figure class="hero-fig">
+      <img src="https://images.unsplash.com/photo-1431540015161-0bf868a2d407?auto=format&fit=crop&w=1000&h=1250&q=75" width="1000" height="1250" alt="창가에 원목 테이블과 의자가 놓인 조용한 상담실">
+      <figcaption><b>상담은 독립된 방에서 진행합니다</b><span>신청서와 첨부 자료는 담당 변호사만 보며, 사건 검토 외의 용도로 쓰지 않습니다.</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="sec" id="areas" aria-labelledby="areas-t">
+  <div class="wrap">
+    <div class="sh">
+      <div><p class="no">01 — 업무 분야</p><h2 id="areas-t">생활과 사업에서 자주 만나는<br>여섯 가지 분야</h2></div>
+      <p>분야마다 사건을 주로 맡는 변호사가 정해져 있습니다. 상담을 신청하시면 사건 내용을 보고 가장 가까운 분야의 변호사가 먼저 연락드립니다.</p>
+    </div>
+    <div class="areas">
+      <article class="area"><p class="n">01</p><h3>민사 · 손해배상</h3><p>돈을 빌려주고 돌려받지 못했거나, 사고·계약 위반으로 손해를 입은 경우 청구 가능 금액과 증거부터 확인합니다.</p><ul><li>대여금</li><li>손해배상</li><li>지급명령</li><li>가압류</li></ul></article>
+      <article class="area"><p class="n">02</p><h3>부동산 · 임대차</h3><p>보증금 반환, 명도, 분양·매매 계약 분쟁처럼 금액이 큰 사건은 소송 전 내용증명과 보전 조치가 중요합니다.</p><ul><li>보증금 반환</li><li>명도</li><li>매매 계약</li><li>하자 보수</li></ul></article>
+      <article class="area"><p class="n">03</p><h3>기업 자문 · 계약 검토</h3><p>거래처 계약서, 투자 계약, 취업규칙을 사업 규모에 맞게 검토합니다. 월 단위 자문 계약도 가능합니다.</p><ul><li>계약서 검토</li><li>채권 회수</li><li>정기 자문</li></ul></article>
+      <article class="area"><p class="n">04</p><h3>가사 · 상속</h3><p>이혼과 양육권, 재산분할, 상속재산 분할과 유류분 문제를 가족 관계의 사정을 고려해 조심스럽게 다룹니다.</p><ul><li>협의·재판 이혼</li><li>양육권</li><li>상속 분할</li><li>유류분</li></ul></article>
+      <article class="area"><p class="n">05</p><h3>형사</h3><p>고소를 당했거나 고소를 준비하는 단계에서 경찰 조사 동행, 의견서 작성, 피해자 합의 과정을 함께합니다.</p><ul><li>조사 동행</li><li>고소 대리</li><li>재산 범죄</li><li>교통 사건</li></ul></article>
+      <article class="area"><p class="n">06</p><h3>행정 · 노동</h3><p>영업정지 같은 행정처분, 부당해고와 임금체불 문제는 정해진 기간 안에 다퉈야 하므로 빠르게 안내합니다.</p><ul><li>행정심판</li><li>영업정지</li><li>부당해고</li><li>임금체불</li></ul></article>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec-alt" id="lawyers" aria-labelledby="lawyers-t">
+  <div class="wrap">
+    <div class="sh">
+      <div><p class="no">02 — 변호사 소개</p><h2 id="lawyers-t">사건은 처음 상담한<br>변호사가 끝까지 맡습니다</h2></div>
+      <p>사건이 진행되는 동안 담당 변호사가 바뀌지 않습니다. 진행 상황은 기일마다 문자와 메일로 정리해 보내 드립니다.</p>
+    </div>
+    <article class="lawyer">
+      <img src="https://images.unsplash.com/photo-1543132220-4bf3de6e10ae?auto=format&fit=crop&w=700&h=875&q=75" width="700" height="875" loading="lazy" alt="짙은 정장을 입은 한도윤 대표변호사">
+      <div>
+        <p class="role">대표변호사</p>
+        <h3>한도윤<small>민사 · 부동산 · 기업 자문</small></h3>
+        <blockquote>소송은 마지막 수단이라고 생각합니다. 합의로 끝낼 수 있는 일이라면 그 길부터 찾고, 다퉈야 할 일이라면 끝까지 다툽니다.</blockquote>
+        <div class="cv">
+          <div><h4>학력 · 자격</h4><ul><li>법학전문대학원 졸업 (법학전문석사)</li><li>변호사시험 제4회 합격</li><li>공인중개사 자격 보유</li></ul></div>
+          <div><h4>주요 경력</h4><ul><li>현) 바른길 법률사무소 대표변호사</li><li>전) 법무법인 새온 소속 변호사 (7년)</li><li>전) 구청 무료 법률상담 위원</li><li>중소기업 정기 법률자문 다수</li></ul></div>
+        </div>
+      </div>
+    </article>
+    <article class="lawyer">
+      <img src="https://images.unsplash.com/photo-1736939666660-d4c776e0532c?auto=format&fit=crop&w=700&h=875&q=75" width="700" height="875" loading="lazy" alt="정장을 입고 서류철을 든 윤서진 변호사">
+      <div>
+        <p class="role">변호사</p>
+        <h3>윤서진<small>가사 · 상속 · 형사</small></h3>
+        <blockquote>가족 사건은 판결 뒤에도 관계가 이어집니다. 의뢰인이 앞으로의 생활까지 생각할 수 있도록 결정의 순서를 함께 정리합니다.</blockquote>
+        <div class="cv">
+          <div><h4>학력 · 자격</h4><ul><li>법학전문대학원 졸업 (법학전문석사)</li><li>변호사시험 제7회 합격</li><li>가사조정 실무 과정 수료</li></ul></div>
+          <div><h4>주요 경력</h4><ul><li>현) 바른길 법률사무소 변호사</li><li>전) 법률구조 기관 공익 변호사</li><li>전) 지역 가정폭력 상담소 자문 변호사</li></ul></div>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="sec" id="cases" aria-labelledby="cases-t">
+  <div class="wrap">
+    <div class="sh">
+      <div><p class="no">03 — 해결 사례</p><h2 id="cases-t">비슷한 상황을 먼저 겪은<br>분들의 사건입니다</h2></div>
+      <p>의뢰인이 공개에 동의한 사건만 싣고, 이름·지역·금액 일부는 알아볼 수 없도록 바꾸었습니다.</p>
+    </div>
+    <div class="cases">
+      <article class="case">
+        <p class="tag"><b>부동산 · 임대차</b><span>2025년 종결</span></p>
+        <h3>계약 만료 후 8개월째 돌려받지 못한 전세보증금</h3>
+        <dl><dt>상황</dt><dd>임대인이 새 세입자가 구해지면 주겠다며 반환을 미룬 사건</dd><dt>진행</dt><dd>임차권등기명령 신청 후 보증금 반환 소송 제기, 판결 확정 뒤 강제경매 신청</dd></dl>
+        <p class="res">경매 배당으로 보증금 전액과 지연이자 회수</p>
+      </article>
+      <article class="case">
+        <p class="tag"><b>민사 · 손해배상</b><span>2025년 종결</span></p>
+        <h3>인테리어 공사 중단으로 생긴 추가 공사비 청구</h3>
+        <dl><dt>상황</dt><dd>공정률 40%에서 시공업체가 연락을 끊어 다른 업체에 재시공을 맡긴 사건</dd><dt>진행</dt><dd>공사 사진과 문자 기록을 정리해 감정 신청, 법원 조정 절차 진행</dd></dl>
+        <p class="res">청구 금액의 약 70% 수준에서 조정 성립</p>
+      </article>
+      <article class="case">
+        <p class="tag"><b>가사 · 상속</b><span>2024년 종결</span></p>
+        <h3>부모님 사망 후 형제 사이의 상속재산 분할</h3>
+        <dl><dt>상황</dt><dd>생전 증여를 두고 형제 간 의견이 갈려 2년째 협의가 멈춘 사건</dd><dt>진행</dt><dd>증여 내역을 특정해 상속재산분할 심판 청구, 심리 중 조정 절차 회부</dd></dl>
+        <p class="res">특별수익을 반영한 비율로 조정 성립</p>
+      </article>
+      <article class="case">
+        <p class="tag"><b>형사</b><span>2024년 종결</span></p>
+        <h3>중고거래 사기 혐의로 고소된 판매자</h3>
+        <dl><dt>상황</dt><dd>택배 분실로 물건이 전달되지 않았는데 사기로 고소된 사건</dd><dt>진행</dt><dd>경찰 조사 동행, 발송 기록과 대화 내용을 담은 의견서 제출</dd></dl>
+        <p class="res">검찰 불송치 결정 (혐의없음)</p>
+      </article>
+    </div>
+    <p class="notice">위 사례는 해당 사건의 결과일 뿐이며, 개별 사건의 결과는 사실관계와 증거에 따라 달라집니다. 같은 결과를 약속하거나 보장하지 않습니다.</p>
+  </div>
+</section>
+
+<section class="sec sec-alt" id="process" aria-labelledby="process-t">
+  <div class="wrap">
+    <div class="sh">
+      <div><p class="no">04 — 상담 절차</p><h2 id="process-t">신청부터 수임 결정까지<br>네 단계로 진행합니다</h2></div>
+      <p>상담을 받았다고 반드시 사건을 맡기셔야 하는 것은 아닙니다. 들으신 내용을 바탕으로 직접 해결하실 수 있는 방법도 함께 알려 드립니다.</p>
+    </div>
+    <ol class="steps" style="list-style:none;margin:0;padding:0">
+      <li class="step"><h3>상담 신청</h3><p>아래 양식이나 전화로 사건 개요와 연락 가능한 시간을 남겨 주세요.</p><span class="t">언제든</span></li>
+      <li class="step"><h3>사전 검토</h3><p>담당 변호사가 내용을 읽고 필요한 자료를 문자로 요청드립니다.</p><span class="t">평일 당일 회신</span></li>
+      <li class="step"><h3>변호사 면담</h3><p>사무실 방문이나 화상으로 만나 쟁점과 예상 기간, 위험 요소를 설명드립니다.</p><span class="t">약 60분</span></li>
+      <li class="step"><h3>수임 · 비용 안내</h3><p>진행을 원하시면 착수금과 성공보수, 실비를 서면으로 안내하고 계약합니다.</p><span class="t">결정은 천천히</span></li>
+    </ol>
+    <div class="steps-fig">
+      <div>
+        <h3>면담 전에 챙겨 오시면 좋은 자료</h3>
+        <p>자료가 없어도 상담은 가능합니다. 다만 아래 자료가 있으면 같은 시간에 훨씬 구체적인 이야기를 나눌 수 있습니다.</p>
+      </div>
+      <div>
+        <ul style="margin-top:0"><li>계약서, 차용증, 영수증 등 문서</li><li>상대방과 주고받은 문자·메신저 캡처</li><li>사건 경과를 날짜순으로 적은 메모</li><li>받은 소장이나 출석 요구서 원본</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="faq" aria-labelledby="faq-t">
+  <div class="wrap">
+    <div class="sh">
+      <div><p class="no">05 — 자주 묻는 질문</p><h2 id="faq-t">상담 전에 많이 물어보시는 것</h2></div>
+      <p>여기 없는 내용은 상담 신청서에 적어 주시면 면담 때 먼저 답변드립니다.</p>
+    </div>
+    <div class="faq">
+      <details><summary>상담 비용이 있나요?</summary><p>첫 전화 상담(15분 내외)은 비용이 없습니다. 자료를 검토하고 진행하는 대면·화상 면담은 1시간 기준으로 비용이 있으며, 같은 사건을 맡기시면 착수금에서 빼 드립니다.</p></details>
+      <details><summary>상담 내용이 다른 사람에게 알려지지 않을까요?</summary><p>변호사는 법에 따라 업무상 알게 된 비밀을 지킬 의무가 있습니다. 신청서와 자료는 담당 변호사만 열람하며, 사건을 맡기지 않으시면 요청에 따라 바로 삭제해 드립니다.</p></details>
+      <details><summary>지방에 살아도 사건을 맡길 수 있나요?</summary><p>네. 화상 면담과 전자소송으로 대부분의 절차를 진행할 수 있습니다. 출석이 필요한 기일에는 담당 변호사가 직접 법원에 갑니다.</p></details>
+      <details><summary>비용은 어떻게 정해지나요?</summary><p>사건 종류와 소송 가액, 예상 기간을 기준으로 착수금과 성공보수를 정합니다. 계약 전 서면으로 금액과 지급 시기를 모두 안내하고, 안내하지 않은 비용은 청구하지 않습니다.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec-alt" id="consult" aria-labelledby="consult-t">
+  <div class="wrap contact">
+    <div class="c-info">
+      <p class="eyebrow">비공개 상담 신청</p>
+      <h2 id="consult-t">지금 겪고 계신 일을<br>편하게 적어 주세요</h2>
+      <p>정리가 안 되어도 괜찮습니다. 날짜와 금액, 상대방과의 관계 정도만 적어 주셔도 검토할 수 있습니다.</p>
+      <ul class="c-list">
+        <li><span>전화</span><b>000-0000-0000</b></li>
+        <li><span>상담 시간</span><div>평일 09:00 – 18:30<br>토요일 10:00 – 13:00 (예약제)</div></li>
+        <li><span>주소</span><div>서울특별시 서초구 서초중앙로 118, 6층</div></li>
+      </ul>
+      <p class="lock"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 1a3.5 3.5 0 0 0-3.5 3.5V6H4a1 1 0 0 0-1 1v7a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V7a1 1 0 0 0-1-1h-.5V4.5A3.5 3.5 0 0 0 8 1Zm-2 5V4.5a2 2 0 1 1 4 0V6H6Z"/></svg><span>신청 내용은 암호화되어 담당 변호사에게만 전달됩니다.</span></p>
+    </div>
+    <form class="f" id="consult-form" novalidate>
+      <div class="fld"><label for="c-name">이름</label><input id="c-name" name="name" autocomplete="name" placeholder="실명이 아니어도 됩니다" required></div>
+      <div class="fld"><label for="c-tel">연락처</label><input id="c-tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000" required></div>
+      <div class="fld"><label for="c-area">상담 분야</label><select id="c-area" name="area"><option>민사 · 손해배상</option><option>부동산 · 임대차</option><option>기업 자문 · 계약 검토</option><option>가사 · 상속</option><option>형사</option><option>행정 · 노동</option><option>잘 모르겠어요</option></select></div>
+      <div class="fld"><label for="c-time">연락받기 편한 시간</label><select id="c-time" name="time"><option>오전 (09–12시)</option><option>점심 (12–14시)</option><option>오후 (14–18시)</option><option>문자로만 연락</option></select></div>
+      <div class="fld full"><label for="c-body">사건 내용</label><textarea id="c-body" name="body" placeholder="예) 2024년 3월 전세 계약이 끝났는데 집주인이 보증금 2억 원 중 5천만 원만 돌려주고 나머지는 미루고 있습니다." required></textarea></div>
+      <label class="chk full fld" style="flex-direction:row"><input type="checkbox" required><span>상담을 위한 개인정보 수집·이용에 동의합니다. 수집한 정보는 상담 종료 후 6개월 뒤 파기합니다.</span></label>
+      <div class="fld full"><button class="btn btn-fill" type="submit">비공개 상담 신청하기</button></div>
+      <p class="f-msg" role="status" aria-live="polite">미리보기 화면이라 실제로 접수되지 않아요.</p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="ft">
+  <div class="wrap">
+    <div class="top">
+      <a href="#top" class="logo"><span class="logo-mark" aria-hidden="true">바</span><span class="logo-txt">바른길 법률사무소</span></a>
+      <nav aria-label="하단 메뉴"><a href="#areas">업무 분야</a><a href="#lawyers">변호사 소개</a><a href="#cases">해결 사례</a><a href="#consult">상담 신청</a></nav>
+    </div>
+    <address>
+      <span>상호: 바른길 법률사무소</span><span>대표: 한도윤</span><span>광고책임변호사: 한도윤</span><br>
+      <span>주소: 서울특별시 서초구 서초중앙로 118, 6층</span><span>사업자등록번호: 000-00-00000</span><span>전화: 000-0000-0000</span>
+    </address>
+    <small>이 홈페이지의 내용은 일반적인 법률 정보이며 개별 사건에 대한 법률 자문이 아닙니다. 구체적인 사안은 변호사와 상담하시기 바랍니다.<br>© 바른길 법률사무소. All rights reserved.</small>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var b=document.querySelector('.burger'),n=document.getElementById('nav');
+  function set(o){n.classList.toggle('open',o);b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'메뉴 닫기':'메뉴 열기')}
+  b.addEventListener('click',function(){set(!n.classList.contains('open'))});
+  n.addEventListener('click',function(e){if(e.target.closest('a'))set(false)});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&n.classList.contains('open')){set(false);b.focus()}});
+  document.querySelectorAll('form.f').forEach(function(f){
+    f.addEventListener('submit',function(e){e.preventDefault();var m=f.querySelector('.f-msg');m.classList.add('show');m.focus&&m.setAttribute('tabindex','-1');m.focus()});
+  });
+})();
+</script>
+<script src="/assets/preview-bar.js" data-slug="pro-law" data-name="법률·노무·행정사" defer></script>
+</body>
+</html>

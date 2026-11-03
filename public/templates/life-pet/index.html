@@ -1,0 +1,622 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,follow">
+<title>멍냥살롱 | 애견미용·펫호텔 홈페이지 템플릿 · 비즈헬프</title>
+<meta name="description" content="미용 메뉴, 호텔 객실, 안심 케어 안내, 예약 문의를 담은 반려동물 업체 홈페이지">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{
+  --ac:#EF7D2D;--ac-t:#B84E0D;--ac-d:#9A410B;--ac-50:#FFF4EC;--ac-100:#FFE2CC;
+  --ink:#2A211C;--ink-2:#584C44;--ink-3:#6E625A;--line:#EEE6E0;--bg:#fff;--bg-alt:#F4F5F7;
+  --round:"Gowun Dodum","Pretendard Variable",sans-serif;
+  --r:24px;--w:1160px;--hd:66px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;font-family:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:var(--ink);background:var(--bg);font-size:16px;line-height:1.7;word-break:keep-all;overflow-wrap:anywhere}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--ac-t);outline-offset:3px;border-radius:8px}
+h1,h2,h3{font-family:var(--round);font-weight:400;margin:0;line-height:1.35;letter-spacing:-.02em}
+p{margin:0}
+ul,ol{margin:0;padding:0;list-style:none}
+.wrap{max-width:var(--w);margin:0 auto;padding:0 20px}
+.skip{position:absolute;left:12px;top:-60px;background:var(--ink);color:#fff;padding:10px 14px;z-index:100;text-decoration:none;border-radius:12px}
+.skip:focus{top:12px}
+section{scroll-margin-top:calc(var(--hd) + 6px)}
+.sec{padding:96px 0}
+.sec.alt{background:var(--bg-alt)}
+.pill{display:inline-flex;align-items:center;gap:8px;font-size:.875rem;font-weight:600;color:var(--ac-t);background:var(--ac-50);padding:6px 14px;border-radius:999px;margin-bottom:16px}
+.pill svg{flex:none}
+.sec-head{text-align:center;max-width:620px;margin:0 auto 48px}
+.sec-head h2{font-size:clamp(1.75rem,3.8vw,2.5rem)}
+.sec-head p{margin-top:12px;color:var(--ink-2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:999px;font:inherit;font-weight:700;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+.btn-pri{background:var(--ac-t);color:#fff}
+.btn-pri:hover{background:var(--ac-d)}
+.btn-line{background:#fff;border-color:var(--line);color:var(--ink)}
+.btn-line:hover{border-color:var(--ac)}
+.badge{flex:none;width:22px;height:22px;border-radius:7px;display:grid;place-items:center;font-size:.8125rem;font-weight:800;line-height:1}
+.badge.naver{background:#03C75A;color:#fff}
+.badge.kakao{background:#FEE500;color:#191919}
+/* header */
+.hd{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.hd .wrap{display:flex;align-items:center;gap:16px;height:var(--hd)}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;flex:none}
+.logo b{font-family:var(--round);font-weight:400;font-size:1.35rem}
+.logo svg{flex:none}
+.nav{margin-left:auto}
+.nav ul{display:flex;gap:2px}
+.nav a{display:block;padding:8px 14px;border-radius:999px;text-decoration:none;font-weight:600;font-size:.9375rem;color:var(--ink-2)}
+.nav a:hover{background:var(--ac-50);color:var(--ac-t)}
+.hd-cta{min-height:42px;padding:0 18px;font-size:.9rem}
+.nav-toggle{display:none;margin-left:auto;width:44px;height:44px;border:0;background:var(--ac-50);border-radius:14px;cursor:pointer;color:var(--ink)}
+.nav-toggle span{display:block;width:20px;height:2px;background:currentColor;margin:4px auto;border-radius:2px;transition:transform .2s,opacity .2s}
+.nav-toggle[aria-expanded="true"] span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.nav-toggle[aria-expanded="true"] span:nth-child(2){opacity:0}
+.nav-toggle[aria-expanded="true"] span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+.nav .m-only{display:none}
+@media (max-width:900px){
+  .nav-toggle{display:block}
+  .hd-cta{display:none}
+  .nav{position:absolute;left:12px;right:12px;top:calc(100% + 8px);background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:0 16px 40px rgba(42,33,28,.12);display:none}
+  .nav.is-open{display:block}
+  .nav ul{flex-direction:column;padding:10px}
+  .nav a{padding:14px 16px;font-size:1.0625rem;color:var(--ink)}
+  .nav .m-only{display:block}
+}
+/* hero */
+.hero{padding:56px 0 88px}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+.hero .wrap>*{min-width:0}
+.points{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.points li{font-size:.8125rem;font-weight:600;padding:6px 12px;border-radius:999px;border:1px solid var(--line);color:var(--ink-2)}
+.hero h1{font-size:clamp(2.1rem,5.6vw,3.6rem);line-height:1.3}
+.hero h1 em{font-style:normal;color:var(--ac-d);background:linear-gradient(transparent 62%,var(--ac-100) 62%)}
+.hero .lead{margin-top:20px;font-size:1.0625rem;color:var(--ink-2);max-width:500px}
+.hero-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.hero-meta{margin-top:30px;display:flex;flex-wrap:wrap;gap:6px 22px;font-size:.9375rem;color:var(--ink-2)}
+.hero-meta b{color:var(--ink)}
+.hero-art{position:relative;padding:0 6% 8% 0}
+.hero-art .ph{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:48% 48% 32px 32px / 38% 38% 32px 32px;background:var(--ac-50)}
+.sticker{position:absolute;background:#fff;border-radius:18px;padding:12px 16px;box-shadow:0 12px 30px rgba(42,33,28,.12);display:flex;gap:10px;align-items:center;font-size:.875rem;max-width:230px}
+.sticker b{display:block;font-size:.9375rem}
+.sticker small{color:var(--ink-3)}
+.sticker i{flex:none;width:36px;height:36px;border-radius:12px;background:var(--ac-50);display:grid;place-items:center;color:var(--ac-t)}
+.st1{right:0;top:12%}
+.st2{left:0;bottom:0}
+@media (max-width:900px){
+  .hero{padding:32px 0 72px}
+  .hero .wrap{grid-template-columns:1fr;gap:40px}
+  .hero-art{max-width:460px;margin:0 auto;width:100%}
+}
+/* care */
+.care{display:grid;grid-template-columns:1.2fr .8fr;gap:28px;align-items:start}
+.care>*{min-width:0}
+.care-list{display:grid;grid-template-columns:1fr 1fr;gap:0 32px}
+.care-list li{display:grid;grid-template-columns:48px 1fr;gap:16px;padding:22px 0;border-top:1px solid var(--line)}
+.care-list .ic{width:48px;height:48px;border-radius:16px;background:var(--ac-50);color:var(--ac-t);display:grid;place-items:center}
+.care-list h3{font-size:1.15rem;margin-bottom:4px}
+.care-list p{color:var(--ink-2);font-size:.9375rem}
+.wait{background:var(--ink);color:#fff;border-radius:var(--r);padding:32px}
+.wait h3{font-size:1.35rem;margin-bottom:6px}
+.wait>p{color:#E5DDD7;font-size:.9375rem}
+.wait ul{margin-top:18px;display:grid;gap:10px}
+.wait li{display:flex;gap:10px;align-items:flex-start;color:#F3EEEA}
+.wait li::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--ac);margin-top:.6em}
+@media (max-width:900px){.care{grid-template-columns:1fr}}
+@media (max-width:600px){.care-list{grid-template-columns:1fr}}
+/* tabs */
+.tabs{display:flex;justify-content:center;gap:8px;margin-bottom:28px;overflow-x:auto;scrollbar-width:none;padding:2px}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;min-height:46px;padding:0 22px;border-radius:999px;border:2px solid var(--line);background:#fff;font:inherit;font-weight:700;color:var(--ink-2);cursor:pointer}
+.tab[aria-selected="true"]{border-color:var(--ac-t);background:var(--ac-t);color:#fff}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:28px}
+.tbl-wrap{overflow-x:auto;border-radius:16px;border:1px solid var(--line);-webkit-overflow-scrolling:touch}
+table{width:100%;min-width:560px;border-collapse:collapse;font-size:.9375rem}
+th,td{padding:14px 16px;text-align:center;border-bottom:1px solid var(--line);white-space:nowrap}
+thead th{background:var(--ac-50);font-weight:700;color:var(--ink)}
+tbody th{text-align:left;font-weight:700}
+tbody th small{display:block;font-weight:500;color:var(--ink-3);font-size:.8125rem}
+tbody tr:last-child th,tbody tr:last-child td{border-bottom:0}
+td{font-variant-numeric:tabular-nums}
+.scroll-hint{display:none;font-size:.8125rem;color:var(--ink-3);margin-bottom:8px}
+@media (max-width:640px){.scroll-hint{display:block}}
+.menu-list{display:grid;grid-template-columns:1fr 1fr;gap:0 40px}
+.menu-list li{display:flex;justify-content:space-between;gap:16px;padding:18px 0;border-bottom:1px dashed var(--line);min-width:0}
+.menu-list li>span:first-child{min-width:0}
+.menu-list b{display:block;font-weight:700}
+.menu-list small{color:var(--ink-3);font-size:.875rem}
+.menu-list .pr{flex:none;font-weight:700;color:var(--ac-t)}
+.m-note{margin-top:20px;padding:16px 18px;border-radius:16px;background:var(--ac-50);font-size:.9375rem;color:var(--ink-2)}
+@media (max-width:640px){.menu-list{grid-template-columns:1fr}.card{padding:20px 16px}}
+/* hotel */
+.rooms{display:grid;gap:20px}
+.room{display:grid;grid-template-columns:320px 1fr auto;gap:28px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:16px 32px 16px 16px}
+.room>*{min-width:0}
+.room img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:18px}
+.room h3{font-size:1.5rem}
+.room .sz{font-size:.875rem;font-weight:600;color:var(--ac-t);margin-top:2px}
+.room p{color:var(--ink-2);margin-top:8px}
+.room ul{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.room ul li{font-size:.8125rem;padding:4px 10px;border-radius:999px;background:var(--bg-alt);color:var(--ink-2)}
+.room .price{text-align:right}
+.room .price b{display:block;font-size:1.6rem;font-family:var(--round);font-weight:400}
+.room .price small{color:var(--ink-3)}
+.hotel-info{margin-top:28px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.hotel-info div{padding:22px 24px;border-radius:20px;background:#fff;border:1px solid var(--line);min-width:0}
+.hotel-info h3{font-size:1.1rem;margin-bottom:6px}
+.hotel-info p{color:var(--ink-2);font-size:.9375rem}
+@media (max-width:960px){
+  .room{grid-template-columns:240px 1fr;padding:16px}
+  .room .price{grid-column:2;text-align:left}
+}
+@media (max-width:640px){
+  .room{grid-template-columns:1fr;gap:16px;padding:14px 14px 22px}
+  .room>div{padding:0 6px}
+  .room .price{grid-column:auto}
+  .hotel-info{grid-template-columns:1fr}
+}
+/* staff */
+.staff{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.st{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:28px;text-align:center;min-width:0}
+.st .av{width:96px;height:96px;margin:0 auto;border-radius:50%;background:var(--ac-50);display:grid;place-items:center;position:relative;font-family:var(--round);font-size:2rem;color:var(--ac-t)}
+.st .av::before,.st .av::after{content:"";position:absolute;top:-4px;width:26px;height:30px;border-radius:50% 50% 40% 40%;background:var(--ac-100)}
+.st .av::before{left:6px;transform:rotate(-22deg)}
+.st .av::after{right:6px;transform:rotate(22deg)}
+.st .rl{margin-top:16px;font-size:.8125rem;font-weight:700;color:var(--ac-t)}
+.st h3{font-size:1.35rem;margin-top:2px}
+.st p{color:var(--ink-2);font-size:.9375rem;margin-top:8px}
+.st ul{margin-top:14px;display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+.st li{font-size:.8125rem;padding:4px 10px;border-radius:999px;background:var(--bg-alt);color:var(--ink-2)}
+@media (max-width:900px){.staff{grid-template-columns:1fr}.st{display:grid;grid-template-columns:96px 1fr;gap:4px 20px;text-align:left;align-items:center}.st .av{grid-row:span 4;margin:0}.st ul{justify-content:flex-start}.st .rl{margin-top:0}}
+@media (max-width:420px){.st{grid-template-columns:1fr;text-align:center}.st .av{margin:0 auto;grid-row:auto}.st ul{justify-content:center}}
+/* gallery */
+.gal{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.gal figure{margin:0;min-width:0}
+.gal img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:22px}
+.gal figure:nth-child(even) img{border-radius:22px 22px 80px 22px}
+.gal figcaption{margin-top:10px;font-size:.875rem;color:var(--ink-2);text-align:center}
+@media (max-width:760px){.gal{grid-template-columns:1fr 1fr}}
+/* flow */
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;counter-reset:f}
+.flow li{counter-increment:f;background:#fff;border-radius:var(--r);padding:26px 24px;border:1px solid var(--line);position:relative;min-width:0}
+.flow li::before{content:counter(f);display:grid;place-items:center;width:40px;height:40px;border-radius:14px;background:var(--ac);color:var(--ink);font-weight:800;margin-bottom:16px}
+.flow h3{font-size:1.2rem;margin-bottom:6px}
+.flow p{color:var(--ink-2);font-size:.9375rem}
+@media (max-width:900px){.flow{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.flow{grid-template-columns:1fr}}
+/* reviews */
+.reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.rv{margin:0;background:var(--ac-50);border-radius:var(--r);padding:28px;display:flex;flex-direction:column;min-width:0}
+.rv .who{display:flex;gap:12px;align-items:center;margin-bottom:16px}
+.rv .who i{width:44px;height:44px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:none;color:var(--ac-t)}
+.rv .who b{display:block}
+.rv .who small{color:var(--ink-3)}
+.rv blockquote{margin:0;color:var(--ink)}
+@media (max-width:900px){.reviews{grid-template-columns:1fr}}
+/* faq */
+.faq{max-width:820px;margin:0 auto;display:grid;gap:12px}
+.faq details{background:#fff;border-radius:20px;border:1px solid var(--line)}
+.faq summary{cursor:pointer;list-style:none;padding:20px 60px 20px 24px;font-weight:700;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";position:absolute;right:20px;top:50%;width:28px;height:28px;margin-top:-14px;border-radius:50%;background:var(--ac-50) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M6 8l4 4 4-4' fill='none' stroke='%23B84E0D' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat;transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(180deg)}
+.faq .ans{padding:0 24px 22px;color:var(--ink-2)}
+/* reserve */
+.rsv{display:grid;grid-template-columns:.85fr 1.15fr;gap:40px;align-items:start}
+.rsv>*{min-width:0}
+.rsv h2{font-size:clamp(1.75rem,3.8vw,2.5rem)}
+.rsv-lead{margin-top:12px;color:var(--ink-2)}
+.rsv-btns{display:grid;gap:10px;margin-top:28px;max-width:360px}
+.rsv-btns .btn{justify-content:flex-start}
+.need{margin-top:28px;padding:22px 24px;border-radius:20px;background:#fff;border:1px solid var(--line)}
+.need h3{font-size:1.1rem;margin-bottom:8px}
+.need li{padding-left:16px;position:relative;color:var(--ink-2);font-size:.9375rem}
+.need li+li{margin-top:4px}
+.need li::before{content:"";position:absolute;left:0;top:.7em;width:6px;height:6px;border-radius:50%;background:var(--ac)}
+.form{background:#fff;border-radius:28px;padding:32px;border:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.form .full{grid-column:1/-1}
+.form h3{grid-column:1/-1;font-size:1.3rem}
+.field{display:grid;gap:6px;min-width:0;border:0;margin:0;padding:0}
+.field label,.field legend{font-size:.875rem;font-weight:700;padding:0}
+input,select,textarea{width:100%;min-width:0;font:inherit;font-size:1rem;color:var(--ink);background:var(--bg-alt);border:2px solid transparent;border-radius:14px;padding:12px 14px;min-height:50px}
+textarea{min-height:100px;resize:vertical}
+input:focus-visible,select:focus-visible,textarea:focus-visible{outline:0;border-color:var(--ac-t);background:#fff}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.seg label{position:relative;cursor:pointer}
+.seg input{position:absolute;opacity:0;width:1px;height:1px;min-height:0}
+.seg span{display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;border-radius:14px;background:var(--bg-alt);font-weight:700;border:2px solid transparent}
+.seg input:checked+span{background:var(--ac-50);border-color:var(--ac-t);color:var(--ac-t)}
+.seg input:focus-visible+span{outline:3px solid var(--ac-t);outline-offset:2px}
+.agree{display:flex;gap:10px;align-items:flex-start;font-size:.875rem;color:var(--ink-2)}
+.agree input{width:20px;height:20px;min-height:0;flex:none;margin:1px 0 0;accent-color:var(--ac-t)}
+.form .btn{width:100%}
+.form-msg{grid-column:1/-1;padding:14px 16px;border-radius:14px;background:var(--ac-50);color:var(--ac-d);font-weight:700}
+@media (max-width:900px){.rsv{grid-template-columns:1fr}}
+@media (max-width:600px){.form{grid-template-columns:1fr;padding:22px 16px;border-radius:22px}}
+/* visit */
+.visit{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.visit>*{min-width:0}
+.map{position:relative;min-height:320px;border-radius:var(--r);overflow:hidden;background:#EEF0F2}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.pin{position:absolute;left:50%;top:50%;transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center}
+.pin b{background:var(--ink);color:#fff;font-size:.875rem;padding:8px 14px;border-radius:999px;white-space:nowrap}
+.pin i{width:22px;height:22px;margin-top:6px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--ac);border:4px solid #fff}
+.map small{position:absolute;left:14px;bottom:14px;font-size:.8125rem;color:var(--ink-2);background:rgba(255,255,255,.92);padding:6px 12px;border-radius:999px;max-width:calc(100% - 28px)}
+.vinfo{background:#fff;border-radius:var(--r);border:1px solid var(--line);padding:28px 30px}
+.vinfo dl{margin:0;display:grid;gap:0}
+.vinfo dl div{display:grid;grid-template-columns:88px 1fr;gap:12px;padding:14px 0;border-bottom:1px dashed var(--line)}
+.vinfo dl div:last-child{border-bottom:0}
+.vinfo dt{font-weight:700;color:var(--ac-t);font-size:.9375rem}
+.vinfo dd{margin:0}
+@media (max-width:900px){.visit{grid-template-columns:1fr}.map{min-height:260px}}
+@media (max-width:420px){.vinfo{padding:20px}.vinfo dl div{grid-template-columns:1fr;gap:2px}}
+/* footer */
+.ft{background:var(--bg-alt);padding:52px 0 40px;font-size:.875rem;color:var(--ink-2)}
+.ft-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;align-items:center}
+.ft-links{display:flex;flex-wrap:wrap;gap:6px 20px}
+.ft-links a{text-decoration:none;font-weight:700;color:var(--ink)}
+.ft-links a:hover{color:var(--ac-t)}
+.ft-info{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:24px}
+.ft small{display:block;margin-top:14px;color:var(--ink-3)}
+@media (max-width:600px){.wrap{padding:0 16px}.sec{padding:72px 0}}
+</style>
+<meta property="og:type" content="website">
+<meta property="og:title" content="애견미용·펫호텔 홈페이지 템플릿 · 비즈헬프">
+<meta property="og:description" content="미용 메뉴, 호텔 객실, 안심 케어 안내, 예약 문의를 담은 반려동물 업체 홈페이지">
+<meta property="og:url" content="https://m.bizhelp.kr/templates/life-pet/">
+<meta property="og:image" content="https://m.bizhelp.kr/img/shots/life-pet-og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">본문 바로가기</a>
+
+<header class="hd">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="멍냥살롱 홈">
+      <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="12" fill="#EF7D2D"/><g fill="#2A211C"><ellipse cx="11" cy="13" rx="2.6" ry="3.2"/><ellipse cx="17" cy="10.5" rx="2.6" ry="3.2"/><ellipse cx="23" cy="13" rx="2.6" ry="3.2"/><path d="M17 16.5c3.4 0 6.5 3.4 6.5 6 0 1.8-1.6 2.6-3.2 2.1-1.2-.4-2.1-.7-3.3-.7s-2.1.3-3.3.7c-1.6.5-3.2-.3-3.2-2.1 0-2.6 3.1-6 6.5-6z"/></g></svg>
+      <b>멍냥살롱</b>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="메뉴 열기"><span></span><span></span><span></span></button>
+    <nav class="nav" id="site-nav" aria-label="주요 메뉴">
+      <ul>
+        <li><a href="#care">안심 케어</a></li>
+        <li><a href="#grooming">미용 메뉴</a></li>
+        <li><a href="#hotel">호텔</a></li>
+        <li><a href="#staff">미용사</a></li>
+        <li><a href="#faq">자주 묻는 질문</a></li>
+        <li><a href="#visit">오시는 길</a></li>
+        <li class="m-only"><a href="#reserve">예약 문의</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn-pri hd-cta" href="#reserve">예약 문의</a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="wrap">
+      <div>
+        <ul class="points" aria-label="살롱 특징">
+          <li>1:1 전담 미용</li><li>무마취 미용</li><li>CCTV 실시간 확인</li>
+        </ul>
+        <h1 id="hero-title">미용이 끝날 때까지<br><em>한 아이만</em> 봅니다</h1>
+        <p class="lead">미용사 한 명이 처음부터 끝까지 한 아이만 맡습니다. 낯선 곳을 무서워하는 아이도 쉬어 가며 천천히 진행하고, 미용 중 사진을 보호자께 보내 드려요.</p>
+        <div class="hero-btns">
+          <a class="btn btn-pri" href="#reserve"><span class="badge naver" aria-hidden="true">N</span>네이버 예약</a>
+          <a class="btn btn-line" href="#reserve"><span class="badge kakao" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24"><path fill="currentColor" d="M12 4C6.9 4 3 7.1 3 11c0 2.4 1.6 4.6 4 5.8l-.9 3.4 3.9-2.6c.6.1 1.3.2 2 .2 5.1 0 9-3.1 9-6.8S17.1 4 12 4z"/></svg></span>카카오톡 상담</a>
+        </div>
+        <p class="hero-meta"><span><b>미용</b> 10:00 – 19:00</span><span><b>호텔</b> 연중무휴</span><span><b>픽업</b> 3km 이내</span></p>
+      </div>
+      <div class="hero-art">
+        <img class="ph" src="https://images.unsplash.com/photo-1772437883387-8076cf660c65?ixlib=rb-4.1.0&auto=format&fit=crop&w=900&h=1125&q=75"
+             srcset="https://images.unsplash.com/photo-1772437883387-8076cf660c65?ixlib=rb-4.1.0&auto=format&fit=crop&w=560&h=700&q=75 560w, https://images.unsplash.com/photo-1772437883387-8076cf660c65?ixlib=rb-4.1.0&auto=format&fit=crop&w=900&h=1125&q=75 900w"
+             sizes="(max-width:900px) 90vw, 460px" width="900" height="1125" alt="미용을 마치고 파란 넥타이를 한 하얀 비숑" fetchpriority="high">
+        <div class="sticker st1"><i aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="6" width="18" height="13" rx="3"/><circle cx="12" cy="12.5" r="3.5"/><path d="M8 6l1.5-2h5L16 6"/></svg></i><span><b>사진 알림</b><small>미용 중 3번 전송</small></span></div>
+        <div class="sticker st2"><i aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z"/></svg></i><span><b>미용 전 건강 체크</b><small>피부 · 귀 · 발톱 · 관절</small></span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec alt" id="care" aria-labelledby="care-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="pill"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2l8 3v6c0 5-3.4 9.4-8 11-4.6-1.6-8-6-8-11V5z"/></svg>안심 케어</span>
+        <h2 id="care-title">맡기는 동안 걱정하지 않으시도록</h2>
+        <p>보호자분이 직접 보실 수 없는 시간을 최대한 투명하게 보여 드립니다.</p>
+      </div>
+      <div class="care">
+        <ul class="care-list">
+          <li><span class="ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M5 21c1-4 4-6 7-6s6 2 7 6"/></svg></span><div><h3>1견 1미용사</h3><p>한 미용사가 동시에 두 아이를 맡지 않습니다. 대기 중인 아이는 따로 쉬는 공간에 있어요.</p></div></li>
+          <li><span class="ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span><div><h3>CCTV 실시간 확인</h3><p>예약하시면 미용실과 호텔 객실 영상을 휴대폰으로 볼 수 있는 링크를 보내 드립니다.</p></div></li>
+          <li><span class="ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg></span><div><h3>무마취 원칙</h3><p>마취나 진정제를 쓰지 않습니다. 아이가 많이 힘들어하면 쉬었다가 진행하거나 다음에 이어서 합니다.</p></div></li>
+          <li><span class="ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M7 7v12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2V7M9 7V4h6v3"/></svg></span><div><h3>아이마다 도구 소독</h3><p>빗, 가위, 클리퍼 날은 한 아이가 끝날 때마다 소독하고, 미용 테이블도 매번 닦습니다.</p></div></li>
+          <li><span class="ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v18M3 12h18"/></svg></span><div><h3>협력 동물병원</h3><p>미용이나 호텔 중 이상이 보이면 보호자께 먼저 연락드리고, 동의하시면 인근 협력 병원으로 바로 이동합니다.</p></div></li>
+          <li><span class="ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></span><div><h3>미용 노트</h3><p>피부 상태, 귀 청결, 발톱 길이 등 미용하며 본 내용을 적어 픽업할 때 드립니다.</p></div></li>
+        </ul>
+        <aside class="wait" aria-labelledby="wait-title">
+          <h3 id="wait-title">이럴 땐 미용을 미뤄요</h3>
+          <p>아이 건강이 먼저라, 아래 경우에는 상담 뒤 일정을 다시 잡습니다.</p>
+          <ul>
+            <li>예방접종 후 3일이 지나지 않았을 때</li>
+            <li>피부병, 상처, 귀 염증이 의심될 때</li>
+            <li>설사나 구토 등 컨디션이 좋지 않을 때</li>
+            <li>발정기 중이거나 수술 후 회복 중일 때</li>
+            <li>심장·호흡기 질환이 있는 노령견은 수의사 소견 확인 후 진행</li>
+          </ul>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="grooming" aria-labelledby="gr-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="pill">미용 메뉴</span>
+        <h2 id="gr-title">몸무게와 미용 종류로 가격을 확인하세요</h2>
+        <p>목욕, 귀 청소, 발톱 정리, 항문낭 관리는 모든 미용에 기본으로 들어갑니다.</p>
+      </div>
+      <div class="tabs" role="tablist" aria-label="미용 대상">
+        <button class="tab" role="tab" id="t-dog" aria-controls="p-dog" aria-selected="true">강아지</button>
+        <button class="tab" role="tab" id="t-cat" aria-controls="p-cat" aria-selected="false" tabindex="-1">고양이</button>
+        <button class="tab" role="tab" id="t-add" aria-controls="p-add" aria-selected="false" tabindex="-1">추가 서비스</button>
+      </div>
+      <div class="card" role="tabpanel" id="p-dog" aria-labelledby="t-dog">
+        <p class="scroll-hint">표를 옆으로 밀어 보세요 →</p>
+        <div class="tbl-wrap" tabindex="0" role="region" aria-label="강아지 미용 가격표">
+          <table>
+            <thead><tr><th scope="col">미용 종류</th><th scope="col">~3kg</th><th scope="col">3~5kg</th><th scope="col">5~7kg</th><th scope="col">7kg~</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">목욕<small>위생 미용 포함</small></th><td>30,000</td><td>35,000</td><td>40,000</td><td>45,000~</td></tr>
+              <tr><th scope="row">부분 미용<small>얼굴·발·위생 + 목욕</small></th><td>40,000</td><td>45,000</td><td>50,000</td><td>60,000~</td></tr>
+              <tr><th scope="row">전체 클리핑<small>몸 전체 기계 미용</small></th><td>45,000</td><td>50,000</td><td>58,000</td><td>68,000~</td></tr>
+              <tr><th scope="row">스포팅<small>몸 클리핑 + 다리 가위</small></th><td>60,000</td><td>65,000</td><td>75,000</td><td>85,000~</td></tr>
+              <tr><th scope="row">가위컷<small>전체 가위, 상담 필수</small></th><td>80,000~</td><td>90,000~</td><td>100,000~</td><td>상담</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="m-note">단위는 원이며 부가세 포함입니다. 털 엉킴이 심하거나 입질이 있는 경우 10,000원부터 추가될 수 있고, 시작 전에 먼저 말씀드립니다.</p>
+      </div>
+      <div class="card" role="tabpanel" id="p-cat" aria-labelledby="t-cat" hidden>
+        <ul class="menu-list">
+          <li><span><b>목욕</b><small>단모 기준, 드라이 포함</small></span><span class="pr">60,000원~</span></li>
+          <li><span><b>라이언컷</b><small>얼굴·꼬리 끝·발 남김</small></span><span class="pr">80,000원~</span></li>
+          <li><span><b>위생 미용</b><small>배·항문 주변·발바닥</small></span><span class="pr">40,000원</span></li>
+          <li><span><b>발톱·귀 관리</b><small>목욕 없이 빠르게</small></span><span class="pr">15,000원</span></li>
+        </ul>
+        <p class="m-note">고양이 미용은 고양이 전담 미용사가 조용한 별실에서 진행합니다. 스트레스 반응이 크면 중단하고 바로 연락드려요.</p>
+      </div>
+      <div class="card" role="tabpanel" id="p-add" aria-labelledby="t-add" hidden>
+        <ul class="menu-list">
+          <li><span><b>탄산 스파</b><small>각질·냄새 관리</small></span><span class="pr">15,000원</span></li>
+          <li><span><b>머드팩</b><small>건조한 피부 보습</small></span><span class="pr">20,000원</span></li>
+          <li><span><b>양치</b><small>개별 칫솔 제공</small></span><span class="pr">5,000원</span></li>
+          <li><span><b>발톱 갈기</b><small>날카로운 끝 정리</small></span><span class="pr">5,000원</span></li>
+          <li><span><b>엉킴 제거</b><small>정도에 따라 상이</small></span><span class="pr">10,000원~</span></li>
+          <li><span><b>픽업·드롭</b><small>살롱 기준 3km 이내</small></span><span class="pr">왕복 10,000원</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec alt" id="hotel" aria-labelledby="hotel-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="pill">펫호텔</span>
+        <h2 id="hotel-title">집처럼 쉬다 가는 객실</h2>
+        <p>강아지와 고양이 공간을 층으로 나눠 서로 소리와 냄새에 놀라지 않게 했습니다.</p>
+      </div>
+      <div class="rooms">
+        <article class="room">
+          <img src="https://images.unsplash.com/photo-1601880348117-25c1127a95df?ixlib=rb-4.1.0&auto=format&fit=crop&w=640&h=480&q=75" width="640" height="480" loading="lazy" alt="담요를 덮고 잠든 갈색 강아지">
+          <div><h3>스탠다드 룸</h3><p class="sz">소형견 · 7kg 이하</p><p>푹신한 방석과 개별 급수대가 있는 독립 객실입니다. 낮에는 소형견 놀이방에서 함께 놀아요.</p><ul><li>하루 2회 산책</li><li>사진 알림 하루 3회</li><li>CCTV</li></ul></div>
+          <p class="price"><b>35,000원</b><small>1박 기준</small></p>
+        </article>
+        <article class="room">
+          <img src="https://images.unsplash.com/photo-1551928692-6954104dee5a?ixlib=rb-4.1.0&auto=format&fit=crop&w=640&h=480&q=75" width="640" height="480" loading="lazy" alt="침대 위에 편하게 누운 강아지">
+          <div><h3>패밀리 스위트</h3><p class="sz">중형견 · 다견 가정</p><p>두 아이가 함께 지낼 수 있는 넓은 방입니다. 평소 쓰던 담요와 장난감을 가져오시면 그대로 깔아 드려요.</p><ul><li>하루 3회 산책</li><li>영상 알림 하루 1회</li><li>CCTV</li></ul></div>
+          <p class="price"><b>55,000원</b><small>1박 · 1마리 추가 20,000원</small></p>
+        </article>
+        <article class="room">
+          <img src="https://images.unsplash.com/photo-1541781774459-bb2af2f05b55?ixlib=rb-4.1.0&auto=format&fit=crop&w=640&h=480&q=75" width="640" height="480" loading="lazy" alt="하얀 이불 속에서 잠든 하얀 고양이">
+          <div><h3>캣 룸</h3><p class="sz">고양이 전용 층</p><p>숨숨집, 캣타워, 창가 자리가 있는 2단 객실입니다. 화장실 모래는 쓰던 종류로 맞춰 드립니다.</p><ul><li>하루 2회 놀이</li><li>사진 알림 하루 2회</li><li>CCTV</li></ul></div>
+          <p class="price"><b>30,000원</b><small>1박 기준</small></p>
+        </article>
+      </div>
+      <div class="hotel-info">
+        <div><h3>입실·퇴실</h3><p>입실 10:00–20:00, 퇴실은 낮 12시까지입니다. 늦은 퇴실은 시간당 5,000원이 추가됩니다.</p></div>
+        <div><h3>준비물</h3><p>평소 먹는 사료와 간식, 종합백신·광견병 접종 기록을 챙겨 주세요.</p></div>
+        <div><h3>입실 전 상담</h3><p>처음 묵는 아이는 성격과 습관을 미리 여쭤보는 10분 상담을 먼저 합니다.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="staff" aria-labelledby="staff-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="pill">담당자 소개</span>
+        <h2 id="staff-title">아이를 맡아 줄 사람들</h2>
+        <p>예약할 때 원하는 미용사를 지정하실 수 있어요.</p>
+      </div>
+      <div class="staff">
+        <article class="st"><div class="av" aria-hidden="true">이</div><p class="rl">원장 · 미용사</p><h3>이보람</h3><p>가위컷과 노령견 미용을 주로 맡습니다. 관절이 약한 아이는 서 있는 시간을 줄여 진행해요.</p><ul><li>반려견 미용 12년</li><li>미용사 자격 1급</li></ul></article>
+        <article class="st"><div class="av" aria-hidden="true">한</div><p class="rl">고양이 전담 미용사</p><h3>한지수</h3><p>고양이 목욕과 라이언컷을 전담합니다. 겁이 많은 아이는 상담 때 미리 만나 인사부터 합니다.</p><ul><li>고양이 미용 8년</li><li>고양이 행동 교육 이수</li></ul></article>
+        <article class="st"><div class="av" aria-hidden="true">오</div><p class="rl">호텔 매니저</p><h3>오태민</h3><p>호텔 아이들의 식사, 산책, 약 복용을 챙기고 밤 시간 순찰을 맡습니다.</p><ul><li>반려동물관리 자격</li><li>펫호텔 6년</li></ul></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec alt" id="gallery" aria-labelledby="gal-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="pill">미용 갤러리</span>
+        <h2 id="gal-title">오늘 다녀간 친구들</h2>
+        <p>보호자 동의를 받은 사진만 올립니다.</p>
+      </div>
+      <div class="gal">
+        <figure><img src="https://images.unsplash.com/photo-1561037404-61cd46aa615b?ixlib=rb-4.1.0&auto=format&fit=crop&w=500&h=500&q=75" width="500" height="500" loading="lazy" alt="목욕을 마치고 앉아 있는 잭 러셀 테리어"><figcaption>목욕 + 발톱 관리</figcaption></figure>
+        <figure><img src="https://images.unsplash.com/photo-1611173622933-91942d394b04?ixlib=rb-4.1.0&auto=format&fit=crop&w=500&h=500&q=75" width="500" height="500" loading="lazy" alt="분홍 수건을 두른 포메라니안"><figcaption>탄산 스파 후 드라이 전</figcaption></figure>
+        <figure><img src="https://images.unsplash.com/photo-1534361960057-19889db9621e?ixlib=rb-4.1.0&auto=format&fit=crop&w=500&h=500&q=75" width="500" height="500" loading="lazy" alt="풀밭을 달리는 하얀 강아지"><figcaption>호텔 오후 산책</figcaption></figure>
+        <figure><img src="https://images.unsplash.com/photo-1537151608828-ea2b11777ee8?ixlib=rb-4.1.0&auto=format&fit=crop&w=500&h=500&q=75" width="500" height="500" loading="lazy" alt="고개를 갸웃하는 갈색 강아지"><figcaption>첫 미용, 부분 미용</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="flow-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="pill">이용 순서</span>
+        <h2 id="flow-title">예약부터 픽업까지</h2>
+      </div>
+      <ol class="flow">
+        <li><h3>상담·예약</h3><p>아이의 몸무게, 나이, 예민한 부위를 알려 주세요. 미용 시간이 자동으로 잡힙니다.</p></li>
+        <li><h3>건강 체크</h3><p>방문하시면 피부, 귀, 발톱, 걸음걸이를 보호자와 함께 확인합니다.</p></li>
+        <li><h3>미용·사진 전송</h3><p>미용 중간에 사진을 보내 드리고, 원하시면 CCTV로 보실 수 있어요.</p></li>
+        <li><h3>픽업·미용 노트</h3><p>끝나기 20분 전에 연락드립니다. 미용하며 본 내용을 적어 드려요.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="sec alt" aria-labelledby="rv-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="pill">이용 후기</span>
+        <h2 id="rv-title">보호자분들이 남겨 주신 이야기</h2>
+      </div>
+      <div class="reviews">
+        <figure class="rv"><figcaption class="who"><i aria-hidden="true"><svg width="20" height="20" viewBox="0 0 34 34"><g fill="currentColor"><ellipse cx="11" cy="13" rx="2.6" ry="3.2"/><ellipse cx="17" cy="10.5" rx="2.6" ry="3.2"/><ellipse cx="23" cy="13" rx="2.6" ry="3.2"/><path d="M17 16.5c3.4 0 6.5 3.4 6.5 6 0 1.8-1.6 2.6-3.2 2.1-1.2-.4-2.1-.7-3.3-.7s-2.1.3-3.3.7c-1.6.5-3.2-.3-3.2-2.1 0-2.6 3.1-6 6.5-6z"/></g></svg></i><span><b>콩이 보호자</b><small>말티즈 · 11살 · 부분 미용</small></span></figcaption><blockquote>“나이가 많아 다른 곳에서는 거절당했는데, 중간중간 쉬게 해 주시면서 끝까지 해 주셨어요. 사진으로 계속 보니 마음이 놓였습니다.”</blockquote></figure>
+        <figure class="rv"><figcaption class="who"><i aria-hidden="true"><svg width="20" height="20" viewBox="0 0 34 34"><g fill="currentColor"><ellipse cx="11" cy="13" rx="2.6" ry="3.2"/><ellipse cx="17" cy="10.5" rx="2.6" ry="3.2"/><ellipse cx="23" cy="13" rx="2.6" ry="3.2"/><path d="M17 16.5c3.4 0 6.5 3.4 6.5 6 0 1.8-1.6 2.6-3.2 2.1-1.2-.4-2.1-.7-3.3-.7s-2.1.3-3.3.7c-1.6.5-3.2-.3-3.2-2.1 0-2.6 3.1-6 6.5-6z"/></g></svg></i><span><b>두부 보호자</b><small>코리안숏헤어 · 4살 · 캣 룸 3박</small></span></figcaption><blockquote>“고양이 층이 따로 있어서 맡겼어요. 쓰던 모래로 맞춰 주셔서 화장실 실수 없이 잘 지내다 왔습니다.”</blockquote></figure>
+        <figure class="rv"><figcaption class="who"><i aria-hidden="true"><svg width="20" height="20" viewBox="0 0 34 34"><g fill="currentColor"><ellipse cx="11" cy="13" rx="2.6" ry="3.2"/><ellipse cx="17" cy="10.5" rx="2.6" ry="3.2"/><ellipse cx="23" cy="13" rx="2.6" ry="3.2"/><path d="M17 16.5c3.4 0 6.5 3.4 6.5 6 0 1.8-1.6 2.6-3.2 2.1-1.2-.4-2.1-.7-3.3-.7s-2.1.3-3.3.7c-1.6.5-3.2-.3-3.2-2.1 0-2.6 3.1-6 6.5-6z"/></g></svg></i><span><b>보리 보호자</b><small>비숑 · 3살 · 가위컷</small></span></figcaption><blockquote>“원하는 얼굴 모양 사진을 미리 보냈더니 그대로 해 주셨어요. 미용 노트에 귀 안이 조금 붉다고 적어 주셔서 병원도 다녀왔어요.”</blockquote></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="faq" aria-labelledby="faq-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="pill">자주 묻는 질문</span>
+        <h2 id="faq-title">처음 맡기실 때 많이 물어보세요</h2>
+      </div>
+      <div class="faq">
+        <details><summary>미용은 얼마나 걸리나요?</summary><p class="ans">목욕은 1시간, 부분 미용은 1시간 30분, 전체 미용과 가위컷은 2~3시간 정도 걸립니다. 아이 컨디션에 따라 쉬는 시간이 더해질 수 있어요.</p></details>
+        <details><summary>입질이 있는 아이도 가능한가요?</summary><p class="ans">가능합니다. 예약할 때 미리 알려 주시면 숙련된 미용사가 맡고, 필요하면 넥카라를 씁니다. 보호자 동의 없이 강하게 붙잡지 않습니다.</p></details>
+        <details><summary>미용 중에 다치면 어떻게 하나요?</summary><p class="ans">작은 상처라도 바로 사진과 함께 연락드리고, 처치가 필요하면 협력 동물병원으로 모시고 갑니다. 저희 과실로 생긴 진료비는 살롱이 부담합니다.</p></details>
+        <details><summary>호텔에 맡길 때 약을 먹여 주실 수 있나요?</summary><p class="ans">네, 약 봉투에 시간과 양을 적어 주시면 기록하면서 먹입니다. 주사나 처치가 필요한 아이는 미리 상담해 주세요.</p></details>
+        <details><summary>예약 없이 방문해도 되나요?</summary><p class="ans">1:1 예약제로 운영해 당일 방문은 어렵습니다. 당일 빈자리는 카카오톡으로 문의해 주시면 바로 알려 드려요.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec alt" id="reserve" aria-labelledby="rsv-title">
+    <div class="wrap rsv">
+      <div>
+        <span class="pill">예약 문의</span>
+        <h2 id="rsv-title">우리 아이 미용, 지금 예약하세요</h2>
+        <p class="rsv-lead">네이버 예약에서 원하는 시간을 바로 잡거나, 카카오톡으로 사진을 보내고 상담받으실 수 있어요.</p>
+        <div class="rsv-btns">
+          <a class="btn btn-pri" href="#"><span class="badge naver" aria-hidden="true">N</span>네이버 예약으로 시간 잡기</a>
+          <a class="btn btn-line" href="#"><span class="badge kakao" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24"><path fill="currentColor" d="M12 4C6.9 4 3 7.1 3 11c0 2.4 1.6 4.6 4 5.8l-.9 3.4 3.9-2.6c.6.1 1.3.2 2 .2 5.1 0 9-3.1 9-6.8S17.1 4 12 4z"/></svg></span>카카오톡으로 상담하기</a>
+          <a class="btn btn-line" href="tel:00000000000">전화 000-0000-0000</a>
+        </div>
+        <div class="need">
+          <h3>방문 전에 확인해 주세요</h3>
+          <ul>
+            <li>최근 1년 안의 종합백신 접종 기록</li>
+            <li>피부·관절 질환이 있다면 진단 내용</li>
+            <li>미용 전 2시간은 식사를 피해 주세요</li>
+          </ul>
+        </div>
+      </div>
+      <form class="form" data-demo novalidate>
+        <h3>예약 문의 남기기</h3>
+        <div class="field"><label for="f-name">보호자 이름</label><input id="f-name" name="name" autocomplete="name" required></div>
+        <div class="field"><label for="f-tel">연락처</label><input id="f-tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000" required></div>
+        <fieldset class="field full"><legend>반려동물</legend>
+          <div class="seg"><label><input type="radio" name="kind" value="dog" checked><span>강아지</span></label><label><input type="radio" name="kind" value="cat"><span>고양이</span></label></div>
+        </fieldset>
+        <div class="field"><label for="f-pet">이름 · 품종</label><input id="f-pet" name="pet" placeholder="예) 보리 · 비숑"></div>
+        <div class="field"><label for="f-kg">몸무게</label><select id="f-kg" name="kg"><option>3kg 미만</option><option>3~5kg</option><option>5~7kg</option><option>7kg 이상</option></select></div>
+        <div class="field"><label for="f-svc">원하는 서비스</label><select id="f-svc" name="svc"><option>목욕</option><option>부분 미용</option><option>전체 클리핑</option><option>스포팅</option><option>가위컷</option><option>고양이 미용</option><option>호텔</option></select></div>
+        <div class="field"><label for="f-date">희망 날짜</label><input id="f-date" name="date" type="date"></div>
+        <div class="field full"><label for="f-memo">아이에 대해 알려 주세요</label><textarea id="f-memo" name="memo" placeholder="예) 뒷다리 만지는 걸 싫어해요. 슬개골 탈구 2기입니다."></textarea></div>
+        <label class="agree full"><input type="checkbox" required> <span>예약 상담을 위한 개인정보 수집·이용에 동의합니다. (1년 보관 후 파기)</span></label>
+        <div class="full"><button class="btn btn-pri" type="submit">예약 문의 보내기</button></div>
+        <p class="form-msg" role="status" hidden></p>
+      </form>
+    </div>
+  </section>
+
+  <section class="sec" id="visit" aria-labelledby="visit-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="pill">오시는 길</span>
+        <h2 id="visit-title">들안길 삼거리에서 한 블록</h2>
+      </div>
+      <div class="visit">
+        <div class="map" role="img" aria-label="멍냥살롱 위치 지도 자리">
+          <svg viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <rect width="600" height="400" fill="#EEF0F2"/>
+            <g fill="#fff"><rect x="0" y="180" width="600" height="36"/><rect x="300" y="0" width="30" height="400"/><rect x="120" y="0" width="16" height="400"/><rect x="0" y="70" width="600" height="14"/></g>
+            <g fill="#E1E4E8"><rect x="150" y="100" width="130" height="64" rx="10"/><rect x="350" y="100" width="230" height="64" rx="10"/><rect x="150" y="236" width="130" height="150" rx="10"/><rect x="350" y="236" width="110" height="150" rx="10"/><rect x="480" y="236" width="120" height="150" rx="10"/><rect x="0" y="100" width="100" height="64" rx="10"/></g>
+            <circle cx="520" cy="310" r="40" fill="#FFE2CC"/>
+          </svg>
+          <div class="pin"><b>멍냥살롱 1층</b><i></i></div>
+          <small>지도 영역 · 네이버/카카오 지도가 이 자리에 연결됩니다</small>
+        </div>
+        <div class="vinfo">
+          <dl>
+            <div><dt>주소</dt><dd>대구광역시 수성구 들안로 00, 1층</dd></div>
+            <div><dt>미용</dt><dd>화–일 10:00 – 19:00 (월요일 미용 휴무)</dd></div>
+            <div><dt>호텔</dt><dd>연중무휴 · 입실 10:00 – 20:00</dd></div>
+            <div><dt>주차</dt><dd>건물 앞 3대, 픽업 전 10분 무료 정차</dd></div>
+            <div><dt>전화</dt><dd>000-0000-0000</dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="ft">
+  <div class="wrap">
+    <div class="ft-top">
+      <a class="logo" href="#top"><svg width="28" height="28" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="12" fill="#EF7D2D"/><g fill="#2A211C"><ellipse cx="11" cy="13" rx="2.6" ry="3.2"/><ellipse cx="17" cy="10.5" rx="2.6" ry="3.2"/><ellipse cx="23" cy="13" rx="2.6" ry="3.2"/><path d="M17 16.5c3.4 0 6.5 3.4 6.5 6 0 1.8-1.6 2.6-3.2 2.1-1.2-.4-2.1-.7-3.3-.7s-2.1.3-3.3.7c-1.6.5-3.2-.3-3.2-2.1 0-2.6 3.1-6 6.5-6z"/></g></svg><b>멍냥살롱</b></a>
+      <nav class="ft-links" aria-label="정책 안내"><a href="#">개인정보처리방침</a><a href="#">이용약관</a><a href="#">호텔 이용 규정</a></nav>
+    </div>
+    <p class="ft-info"><span>상호 멍냥살롱</span><span>대표 이보람</span><span>사업자등록번호 000-00-00000</span><span>동물위탁관리업 등록번호 0000-000</span><span>전화 000-0000-0000</span><span>주소 대구광역시 수성구 들안로 00, 1층</span></p>
+    <small>© 2026 멍냥살롱. 가격은 부가세 포함이며 아이 상태에 따라 달라질 수 있습니다.</small>
+  </div>
+</footer>
+
+<script>
+(()=>{
+  const t=document.querySelector('.nav-toggle'),n=document.getElementById('site-nav');
+  const set=o=>{t.setAttribute('aria-expanded',o);t.setAttribute('aria-label',o?'메뉴 닫기':'메뉴 열기');n.classList.toggle('is-open',o)};
+  t.addEventListener('click',()=>set(t.getAttribute('aria-expanded')!=='true'));
+  n.addEventListener('click',e=>{if(e.target.closest('a'))set(false)});
+  addEventListener('keydown',e=>{if(e.key==='Escape'&&t.getAttribute('aria-expanded')==='true'){set(false);t.focus()}});
+  document.querySelectorAll('[role="tablist"]').forEach(list=>{
+    const tabs=[...list.querySelectorAll('[role="tab"]')];
+    const pick=(tab,focus)=>{tabs.forEach(x=>{const on=x===tab;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on});if(focus)tab.focus()};
+    tabs.forEach(x=>x.addEventListener('click',()=>pick(x)));
+    list.addEventListener('keydown',e=>{const i=tabs.indexOf(document.activeElement);if(i<0)return;const k={ArrowRight:i+1,ArrowLeft:i-1,Home:0,End:tabs.length-1}[e.key];if(k===undefined)return;e.preventDefault();pick(tabs[(k+tabs.length)%tabs.length],true)});
+  });
+  document.querySelectorAll('form[data-demo]').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();const m=f.querySelector('.form-msg');m.hidden=false;m.textContent='미리보기 화면이라 실제로 접수되지 않아요.'}));
+})();
+</script>
+<script src="/assets/preview-bar.js" data-slug="life-pet" data-name="애견미용·펫호텔" defer></script>
+</body>
+</html>

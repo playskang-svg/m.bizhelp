@@ -1,0 +1,538 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,follow">
+<title>공간담 인테리어 | 인테리어·시공 홈페이지 템플릿 · 비즈헬프</title>
+<meta name="description" content="시공 전후 비교, 평형별 사례, 진행 과정, 견적 문의를 담은 시공 업체 홈페이지">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
+<style>
+:root{
+  --ink:#1b1d1f; --text:#33373b; --muted:#6a7076; --line:#e5e6e7; --soft:#f5f5f4;
+  --accent:#b4532a; --accent-d:#93401e; --accent-soft:#f7ece6;
+  --w:1240px;
+  --font:"IBM Plex Sans KR",-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html,body{overflow-x:clip}
+body{margin:0;font-family:var(--font);color:var(--text);background:#fff;font-size:16px;line-height:1.7;word-break:keep-all;overflow-wrap:anywhere}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3,h4{margin:0;color:var(--ink);line-height:1.3;letter-spacing:-.02em}
+p{margin:0}
+ul,ol{margin:0;padding:0;list-style:none}
+button,input,select,textarea{font:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wrap{width:100%;max-width:var(--w);margin:0 auto;padding:0 24px}
+section{scroll-margin-top:68px}
+@media (max-width:600px){.wrap{padding:0 16px}}
+
+/* header */
+.hd{position:sticky;top:0;z-index:60;background:#fff;border-bottom:1px solid var(--line)}
+.hd .wrap{height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{display:flex;align-items:baseline;gap:8px;text-decoration:none;white-space:nowrap}
+.logo b{font-size:21px;font-weight:700;color:var(--ink);letter-spacing:-.04em}
+.logo i{font-style:normal;font-size:12px;color:var(--muted);letter-spacing:.12em}
+.logo::before{content:"";width:10px;height:10px;background:var(--accent);align-self:center}
+.nav{display:flex;align-items:center;gap:26px}
+.nav a{text-decoration:none;font-size:15px;font-weight:500}
+.nav a:hover{color:var(--accent)}
+.nav .cta{padding:9px 18px;background:var(--ink);color:#fff;border-radius:999px}
+.nav .cta:hover{background:var(--accent);color:#fff}
+.burger{display:none;width:44px;height:44px;border:0;background:none;cursor:pointer;padding:12px 10px;margin-right:-10px}
+.burger span{display:block;height:1.5px;background:var(--ink);margin:6px 0;transition:.2s}
+.burger[aria-expanded="true"] span:nth-child(1){transform:translateY(7.5px) rotate(45deg)}
+.burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+.burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
+@media (max-width:900px){
+  .burger{display:block}
+  .nav{display:none;position:fixed;top:64px;left:0;right:0;bottom:0;background:#fff;flex-direction:column;align-items:stretch;gap:0;padding:12px 20px;overflow:auto}
+  .nav.open{display:flex}
+  .nav a{font-size:20px;font-weight:600;padding:16px 0;border-bottom:1px solid var(--line)}
+  .nav .cta{margin-top:20px;text-align:center;font-size:17px;padding:15px;border:0}
+}
+
+/* hero */
+.hero{padding:56px 0 0}
+.hero-top{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:40px;align-items:end;margin-bottom:36px}
+.hero h1{font-size:clamp(34px,6vw,72px);font-weight:600;letter-spacing:-.045em;line-height:1.12}
+.hero h1 span{color:var(--accent)}
+.hero-side p{color:var(--muted);font-size:16px}
+.hero-side .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 24px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;border:1.5px solid var(--ink);background:var(--ink);color:#fff;cursor:pointer}
+.btn:hover{background:var(--accent);border-color:var(--accent)}
+.btn.line{background:#fff;color:var(--ink)}
+.btn.line:hover{background:var(--soft);color:var(--ink);border-color:var(--ink)}
+.hero-img{position:relative}
+.hero-img img{width:100%;aspect-ratio:21/9;object-fit:cover}
+.hero-note{position:absolute;right:24px;bottom:-28px;background:#fff;padding:18px 22px;box-shadow:0 14px 40px rgba(0,0,0,.12);max-width:300px}
+.hero-note b{display:block;color:var(--ink);font-size:15px}
+.hero-note span{font-size:13px;color:var(--muted)}
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:72px;border-top:1px solid var(--ink)}
+.nums li{padding:22px 16px 0 0}
+.nums li+li{padding-left:20px;border-left:1px solid var(--line)}
+.nums b{display:block;font-size:clamp(26px,3.4vw,40px);font-weight:600;color:var(--ink);letter-spacing:-.03em;line-height:1.2}
+.nums b small{font-size:.5em;font-weight:500;margin-left:2px}
+.nums span{font-size:14px;color:var(--muted)}
+@media (max-width:900px){
+  .hero{padding-top:36px}
+  .hero-top{grid-template-columns:1fr;gap:18px}
+  .hero-img img{aspect-ratio:4/3}
+  .hero-note{position:static;max-width:none;box-shadow:none;border-bottom:1px solid var(--line);padding:16px 0}
+  .nums{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:36px}
+  .nums li,.nums li+li{padding:18px 12px 18px 0;border-left:0;border-bottom:1px solid var(--line)}
+  .nums li:nth-child(2n){padding-left:16px;border-left:1px solid var(--line)}
+}
+
+/* sections */
+.sec{padding:110px 0}
+.sec.soft{background:var(--soft)}
+.sh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px 40px;margin-bottom:40px}
+.sh .k{font-size:13px;font-weight:600;letter-spacing:.14em;color:var(--accent)}
+.sh h2{font-size:clamp(28px,4vw,46px);font-weight:600;letter-spacing:-.035em;margin-top:8px}
+.sh p{color:var(--muted);max-width:28em}
+@media (max-width:900px){.sec{padding:72px 0}}
+
+/* before / after */
+.ba{position:relative;overflow:hidden;--pos:50%;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:ew-resize;background:#ddd}
+.ba img{width:100%;aspect-ratio:16/9;object-fit:cover;pointer-events:none}
+.ba .before{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
+.ba .before img{height:100%}
+.ba .line{position:absolute;top:0;bottom:0;left:var(--pos);width:2px;margin-left:-1px;background:#fff;pointer-events:none}
+.ba .knob{position:absolute;top:50%;left:50%;width:48px;height:48px;margin:-24px 0 0 -24px;border-radius:50%;background:#fff;box-shadow:0 4px 16px rgba(0,0,0,.25);display:grid;place-items:center}
+.ba .tag{position:absolute;top:16px;font-size:13px;font-weight:600;padding:6px 12px;background:rgba(27,29,31,.75);color:#fff;pointer-events:none}
+.ba .tag.l{left:16px}
+.ba .tag.r{right:16px;background:var(--accent)}
+.ba input{position:absolute;left:0;bottom:0;width:100%;height:1px;opacity:0;margin:0}
+.ba:focus-within .knob{outline:3px solid var(--accent);outline-offset:2px}
+.case-main{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,.7fr);gap:0;background:#fff;border:1px solid var(--line)}
+.case-info{padding:32px;display:flex;flex-direction:column;gap:18px}
+.case-info h3{font-size:22px;font-weight:600}
+.case-info dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 18px;font-size:15px;padding:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.case-info dt{color:var(--muted)}
+.case-info dd{margin:0;color:var(--ink);font-weight:500}
+.case-info p{font-size:15px;color:var(--muted)}
+.hint{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:6px;margin-top:auto}
+@media (max-width:900px){.case-main{grid-template-columns:1fr}.case-info{padding:22px}.ba img{aspect-ratio:4/3}}
+
+/* tabs */
+.tabs{display:flex;gap:0;border-bottom:1px solid var(--line);margin-bottom:32px;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;border:0;background:none;padding:14px 22px;font-size:16px;font-weight:600;color:var(--muted);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap}
+.tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent)}
+.tab:hover{color:var(--ink)}
+.panel{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:48px;align-items:start}
+.panel[hidden]{display:none}
+.p-img{position:relative}
+.p-img>img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.p-before{position:absolute;left:16px;bottom:16px;width:34%;border:4px solid #fff;box-shadow:0 8px 20px rgba(0,0,0,.18)}
+.p-before img{aspect-ratio:4/3;object-fit:cover;width:100%}
+.p-before span{position:absolute;left:0;top:0;font-size:11px;font-weight:600;background:var(--ink);color:#fff;padding:3px 7px}
+.p-txt .meta{font-size:14px;color:var(--accent);font-weight:600}
+.p-txt h3{font-size:clamp(22px,2.6vw,30px);font-weight:600;margin:8px 0 14px}
+.p-txt>p{color:var(--muted)}
+.specs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:24px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.specs div{padding:14px 10px 14px 0}
+.specs div+div{padding-left:14px;border-left:1px solid var(--line)}
+.specs span{display:block;font-size:13px;color:var(--muted)}
+.specs b{font-size:17px;color:var(--ink);font-weight:600}
+.points{display:grid;gap:8px}
+.points li{padding-left:26px;position:relative;font-size:15px}
+.points li::before{content:"";position:absolute;left:0;top:11px;width:14px;height:1.5px;background:var(--accent)}
+@media (max-width:900px){.panel{grid-template-columns:1fr;gap:24px}}
+@media (max-width:420px){.specs{grid-template-columns:1fr}.specs div+div{padding-left:0;border-left:0;border-top:1px solid var(--line)}}
+
+/* cost */
+.cost{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:56px;align-items:start}
+.cost-intro h2{font-size:clamp(28px,4vw,42px);font-weight:600;letter-spacing:-.035em;margin:8px 0 16px}
+.cost-intro p{color:var(--muted)}
+.cost-intro .total{margin-top:28px;padding-top:20px;border-top:1px solid var(--ink)}
+.cost-intro .total span{font-size:14px;color:var(--muted)}
+.cost-intro .total b{display:block;font-size:34px;font-weight:600;color:var(--ink);letter-spacing:-.03em}
+.stack{display:flex;height:22px;margin-bottom:28px;gap:2px}
+.stack i{display:block;height:100%;background:var(--accent)}
+.legend{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px}
+.legend li{display:grid;grid-template-columns:12px minmax(0,1fr) auto;gap:12px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line);font-size:15px}
+.legend i{width:12px;height:12px;background:var(--accent)}
+.legend b{font-weight:600;color:var(--ink);white-space:nowrap}
+.legend small{color:var(--muted);margin-left:6px;font-size:13px}
+.cost-note{margin-top:18px;font-size:13px;color:var(--muted)}
+@media (max-width:900px){.cost{grid-template-columns:1fr;gap:32px}}
+@media (max-width:560px){.legend{grid-template-columns:1fr}}
+
+/* timeline */
+.tl{position:relative;display:grid;gap:0;max-width:920px}
+.tl::before{content:"";position:absolute;left:120px;top:8px;bottom:8px;width:1px;background:var(--line)}
+.tl li{display:grid;grid-template-columns:120px minmax(0,1fr);gap:0 36px;padding:0 0 34px;position:relative}
+.tl li::after{content:"";position:absolute;left:115px;top:7px;width:11px;height:11px;border-radius:50%;background:#fff;border:2px solid var(--accent)}
+.tl li.on::after{background:var(--accent)}
+.tl .when{font-size:14px;font-weight:600;color:var(--accent);padding-top:1px}
+.tl h3{font-size:19px;font-weight:600;margin-bottom:6px}
+.tl p{color:var(--muted);font-size:15px}
+.tl .chip{display:inline-block;margin-top:10px;font-size:13px;padding:3px 10px;background:var(--accent-soft);color:var(--accent-d)}
+@media (max-width:640px){
+  .tl::before{left:5px}
+  .tl li{grid-template-columns:1fr;padding-left:32px}
+  .tl li::after{left:0}
+  .tl .when{margin-bottom:4px}
+}
+
+/* reviews */
+.revs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.rev{border-top:1px solid var(--ink);padding-top:22px;display:flex;flex-direction:column;gap:16px}
+.rev blockquote{margin:0;font-size:17px;color:var(--ink);line-height:1.75}
+.rev cite{font-style:normal;font-size:14px;color:var(--muted);margin-top:auto}
+.rev cite b{color:var(--ink);font-weight:600;margin-right:6px}
+@media (max-width:900px){.revs{grid-template-columns:1fr;gap:24px}}
+
+/* quote form */
+.qwrap{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:56px}
+.qinfo h2{font-size:clamp(28px,4vw,44px);font-weight:600;letter-spacing:-.035em;margin:8px 0 16px}
+.qinfo p{color:var(--muted)}
+.qinfo ul{margin-top:28px;display:grid;gap:12px}
+.qinfo li{display:flex;gap:12px;font-size:15px}
+.qinfo li b{flex:none;width:24px;height:24px;border-radius:50%;background:var(--ink);color:#fff;font-size:12px;display:grid;place-items:center;margin-top:2px}
+form.f{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 16px;background:#fff;padding:36px;border:1px solid var(--line)}
+.fld{display:flex;flex-direction:column;gap:8px;min-width:0;border:0;margin:0;padding:0}
+.fld.full{grid-column:1/-1}
+.fld>label,.fld>legend{font-size:14px;font-weight:600;color:var(--ink);padding:0}
+.fld input:not([type=checkbox]):not([type=radio]),.fld select,.fld textarea{width:100%;min-width:0;border:0;border-bottom:1.5px solid #c9cccf;padding:10px 2px;font-size:16px;background:transparent;color:var(--ink);border-radius:0}
+.fld textarea{min-height:96px;resize:vertical;border:1.5px solid #c9cccf;padding:12px}
+.fld input:focus,.fld select:focus,.fld textarea:focus{outline:none;border-color:var(--accent)}
+.fld input:focus-visible,.fld select:focus-visible,.fld textarea:focus-visible{box-shadow:0 2px 0 0 var(--accent)}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pills label{position:relative}
+.pills input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.pills span{display:inline-block;padding:8px 16px;border:1px solid #c9cccf;border-radius:999px;font-size:14px;font-weight:500}
+.pills input:checked+span{background:var(--ink);border-color:var(--ink);color:#fff}
+.pills input:focus-visible+span{outline:2px solid var(--accent);outline-offset:2px}
+.unit{display:flex;align-items:center;gap:8px}
+.unit span{color:var(--muted);font-size:15px;flex:none}
+.agree{display:flex;flex-direction:row;gap:10px;align-items:flex-start;font-size:14px;color:var(--muted)}
+.agree input{width:18px;height:18px;margin-top:3px;accent-color:var(--accent);flex:none}
+.f .btn{width:100%;min-height:56px;font-size:16px}
+.f-msg{grid-column:1/-1;display:none;padding:14px 16px;background:var(--accent-soft);color:var(--accent-d);font-weight:600}
+.f-msg.show{display:block}
+@media (max-width:900px){.qwrap{grid-template-columns:1fr;gap:32px}form.f{padding:22px}}
+@media (max-width:560px){form.f{grid-template-columns:1fr}}
+
+/* footer */
+.ft{background:var(--ink);color:#a7acb1;padding:64px 0 40px;font-size:14px}
+.ft .big{font-size:clamp(28px,5vw,56px);font-weight:600;color:#fff;letter-spacing:-.04em;line-height:1.15;margin-bottom:40px}
+.ft .big a{color:#e8916a;text-decoration:none;border-bottom:2px solid currentColor}
+.ft .cols{display:flex;flex-wrap:wrap;gap:12px 28px;padding-top:24px;border-top:1px solid #33373b}
+.ft .cols span b{color:#e6e8ea;font-weight:500;margin-left:6px}
+.ft small{display:block;margin-top:20px;color:#868c92}
+</style>
+<meta property="og:type" content="website">
+<meta property="og:title" content="인테리어·시공 홈페이지 템플릿 · 비즈헬프">
+<meta property="og:description" content="시공 전후 비교, 평형별 사례, 진행 과정, 견적 문의를 담은 시공 업체 홈페이지">
+<meta property="og:url" content="https://m.bizhelp.kr/templates/pro-interior/">
+<meta property="og:image" content="https://m.bizhelp.kr/img/shots/pro-interior-og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="hd">
+  <div class="wrap">
+    <a class="logo" href="#top"><b>공간담</b><i>INTERIOR</i></a>
+    <button class="burger" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
+    <nav class="nav" id="nav" aria-label="주요 메뉴">
+      <a href="#case">시공 사례</a>
+      <a href="#size">평형별 사례</a>
+      <a href="#cost">견적 구성</a>
+      <a href="#process">진행 과정</a>
+      <a href="#review">고객 후기</a>
+      <a href="#quote" class="cta">견적 문의</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero" aria-labelledby="hero-t">
+  <div class="wrap">
+    <div class="hero-top">
+      <h1 id="hero-t">오래 산 집을<br>다시 <span>살고 싶은 집</span>으로</h1>
+      <div class="hero-side">
+        <p>철거부터 입주 청소까지 한 팀이 맡습니다. 공정마다 사진으로 기록해 매일 저녁 보내 드리고, 계약한 견적에서 추가 비용이 생기면 공사 전에 먼저 말씀드립니다.</p>
+        <div class="acts"><a class="btn" href="#quote">무료 실측 신청</a><a class="btn line" href="#case">시공 전후 보기</a></div>
+      </div>
+    </div>
+    <div class="hero-img">
+      <img src="https://images.unsplash.com/photo-1677568554453-ae5baf28da6c?auto=format&fit=crop&w=1800&h=900&q=75" width="1800" height="900" alt="큰 창으로 햇빛이 드는 거실에 흰 소파가 놓인 모습">
+      <p class="hero-note"><b>수지구 32평 아파트 · 전체 시공</b><span>공사 기간 34일 · 거실 확장, 주방 대면형 변경</span></p>
+    </div>
+    <ul class="nums">
+      <li><b>340<small>세대</small></b><span>2017년부터 시공한 집</span></li>
+      <li><b>32<small>일</small></b><span>30평대 전체 시공 평균 기간</span></li>
+      <li><b>2<small>년</small></b><span>무상 A/S (누수·마감 하자)</span></li>
+      <li><b>0<small>원</small></b><span>계약 후 협의 없는 추가 비용</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec" id="case" aria-labelledby="case-t">
+  <div class="wrap">
+    <div class="sh">
+      <div><p class="k">CASE</p><h2 id="case-t">손잡이를 밀어서 비교해 보세요</h2></div>
+      <p>사진은 보정 없이 같은 자리에서 찍었습니다. 공사 전 사진은 첫 실측 날 기록한 것입니다.</p>
+    </div>
+    <div class="case-main">
+      <div class="ba" data-ba>
+        <img src="https://images.unsplash.com/photo-1677568556685-09e40967e1f4?auto=format&fit=crop&w=1400&h=788&q=72" width="1400" height="788" loading="lazy" alt="시공 후: 밝은 바닥과 큰 창이 있는 정돈된 거실">
+        <div class="before"><img src="https://images.unsplash.com/photo-1444419988131-046ed4e5ffd6?auto=format&fit=crop&w=1400&h=788&q=72" width="1400" height="788" loading="lazy" alt="시공 전: 벽지가 벗겨지고 바닥이 손상된 방"></div>
+        <span class="tag l">시공 전</span><span class="tag r">시공 후</span>
+        <div class="line"><span class="knob" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6" fill="none" stroke="#1b1d1f" stroke-width="2"/></svg></span></div>
+        <input type="range" min="0" max="100" value="50" aria-label="시공 전후 비교. 왼쪽은 시공 전, 오른쪽은 시공 후">
+      </div>
+      <div class="case-info">
+        <h3>죽전동 구축 아파트<br>거실 · 안방 전체 리모델링</h3>
+        <dl><dt>평형</dt><dd>34평 (전용 84㎡)</dd><dt>준공</dt><dd>1999년</dd><dt>공사 기간</dt><dd>38일</dd><dt>공사비</dt><dd>6,200만원</dd></dl>
+        <p>25년 된 바닥 난방 배관과 전기 배선을 모두 교체했습니다. 누수 흔적이 있던 벽은 방수 후 단열재를 보강하고 마감했어요.</p>
+        <p class="hint"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg>사진을 좌우로 끌거나 방향키로 움직여 보세요</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec soft" id="size" aria-labelledby="size-t">
+  <div class="wrap">
+    <div class="sh">
+      <div><p class="k">BY SIZE</p><h2 id="size-t">평형별로 많이 하는 공사</h2></div>
+      <p>같은 평형이라도 가족 구성에 따라 공사 범위가 달라집니다. 비슷한 집을 먼저 보시면 상담이 빨라져요.</p>
+    </div>
+    <div class="tabs" role="tablist" aria-label="평형 선택">
+      <button class="tab" role="tab" id="t1" aria-selected="true" aria-controls="p1">20평대</button>
+      <button class="tab" role="tab" id="t2" aria-selected="false" aria-controls="p2" tabindex="-1">30평대</button>
+      <button class="tab" role="tab" id="t3" aria-selected="false" aria-controls="p3" tabindex="-1">40평대 이상</button>
+      <button class="tab" role="tab" id="t4" aria-selected="false" aria-controls="p4" tabindex="-1">부분 시공</button>
+    </div>
+
+    <div class="panel" role="tabpanel" id="p1" aria-labelledby="t1">
+      <div class="p-img">
+        <img src="https://images.unsplash.com/photo-1610276173132-c47d148ab626?auto=format&fit=crop&w=1000&h=750&q=72" width="1000" height="750" loading="lazy" alt="흰색 상하부장과 원목 상판으로 꾸민 주방">
+        <div class="p-before"><img src="https://images.unsplash.com/photo-1721395286594-8913b06056eb?auto=format&fit=crop&w=400&h=300&q=60" width="400" height="300" loading="lazy" alt="시공 전: 가구를 모두 뺀 빈 방"><span>시공 전</span></div>
+      </div>
+      <div class="p-txt">
+        <p class="meta">상현동 · 24평 · 신혼부부</p>
+        <h3>좁은 주방을 ㄱ자로 바꿔<br>수납을 두 배로</h3>
+        <p>입주 전 비어 있는 집이라 4주 만에 끝냈습니다. 작은방 하나는 문을 떼고 드레스룸으로 바꿨어요.</p>
+        <div class="specs"><div><span>공사 기간</span><b>27일</b></div><div><span>공사비</span><b>3,400만원</b></div><div><span>범위</span><b>전체</b></div></div>
+        <ul class="points"><li>상부장을 천장까지 올려 수납 추가</li><li>현관 중문과 신발장 일체형 제작</li><li>거실 간접조명, 방마다 스위치 위치 조정</li></ul>
+      </div>
+    </div>
+
+    <div class="panel" role="tabpanel" id="p2" aria-labelledby="t2" hidden>
+      <div class="p-img">
+        <img src="https://images.unsplash.com/photo-1772475385350-d130ebe22bf5?auto=format&fit=crop&w=1000&h=750&q=72" width="1000" height="750" loading="lazy" alt="아일랜드 식탁과 의자가 놓인 넓은 흰색 주방">
+        <div class="p-before"><img src="https://images.unsplash.com/photo-1757742690834-aa581b9f53b2?auto=format&fit=crop&w=400&h=300&q=60" width="400" height="300" loading="lazy" alt="시공 전: 나무 바닥과 큰 창만 있는 빈 공간"><span>시공 전</span></div>
+      </div>
+      <div class="p-txt">
+        <p class="meta">풍덕천동 · 32평 · 초등 자녀 둘</p>
+        <h3>벽을 돌린 대면형 주방,<br>아이들이 보이는 부엌</h3>
+        <p>주방과 거실 사이 가벽을 철거하고 아일랜드를 놓았습니다. 식탁 겸 공부 책상으로 쓰신다고 해서 콘센트를 상판 아래에 넣었어요.</p>
+        <div class="specs"><div><span>공사 기간</span><b>34일</b></div><div><span>공사비</span><b>5,800만원</b></div><div><span>범위</span><b>전체</b></div></div>
+        <ul class="points"><li>가벽 철거 전 구조 검토서 확인</li><li>아일랜드 상판 아래 매립 콘센트</li><li>아이방 두 곳 붙박이장과 책상 제작</li></ul>
+      </div>
+    </div>
+
+    <div class="panel" role="tabpanel" id="p3" aria-labelledby="t3" hidden>
+      <div class="p-img">
+        <img src="https://images.unsplash.com/photo-1733426107854-ee00a25d72a7?auto=format&fit=crop&w=1000&h=750&q=72" width="1000" height="750" loading="lazy" alt="큰 창 옆에 욕조와 세면대가 있는 밝은 욕실">
+        <div class="p-before"><img src="https://images.unsplash.com/photo-1625585598750-3535fe40efb3?auto=format&fit=crop&w=400&h=300&q=60" width="400" height="300" loading="lazy" alt="공사 중: 사다리와 의자가 놓인 흰 방"><span>공사 중</span></div>
+      </div>
+      <div class="p-txt">
+        <p class="meta">성복동 · 46평 · 은퇴 부부</p>
+        <h3>안방 욕실은 넓게,<br>문턱은 모두 없애고</h3>
+        <p>앞으로 20년을 사실 집이라 문턱과 단차를 모두 없앴습니다. 안방 욕실은 창을 살려 욕조를 창가로 옮겼어요.</p>
+        <div class="specs"><div><span>공사 기간</span><b>45일</b></div><div><span>공사비</span><b>8,900만원</b></div><div><span>범위</span><b>전체</b></div></div>
+        <ul class="points"><li>전 세대 문턱 제거, 욕실 미끄럼 방지 타일</li><li>욕실 안전 손잡이와 비상 호출 버튼</li><li>시스템 에어컨 4대 배관 매립</li></ul>
+      </div>
+    </div>
+
+    <div class="panel" role="tabpanel" id="p4" aria-labelledby="t4" hidden>
+      <div class="p-img">
+        <img src="https://images.unsplash.com/photo-1733425844220-feab971190ff?auto=format&fit=crop&w=1000&h=750&q=72" width="1000" height="750" loading="lazy" alt="거울과 세면대, 욕조가 있는 차분한 톤의 욕실">
+      </div>
+      <div class="p-txt">
+        <p class="meta">신봉동 · 욕실 2곳 · 거주 중 공사</p>
+        <h3>살면서 고치는 욕실,<br>한 곳씩 나눠 5일씩</h3>
+        <p>거주 중인 집이라 욕실을 하나씩 순서대로 공사해 늘 한 곳은 쓰실 수 있게 했습니다. 소음 공정은 평일 오후 5시 전에 마쳤어요.</p>
+        <div class="specs"><div><span>공사 기간</span><b>10일</b></div><div><span>공사비</span><b>1,350만원</b></div><div><span>범위</span><b>욕실 2곳</b></div></div>
+        <ul class="points"><li>기존 타일 철거 후 방수 2회, 담수 테스트 48시간</li><li>젠다이 선반과 매립 수전</li><li>환풍기를 역류 방지형으로 교체</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="cost" aria-labelledby="cost-t">
+  <div class="wrap cost">
+    <div class="cost-intro">
+      <p class="sh" style="margin:0"><span class="k">ESTIMATE</span></p>
+      <h2 id="cost-t">견적서에는 이렇게<br>나뉘어 적힙니다</h2>
+      <p>‘평당 얼마’로 뭉뚱그리지 않고 공정별로 금액을 나눠 드립니다. 빼고 싶은 공정은 빼고, 자재 등급은 공정마다 고를 수 있어요.</p>
+      <div class="total"><span>32평 전체 시공 예시 (풍덕천동 사례)</span><b>5,800만원</b></div>
+    </div>
+    <div>
+      <div class="stack" role="img" aria-label="공정별 비용 비율 막대. 주방·가구 24%, 목공 18%, 바닥 13%, 타일 12%, 설비 10%, 도배·도장 9%, 전기 8%, 철거 6%">
+        <i style="flex:24;opacity:1"></i><i style="flex:18;opacity:.85"></i><i style="flex:13;opacity:.7"></i><i style="flex:12;opacity:.58"></i><i style="flex:10;opacity:.46"></i><i style="flex:9;opacity:.36"></i><i style="flex:8;opacity:.27"></i><i style="flex:6;opacity:.2"></i>
+      </div>
+      <ul class="legend">
+        <li><i style="opacity:1"></i><span>주방 · 붙박이 가구<small>24%</small></span><b>1,392만원</b></li>
+        <li><i style="opacity:.85"></i><span>목공 · 문<small>18%</small></span><b>1,044만원</b></li>
+        <li><i style="opacity:.7"></i><span>바닥<small>13%</small></span><b>754만원</b></li>
+        <li><i style="opacity:.58"></i><span>타일<small>12%</small></span><b>696만원</b></li>
+        <li><i style="opacity:.46"></i><span>설비 · 방수<small>10%</small></span><b>580만원</b></li>
+        <li><i style="opacity:.36"></i><span>도배 · 도장<small>9%</small></span><b>522만원</b></li>
+        <li><i style="opacity:.27"></i><span>전기 · 조명<small>8%</small></span><b>464만원</b></li>
+        <li><i style="opacity:.2"></i><span>철거 · 폐기물<small>6%</small></span><b>348만원</b></li>
+      </ul>
+      <p class="cost-note">자재와 현장 상태에 따라 금액은 달라집니다. 실측 후 받는 견적서가 최종 금액이며, 계약 뒤에는 고객 요청 없이 금액이 바뀌지 않습니다.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec soft" id="process" aria-labelledby="process-t">
+  <div class="wrap">
+    <div class="sh">
+      <div><p class="k">PROCESS</p><h2 id="process-t">상담부터 A/S까지</h2></div>
+      <p>30평대 전체 시공 기준입니다. 공정마다 담당 반장이 정해져 있고, 현장 소장 한 명이 처음부터 끝까지 관리합니다.</p>
+    </div>
+    <ol class="tl">
+      <li class="on"><span class="when">D-40</span><div><h3>상담 · 현장 실측</h3><p>집에 직접 가서 1시간 동안 치수를 재고 배관, 전기, 누수 흔적을 확인합니다.</p><span class="chip">실측 무료</span></div></li>
+      <li class="on"><span class="when">D-30</span><div><h3>디자인 제안</h3><p>도면과 3D 시안, 실제 자재 샘플을 보며 마감재를 고릅니다. 수정은 두 번까지 포함입니다.</p></div></li>
+      <li class="on"><span class="when">D-21</span><div><h3>견적 확정 · 계약</h3><p>공정별 상세 견적서로 계약하고, 공사 일정표와 이웃 동의서를 준비합니다.</p></div></li>
+      <li><span class="when">1주차</span><div><h3>철거 · 설비 · 전기</h3><p>엘리베이터와 복도를 보양하고 철거합니다. 배관 교체 후 누수 테스트를 합니다.</p><span class="chip">매일 저녁 현장 사진 전송</span></div></li>
+      <li><span class="when">2–3주차</span><div><h3>목공 · 타일</h3><p>천장과 벽체, 문틀을 만들고 욕실·주방 타일을 붙입니다. 중간 점검에 함께 가실 수 있어요.</p></div></li>
+      <li><span class="when">4주차</span><div><h3>도배 · 바닥 · 가구</h3><p>도배와 바닥재 시공 후 주방 가구와 붙박이장을 설치합니다.</p></div></li>
+      <li><span class="when">5주차</span><div><h3>마감 점검 · 입주 청소</h3><p>60개 항목 체크리스트로 고객과 함께 점검하고, 고칠 곳은 입주 전에 마무리합니다.</p></div></li>
+      <li><span class="when">입주 후</span><div><h3>2년 무상 A/S</h3><p>누수나 마감 하자가 생기면 연락 주신 뒤 48시간 안에 방문합니다.</p><span class="chip">하자이행보증 발급</span></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec" id="review" aria-labelledby="review-t">
+  <div class="wrap">
+    <div class="sh">
+      <div><p class="k">REVIEW</p><h2 id="review-t">공사를 마친 집에서 온 이야기</h2></div>
+    </div>
+    <div class="revs">
+      <figure class="rev" style="margin:0"><blockquote>매일 저녁 오는 현장 사진 덕분에 회사에 있어도 마음이 놓였어요. 타일 줄눈 색을 바꾸고 싶다고 했을 때도 바로 반영해 주셨습니다.</blockquote><cite><b>풍덕천동 32평</b>2026년 8월 입주</cite></figure>
+      <figure class="rev" style="margin:0"><blockquote>견적서가 공정별로 나뉘어 있어서 예산에 맞춰 바닥재 등급만 조정할 수 있었어요. 추가금 이야기가 한 번도 없었습니다.</blockquote><cite><b>상현동 24평</b>2026년 5월 입주</cite></figure>
+      <figure class="rev" style="margin:0"><blockquote>부모님 댁 공사를 맡겼는데 문턱을 없애자는 제안을 먼저 해 주셨어요. 어머니가 욕실 쓰시기 훨씬 편해졌다고 하세요.</blockquote><cite><b>성복동 46평</b>2025년 11월 입주</cite></figure>
+    </div>
+  </div>
+</section>
+
+<section class="sec soft" id="quote" aria-labelledby="quote-t">
+  <div class="wrap qwrap">
+    <div class="qinfo">
+      <p class="sh" style="margin:0"><span class="k">CONTACT</span></p>
+      <h2 id="quote-t">견적 문의</h2>
+      <p>평수와 공간, 예산만 알려 주셔도 비슷한 사례와 예상 범위를 먼저 보내 드립니다. 실측은 그다음에 잡아도 늦지 않아요.</p>
+      <ul>
+        <li><b>1</b><span>문의 남기기 — 영업일 기준 하루 안에 연락</span></li>
+        <li><b>2</b><span>비슷한 사례와 예상 견적 범위 전달</span></li>
+        <li><b>3</b><span>원하시면 무료 실측 일정 잡기</span></li>
+      </ul>
+    </div>
+    <form class="f" id="quote-form" novalidate>
+      <div class="fld"><label for="q-size">평수</label><div class="unit"><input id="q-size" type="number" inputmode="numeric" min="5" max="120" placeholder="32"><span>평</span></div></div>
+      <div class="fld"><label for="q-type">주거 형태</label><select id="q-type"><option>아파트</option><option>빌라 · 다세대</option><option>단독주택</option><option>오피스텔</option><option>상가 · 사무실</option></select></div>
+      <fieldset class="fld full"><legend>시공할 공간 (여러 개 선택)</legend>
+        <div class="pills">
+          <label><input type="checkbox" name="sp" value="전체"><span>전체</span></label>
+          <label><input type="checkbox" name="sp" value="거실"><span>거실</span></label>
+          <label><input type="checkbox" name="sp" value="주방"><span>주방</span></label>
+          <label><input type="checkbox" name="sp" value="욕실"><span>욕실</span></label>
+          <label><input type="checkbox" name="sp" value="침실"><span>침실</span></label>
+          <label><input type="checkbox" name="sp" value="현관"><span>현관 · 중문</span></label>
+          <label><input type="checkbox" name="sp" value="발코니"><span>발코니 · 확장</span></label>
+        </div>
+      </fieldset>
+      <fieldset class="fld full"><legend>예산</legend>
+        <div class="pills">
+          <label><input type="radio" name="bg" value="1"><span>2천만원 미만</span></label>
+          <label><input type="radio" name="bg" value="2"><span>2천~4천만원</span></label>
+          <label><input type="radio" name="bg" value="3"><span>4천~6천만원</span></label>
+          <label><input type="radio" name="bg" value="4"><span>6천만원 이상</span></label>
+          <label><input type="radio" name="bg" value="0"><span>상담 후 결정</span></label>
+        </div>
+      </fieldset>
+      <div class="fld"><label for="q-when">희망 공사 시작</label><input id="q-when" type="month"></div>
+      <div class="fld"><label for="q-live">거주 상태</label><select id="q-live"><option>공사 기간 비어 있음</option><option>살면서 공사 희망</option><option>아직 모름</option></select></div>
+      <div class="fld full"><label for="q-addr">주소 (동까지만)</label><input id="q-addr" placeholder="예) 용인시 수지구 풍덕천동" autocomplete="address-level3"></div>
+      <div class="fld"><label for="q-name">이름</label><input id="q-name" autocomplete="name" required></div>
+      <div class="fld"><label for="q-tel">연락처</label><input id="q-tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000" required></div>
+      <div class="fld full"><label for="q-msg">원하는 분위기나 고민</label><textarea id="q-msg" placeholder="예) 주방이 좁아서 식탁 놓을 자리가 없어요. 화이트 톤으로 밝게 하고 싶습니다."></textarea></div>
+      <label class="agree full"><input type="checkbox" required><span>견적 상담을 위한 개인정보 수집·이용에 동의합니다. (보관 1년)</span></label>
+      <div class="fld full"><button class="btn" type="submit">견적 문의 보내기</button></div>
+      <p class="f-msg" role="status" aria-live="polite">미리보기 화면이라 실제로 접수되지 않아요.</p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="ft">
+  <div class="wrap">
+    <p class="big">우리 집도 바뀔 수 있을까요?<br><a href="#quote">사진 한 장으로 물어보세요</a></p>
+    <div class="cols">
+      <span>상호<b>공간담 인테리어</b></span>
+      <span>대표<b>서지훈</b></span>
+      <span>주소<b>경기도 용인시 수지구 문정로 7, 2층</b></span>
+      <span>사업자등록번호<b>000-00-00000</b></span>
+      <span>실내건축공사업<b>제0000-00호</b></span>
+      <span>전화<b>000-0000-0000</b></span>
+    </div>
+    <small>사례의 공사비는 해당 현장의 계약 금액이며 자재와 현장 조건에 따라 달라집니다. © 공간담 인테리어</small>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var b=document.querySelector('.burger'),n=document.getElementById('nav');
+  function setNav(o){n.classList.toggle('open',o);b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'메뉴 닫기':'메뉴 열기');document.body.style.overflow=o?'hidden':''}
+  b.addEventListener('click',function(){setNav(!n.classList.contains('open'))});
+  n.addEventListener('click',function(e){if(e.target.closest('a'))setNav(false)});
+  addEventListener('resize',function(){if(innerWidth>900&&n.classList.contains('open'))setNav(false)});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&n.classList.contains('open')){setNav(false);b.focus()}});
+
+  // before/after slider: pointer drag on the image + range input for keyboard
+  document.querySelectorAll('[data-ba]').forEach(function(ba){
+    var r=ba.querySelector('input'),drag=false;
+    function set(v){v=Math.max(0,Math.min(100,v));ba.style.setProperty('--pos',v+'%');r.value=v}
+    function move(e){var k=ba.getBoundingClientRect();set((e.clientX-k.left)/k.width*100)}
+    r.addEventListener('input',function(){set(+r.value)});
+    ba.addEventListener('pointerdown',function(e){drag=true;ba.setPointerCapture(e.pointerId);move(e);r.focus({preventScroll:true})});
+    ba.addEventListener('pointermove',function(e){if(drag)move(e)});
+    ['pointerup','pointercancel','lostpointercapture'].forEach(function(t){ba.addEventListener(t,function(){drag=false})});
+  });
+
+  // tabs
+  var tabs=[].slice.call(document.querySelectorAll('[role=tab]'));
+  function sel(t){
+    tabs.forEach(function(x){var on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on});
+    t.focus();
+  }
+  tabs.forEach(function(t,i){
+    t.addEventListener('click',function(){sel(t)});
+    t.addEventListener('keydown',function(e){
+      var j=e.key==='ArrowRight'?i+1:e.key==='ArrowLeft'?i-1:e.key==='Home'?0:e.key==='End'?tabs.length-1:null;
+      if(j===null)return;e.preventDefault();sel(tabs[(j+tabs.length)%tabs.length]);
+    });
+  });
+
+  document.querySelectorAll('form.f').forEach(function(f){
+    f.addEventListener('submit',function(e){e.preventDefault();var m=f.querySelector('.f-msg');m.classList.add('show');m.setAttribute('tabindex','-1');m.focus()});
+  });
+})();
+</script>
+<script src="/assets/preview-bar.js" data-slug="pro-interior" data-name="인테리어·시공" defer></script>
+</body>
+</html>

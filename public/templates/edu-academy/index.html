@@ -1,0 +1,528 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,follow">
+<title>한수학 학원 | 입시·보습 학원 홈페이지 템플릿 · 비즈헬프</title>
+<meta name="description" content="학년별 커리큘럼, 강사진, 성적 향상 사례, 상담 예약을 담은 학원 홈페이지">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{--ac:#2445d4;--ac-d:#1a34a8;--ac-s:#eef1fd;--ink:#121620;--sub:#566072;--line:#e3e7ef;--bg2:#f6f7fb;--r:14px}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:"Pretendard Variable",Pretendard,system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:var(--ink);background:#fff;line-height:1.65;font-size:16px;word-break:keep-all;overflow-wrap:anywhere}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3,h4{line-height:1.3;margin:0;letter-spacing:-.02em}
+p{margin:0}
+:focus-visible{outline:3px solid var(--ac);outline-offset:3px;border-radius:6px}
+[id]{scroll-margin-top:76px}
+.wrap{width:min(1180px,100% - 32px);margin-inline:auto}
+.sec{padding:96px 0}
+.sec.alt{background:var(--bg2)}
+.eyebrow{display:inline-block;font-size:14px;font-weight:700;color:var(--ac);letter-spacing:.02em;margin-bottom:12px}
+.h2{font-size:clamp(26px,4vw,40px);font-weight:800}
+.lead{color:var(--sub);font-size:17px;margin-top:14px;max-width:620px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 22px;border-radius:999px;font-weight:700;font-size:16px;text-decoration:none;border:1.5px solid transparent;cursor:pointer;font-family:inherit;transition:background .2s,color .2s}
+.btn-p{background:var(--ac);color:#fff}.btn-p:hover{background:var(--ac-d)}
+.btn-g{border-color:var(--line);background:#fff;color:var(--ink)}.btn-g:hover{border-color:var(--ink)}
+/* header */
+.hd{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdrop-filter:saturate(1.5) blur(10px);border-bottom:1px solid var(--line)}
+.hd .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:19px;letter-spacing:-.03em}
+.logo i{width:32px;height:32px;border-radius:9px;background:var(--ac);color:#fff;display:grid;place-items:center;font-style:normal;font-size:17px}
+.nav{display:flex;align-items:center;gap:2px}
+.nav a{padding:9px 13px;border-radius:8px;text-decoration:none;font-size:15px;font-weight:600;color:#2b3242}
+.nav a:hover{background:var(--bg2)}
+.nav .nav-cta{background:var(--ink);color:#fff;margin-left:8px;padding:9px 16px}
+.nav .nav-cta:hover{background:var(--ac)}
+.burger{display:none;width:44px;height:44px;border:1px solid var(--line);border-radius:10px;background:#fff;cursor:pointer;flex-direction:column;align-items:center;justify-content:center;gap:5px}
+.burger span{display:block;width:18px;height:2px;background:var(--ink);transition:transform .2s,opacity .2s}
+.burger[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+.burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+@media (max-width:960px){
+.burger{display:flex}
+.nav{display:none;position:absolute;left:0;right:0;top:68px;flex-direction:column;align-items:stretch;background:#fff;border-bottom:1px solid var(--line);padding:8px 16px 18px;box-shadow:0 18px 30px rgba(18,22,32,.08)}
+.nav.open{display:flex}
+.nav a{padding:13px 8px;border-bottom:1px solid var(--line);border-radius:0}
+.nav .nav-cta{margin:12px 0 0;border-radius:10px;text-align:center;border:0}
+}
+/* hero */
+.hero{padding:64px 0 88px;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:56px;align-items:center}
+.hero h1{font-size:clamp(34px,5.6vw,62px);font-weight:850;letter-spacing:-.04em;line-height:1.18}
+.hero h1 em{font-style:normal;color:var(--ac)}
+.hero .lead{font-size:18px;margin-top:22px}
+.hero .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:32px}
+.kpi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:48px;border-top:1px solid var(--line)}
+.kpi div{padding:18px 16px 0 0}
+.kpi div+div{padding-left:16px;border-left:1px solid var(--line)}
+.kpi b{display:block;font-size:clamp(22px,3vw,30px);font-weight:800;letter-spacing:-.03em}
+.kpi span{font-size:14px;color:var(--sub)}
+.hero-fig{position:relative;margin:0}
+.hero-fig img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:24px}
+.float{position:absolute;left:-28px;bottom:28px;background:#fff;border-radius:16px;padding:18px 20px;box-shadow:0 20px 50px rgba(18,22,32,.16);width:min(260px,80%)}
+.float small{display:block;font-size:13px;color:var(--sub)}
+.float strong{display:block;font-size:28px;font-weight:850;color:var(--ac);letter-spacing:-.03em;margin:2px 0 10px}
+.spark{display:flex;align-items:flex-end;gap:6px;height:44px}
+.spark i{flex:1;background:var(--ac-s);border-radius:4px 4px 0 0}
+.spark i:last-child{background:var(--ac)}
+@media (max-width:860px){.hero .wrap{grid-template-columns:1fr;gap:40px}.hero{padding-top:40px}.float{left:12px;bottom:12px}}
+/* why */
+.why{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center;margin-top:48px}
+.why img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:20px}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{display:grid;grid-template-columns:56px minmax(0,1fr);gap:16px;padding:24px 0;border-bottom:1px solid var(--line)}
+.steps li:first-child{padding-top:0}
+.steps li::before{counter-increment:s;content:"0" counter(s);font-size:26px;font-weight:800;color:var(--ac);letter-spacing:-.03em;line-height:1.2}
+.steps h3{font-size:20px;font-weight:750;margin-bottom:6px}
+.steps p{color:var(--sub)}
+@media (max-width:860px){.why{grid-template-columns:1fr;gap:32px}}
+/* tabs */
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:40px}
+.tab{min-height:46px;padding:0 20px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font:inherit;font-weight:700;color:var(--sub);cursor:pointer}
+.tab[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.panel{margin-top:24px;background:#fff;border:1px solid var(--line);border-radius:22px;padding:40px;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:40px}
+.panel[hidden]{display:none}
+.panel h3{font-size:26px;font-weight:800}
+.panel .desc{color:var(--sub);margin-top:12px}
+.plan{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:10px}
+.plan li{display:grid;grid-template-columns:92px minmax(0,1fr);gap:12px;padding:14px 16px;background:var(--bg2);border-radius:12px}
+.plan b{color:var(--ac);font-size:14px}
+.spec{margin:0;display:grid;gap:0;border-top:2px solid var(--ink)}
+.spec div{display:flex;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.spec dt{color:var(--sub);font-size:15px;flex:none}
+.spec dd{margin:0;font-weight:700;text-align:right;min-width:0}
+.spec .fee dd{font-size:22px;color:var(--ac)}
+.note{font-size:14px;color:var(--sub);margin-top:16px}
+@media (max-width:860px){.panel{grid-template-columns:1fr;padding:24px 20px;gap:28px}.plan li{grid-template-columns:1fr;gap:2px}}
+/* teachers */
+.teach{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:24px;margin-top:48px}
+.lead-t{background:var(--ink);color:#fff;border-radius:22px;padding:36px;display:flex;flex-direction:column;justify-content:space-between;gap:32px}
+.av{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:24px;background:var(--ac);color:#fff;flex:none}
+.lead-t blockquote{margin:0;font-size:clamp(19px,2.4vw,23px);font-weight:600;line-height:1.55}
+.lead-t .who{display:flex;gap:14px;align-items:center}
+.lead-t .who small{display:block;color:#aeb6c8;font-size:14px}
+.lead-t .who b{font-size:18px}
+.tlist{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.tlist li{display:flex;gap:18px;align-items:flex-start;padding:22px;border:1px solid var(--line);border-radius:18px;background:#fff}
+.tlist .av{background:var(--ac-s);color:var(--ac);width:52px;height:52px;font-size:20px}
+.tlist h3{font-size:18px;font-weight:750}
+.tlist h3 span{font-size:14px;color:var(--ac);font-weight:700;margin-left:6px}
+.tlist p{color:var(--sub);font-size:15px;margin-top:4px}
+@media (max-width:860px){.teach{grid-template-columns:1fr}.lead-t{padding:28px 22px}}
+/* results */
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:48px;border:1px solid var(--line);border-radius:20px;background:#fff;overflow:hidden}
+.stats div{padding:28px}
+.stats div+div{border-left:1px solid var(--line)}
+.stats b{display:block;font-size:clamp(30px,4vw,44px);font-weight:850;color:var(--ac);letter-spacing:-.04em}
+.stats span{font-size:15px;color:var(--sub)}
+@media (max-width:720px){.stats{grid-template-columns:1fr}.stats div+div{border-left:0;border-top:1px solid var(--line)}}
+.cases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:20px}
+.case{background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px}
+.case header{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px}
+.tag{font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--ac-s);color:var(--ac)}
+.case h3{font-size:18px}
+.case header small{color:var(--sub);font-size:14px;margin-left:auto}
+.bars{margin:20px 0 16px;display:grid;gap:10px}
+.bar{display:grid;grid-template-columns:76px minmax(0,1fr) 44px;gap:10px;align-items:center;font-size:14px}
+.bar span{color:var(--sub)}
+.bar i{display:block;height:12px;border-radius:99px;background:#d7dcea}
+.bar.after i{background:var(--ac)}
+.bar b{text-align:right}
+.case p{font-size:15px;color:#384152;border-top:1px dashed var(--line);padding-top:14px}
+@media (max-width:760px){.cases{grid-template-columns:1fr}.case header small{margin-left:0;width:100%}}
+/* timetable */
+.tt-wrap{margin-top:40px;overflow-x:auto;border:1px solid var(--line);border-radius:18px;-webkit-overflow-scrolling:touch}
+.tt{width:100%;min-width:720px;border-collapse:collapse;font-size:15px;background:#fff}
+.tt th,.tt td{padding:14px 12px;text-align:center;border-bottom:1px solid var(--line)}
+.tt thead th{background:var(--bg2);font-weight:700;font-size:14px;color:var(--sub)}
+.tt thead th.today{background:var(--ac);color:#fff}
+.tt tbody th{text-align:left;font-weight:700;position:sticky;left:0;background:#fff;white-space:nowrap;box-shadow:1px 0 0 var(--line)}
+.tt td.today{background:var(--ac-s)}
+.tt tr:last-child>*{border-bottom:0}
+.pill{display:inline-block;padding:4px 10px;border-radius:8px;background:var(--ink);color:#fff;font-weight:600;font-size:14px;white-space:nowrap}
+.pill.c{background:var(--ac)}
+.dash{color:#c3c9d6}
+.tt-note{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:16px;font-size:14px;color:var(--sub)}
+/* faq */
+.faq{margin-top:40px;border-top:2px solid var(--ink)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;padding:22px 44px 22px 0;font-weight:700;font-size:17px;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";position:absolute;right:8px;top:50%;width:12px;height:12px;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:translateY(-70%) rotate(45deg);transition:transform .2s}
+.faq details[open] summary::after{transform:translateY(-30%) rotate(-135deg)}
+.faq details p{padding:0 0 22px;color:var(--sub);max-width:760px}
+/* consult */
+.consult{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:48px;margin-top:8px}
+.flow{list-style:none;margin:28px 0;padding:0;display:grid;gap:12px}
+.flow li{display:flex;gap:14px;align-items:flex-start}
+.flow b{flex:none;width:30px;height:30px;border-radius:50%;background:var(--ac);color:#fff;display:grid;place-items:center;font-size:14px}
+.flow span{color:var(--sub)}
+.flow strong{color:var(--ink);display:block}
+.consult figure{margin:0}
+.consult figure img{border-radius:18px;aspect-ratio:3/2;object-fit:cover;width:100%}
+.info{margin-top:24px;display:grid;gap:6px;font-size:15px;color:var(--sub)}
+.info b{color:var(--ink);display:inline-block;min-width:72px}
+.form{background:#fff;border:1px solid var(--line);border-radius:22px;padding:36px}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.f{display:grid;gap:6px;min-width:0}
+.f.full{grid-column:1/-1}
+.f label{font-size:14px;font-weight:700}
+.f input,.f select,.f textarea{width:100%;min-width:0;font:inherit;font-size:16px;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+.f textarea{min-height:110px;resize:vertical}
+.f input:focus,.f select:focus,.f textarea:focus{outline:none;border-color:var(--ac);box-shadow:0 0 0 3px var(--ac-s)}
+.agree{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--sub);margin-top:18px}
+.agree input{width:18px;height:18px;margin-top:2px;accent-color:var(--ac);flex:none}
+.form .btn{width:100%;margin-top:20px}
+.form-msg{margin-top:14px;padding:14px 16px;border-radius:10px;background:var(--ac-s);color:var(--ac-d);font-weight:700;font-size:15px}
+@media (max-width:860px){.consult{grid-template-columns:1fr}.form{padding:24px 18px}}
+@media (max-width:560px){.fields{grid-template-columns:1fr}.sec{padding:72px 0}}
+/* footer */
+.ft{background:var(--ink);color:#aeb6c8;padding:56px 0 40px;font-size:14px}
+.ft .top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px;padding-bottom:28px;border-bottom:1px solid #2a3142}
+.ft .logo{color:#fff}
+.ft nav{display:flex;flex-wrap:wrap;gap:4px 20px}
+.ft nav a{text-decoration:none;color:#d6dbe6}
+.ft address{font-style:normal;margin-top:24px;line-height:1.9}
+.ft address span{display:inline-block;margin-right:14px}
+.ft small{display:block;margin-top:18px;color:#7c869b}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+<meta property="og:type" content="website">
+<meta property="og:title" content="입시·보습 학원 홈페이지 템플릿 · 비즈헬프">
+<meta property="og:description" content="학년별 커리큘럼, 강사진, 성적 향상 사례, 상담 예약을 담은 학원 홈페이지">
+<meta property="og:url" content="https://m.bizhelp.kr/templates/edu-academy/">
+<meta property="og:image" content="https://m.bizhelp.kr/img/shots/edu-academy-og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="hd">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="한수학 학원 처음으로"><i aria-hidden="true">한</i>한수학 학원</a>
+    <button class="burger" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
+    <nav class="nav" id="nav" aria-label="주요 메뉴">
+      <a href="#why">학원 소개</a>
+      <a href="#curriculum">커리큘럼</a>
+      <a href="#teachers">강사진</a>
+      <a href="#results">성적 향상</a>
+      <a href="#timetable">시간표</a>
+      <a href="#faq">자주 묻는 질문</a>
+      <a class="nav-cta" href="#consult">상담 예약</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">대구 수성구 · 초5부터 고3까지 수학 전문</span>
+      <h1>개념은 정확하게,<br><em>실수</em>는 끝까지<br>줄여 드립니다.</h1>
+      <p class="lead">한 반 8명 이하, 매주 오답 클리닉. 아이가 어느 단원에서 왜 틀리는지 점수와 기록으로 보여 드리는 수학 학원입니다.</p>
+      <div class="cta">
+        <a class="btn btn-p" href="#consult">무료 진단평가 예약</a>
+        <a class="btn btn-g" href="#curriculum">학년별 커리큘럼 보기</a>
+      </div>
+      <div class="kpi">
+        <div><b>8명</b><span>반 정원 상한</span></div>
+        <div><b>주 1회</b><span>1:1 오답 클리닉</span></div>
+        <div><b>월 1회</b><span>담임 전화 상담</span></div>
+      </div>
+    </div>
+    <figure class="hero-fig">
+      <img src="https://images.unsplash.com/photo-1783026643912-2fd5246a3a78?ixid=M3wxMDE3MjIwfDB8MXxzZWFyY2h8MXx8YXNpYW4lMjBoaWdoJTIwc2Nob29sJTIwc3R1ZGVudCUyMHN0dWR5aW5nfGVufDB8fHx8MTc5MzY4MTM2M3wy&amp;ixlib=rb-4.1.0&amp;w=1000&amp;h=1250&amp;q=75&amp;auto=format&amp;fit=crop" width="1000" height="1250" alt="교실에서 교복을 입고 앉아 있는 학생">
+      <div class="float" aria-label="재원생 평균 점수 상승폭">
+        <small>2026 1학기 기말 · 재원생 평균</small>
+        <strong>+14.2점</strong>
+        <div class="spark" aria-hidden="true"><i style="height:38%"></i><i style="height:46%"></i><i style="height:52%"></i><i style="height:61%"></i><i style="height:72%"></i><i style="height:100%"></i></div>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<section class="sec alt" id="why">
+  <div class="wrap">
+    <span class="eyebrow">학원 소개</span>
+    <h2 class="h2">한수학이 다르게 하는 세 가지</h2>
+    <div class="why">
+      <img src="https://images.unsplash.com/photo-1773489753005-dba9bf8d72bf?ixid=M3wxMDE3MjIwfDB8MXxzZWFyY2h8Mnx8YXNpYW4lMjBoaWdoJTIwc2Nob29sJTIwc3R1ZGVudCUyMHN0dWR5aW5nfGVufDB8fHx8MTc5MzY4MTM2M3wy&amp;ixlib=rb-4.1.0&amp;w=900&amp;h=675&amp;q=75&amp;auto=format&amp;fit=crop" width="900" height="675" loading="lazy" alt="칠판 앞에서 풀이를 적고 있는 학생">
+      <ol class="steps">
+        <li><div><h3>진단부터 다시 합니다</h3><p>입학 전 50분 진단평가로 단원별 이해도를 표 한 장에 정리합니다. 학년이 아니라 지금 실력에 맞춰 반을 배정해요.</p></div></li>
+        <li><div><h3>틀린 문제는 세 번 풉니다</h3><p>주간 테스트에서 틀린 문항은 유사 문항으로 세 번 다시 풉니다. 맞힐 때까지 클리닉에서 1:1로 봐 드립니다.</p></div></li>
+        <li><div><h3>관리 기록이 보입니다</h3><p>출결, 과제, 테스트 점수가 그날 바로 보호자 휴대폰으로 갑니다. 월말에는 담임이 직접 전화로 상담드려요.</p></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="curriculum">
+  <div class="wrap">
+    <span class="eyebrow">학년별 커리큘럼</span>
+    <h2 class="h2">학년마다 막히는 지점이 다릅니다</h2>
+    <p class="lead">학기 중에는 학교 내신, 방학에는 다음 학기 선행으로 나눠 운영합니다. 한 반에서 두 가지를 섞지 않아요.</p>
+    <div class="tabs" role="tablist" aria-label="학년 선택">
+      <button class="tab" role="tab" id="t-e" aria-controls="p-e" aria-selected="true">초등 5·6학년</button>
+      <button class="tab" role="tab" id="t-m" aria-controls="p-m" aria-selected="false" tabindex="-1">중등</button>
+      <button class="tab" role="tab" id="t-h" aria-controls="p-h" aria-selected="false" tabindex="-1">고등 1·2학년</button>
+      <button class="tab" role="tab" id="t-s" aria-controls="p-s" aria-selected="false" tabindex="-1">수능 집중반</button>
+    </div>
+    <div class="panel" role="tabpanel" id="p-e" aria-labelledby="t-e" tabindex="0">
+      <div>
+        <h3>중학교 가기 전에 꼭 잡을 것</h3>
+        <p class="desc">중등 수학이 흔들리는 지점은 분수, 비율, 도형 감각입니다. 연산 속도보다 왜 그렇게 되는지 말로 설명하는 연습을 합니다.</p>
+        <ul class="plan">
+          <li><b>1학기</b><span>분수·소수 사칙연산 완성, 문장제 식 세우기</span></li>
+          <li><b>2학기</b><span>비와 비율, 입체도형의 겉넓이와 부피</span></li>
+          <li><b>겨울방학</b><span>중1 정수와 유리수, 문자와 식 예습</span></li>
+        </ul>
+      </div>
+      <dl class="spec">
+        <div><dt>대상</dt><dd>초등 5·6학년</dd></div>
+        <div><dt>수업</dt><dd>주 2회 · 회당 100분</dd></div>
+        <div><dt>정원</dt><dd>8명</dd></div>
+        <div><dt>교재</dt><dd>자체 교재 + 개념서 1권</dd></div>
+        <div class="fee"><dt>수강료</dt><dd>월 280,000원</dd></div>
+      </dl>
+    </div>
+    <div class="panel" role="tabpanel" id="p-m" aria-labelledby="t-m" tabindex="0" hidden>
+      <div>
+        <h3>내신은 학교별로, 선행은 방학에</h3>
+        <p class="desc">인근 6개 중학교의 최근 3년 기출을 단원별로 정리해 두었습니다. 시험 4주 전부터는 학교별 내신반으로 바뀝니다.</p>
+        <ul class="plan">
+          <li><b>학기 중</b><span>교과서 개념 정리, 학교별 프린트와 기출 변형</span></li>
+          <li><b>시험 4주 전</b><span>학교별 내신 집중반 전환, 주말 모의 내신</span></li>
+          <li><b>서술형</b><span>풀이 쓰는 순서 4단계 첨삭으로 부분 점수 지키기</span></li>
+        </ul>
+      </div>
+      <dl class="spec">
+        <div><dt>대상</dt><dd>중학교 1~3학년</dd></div>
+        <div><dt>수업</dt><dd>주 3회 · 회당 120분</dd></div>
+        <div><dt>정원</dt><dd>8명</dd></div>
+        <div><dt>교재</dt><dd>학교 교과서 + 유형서 1권</dd></div>
+        <div class="fee"><dt>수강료</dt><dd>월 340,000원</dd></div>
+      </dl>
+    </div>
+    <div class="panel" role="tabpanel" id="p-h" aria-labelledby="t-h" tabindex="0" hidden>
+      <div>
+        <h3>개념 40분, 풀이 60분, 클리닉 20분</h3>
+        <p class="desc">공통수학부터 미적분까지 같은 구조로 수업합니다. 질문은 수업 뒤 20분 클리닉에서 바로 해결하고 넘어가요.</p>
+        <ul class="plan">
+          <li><b>고1</b><span>공통수학1·2, 학교별 수행평가 대비</span></li>
+          <li><b>고2</b><span>대수, 미적분Ⅰ, 확률과 통계 중 선택 과목</span></li>
+          <li><b>시험 기간</b><span>학교별 기출 프린트, 시간 재고 푸는 모의 내신 2회</span></li>
+        </ul>
+      </div>
+      <dl class="spec">
+        <div><dt>대상</dt><dd>고등학교 1·2학년</dd></div>
+        <div><dt>수업</dt><dd>주 3회 · 회당 150분</dd></div>
+        <div><dt>정원</dt><dd>8명</dd></div>
+        <div><dt>교재</dt><dd>개념서 + 자체 문항집</dd></div>
+        <div class="fee"><dt>수강료</dt><dd>월 420,000원</dd></div>
+      </dl>
+    </div>
+    <div class="panel" role="tabpanel" id="p-s" aria-labelledby="t-s" tabindex="0" hidden>
+      <div>
+        <h3>점수는 준킬러에서 갈립니다</h3>
+        <p class="desc">매주 실전 모의고사 1회를 시간 재고 풉니다. 문항별로 몇 분을 썼는지 기록해 시간 배분 습관부터 고칩니다.</p>
+        <ul class="plan">
+          <li><b>3~6월</b><span>전 범위 개념 압축, 단원별 대표 문항 정리</span></li>
+          <li><b>7~9월</b><span>주 1회 실전 모의, 문항별 소요 시간 분석</span></li>
+          <li><b>10~11월</b><span>파이널 모의 8회, 개인 오답 노트 재정리</span></li>
+        </ul>
+      </div>
+      <dl class="spec">
+        <div><dt>대상</dt><dd>고3 · 재수생</dd></div>
+        <div><dt>수업</dt><dd>주 4회 · 회당 150분</dd></div>
+        <div><dt>정원</dt><dd>10명</dd></div>
+        <div><dt>교재</dt><dd>자체 모의고사 + 기출 문항집</dd></div>
+        <div class="fee"><dt>수강료</dt><dd>월 480,000원</dd></div>
+      </dl>
+    </div>
+    <p class="note">수강료는 관할 교육지원청에 신고한 금액이며 교재비는 별도입니다. 형제가 함께 다니면 둘째부터 5% 할인됩니다.</p>
+  </div>
+</section>
+
+<section class="sec alt" id="teachers">
+  <div class="wrap">
+    <span class="eyebrow">강사진</span>
+    <h2 class="h2">담임이 끝까지 책임집니다</h2>
+    <p class="lead">강사 4명이 학년을 나눠 맡고, 한 학생을 한 담임이 1년 이상 봅니다. 중간에 담당이 바뀌지 않아요.</p>
+    <div class="teach">
+      <div class="lead-t">
+        <blockquote>“모르는 문제가 나오면 정답보다 먼저, 어디까지 알고 있는지를 물어봅니다. 거기서부터 다시 쌓으면 됩니다.”</blockquote>
+        <div class="who"><span class="av" aria-hidden="true">도</span><div><b>한도윤 원장</b><small>고등·수능 담당 · 입시 수학 강의 14년</small></div></div>
+      </div>
+      <ul class="tlist">
+        <li><span class="av" aria-hidden="true">지</span><div><h3>서지민<span>중등 부장</span></h3><p>중등 내신 9년. 서술형 첨삭과 학교별 기출 분석을 맡고 있습니다.</p></div></li>
+        <li><span class="av" aria-hidden="true">태</span><div><h3>박태오<span>고등</span></h3><p>공학 전공, 미적분·기하 담당. 학생 질문에 평균 2시간 안에 답합니다.</p></div></li>
+        <li><span class="av" aria-hidden="true">수</span><div><h3>이수아<span>초등</span></h3><p>초등 사고력 수학 7년. 신입생 진단평가와 학부모 상담을 함께 맡습니다.</p></div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="results">
+  <div class="wrap">
+    <span class="eyebrow">성적 향상 사례</span>
+    <h2 class="h2">숫자로 확인하는 변화</h2>
+    <p class="lead">3개월 이상 다닌 재원생 기준입니다. 학생마다 출발점이 달라서 결과도 다르지만, 기록은 그대로 보여 드립니다.</p>
+    <div class="stats">
+      <div><b>+14.2점</b><span>2026 1학기 기말 재원생 평균 상승폭 (112명)</span></div>
+      <div><b>92%</b><span>2025년 재등록률</span></div>
+      <div><b>27명</b><span>2026 1학기 고등 내신 1~2등급</span></div>
+    </div>
+    <div class="cases">
+      <article class="case">
+        <header><span class="tag">중2</span><h3>김○○ 학생</h3><small>재원 5개월</small></header>
+        <div class="bars" role="img" aria-label="1학기 기말 58점에서 2학기 중간 84점으로 상승">
+          <div class="bar"><span>1학기 기말</span><i style="width:58%"></i><b>58</b></div>
+          <div class="bar after"><span>2학기 중간</span><i style="width:84%"></i><b>84</b></div>
+        </div>
+        <p>도형 서술형에서 매번 감점됐어요. 풀이 순서를 4단계로 고정하고 나서 부분 점수를 잃지 않게 됐습니다.</p>
+      </article>
+      <article class="case">
+        <header><span class="tag">고1</span><h3>이○○ 학생</h3><small>재원 8개월</small></header>
+        <div class="bars" role="img" aria-label="3월 모의고사 52점에서 9월 모의고사 77점으로 상승">
+          <div class="bar"><span>3월 모의</span><i style="width:52%"></i><b>52</b></div>
+          <div class="bar after"><span>9월 모의</span><i style="width:77%"></i><b>77</b></div>
+        </div>
+        <p>중학교 함수 개념이 비어 있었습니다. 첫 두 달은 진도를 늦추고 중3 내용부터 다시 채웠어요.</p>
+      </article>
+      <article class="case">
+        <header><span class="tag">고3</span><h3>박○○ 학생</h3><small>재원 1년</small></header>
+        <div class="bars" role="img" aria-label="6월 모의평가 64점에서 수능 88점으로 상승">
+          <div class="bar"><span>6월 모평</span><i style="width:64%"></i><b>64</b></div>
+          <div class="bar after"><span>수능</span><i style="width:88%"></i><b>88</b></div>
+        </div>
+        <p>시간이 모자라 뒷문항을 늘 비웠습니다. 문항별 시간 기록을 보고 풀이 순서를 바꾼 게 컸어요.</p>
+      </article>
+      <article class="case">
+        <header><span class="tag">초6</span><h3>정○○ 학생</h3><small>재원 6개월</small></header>
+        <div class="bars" role="img" aria-label="단원평가 평균 71점에서 93점으로 상승">
+          <div class="bar"><span>입학 전</span><i style="width:71%"></i><b>71</b></div>
+          <div class="bar after"><span>2학기 평균</span><i style="width:93%"></i><b>93</b></div>
+        </div>
+        <p>계산 실수가 잦았던 학생입니다. 검산 칸을 따로 두는 습관을 들였고, 지금은 실수가 한 학기 2개 이하예요.</p>
+      </article>
+    </div>
+    <p class="note">학생과 보호자 동의를 받아 성과 학년만 표기했습니다. 개인차가 있으며 같은 결과를 보장하지 않습니다.</p>
+  </div>
+</section>
+
+<section class="sec alt" id="timetable">
+  <div class="wrap">
+    <span class="eyebrow">시간표</span>
+    <h2 class="h2">2026년 2학기 정규 시간표</h2>
+    <p class="lead">오늘 요일이 파랗게 표시됩니다. 시험 4주 전에는 학교별 내신 시간표로 따로 안내드려요.</p>
+    <div class="tt-wrap" tabindex="0" role="region" aria-label="반별 주간 시간표, 좌우로 밀어서 보기">
+      <table class="tt">
+        <thead><tr><th scope="col">반</th><th scope="col" data-d="1">월</th><th scope="col" data-d="2">화</th><th scope="col" data-d="3">수</th><th scope="col" data-d="4">목</th><th scope="col" data-d="5">금</th><th scope="col" data-d="6">토</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">초5</th><td><span class="pill">15:00</span></td><td class="dash">–</td><td><span class="pill">15:00</span></td><td class="dash">–</td><td class="dash">–</td><td class="dash">–</td></tr>
+          <tr><th scope="row">초6</th><td class="dash">–</td><td><span class="pill">15:00</span></td><td class="dash">–</td><td><span class="pill">15:00</span></td><td class="dash">–</td><td class="dash">–</td></tr>
+          <tr><th scope="row">중1</th><td><span class="pill">17:00</span></td><td class="dash">–</td><td><span class="pill">17:00</span></td><td class="dash">–</td><td><span class="pill">17:00</span></td><td class="dash">–</td></tr>
+          <tr><th scope="row">중2</th><td class="dash">–</td><td><span class="pill">17:00</span></td><td class="dash">–</td><td><span class="pill">17:00</span></td><td class="dash">–</td><td><span class="pill">10:00</span></td></tr>
+          <tr><th scope="row">중3</th><td><span class="pill">17:00</span></td><td class="dash">–</td><td><span class="pill">17:00</span></td><td class="dash">–</td><td><span class="pill">17:00</span></td><td class="dash">–</td></tr>
+          <tr><th scope="row">고1</th><td><span class="pill">19:20</span></td><td class="dash">–</td><td><span class="pill">19:20</span></td><td class="dash">–</td><td><span class="pill">19:20</span></td><td class="dash">–</td></tr>
+          <tr><th scope="row">고2</th><td class="dash">–</td><td><span class="pill">19:20</span></td><td class="dash">–</td><td><span class="pill">19:20</span></td><td class="dash">–</td><td><span class="pill">13:30</span></td></tr>
+          <tr><th scope="row">고3·재수</th><td><span class="pill">19:20</span></td><td><span class="pill">19:20</span></td><td class="dash">–</td><td><span class="pill">19:20</span></td><td class="dash">–</td><td><span class="pill">10:00</span></td></tr>
+          <tr><th scope="row">오답 클리닉</th><td class="dash">–</td><td class="dash">–</td><td class="dash">–</td><td class="dash">–</td><td><span class="pill c">15:00~22:00</span></td><td><span class="pill c">15:00~18:00</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="tt-note"><span>수업 시간: 초등 100분 · 중등 120분 · 고등 150분</span><span>귀가 차량: 범어·만촌·황금동 3개 노선 운행</span></div>
+  </div>
+</section>
+
+<section class="sec" id="faq">
+  <div class="wrap">
+    <span class="eyebrow">자주 묻는 질문</span>
+    <h2 class="h2">상담 전에 많이 물어보세요</h2>
+    <div class="faq">
+      <details><summary>학기 중간에 들어가도 진도를 따라갈 수 있나요?</summary><p>진단평가 결과로 반을 정하고, 첫 2주는 클리닉 시간에 빈 단원을 따로 채웁니다. 대부분 한 달 안에 반 진도에 맞춰집니다.</p></details>
+      <details><summary>숙제는 얼마나 나오나요?</summary><p>초등은 하루 30분, 중등 45분, 고등 60분 정도 분량입니다. 다 못 해 온 날은 수업 전 30분 일찍 와서 마무리합니다.</p></details>
+      <details><summary>결석하면 보강이 되나요?</summary><p>미리 연락 주시면 같은 주 클리닉 시간에 수업 영상과 1:1 설명으로 보강합니다. 병결은 증빙 없이도 보강해 드려요.</p></details>
+      <details><summary>진단평가는 비용이 있나요?</summary><p>무료입니다. 50분 시험 뒤 20분 결과 상담까지 진행하며, 등록 여부와 상관없이 결과지를 드립니다.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="sec alt" id="consult">
+  <div class="wrap consult">
+    <div>
+      <span class="eyebrow">상담 예약</span>
+      <h2 class="h2">무료 진단평가부터 시작하세요</h2>
+      <ol class="flow">
+        <li><b>1</b><div><strong>예약 신청</strong><span>아래 양식을 남기시면 당일 안에 전화드립니다.</span></div></li>
+        <li><b>2</b><div><strong>진단평가 50분</strong><span>학년별 단원 진단 문항을 풉니다.</span></div></li>
+        <li><b>3</b><div><strong>결과 상담 20분</strong><span>단원별 이해도 표를 보며 반을 정합니다.</span></div></li>
+      </ol>
+      <figure><img src="https://images.unsplash.com/photo-1514369118554-e20d93546b30?ixid=M3wxMDE3MjIwfDB8MXxzZWFyY2h8MXx8a29yZWFuJTIwc3R1ZGVudCUyMHN0dWR5aW5nfGVufDB8fHx8MTc5MzY4MTMzMXwy&amp;ixlib=rb-4.1.0&amp;w=800&amp;h=533&amp;q=75&amp;auto=format&amp;fit=crop" width="800" height="533" loading="lazy" alt="책상에서 노트에 필기하는 학생"></figure>
+      <div class="info">
+        <div><b>전화</b>000-0000-0000</div>
+        <div><b>상담 시간</b>평일 14:00~22:00 · 토 10:00~18:00</div>
+        <div><b>주소</b>대구광역시 수성구 달구벌대로 0000, 3층</div>
+      </div>
+    </div>
+    <form class="form" data-demo novalidate>
+      <div class="fields">
+        <div class="f"><label for="c-name">학생 이름</label><input id="c-name" name="name" autocomplete="name" required></div>
+        <div class="f"><label for="c-grade">학년</label>
+          <select id="c-grade" name="grade"><option>초5</option><option>초6</option><option>중1</option><option>중2</option><option>중3</option><option>고1</option><option>고2</option><option>고3·재수</option></select></div>
+        <div class="f"><label for="c-tel">보호자 연락처</label><input id="c-tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000" required></div>
+        <div class="f"><label for="c-school">학교</label><input id="c-school" name="school" placeholder="예: 범어중학교"></div>
+        <div class="f"><label for="c-date">희망 날짜</label><input id="c-date" name="date" type="date"></div>
+        <div class="f"><label for="c-time">희망 시간</label>
+          <select id="c-time" name="time"><option>14:00~16:00</option><option>16:00~18:00</option><option>18:00~20:00</option><option>토요일 오전</option></select></div>
+        <div class="f full"><label for="c-msg">궁금한 점</label><textarea id="c-msg" name="msg" placeholder="최근 시험 점수, 어려워하는 단원 등을 적어 주시면 상담이 빨라집니다."></textarea></div>
+      </div>
+      <label class="agree"><input type="checkbox" required> <span>상담 예약을 위한 개인정보(이름, 연락처) 수집·이용에 동의합니다. 상담 후 6개월 뒤 파기합니다.</span></label>
+      <button class="btn btn-p" type="submit">진단평가 예약 신청</button>
+      <p class="form-msg" role="status" hidden></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="ft">
+  <div class="wrap">
+    <div class="top">
+      <a class="logo" href="#top"><i aria-hidden="true">한</i>한수학 학원</a>
+      <nav aria-label="하단 메뉴"><a href="#curriculum">커리큘럼</a><a href="#teachers">강사진</a><a href="#timetable">시간표</a><a href="#consult">상담 예약</a></nav>
+    </div>
+    <address>
+      <span>상호 한수학 학원</span><span>대표 한도윤</span><span>사업자등록번호 000-00-00000</span><span>학원등록번호 제0000호</span><br>
+      <span>주소 대구광역시 수성구 달구벌대로 0000, 3층</span><span>전화 000-0000-0000</span>
+    </address>
+    <small>© 2026 한수학 학원. All rights reserved.</small>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var b=document.querySelector('.burger'),n=document.getElementById('nav');
+  function setMenu(o){b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'메뉴 닫기':'메뉴 열기');n.classList.toggle('open',o)}
+  b.addEventListener('click',function(){setMenu(b.getAttribute('aria-expanded')!=='true')});
+  n.addEventListener('click',function(e){if(e.target.closest('a'))setMenu(false)});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')setMenu(false)});
+  var tabs=[].slice.call(document.querySelectorAll('[role=tab]'));
+  function show(t){tabs.forEach(function(x){var on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on})}
+  tabs.forEach(function(t,i){
+    t.addEventListener('click',function(){show(t)});
+    t.addEventListener('keydown',function(e){var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(!d)return;var nx=tabs[(i+d+tabs.length)%tabs.length];show(nx);nx.focus()});
+  });
+  var day=new Date().getDay(),col=document.querySelector('.tt thead [data-d="'+day+'"]');
+  if(col){col.classList.add('today');var idx=[].indexOf.call(col.parentNode.children,col);document.querySelectorAll('.tt tbody tr').forEach(function(r){r.children[idx].classList.add('today')})}
+  document.querySelectorAll('form[data-demo]').forEach(function(f){f.addEventListener('submit',function(e){e.preventDefault();var m=f.querySelector('.form-msg');m.textContent='미리보기 화면이라 실제로 접수되지 않아요.';m.hidden=false})});
+})();
+</script>
+<script src="/assets/preview-bar.js" data-slug="edu-academy" data-name="입시·보습 학원" defer></script>
+</body>
+</html>

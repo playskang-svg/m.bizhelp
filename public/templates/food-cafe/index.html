@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,follow">
+<title>모퉁이 베이커리 | 카페·베이커리 홈페이지 템플릿 · 비즈헬프</title>
+<meta name="description" content="시즌 메뉴, 빵 굽는 시간, 매장 사진, 단체 주문 문의를 담은 카페 홈페이지">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{--ac:#bf5419;--ac-d:#9c4212;--ac-s:#fdf1ea;--ink:#2a211c;--sub:#6a5f57;--line:#ece7e3;--bg2:#f7f6f5;--round:"Gowun Dodum",sans-serif;--r:22px}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:"Pretendard Variable",Pretendard,system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:var(--ink);background:#fff;line-height:1.7;font-size:16px;word-break:keep-all;overflow-wrap:anywhere}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3{margin:0;font-family:var(--round);font-weight:400;line-height:1.35;letter-spacing:-.01em}
+p{margin:0}
+:focus-visible{outline:3px solid var(--ac);outline-offset:3px;border-radius:8px}
+[id]{scroll-margin-top:72px}
+.wrap{width:min(1160px,100% - 32px);margin-inline:auto}
+.sec{padding:96px 0}
+.sec.alt{background:var(--bg2)}
+.eb{display:inline-block;font-size:14px;font-weight:700;color:var(--ac);margin-bottom:10px}
+.h2{font-size:clamp(28px,4vw,42px)}
+.desc{color:var(--sub);margin-top:12px;max-width:600px;font-size:17px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 24px;border-radius:999px;font:inherit;font-weight:700;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:background .2s,border-color .2s}
+.btn-p{background:var(--ac);color:#fff}.btn-p:hover{background:var(--ac-d)}
+.btn-l{border-color:var(--ink);color:var(--ink);background:#fff}.btn-l:hover{background:var(--ink);color:#fff}
+/* header */
+.hd{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hd .wrap{height:66px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--round);font-size:21px;text-decoration:none}
+.logo svg{width:30px;height:30px;flex:none}
+.nav{display:flex;align-items:center;gap:4px}
+.nav a{padding:8px 13px;border-radius:999px;text-decoration:none;font-size:15px;font-weight:600;color:#4a3f38}
+.nav a:hover{background:var(--ac-s);color:var(--ac-d)}
+.nav .ord{background:var(--ink);color:#fff;margin-left:6px}
+.nav .ord:hover{background:var(--ac);color:#fff}
+.burger{display:none;min-height:44px;padding:0 16px;border:1.5px solid var(--ink);border-radius:999px;background:#fff;font:inherit;font-weight:700;font-size:14px;cursor:pointer}
+@media (max-width:900px){
+.burger{display:inline-flex;align-items:center}
+.nav{display:none;position:absolute;top:66px;left:0;right:0;background:#fff;flex-direction:column;align-items:stretch;padding:10px 16px 20px;border-bottom:1px solid var(--line);box-shadow:0 18px 30px rgba(42,33,28,.08)}
+.nav.open{display:flex}
+.nav a{padding:13px 12px;border-radius:12px}
+.nav .ord{margin:8px 0 0;text-align:center}
+}
+/* hero */
+.hero{padding:56px 0 96px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:56px;align-items:center}
+.hero h1{font-size:clamp(34px,5.4vw,60px);line-height:1.28}
+.hero h1 span{color:var(--ac)}
+.hero .desc{margin-top:20px}
+.hero .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.next{margin-top:36px;display:flex;align-items:center;gap:16px;padding:16px 20px;border-radius:18px;border:1.5px dashed #e3c9b8;max-width:440px}
+.next .clock{flex:none;width:52px;height:52px;border-radius:50%;background:var(--ac);color:#fff;display:grid;place-items:center;font-weight:800;font-size:13px;line-height:1.1;text-align:center}
+.next small{display:block;color:var(--sub);font-size:13px}
+.next b{font-size:17px}
+.collage{position:relative;padding:0 0 48px 48px}
+.collage .big{width:100%;aspect-ratio:5/4;object-fit:cover;border-radius:28px}
+.collage .small{position:absolute;left:0;bottom:0;width:42%;aspect-ratio:3/4;object-fit:cover;border-radius:22px;border:6px solid #fff;box-shadow:0 18px 40px rgba(42,33,28,.18)}
+.collage .sticker{position:absolute;right:18px;top:-18px;width:104px;height:104px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;text-align:center;font-family:var(--round);font-size:15px;line-height:1.3;transform:rotate(-8deg)}
+@media (max-width:860px){.hero .wrap{grid-template-columns:1fr;gap:40px}.hero{padding-top:32px}.collage{padding:0 0 36px 28px}.collage .sticker{width:86px;height:86px;font-size:13px;right:10px}}
+/* season */
+.season{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;margin-top:44px}
+.feat{border-radius:var(--r);overflow:hidden;background:#fff;border:1px solid var(--line);display:flex;flex-direction:column}
+.feat img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.feat .in{padding:26px}
+.feat h3{font-size:26px}
+.feat .row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 12px}
+.feat .pr{font-size:20px;font-weight:800;color:var(--ac)}
+.feat p{color:var(--sub);margin-top:8px}
+.badge{display:inline-block;font-size:12px;font-weight:800;padding:3px 10px;border-radius:999px;background:var(--ac);color:#fff;margin-bottom:10px}
+.slist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.slist li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;padding:20px 0;border-bottom:1px dashed #ddd3cc}
+.slist li:first-child{padding-top:0}
+.slist h3{font-size:20px}
+.slist .pr{font-weight:800;white-space:nowrap;align-self:baseline}
+.slist p{grid-column:1/-1;font-size:15px;color:var(--sub)}
+.slist .t{font-family:inherit;font-size:12px;font-weight:800;color:var(--ac);background:var(--ac-s);padding:2px 8px;border-radius:999px;margin-left:6px;vertical-align:3px}
+.period{margin-top:20px;font-size:14px;color:var(--sub)}
+@media (max-width:860px){.season{grid-template-columns:1fr}}
+/* bake */
+.bake{list-style:none;margin:44px 0 0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.bake li{position:relative;background:#fff;border:1.5px solid var(--line);border-radius:20px;padding:22px 18px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.bake time{font-size:28px;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.bake span{font-size:15px;color:var(--sub)}
+.bake .st{font-size:12px;font-weight:800;padding:3px 9px;border-radius:999px;align-self:flex-start;background:var(--bg2);color:var(--sub)}
+.bake li.now{border-color:var(--ac);background:var(--ac-s)}
+.bake li.now .st{background:var(--ac);color:#fff}
+.bake li.next{border-color:var(--ink)}
+.bake li.next .st{background:var(--ink);color:#fff}
+.bake li.past{opacity:.7}
+.bake-note{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:18px;font-size:14px;color:var(--sub)}
+@media (max-width:980px){.bake{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:560px){.bake{grid-template-columns:repeat(2,minmax(0,1fr))}.bake time{font-size:24px}.bake li{padding:18px 14px}}
+/* menu */
+.menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:44px}
+.mcol{background:#fff;border-radius:var(--r);padding:28px;border:1px solid var(--line)}
+.mcol h3{font-size:22px;margin-bottom:8px}
+.mcol ul{list-style:none;margin:0;padding:0}
+.mcol li{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);font-size:16px}
+.mcol li:last-child{border-bottom:0}
+.mcol li b{white-space:nowrap;font-variant-numeric:tabular-nums}
+.mcol li small{display:block;color:var(--sub);font-size:13px}
+@media (max-width:760px){.menu{grid-template-columns:1fr}.mcol{padding:22px 18px}}
+/* store */
+.mosaic{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,240px));gap:14px;margin-top:44px}
+.mosaic figure{margin:0;position:relative;border-radius:var(--r);overflow:hidden;min-width:0}
+.mosaic img{width:100%;height:100%;object-fit:cover}
+.mosaic figcaption{position:absolute;left:12px;bottom:12px;background:rgba(255,255,255,.94);padding:6px 12px;border-radius:999px;font-size:13px;font-weight:700}
+.m1{grid-column:1/2;grid-row:1/3}
+.m2{grid-column:2/4;grid-row:1/2}
+.m3{grid-column:2/3;grid-row:2/3}
+.m4{grid-column:3/5;grid-row:2/3}
+.mtext{grid-column:4/5;grid-row:1/2;background:var(--ink);color:#fff;border-radius:var(--r);padding:24px;display:flex;flex-direction:column;justify-content:flex-end;gap:6px}
+.mtext h3{font-size:22px}
+.mtext p{font-size:14px;color:#d8cfc9}
+@media (max-width:860px){.mosaic{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none;grid-auto-rows:200px}.m1{grid-column:1/2;grid-row:span 2}.m2,.m4{grid-column:span 2;grid-row:auto}.m3{grid-column:2/3;grid-row:auto}.mtext{grid-column:2/3;grid-row:auto}}
+@media (max-width:420px){.mosaic{grid-auto-rows:170px}.mtext{padding:16px}.mtext h3{font-size:18px}}
+/* order */
+.order{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:48px;align-items:start;margin-top:44px}
+.pk{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.pk li{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px 22px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px}
+.pk h3{font-size:19px}
+.pk b{color:var(--ac);font-weight:800;white-space:nowrap}
+.pk p{grid-column:1/-1;font-size:14px;color:var(--sub)}
+.perks{margin:22px 0 0;padding:20px 22px;border-radius:18px;background:var(--ac-s);list-style:none;display:grid;gap:8px;font-size:15px}
+.perks li::before{content:"·";color:var(--ac);font-weight:900;margin-right:8px}
+.form{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:32px}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.f{display:grid;gap:6px;min-width:0}
+.f.full{grid-column:1/-1}
+.f>label,.f legend{font-size:14px;font-weight:700;padding:0}
+.f input,.f select,.f textarea{width:100%;min-width:0;font:inherit;font-size:16px;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+.f textarea{min-height:100px;resize:vertical}
+.f input:focus,.f select:focus,.f textarea:focus{outline:none;border-color:var(--ac);box-shadow:0 0 0 3px var(--ac-s)}
+fieldset.f{border:0;margin:0;padding:0}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.opts label{display:flex;align-items:center;gap:8px;padding:10px 16px;border:1.5px solid var(--line);border-radius:999px;cursor:pointer;font-size:15px}
+.opts input{accent-color:var(--ac);width:18px;height:18px;margin:0}
+.opts label:has(input:checked){border-color:var(--ac);background:var(--ac-s)}
+.agree{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--sub);margin-top:16px}
+.agree input{width:18px;height:18px;accent-color:var(--ac);flex:none;margin-top:3px}
+.form .btn{width:100%;margin-top:18px}
+.form-msg{margin-top:14px;padding:14px 16px;border-radius:12px;background:var(--ac-s);color:var(--ac-d);font-weight:700;font-size:15px}
+@media (max-width:900px){.order{grid-template-columns:1fr}}
+@media (max-width:560px){.fields{grid-template-columns:1fr}.form{padding:24px 18px}.sec{padding:76px 0}}
+/* visit */
+.visit{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:44px;border-top:2px solid var(--ink)}
+.visit div{padding:26px 24px 0 0}
+.visit div+div{padding-left:24px;border-left:1px solid var(--line)}
+.visit h3{font-size:20px;margin-bottom:10px}
+.visit p{color:var(--sub);font-size:15px}
+.visit p b{color:var(--ink)}
+@media (max-width:760px){.visit{grid-template-columns:1fr}.visit div,.visit div+div{padding:22px 0;border-left:0;border-bottom:1px solid var(--line)}}
+/* footer */
+.ft{background:var(--ink);color:#c9bfb8;padding:52px 0 40px;font-size:14px}
+.ft .logo{color:#fff}
+.ft .top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;align-items:center;padding-bottom:22px;border-bottom:1px solid #43372f}
+.ft nav{display:flex;flex-wrap:wrap;gap:6px 18px}
+.ft nav a{text-decoration:none;color:#eee6e0}
+.ft address{font-style:normal;margin-top:22px;line-height:1.9}
+.ft address span{display:inline-block;margin-right:14px}
+.ft small{display:block;margin-top:14px;color:#9d928a}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+<meta property="og:type" content="website">
+<meta property="og:title" content="카페·베이커리 홈페이지 템플릿 · 비즈헬프">
+<meta property="og:description" content="시즌 메뉴, 빵 굽는 시간, 매장 사진, 단체 주문 문의를 담은 카페 홈페이지">
+<meta property="og:url" content="https://m.bizhelp.kr/templates/food-cafe/">
+<meta property="og:image" content="https://m.bizhelp.kr/img/shots/food-cafe-og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="hd">
+  <div class="wrap">
+    <a class="logo" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 28V4h24" fill="none" stroke="#bf5419" stroke-width="4" stroke-linecap="round"/><circle cx="18" cy="18" r="6" fill="#2a211c"/></svg>모퉁이 베이커리</a>
+    <button class="burger" type="button" aria-expanded="false" aria-controls="nav">메뉴</button>
+    <nav class="nav" id="nav" aria-label="주요 메뉴">
+      <a href="#season">시즌 메뉴</a>
+      <a href="#bake">빵 나오는 시간</a>
+      <a href="#menu">상시 메뉴</a>
+      <a href="#store">매장</a>
+      <a href="#visit">찾아오는 길</a>
+      <a class="ord" href="#order">단체 주문</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="eb">광안리 골목 모퉁이 · 2019년부터</span>
+      <h1>아침 일곱 시 반,<br>첫 <span>식빵</span>이 나옵니다</h1>
+      <p class="desc">천연 발효종으로 반죽하고 하루 여섯 번 굽습니다. 갓 나온 빵 냄새가 골목까지 퍼지는 동네 빵집이에요.</p>
+      <div class="cta">
+        <a class="btn btn-p" href="#bake">오늘 굽는 시간 보기</a>
+        <a class="btn btn-l" href="#order">단체 주문 문의</a>
+      </div>
+      <div class="next" aria-live="polite">
+        <span class="clock" id="nx-t">11:00</span>
+        <div><small id="nx-l">다음으로 나오는 빵</small><b id="nx-i">소금빵 2차 · 포카치아</b></div>
+      </div>
+    </div>
+    <div class="collage">
+      <img class="big" src="https://images.unsplash.com/photo-1568254183919-78a4f43a2877?ixid=M3wxMDE3MjIwfDB8MXxzZWFyY2h8Mnx8YmFrZXJ5JTIwYnJlYWR8ZW58MHx8fHwxNzkzNjgxMzQ5fDI&amp;ixlib=rb-4.1.0&amp;w=1100&amp;h=880&amp;q=75&amp;auto=format&amp;fit=crop" width="1100" height="880" alt="진열대에 가지런히 놓인 갓 구운 빵들">
+      <img class="small" src="https://images.unsplash.com/photo-1479894127662-a987d1e38f82?ixid=M3wxMDE3MjIwfDB8MXxzZWFyY2h8M3x8Y3JvaXNzYW50JTIwY29mZmVlfGVufDB8MHx8fDE3OTM2ODIyMDV8Mg&amp;ixlib=rb-4.1.0&amp;w=480&amp;h=640&amp;q=75&amp;auto=format&amp;fit=crop" width="480" height="640" alt="우유 한 잔과 함께 차린 아침 빵">
+      <span class="sticker" aria-hidden="true">하루<br>6번<br>굽는 빵</span>
+    </div>
+  </div>
+</section>
+
+<section class="sec alt" id="season">
+  <div class="wrap">
+    <span class="eb">가을·겨울 시즌 메뉴</span>
+    <h2 class="h2">찬 바람 불 때만 굽는 빵</h2>
+    <p class="desc">단호박, 밤, 고구마, 유자처럼 지금 맛있는 재료로 만들었습니다. 시즌이 끝나면 내년 이맘때 다시 만나요.</p>
+    <div class="season">
+      <article class="feat">
+        <img src="https://images.unsplash.com/photo-1559811814-e2c57b5e69df?ixid=M3wxMDE3MjIwfDB8MXxzZWFyY2h8NXx8YmFrZXJ5JTIwYnJlYWR8ZW58MHx8fHwxNzkzNjgxMzQ5fDI&amp;ixlib=rb-4.1.0&amp;w=900&amp;h=675&amp;q=75&amp;auto=format&amp;fit=crop" width="900" height="675" loading="lazy" alt="빵칼 옆에 썰어 놓은 식빵">
+        <div class="in">
+          <span class="badge">이번 시즌 1등</span>
+          <div class="row"><h3>단호박 우유식빵</h3><span class="pr">7,200원</span></div>
+          <p>찐 단호박을 반죽의 30%까지 넣어 노란빛이 돌아요. 15:00 회차에만 24개 굽습니다.</p>
+        </div>
+      </article>
+      <div>
+        <ul class="slist">
+          <li><h3>밤 크림 브리오슈<span class="t">NEW</span></h3><span class="pr">4,800원</span><p>공주 밤을 직접 졸여 만든 크림을 가득 채웠어요.</p></li>
+          <li><h3>고구마 바스크 치즈케이크</h3><span class="pr">조각 6,500원</span><p>겉은 진하게 태우고 속은 촉촉하게. 홀케이크는 하루 전 예약.</p></li>
+          <li><h3>유자 마들렌</h3><span class="pr">2,800원</span><p>고흥 유자청을 넣어 상큼해요. 6개 선물 상자 17,000원.</p></li>
+          <li><h3>단호박 라떼<span class="t">음료</span></h3><span class="pr">6,000원</span><p>단호박 퓌레를 직접 내려 단맛을 줄였습니다.</p></li>
+          <li><h3>무알콜 뱅쇼<span class="t">음료</span></h3><span class="pr">6,500원</span><p>포도즙에 사과, 오렌지, 시나몬을 넣고 끓였어요.</p></li>
+        </ul>
+        <p class="period">판매 기간 2026년 10월 15일 ~ 2027년 2월 28일 · 재료가 떨어지면 일찍 끝날 수 있어요.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="bake">
+  <div class="wrap">
+    <span class="eb">빵 나오는 시간</span>
+    <h2 class="h2">갓 나온 빵, 시간 맞춰 오세요</h2>
+    <p class="desc">지금 시각을 기준으로 방금 나온 회차와 다음 회차를 표시해 드려요. 평일 기준이며 화요일은 쉽니다.</p>
+    <ol class="bake" id="bake-list">
+      <li data-t="450"><span class="st">1회차</span><time>07:30</time><span>우유식빵 · 캄파뉴 · 바게트</span></li>
+      <li data-t="540"><span class="st">2회차</span><time>09:00</time><span>크루아상 · 뺑오쇼콜라 · 소금빵</span></li>
+      <li data-t="660"><span class="st">3회차</span><time>11:00</time><span>소금빵 2차 · 포카치아 · 샌드위치</span></li>
+      <li data-t="780"><span class="st">4회차</span><time>13:00</time><span>앙버터 · 스콘 · 바스크 치즈케이크</span></li>
+      <li data-t="900"><span class="st">5회차</span><time>15:00</time><span>밤 크림 브리오슈 · 단호박 식빵</span></li>
+      <li data-t="1020"><span class="st">6회차</span><time>17:00</time><span>소금빵 3차 · 마지막 굽기</span></li>
+    </ol>
+    <div class="bake-note"><span>토·일은 2회차가 08:30으로 당겨져요.</span><span>소금빵은 회차마다 60개, 1인 6개까지 살 수 있어요.</span></div>
+  </div>
+</section>
+
+<section class="sec alt" id="menu">
+  <div class="wrap">
+    <span class="eb">상시 메뉴</span>
+    <h2 class="h2">매일 있는 빵과 음료</h2>
+    <div class="menu">
+      <div class="mcol">
+        <h3>빵</h3>
+        <ul>
+          <li><span>소금빵<small>프랑스산 버터, 게랑드 소금</small></span><b>3,200원</b></li>
+          <li><span>크루아상<small>72시간 저온 숙성 반죽</small></span><b>3,800원</b></li>
+          <li><span>앙버터<small>통팥 앙금과 무염 버터</small></span><b>4,500원</b></li>
+          <li><span>우유식빵<small>1등급 원유 30%</small></span><b>6,500원</b></li>
+          <li><span>무화과 캄파뉴<small>호밀 20%, 천연 발효종</small></span><b>7,800원</b></li>
+          <li><span>햄치즈 샌드위치<small>11시 이후</small></span><b>7,500원</b></li>
+        </ul>
+      </div>
+      <div class="mcol">
+        <h3>음료</h3>
+        <ul>
+          <li><span>아메리카노<small>산미 적은 블렌드 / 산뜻한 싱글 중 선택</small></span><b>4,300원</b></li>
+          <li><span>카페라떼</span><b>4,800원</b></li>
+          <li><span>바닐라빈 라떼<small>바닐라빈 시럽 직접 제조</small></span><b>5,500원</b></li>
+          <li><span>밀크티<small>홍차 잎을 우유에 직접 우림</small></span><b>5,800원</b></li>
+          <li><span>제철 과일 에이드</span><b>6,000원</b></li>
+          <li><span>따뜻한 우유 · 어린이용</span><b>3,000원</b></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="store">
+  <div class="wrap">
+    <span class="eb">매장</span>
+    <h2 class="h2">창가 여섯 자리, 작은 테라스</h2>
+    <p class="desc">자리가 많지 않아서 오래 머무르기보다 잠깐 앉아 쉬어 가는 곳에 가까워요. 포장 손님이 더 많습니다.</p>
+    <div class="mosaic">
+      <figure class="m1"><img src="https://images.unsplash.com/photo-1511081692775-05d0f180a065?ixid=M3wxMDE3MjIwfDB8MXxzZWFyY2h8M3x8YmFrZXJ5JTIwY2FmZSUyMGludGVyaW9yfGVufDB8fHx8MTc5MzY4MTM2NHwy&amp;ixlib=rb-4.1.0&amp;w=600&amp;h=900&amp;q=75&amp;auto=format&amp;fit=crop" width="600" height="900" loading="lazy" alt="전구 조명 아래 원목 테이블이 놓인 매장 안"><figcaption>안쪽 자리</figcaption></figure>
+      <figure class="m2"><img src="https://images.unsplash.com/photo-1599940778173-e276d4acb2bb?ixid=M3wxMDE3MjIwfDB8MXxzZWFyY2h8MXx8Y3JvaXNzYW50JTIwY29mZmVlfGVufDB8MHx8fDE3OTM2ODIyMDV8Mg&amp;ixlib=rb-4.1.0&amp;w=1000&amp;h=500&amp;q=75&amp;auto=format&amp;fit=crop" width="1000" height="500" loading="lazy" alt="흰 접시에 담아 낸 빵과 커피"><figcaption>매장 접시 서빙</figcaption></figure>
+      <figure class="m3"><img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?ixid=M3wxMDE3MjIwfDB8MXxzZWFyY2h8NHx8YmFrZXJ5JTIwYnJlYWR8ZW58MHx8fHwxNzkzNjgxMzQ5fDI&amp;ixlib=rb-4.1.0&amp;w=600&amp;h=500&amp;q=75&amp;auto=format&amp;fit=crop" width="600" height="500" loading="lazy" alt="나무 위에 놓인 통곡물 캄파뉴 세 덩이"><figcaption>캄파뉴</figcaption></figure>
+      <figure class="m4"><img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?ixid=M3wxMDE3MjIwfDB8MXxzZWFyY2h8Mnx8Y3JvaXNzYW50JTIwY29mZmVlfGVufDB8MHx8fDE3OTM2ODIyMDV8Mg&amp;ixlib=rb-4.1.0&amp;w=1000&amp;h=500&amp;q=75&amp;auto=format&amp;fit=crop" width="1000" height="500" loading="lazy" alt="결이 살아 있는 크루아상 두 개"><figcaption>72시간 숙성 크루아상</figcaption></figure>
+      <div class="mtext"><h3>반려견 테라스</h3><p>테라스 4석은 반려견과 함께 앉을 수 있어요. 물그릇 있어요.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec alt" id="order">
+  <div class="wrap">
+    <span class="eb">단체 주문</span>
+    <h2 class="h2">회의 간식, 답례품, 행사 빵</h2>
+    <p class="desc">3일 전까지 알려 주시면 원하는 시간에 맞춰 굽습니다. 개별 포장과 문구 스티커는 무료예요.</p>
+    <div class="order">
+      <div>
+        <ul class="pk">
+          <li><h3>회의 간식 세트</h3><b>85,000원</b><p>10인 기준 · 소금빵, 미니 크루아상, 스콘 각 10개와 음료 10잔</p></li>
+          <li><h3>답례 마들렌 박스</h3><b>개당 6,500원</b><p>20개부터 · 유자·얼그레이 마들렌 각 2개, 리본 포장</p></li>
+          <li><h3>행사 샌드위치 플래터</h3><b>68,000원</b><p>8~10인 · 햄치즈, 에그, 바질토마토 샌드위치 24조각</p></li>
+        </ul>
+        <ul class="perks">
+          <li>20개 이상 5%, 50개 이상 10% 할인</li>
+          <li>수영구·해운대구 3km 이내 10만 원 이상 무료 배달</li>
+          <li>사업자 증빙(세금계산서) 발행 가능</li>
+        </ul>
+      </div>
+      <form class="form" data-demo novalidate>
+        <div class="fields">
+          <div class="f"><label for="o-name">이름 또는 단체명</label><input id="o-name" autocomplete="organization" required></div>
+          <div class="f"><label for="o-tel">연락처</label><input id="o-tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000" required></div>
+          <div class="f"><label for="o-date">받는 날짜</label><input id="o-date" type="date" required></div>
+          <div class="f"><label for="o-time">받는 시간</label><select id="o-time"><option>08:00~10:00</option><option>10:00~12:00</option><option>12:00~14:00</option><option>14:00~17:00</option><option>17:00~19:00</option></select></div>
+          <fieldset class="f full"><legend>받는 방법</legend>
+            <div class="opts"><label><input type="radio" name="how" checked> 매장에서 픽업</label><label><input type="radio" name="how"> 배달 (3km 이내)</label></div></fieldset>
+          <div class="f full"><label for="o-items">품목과 수량</label><textarea id="o-items" placeholder="예: 회의 간식 세트 2개, 답례 마들렌 박스 30개"></textarea></div>
+          <div class="f full"><label for="o-sticker">스티커 문구 (선택)</label><input id="o-sticker" placeholder="예: 2026 송년회 · 감사합니다"></div>
+        </div>
+        <label class="agree"><input type="checkbox" required> <span>주문 확인 연락을 위한 개인정보(이름, 연락처) 수집·이용에 동의합니다.</span></label>
+        <button class="btn btn-p" type="submit">단체 주문 문의 보내기</button>
+        <p class="form-msg" role="status" hidden></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="visit">
+  <div class="wrap">
+    <span class="eb">찾아오는 길</span>
+    <h2 class="h2">골목이 꺾이는 모퉁이, 주황색 차양</h2>
+    <div class="visit">
+      <div><h3>영업시간</h3><p><b>수~월</b> 07:30~20:00<br><b>화요일</b> 정기 휴무<br>빵이 다 팔리면 일찍 닫아요.</p></div>
+      <div><h3>주소</h3><p>부산광역시 수영구 광안로 000, 1층<br>지하철 2호선 광안역 5번 출구 도보 7분</p></div>
+      <div><h3>주차·문의</h3><p>매장 앞 2대 (20분), 인근 공영주차장 이용<br>전화 <b>000-0000-0000</b></p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="ft">
+  <div class="wrap">
+    <div class="top">
+      <a class="logo" href="#top">모퉁이 베이커리</a>
+      <nav aria-label="하단 메뉴"><a href="#season">시즌 메뉴</a><a href="#bake">빵 나오는 시간</a><a href="#order">단체 주문</a></nav>
+    </div>
+    <address>
+      <span>상호 모퉁이 베이커리</span><span>대표 서다온</span><span>사업자등록번호 000-00-00000</span><br>
+      <span>주소 부산광역시 수영구 광안로 000, 1층</span><span>전화 000-0000-0000</span>
+    </address>
+    <small>© 2026 모퉁이 베이커리. All rights reserved.</small>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var b=document.querySelector('.burger'),n=document.getElementById('nav');
+  function setMenu(o){b.setAttribute('aria-expanded',o);b.textContent=o?'닫기':'메뉴';n.classList.toggle('open',o)}
+  b.addEventListener('click',function(){setMenu(b.getAttribute('aria-expanded')!=='true')});
+  n.addEventListener('click',function(e){if(e.target.closest('a'))setMenu(false)});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')setMenu(false)});
+  var d=new Date(),m=d.getHours()*60+d.getMinutes(),items=[].slice.call(document.querySelectorAll('#bake-list li')),nx=null;
+  var closed=d.getDay()===2;
+  items.forEach(function(li){
+    var t=+li.dataset.t,st=li.querySelector('.st');
+    if(closed)return;
+    if(m>=t&&m<t+60){li.classList.add('now');st.textContent='방금 나왔어요'}
+    else if(m>=t+60)li.classList.add('past');
+    else if(!nx){nx=li;li.classList.add('next');st.textContent='다음 회차'}
+  });
+  var lt=document.getElementById('nx-t'),ll=document.getElementById('nx-l'),li2=document.getElementById('nx-i');
+  if(closed){lt.textContent='휴무';ll.textContent='오늘은 화요일 정기 휴무';li2.textContent='내일 07:30에 만나요'}
+  else if(nx){lt.textContent=nx.querySelector('time').textContent;li2.textContent=nx.querySelector('time').nextElementSibling.textContent}
+  else{lt.textContent='07:30';ll.textContent='오늘 굽기는 끝났어요';li2.textContent='내일 첫 식빵 · 캄파뉴'}
+  var di=document.getElementById('o-date'),min=new Date(d.getTime()+3*864e5-d.getTimezoneOffset()*6e4);di.min=min.toISOString().slice(0,10);
+  document.querySelectorAll('form[data-demo]').forEach(function(f){f.addEventListener('submit',function(e){e.preventDefault();var g=f.querySelector('.form-msg');g.textContent='미리보기 화면이라 실제로 접수되지 않아요.';g.hidden=false})});
+})();
+</script>
+<script src="/assets/preview-bar.js" data-slug="food-cafe" data-name="카페·베이커리" defer></script>
+</body>
+</html>

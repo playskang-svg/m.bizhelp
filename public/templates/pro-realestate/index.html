@@ -1,0 +1,508 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,follow">
+<title>한빛 공인중개사 | 부동산 중개 홈페이지 템플릿 · 비즈헬프</title>
+<meta name="description" content="매물 목록과 조건 필터, 지역 정보, 방문 상담 예약을 담은 부동산 홈페이지">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{
+  --ink:#111827; --text:#303744; --muted:#667085; --line:#e6e8ec; --soft:#f6f7f9;
+  --accent:#0b7466; --accent-d:#085a50; --accent-soft:#e6f3f1;
+  --r:14px; --w:1200px;
+  --sans:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html,body{overflow-x:clip}
+body{margin:0;font-family:var(--sans);color:var(--text);background:#fff;font-size:16px;line-height:1.6;word-break:keep-all;overflow-wrap:anywhere}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3{color:var(--ink);margin:0;line-height:1.3;letter-spacing:-.02em}
+p{margin:0}
+ul,ol{margin:0;padding:0;list-style:none}
+button,input,select,textarea{font:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wrap{width:100%;max-width:var(--w);margin:0 auto;padding:0 20px}
+section{scroll-margin-top:70px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* header */
+.hd{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid var(--line)}
+.hd .wrap{height:64px;display:flex;align-items:center;gap:16px}
+.logo{display:flex;align-items:center;gap:8px;text-decoration:none;font-weight:800;font-size:18px;color:var(--ink);white-space:nowrap;margin-right:auto}
+.logo svg{flex:none}
+.nav{display:flex;gap:4px}
+.nav a{text-decoration:none;font-weight:600;font-size:15px;padding:8px 12px;border-radius:8px;color:var(--text)}
+.nav a:hover{background:var(--soft)}
+.tel{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-weight:700;font-size:14px;color:var(--accent);border:1.5px solid var(--accent);border-radius:999px;padding:7px 14px;white-space:nowrap}
+.burger{display:none;width:44px;height:44px;border:0;background:none;padding:11px;cursor:pointer;margin-right:-10px}
+.burger span{display:block;height:2px;background:var(--ink);border-radius:2px;margin:5px 0;transition:.2s}
+.burger[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+.burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+@media (max-width:860px){
+  .burger{display:block}
+  .tel{padding:6px 10px}
+  .tel b{display:none}
+  .nav{display:none;position:fixed;top:64px;left:0;right:0;background:#fff;flex-direction:column;padding:8px 16px 16px;border-bottom:1px solid var(--line);box-shadow:0 16px 30px rgba(17,24,39,.08)}
+  .nav.open{display:flex}
+  .nav a{padding:14px 8px;border-bottom:1px solid var(--line);border-radius:0}
+}
+
+/* hero */
+.hero{position:relative;color:#fff;background:#1d2a33}
+.hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,16,22,.25) 0%,rgba(10,16,22,.55) 60%,rgba(10,16,22,.75) 100%)}
+.hero .wrap{position:relative;z-index:1;padding-top:96px;padding-bottom:40px}
+.hero .loc{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600;background:rgba(255,255,255,.16);padding:6px 12px;border-radius:999px;backdrop-filter:blur(4px)}
+.hero h1{color:#fff;font-size:clamp(30px,5vw,52px);font-weight:800;margin:18px 0 14px;line-height:1.22}
+.hero p.sub{font-size:17px;color:rgba(255,255,255,.88);max-width:32em}
+.qs{margin-top:40px;background:#fff;color:var(--text);border-radius:var(--r);padding:18px;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) auto;gap:12px;align-items:end;box-shadow:0 20px 50px rgba(0,0,0,.25);max-width:860px}
+.qs fieldset{border:0;margin:0;padding:0;min-width:0}
+.qs legend,.qs label.l{font-size:13px;font-weight:700;color:var(--muted);margin-bottom:8px;display:block;padding:0}
+.seg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--soft);border-radius:10px;padding:4px}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg label{text-align:center;padding:10px 4px;border-radius:8px;font-weight:600;font-size:15px;cursor:pointer;color:var(--muted)}
+.seg input:checked+label{background:#fff;color:var(--accent);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.seg input:focus-visible+label{outline:2px solid var(--accent)}
+.qs select{width:100%;height:48px;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:#fff;color:var(--ink);font-weight:600}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:48px;padding:0 22px;border-radius:10px;border:0;background:var(--accent);color:#fff;font-weight:700;font-size:15px;cursor:pointer;text-decoration:none;white-space:nowrap}
+.btn:hover{background:var(--accent-d)}
+.btn-ghost{background:var(--accent-soft);color:var(--accent)}
+.btn-ghost:hover{background:#d4ebe7}
+.trust{position:relative;z-index:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:rgba(255,255,255,.18);margin-top:56px;border-top:1px solid rgba(255,255,255,.18)}
+.trust li{background:transparent;padding:18px 16px 4px 0;font-size:14px;color:rgba(255,255,255,.85)}
+.trust b{display:block;color:#fff;font-size:16px;margin-bottom:2px}
+@media (max-width:860px){
+  .hero .wrap{padding-top:56px}
+  .qs{grid-template-columns:1fr;padding:16px}
+  .qs .btn{width:100%}
+  .trust{grid-template-columns:repeat(2,minmax(0,1fr));background:none;gap:0 16px}
+}
+
+/* sections */
+.sec{padding:88px 0}
+.sec.soft{background:var(--soft)}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:28px}
+.kicker{font-size:14px;font-weight:700;color:var(--accent)}
+.head h2{font-size:clamp(26px,3.4vw,36px);font-weight:800;margin-top:6px}
+.head p{color:var(--muted);max-width:30em}
+@media (max-width:860px){.sec{padding:60px 0}}
+
+/* toolbar */
+.bar{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:24px;position:sticky;top:64px;background:#fff;z-index:5}
+.chips{display:flex;flex-wrap:wrap;gap:6px;min-width:0}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;font-size:14px;font-weight:600;color:var(--text);cursor:pointer}
+.chip:hover{border-color:#c7ccd4}
+.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.chips.deal .chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent)}
+.bar .sep{width:1px;height:22px;background:var(--line)}
+.bar .right{margin-left:auto;display:flex;align-items:center;gap:12px}
+.count{font-size:14px;color:var(--muted);white-space:nowrap}
+.count b{color:var(--ink)}
+.sort{height:38px;border:1px solid var(--line);border-radius:8px;padding:0 10px;background:#fff;font-size:14px;font-weight:600;color:var(--ink);max-width:100%}
+@media (max-width:700px){
+  .bar{position:static}
+  .bar .sep{display:none}
+  .bar .right{margin-left:0;width:100%;justify-content:space-between}
+}
+
+/* listings */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:22px}
+.card{border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:#fff;display:flex;flex-direction:column;transition:box-shadow .2s,transform .2s}
+.card:hover{box-shadow:0 12px 30px rgba(17,24,39,.08);transform:translateY(-2px)}
+.card[hidden]{display:none}
+.ph{position:relative;aspect-ratio:4/3;background:#e9edf0}
+.ph img{width:100%;height:100%;object-fit:cover}
+.badges{position:absolute;left:10px;top:10px;display:flex;gap:6px}
+.bd{font-size:12px;font-weight:700;padding:4px 8px;border-radius:6px;background:rgba(255,255,255,.95);color:var(--ink)}
+.bd.d{background:var(--accent);color:#fff}
+.chk-tag{position:absolute;right:10px;bottom:10px;font-size:12px;font-weight:600;background:rgba(17,24,39,.72);color:#fff;padding:4px 8px;border-radius:6px}
+.body{padding:16px 16px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.price{font-size:21px;font-weight:800;color:var(--ink);letter-spacing:-.02em}
+.price small{font-size:13px;font-weight:600;color:var(--muted);margin-left:2px}
+.name{font-weight:600;color:var(--text);font-size:15px}
+.spec{font-size:14px;color:var(--muted)}
+.spec b{color:var(--text);font-weight:600}
+.tags{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0 10px}
+.tags li{font-size:12px;background:var(--soft);color:var(--muted);padding:3px 8px;border-radius:5px}
+.card .btn{margin-top:auto;height:42px;font-size:14px;width:100%}
+.empty{display:none;text-align:center;padding:48px 16px;color:var(--muted);border:1px dashed var(--line);border-radius:var(--r)}
+.empty.show{display:block}
+
+/* area */
+.area-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px;align-items:start}
+.map{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:12px}
+.map svg{width:100%;height:auto;display:block}
+.hoods{display:grid;gap:12px}
+.hood{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:20px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px}
+.hood .pin{grid-row:span 3;width:34px;height:34px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-weight:800;font-size:14px}
+.hood h3{font-size:18px}
+.hood p{font-size:15px;color:var(--muted)}
+.hood ul{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:6px;font-size:14px}
+.hood ul li::before{content:"·";margin-right:6px;color:var(--accent);font-weight:800}
+@media (max-width:900px){.area-grid{grid-template-columns:1fr}}
+
+/* service */
+.svc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.svc article{border-top:3px solid var(--ink);padding-top:20px}
+.svc h3{font-size:20px;margin-bottom:8px}
+.svc p{color:var(--muted);font-size:15px}
+.svc ul{margin-top:14px;display:grid;gap:6px;font-size:15px}
+.svc li{padding-left:22px;position:relative}
+.svc li::before{content:"";position:absolute;left:2px;top:8px;width:10px;height:6px;border-left:2px solid var(--accent);border-bottom:2px solid var(--accent);transform:rotate(-45deg)}
+.check{margin-top:48px;background:var(--ink);color:#fff;border-radius:var(--r);padding:32px;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:28px}
+.check h3{color:#fff;font-size:22px}
+.check p{color:#b8bfcc;font-size:15px;margin-top:8px}
+.check ol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;counter-reset:c}
+.check li{background:rgba(255,255,255,.06);border-radius:10px;padding:14px 14px 14px 46px;position:relative;font-size:15px}
+.check li::before{counter-increment:c;content:counter(c);position:absolute;left:14px;top:14px;width:22px;height:22px;border-radius:50%;background:var(--accent);display:grid;place-items:center;font-size:12px;font-weight:800}
+.check li b{display:block;color:#fff}
+.check li span{color:#aeb6c3;font-size:14px}
+@media (max-width:900px){.svc{grid-template-columns:1fr}.check{grid-template-columns:1fr;padding:22px}}
+@media (max-width:560px){.check ol{grid-template-columns:1fr}}
+
+/* visit */
+.visit{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:40px}
+.v-info h2{font-size:clamp(26px,3.4vw,36px);font-weight:800;margin:6px 0 12px}
+.v-info>p{color:var(--muted)}
+.hours{margin-top:24px;border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.hours div{display:flex;justify-content:space-between;gap:12px;padding:14px 18px;font-size:15px;border-top:1px solid var(--line)}
+.hours div:first-child{border-top:0}
+.hours span{color:var(--muted)}
+form.f{border:1px solid var(--line);border-radius:var(--r);padding:28px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;background:#fff;box-shadow:0 10px 30px rgba(17,24,39,.05)}
+.fld{display:flex;flex-direction:column;gap:6px;min-width:0}
+.fld.full{grid-column:1/-1}
+.fld>label,.fld legend{font-size:14px;font-weight:700;color:var(--ink);padding:0}
+.fld input,.fld select,.fld textarea{width:100%;min-width:0;border:1px solid #d5d9e0;border-radius:10px;padding:12px 14px;font-size:15px;background:#fff;color:var(--ink)}
+.fld textarea{min-height:110px;resize:vertical}
+.fld input:focus,.fld select:focus,.fld textarea:focus{outline:2px solid var(--accent);outline-offset:-1px;border-color:var(--accent)}
+fieldset.fld{border:0;margin:0;padding:0}
+.radios{display:flex;flex-wrap:wrap;gap:8px}
+.radios label{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:14px;font-weight:600;cursor:pointer}
+.radios input{accent-color:var(--accent)}
+.agree{display:flex;gap:8px;align-items:flex-start;font-size:14px;color:var(--muted)}
+.agree input{width:18px;height:18px;margin-top:2px;accent-color:var(--accent);flex:none}
+.f .btn{width:100%;height:52px;font-size:16px}
+.f-msg{grid-column:1/-1;display:none;background:var(--accent-soft);color:var(--accent-d);padding:14px 16px;border-radius:10px;font-weight:700}
+.f-msg.show{display:block}
+@media (max-width:900px){.visit{grid-template-columns:1fr}form.f{padding:20px}}
+@media (max-width:560px){form.f{grid-template-columns:1fr}}
+
+/* footer */
+.ft{border-top:1px solid var(--line);padding:44px 0 36px;font-size:14px;color:var(--muted);background:var(--soft)}
+.ft .logo{margin-bottom:16px}
+.ft dl{display:flex;flex-wrap:wrap;gap:4px 18px;margin:0}
+.ft dl div{display:flex;gap:6px}
+.ft dt{color:#5f6876}
+.ft dd{margin:0;color:var(--text)}
+.ft small{display:block;margin-top:18px;font-size:12.5px;line-height:1.7}
+</style>
+<meta property="og:type" content="website">
+<meta property="og:title" content="부동산 중개 홈페이지 템플릿 · 비즈헬프">
+<meta property="og:description" content="매물 목록과 조건 필터, 지역 정보, 방문 상담 예약을 담은 부동산 홈페이지">
+<meta property="og:url" content="https://m.bizhelp.kr/templates/pro-realestate/">
+<meta property="og:image" content="https://m.bizhelp.kr/img/shots/pro-realestate-og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="hd">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="한빛 공인중개사 처음으로">
+      <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="#0b7466"/><path d="M7 14.5 14 8l7 6.5V21a1 1 0 0 1-1 1h-3.5v-4.5h-5V22H8a1 1 0 0 1-1-1v-6.5Z" fill="#fff"/></svg>
+      한빛 공인중개사
+    </a>
+    <nav class="nav" id="nav" aria-label="주요 메뉴">
+      <a href="#listings">매물 보기</a>
+      <a href="#area">지역 정보</a>
+      <a href="#service">중개 서비스</a>
+      <a href="#visit">방문 예약</a>
+    </nav>
+    <a class="tel" href="tel:000-0000-0000" aria-label="전화 걸기 000-0000-0000"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1l-2.2 2.23Z"/></svg><b>000-0000-0000</b></a>
+    <button class="burger" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero" aria-labelledby="hero-t">
+  <img class="hero-img" src="https://images.unsplash.com/photo-1743906487902-a9ce042ecc5c?auto=format&fit=crop&w=1800&h=1100&q=75" width="1800" height="1100" alt="강물에 비친 아파트 단지와 맑은 하늘">
+  <div class="wrap">
+    <span class="loc"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg>대전 유성구 도안동 · 봉명동</span>
+    <h1 id="hero-t">직접 다녀온 매물만<br>올려 둡니다</h1>
+    <p class="sub">사진과 실제가 다른 매물, 이미 나간 매물은 올리지 않습니다. 등록한 날짜와 현장 확인 날짜를 매물마다 적어 두었어요.</p>
+    <form class="qs" id="qs" aria-label="빠른 매물 찾기">
+      <fieldset>
+        <legend>거래 방식</legend>
+        <div class="seg">
+          <input type="radio" name="qd" id="qd0" value="all" checked><label for="qd0">전체</label>
+          <input type="radio" name="qd" id="qd1" value="매매"><label for="qd1">매매</label>
+          <input type="radio" name="qd" id="qd2" value="전세"><label for="qd2">전세</label>
+          <input type="radio" name="qd" id="qd3" value="월세"><label for="qd3">월세</label>
+        </div>
+      </fieldset>
+      <div>
+        <label class="l" for="qt">매물 종류</label>
+        <select id="qt"><option value="all">전체</option><option value="아파트">아파트</option><option value="오피스텔">오피스텔</option><option value="상가">상가</option></select>
+      </div>
+      <button class="btn" type="submit">매물 보기</button>
+    </form>
+    <ul class="trust">
+      <li><b>현장 확인 매물</b>등록 전 직접 방문</li>
+      <li><b>계약 전 서류 2회 열람</b>등기부등본 · 건축물대장</li>
+      <li><b>평일 저녁 9시까지</b>퇴근 후 방문 가능</li>
+      <li><b>도안동 11년</b>2015년 개업</li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec" id="listings" aria-labelledby="list-t">
+  <div class="wrap">
+    <div class="head">
+      <div><p class="kicker">이번 주 매물</p><h2 id="list-t">지금 계약할 수 있는 매물</h2></div>
+      <p>가격은 협의 전 기준이며 관리비는 별도입니다. 궁금한 매물은 방문 예약을 눌러 주세요.</p>
+    </div>
+    <div class="bar">
+      <div class="chips type" role="group" aria-label="매물 종류">
+        <button class="chip" type="button" data-type="all" aria-pressed="true">전체</button>
+        <button class="chip" type="button" data-type="아파트" aria-pressed="false">아파트</button>
+        <button class="chip" type="button" data-type="오피스텔" aria-pressed="false">오피스텔</button>
+        <button class="chip" type="button" data-type="상가" aria-pressed="false">상가</button>
+      </div>
+      <span class="sep" aria-hidden="true"></span>
+      <div class="chips deal" role="group" aria-label="거래 방식">
+        <button class="chip" type="button" data-deal="all" aria-pressed="true">전체</button>
+        <button class="chip" type="button" data-deal="매매" aria-pressed="false">매매</button>
+        <button class="chip" type="button" data-deal="전세" aria-pressed="false">전세</button>
+        <button class="chip" type="button" data-deal="월세" aria-pressed="false">월세</button>
+      </div>
+      <div class="right">
+        <p class="count" aria-live="polite"><b id="cnt">12</b>건</p>
+        <label class="sr" for="sort">정렬</label>
+        <select class="sort" id="sort">
+          <option value="date">최신 등록순</option>
+          <option value="low">가격 낮은순</option>
+          <option value="high">가격 높은순</option>
+          <option value="area">면적 넓은순</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="grid" id="grid">
+      <article class="card" data-type="아파트" data-deal="매매" data-price="59500" data-area="84.97" data-date="20261102">
+        <div class="ph"><img src="https://images.unsplash.com/photo-1602161100872-7daa350808e3?auto=format&fit=crop&w=800&h=600&q=70" width="800" height="600" loading="lazy" alt="해 질 녘 고층 아파트 단지 전경"><div class="badges"><span class="bd d">매매</span><span class="bd">아파트</span></div><span class="chk-tag">11.02 현장 확인</span></div>
+        <div class="body"><p class="price">5억 9,500<small>만원</small></p><h3 class="name">도안 리버파크 3단지 108동</h3><p class="spec">전용 <b>84.97㎡ (25.7평)</b> · 14/25층 · 남향</p><ul class="tags"><li>초등학교 도보 5분</li><li>2023년 올수리</li></ul><button class="btn btn-ghost" type="button" data-book>방문 예약</button></div>
+      </article>
+      <article class="card" data-type="아파트" data-deal="전세" data-price="32000" data-area="59.96" data-date="20261101">
+        <div class="ph"><img src="https://images.unsplash.com/photo-1708242152350-4c34d2ee5a4d?auto=format&fit=crop&w=800&h=600&q=70" width="800" height="600" loading="lazy" alt="맑은 날 나란히 선 아파트 동"><div class="badges"><span class="bd d">전세</span><span class="bd">아파트</span></div><span class="chk-tag">11.01 현장 확인</span></div>
+        <div class="body"><p class="price">3억 2,000<small>만원</small></p><h3 class="name">느티마을 4단지 402동</h3><p class="spec">전용 <b>59.96㎡ (18.1평)</b> · 7/20층 · 남동향</p><ul class="tags"><li>즉시 입주</li><li>전세대출 가능</li></ul><button class="btn btn-ghost" type="button" data-book>방문 예약</button></div>
+      </article>
+      <article class="card" data-type="아파트" data-deal="월세" data-price="17000" data-area="74.89" data-date="20261031">
+        <div class="ph"><img src="https://images.unsplash.com/photo-1576613443548-c586abb1e2f4?auto=format&fit=crop&w=800&h=600&q=70" width="800" height="600" loading="lazy" alt="불이 켜진 아파트 단지 야경"><div class="badges"><span class="bd d">월세</span><span class="bd">아파트</span></div><span class="chk-tag">10.31 현장 확인</span></div>
+        <div class="body"><p class="price">5,000 / 120<small>만원</small></p><h3 class="name">푸른숲 센트럴 115동</h3><p class="spec">전용 <b>74.89㎡ (22.7평)</b> · 18/29층 · 남서향</p><ul class="tags"><li>보증금 조정 가능</li><li>지하주차 2대</li></ul><button class="btn btn-ghost" type="button" data-book>방문 예약</button></div>
+      </article>
+      <article class="card" data-type="아파트" data-deal="매매" data-price="82000" data-area="114.6" data-date="20261030">
+        <div class="ph"><img src="https://images.unsplash.com/photo-1743906487902-a9ce042ecc5c?auto=format&fit=crop&w=800&h=600&q=70" width="800" height="600" loading="lazy" alt="강 건너편으로 보이는 아파트 단지"><div class="badges"><span class="bd d">매매</span><span class="bd">아파트</span></div><span class="chk-tag">10.30 현장 확인</span></div>
+        <div class="body"><p class="price">8억 2,000<small>만원</small></p><h3 class="name">갑천 파크뷰 201동</h3><p class="spec">전용 <b>114.6㎡ (34.7평)</b> · 21/30층 · 남향</p><ul class="tags"><li>갑천 조망</li><li>방 4 · 욕실 2</li></ul><button class="btn btn-ghost" type="button" data-book>방문 예약</button></div>
+      </article>
+      <article class="card" data-type="아파트" data-deal="전세" data-price="41000" data-area="84.98" data-date="20261028">
+        <div class="ph"><img src="https://images.unsplash.com/photo-1756086187643-009773fff286?auto=format&fit=crop&w=800&h=600&q=70" width="800" height="600" loading="lazy" alt="고층 창밖으로 비 내리는 도시가 보이는 모습"><div class="badges"><span class="bd d">전세</span><span class="bd">아파트</span></div><span class="chk-tag">10.28 현장 확인</span></div>
+        <div class="body"><p class="price">4억 1,000<small>만원</small></p><h3 class="name">새솔마을 2단지 207동</h3><p class="spec">전용 <b>84.98㎡ (25.7평)</b> · 19/22층 · 남향</p><ul class="tags"><li>고층 조망</li><li>12월 입주</li></ul><button class="btn btn-ghost" type="button" data-book>방문 예약</button></div>
+      </article>
+      <article class="card" data-type="오피스텔" data-deal="월세" data-price="6500" data-area="26.4" data-date="20261102">
+        <div class="ph"><img src="https://images.unsplash.com/photo-1597554031118-c5852b661724?auto=format&fit=crop&w=800&h=600&q=70" width="800" height="600" loading="lazy" alt="둥근 창으로 빛이 들어오는 침실"><div class="badges"><span class="bd d">월세</span><span class="bd">오피스텔</span></div><span class="chk-tag">11.02 현장 확인</span></div>
+        <div class="body"><p class="price">1,000 / 55<small>만원</small></p><h3 class="name">도안 스테이 오피스텔 8층</h3><p class="spec">전용 <b>26.4㎡ (8.0평)</b> · 8/15층 · 동향</p><ul class="tags"><li>풀옵션</li><li>관리비 8만원</li></ul><button class="btn btn-ghost" type="button" data-book>방문 예약</button></div>
+      </article>
+      <article class="card" data-type="오피스텔" data-deal="전세" data-price="16500" data-area="33.1" data-date="20261027">
+        <div class="ph"><img src="https://images.unsplash.com/photo-1588768829390-afc43256d440?auto=format&fit=crop&w=800&h=600&q=70" width="800" height="600" loading="lazy" alt="커튼 사이로 햇빛이 드는 창가"><div class="badges"><span class="bd d">전세</span><span class="bd">오피스텔</span></div><span class="chk-tag">10.27 현장 확인</span></div>
+        <div class="body"><p class="price">1억 6,500<small>만원</small></p><h3 class="name">유성 센트로 오피스텔 11층</h3><p class="spec">전용 <b>33.1㎡ (10.0평)</b> · 11/18층 · 남향</p><ul class="tags"><li>분리형 원룸</li><li>보증보험 가입 가능</li></ul><button class="btn btn-ghost" type="button" data-book>방문 예약</button></div>
+      </article>
+      <article class="card" data-type="오피스텔" data-deal="매매" data-price="22800" data-area="45.2" data-date="20261025">
+        <div class="ph"><img src="https://images.unsplash.com/photo-1744273876148-71718f401231?auto=format&fit=crop&w=800&h=600&q=70" width="800" height="600" loading="lazy" alt="파란 하늘 아래 벽돌 마감 건물 외관"><div class="badges"><span class="bd d">매매</span><span class="bd">오피스텔</span></div><span class="chk-tag">10.25 현장 확인</span></div>
+        <div class="body"><p class="price">2억 2,800<small>만원</small></p><h3 class="name">도안 비즈타워 오피스텔 6층</h3><p class="spec">전용 <b>45.2㎡ (13.7평)</b> · 6/12층 · 남동향</p><ul class="tags"><li>투룸</li><li>임대 중 (월 75만원)</li></ul><button class="btn btn-ghost" type="button" data-book>방문 예약</button></div>
+      </article>
+      <article class="card" data-type="오피스텔" data-deal="월세" data-price="5300" data-area="29.8" data-date="20261029">
+        <div class="ph"><img src="https://images.unsplash.com/photo-1751664453447-049ab41b4147?auto=format&fit=crop&w=800&h=600&q=70" width="800" height="600" loading="lazy" alt="숫자 1이 적힌 건물 출입구"><div class="badges"><span class="bd d">월세</span><span class="bd">오피스텔</span></div><span class="chk-tag">10.29 현장 확인</span></div>
+        <div class="body"><p class="price">500 / 48<small>만원</small></p><h3 class="name">봉명 스퀘어 오피스텔 5층</h3><p class="spec">전용 <b>29.8㎡ (9.0평)</b> · 5/10층 · 서향</p><ul class="tags"><li>대학가 도보권</li><li>반려동물 협의</li></ul><button class="btn btn-ghost" type="button" data-book>방문 예약</button></div>
+      </article>
+      <article class="card" data-type="상가" data-deal="월세" data-price="21000" data-area="49.5" data-date="20261101">
+        <div class="ph"><img src="https://images.unsplash.com/photo-1592106163564-ff2e75907459?auto=format&fit=crop&w=800&h=600&q=70" width="800" height="600" loading="lazy" alt="붉은 소파와 식물이 놓인 카페 내부"><div class="badges"><span class="bd d">월세</span><span class="bd">상가</span></div><span class="chk-tag">11.01 현장 확인</span></div>
+        <div class="body"><p class="price">3,000 / 180<small>만원</small></p><h3 class="name">도안동 먹자골목 1층 상가</h3><p class="spec">전용 <b>49.5㎡ (15.0평)</b> · 1/4층 · 코너</p><ul class="tags"><li>카페 시설 그대로</li><li>권리금 협의</li></ul><button class="btn btn-ghost" type="button" data-book>방문 예약</button></div>
+      </article>
+      <article class="card" data-type="상가" data-deal="매매" data-price="45000" data-area="82.6" data-date="20261020">
+        <div class="ph"><img src="https://images.unsplash.com/photo-1590564310616-4984760edb51?auto=format&fit=crop&w=800&h=600&q=70" width="800" height="600" loading="lazy" alt="분홍 벽과 둥근 거울이 있는 라운지형 상가 내부"><div class="badges"><span class="bd d">매매</span><span class="bd">상가</span></div><span class="chk-tag">10.20 현장 확인</span></div>
+        <div class="body"><p class="price">4억 5,000<small>만원</small></p><h3 class="name">봉명동 근린상가 2층</h3><p class="spec">전용 <b>82.6㎡ (25.0평)</b> · 2/5층 · 남향</p><ul class="tags"><li>엘리베이터</li><li>수익률 상담 가능</li></ul><button class="btn btn-ghost" type="button" data-book>방문 예약</button></div>
+      </article>
+      <article class="card" data-type="상가" data-deal="월세" data-price="17000" data-area="99.2" data-date="20261024">
+        <div class="ph"><img src="https://images.unsplash.com/photo-1677076212506-a2c960901bd7?auto=format&fit=crop&w=800&h=600&q=70" width="800" height="600" loading="lazy" alt="가로수 앞에 선 상가 건물 외관"><div class="badges"><span class="bd d">월세</span><span class="bd">상가</span></div><span class="chk-tag">10.24 현장 확인</span></div>
+        <div class="body"><p class="price">2,000 / 150<small>만원</small></p><h3 class="name">도안 학원가 3층 상가</h3><p class="spec">전용 <b>99.2㎡ (30.0평)</b> · 3/6층 · 남동향</p><ul class="tags"><li>학원·교습소 추천</li><li>렌트프리 1개월</li></ul><button class="btn btn-ghost" type="button" data-book>방문 예약</button></div>
+      </article>
+    </div>
+    <p class="empty" id="empty">조건에 맞는 매물이 지금은 없어요. 방문 예약에 원하시는 조건을 남겨 주시면 새 매물이 들어올 때 먼저 연락드릴게요.</p>
+  </div>
+</section>
+
+<section class="sec soft" id="area" aria-labelledby="area-t">
+  <div class="wrap">
+    <div class="head">
+      <div><p class="kicker">지역 정보</p><h2 id="area-t">도안동 주변, 이렇게 다릅니다</h2></div>
+      <p>같은 평형이라도 동네마다 생활 동선이 다릅니다. 학교, 출퇴근, 상권을 기준으로 정리했어요.</p>
+    </div>
+    <div class="area-grid">
+      <div class="map" role="img" aria-label="도안동, 봉명동, 원신흥동, 상대동 위치를 표시한 약도. 가운데로 갑천이 흐릅니다.">
+        <svg viewBox="0 0 480 400" aria-hidden="true">
+          <rect width="480" height="400" rx="10" fill="#f3f5f4"/>
+          <path d="M-10 300 C 90 260, 140 320, 220 270 S 360 170, 490 190" fill="none" stroke="#bfe0f2" stroke-width="26" stroke-linecap="round"/>
+          <path d="M40 0 V400 M0 120 H480 M300 0 V400 M0 360 H480" stroke="#fff" stroke-width="10"/>
+          <path d="M150 0 L 210 400" stroke="#fff" stroke-width="6"/>
+          <g fill="#e1e6e4"><rect x="60" y="20" width="70" height="80" rx="6"/><rect x="170" y="20" width="110" height="80" rx="6"/><rect x="320" y="20" width="140" height="80" rx="6"/><rect x="60" y="140" width="70" height="90" rx="6"/><rect x="190" y="140" width="90" height="70" rx="6"/><rect x="320" y="140" width="140" height="40" rx="6"/><rect x="230" y="300" width="60" height="45" rx="6"/><rect x="320" y="230" width="140" height="110" rx="6"/></g>
+          <text x="370" y="225" font-size="13" fill="#2f6480" font-family="sans-serif">갑천</text>
+          <g font-family="sans-serif" font-size="13" font-weight="700">
+            <circle cx="225" cy="62" r="16" fill="#0b7466"/><text x="225" y="67" fill="#fff" text-anchor="middle">1</text><text x="246" y="67" fill="#111827" font-weight="600">도안동</text>
+            <circle cx="95" cy="185" r="16" fill="#0b7466"/><text x="95" y="190" fill="#fff" text-anchor="middle">2</text><text x="116" y="190" fill="#111827" font-weight="600" dx="0" dy="28" text-anchor="middle">봉명동</text>
+            <circle cx="390" cy="60" r="16" fill="#0b7466"/><text x="390" y="65" fill="#fff" text-anchor="middle">3</text><text x="390" y="100" fill="#111827" font-weight="600" text-anchor="middle">원신흥동</text>
+            <circle cx="390" cy="290" r="16" fill="#0b7466"/><text x="390" y="295" fill="#fff" text-anchor="middle">4</text><text x="390" y="330" fill="#111827" font-weight="600" text-anchor="middle">상대동</text>
+            <rect x="196" y="150" width="64" height="26" rx="13" fill="#111827"/><text x="228" y="168" fill="#fff" text-anchor="middle" font-size="12">한빛</text>
+          </g>
+        </svg>
+      </div>
+      <div class="hoods">
+        <article class="hood"><span class="pin">1</span><h3>도안동</h3><p>신축 대단지가 모여 있어 30대 신혼·초등 자녀 가구 문의가 가장 많습니다.</p><ul><li>초등학교 4곳</li><li>호수공원 도보권</li><li>25평 매매 5억 후반대</li></ul></article>
+        <article class="hood"><span class="pin">2</span><h3>봉명동</h3><p>대학가와 상권이 붙어 있어 오피스텔·원룸 수요가 꾸준하고 공실 기간이 짧습니다.</p><ul><li>대학교 도보 10분</li><li>먹자골목 상권</li><li>원룸 월세 40~55만원</li></ul></article>
+        <article class="hood"><span class="pin">3</span><h3>원신흥동</h3><p>학원가가 가까워 중·고등 자녀를 둔 가구가 선호합니다. 34평 이상 대형 평형 거래가 많아요.</p><ul><li>학원가 밀집</li><li>대형 평형 위주</li></ul></article>
+        <article class="hood"><span class="pin">4</span><h3>상대동</h3><p>갑천 산책로와 가깝고 비교적 조용합니다. 은퇴 후 이사 오시는 분들이 늘었습니다.</p><ul><li>갑천 산책로</li><li>대형마트 차로 5분</li></ul></article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="service" aria-labelledby="svc-t">
+  <div class="wrap">
+    <div class="head">
+      <div><p class="kicker">중개 서비스</p><h2 id="svc-t">계약서에 도장 찍기 전까지</h2></div>
+      <p>중개보수는 법정 요율 안에서 계약 전에 금액을 먼저 알려 드립니다.</p>
+    </div>
+    <div class="svc">
+      <article><h3>사고 팔 때</h3><p>시세 비교표를 만들어 드리고, 매도인과 일정·잔금 조건을 대신 조율합니다.</p><ul><li>최근 6개월 실거래가 정리</li><li>대출 가능 금액 사전 확인</li><li>잔금일 법무사 연결</li></ul></article>
+      <article><h3>전세 · 월세 구할 때</h3><p>보증금을 지키는 게 먼저입니다. 선순위 채권이 있는 집은 권하지 않습니다.</p><ul><li>보증보험 가입 가능 여부 확인</li><li>전입·확정일자 당일 안내</li><li>퇴거 시 보증금 반환 일정 조율</li></ul></article>
+      <article><h3>상가 구할 때</h3><p>업종 제한과 권리금, 유동 인구를 함께 봅니다. 창업 전 현장 동행도 해 드려요.</p><ul><li>건축물 용도 · 업종 제한 확인</li><li>권리금 계약서 별도 작성</li><li>평일·주말 유동 인구 비교</li></ul></article>
+    </div>
+    <div class="check">
+      <div><h3>계약 전 꼭 같이 확인하는 6가지</h3><p>한빛에서는 계약서를 쓰기 전에 아래 항목을 손님과 함께 화면으로 봅니다. 하나라도 걸리면 계약을 미루자고 말씀드립니다.</p></div>
+      <ol>
+        <li><b>등기부등본</b><span>소유자, 근저당 금액 확인</span></li>
+        <li><b>건축물대장</b><span>위반건축물 여부</span></li>
+        <li><b>선순위 보증금</b><span>다가구는 전입세대 확인</span></li>
+        <li><b>세금 체납</b><span>임대인 동의 후 열람</span></li>
+        <li><b>관리비 내역</b><span>최근 3개월 고지서</span></li>
+        <li><b>특약 문구</b><span>하자·원상복구 범위</span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="sec soft" id="visit" aria-labelledby="visit-t">
+  <div class="wrap visit">
+    <div class="v-info">
+      <p class="kicker">방문 상담 예약</p>
+      <h2 id="visit-t">보고 싶은 매물과<br>시간을 남겨 주세요</h2>
+      <p>예약하신 시간에 맞춰 집주인과 일정을 잡아 두겠습니다. 비어 있는 집은 당일 방문도 가능해요.</p>
+      <div class="hours">
+        <div><span>평일</span><b>09:30 – 21:00</b></div>
+        <div><span>토요일</span><b>10:00 – 18:00</b></div>
+        <div><span>일요일 · 공휴일</span><b>예약 손님만</b></div>
+        <div><span>주차</span><b>건물 뒤편 2대 가능</b></div>
+      </div>
+    </div>
+    <form class="f" id="visit-form" novalidate>
+      <div class="fld"><label for="v-name">이름</label><input id="v-name" autocomplete="name" placeholder="홍길동" required></div>
+      <div class="fld"><label for="v-tel">연락처</label><input id="v-tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000" required></div>
+      <div class="fld full"><label for="v-item">관심 매물</label><select id="v-item"><option value="">아직 정하지 않았어요</option></select></div>
+      <div class="fld"><label for="v-date">방문 희망일</label><input id="v-date" type="date"></div>
+      <div class="fld"><label for="v-time">희망 시간</label><select id="v-time"><option>10:00</option><option>11:00</option><option>13:00</option><option>14:00</option><option>15:00</option><option>16:00</option><option>17:00</option><option>18:00</option><option>19:00</option><option>20:00</option></select></div>
+      <fieldset class="fld full"><legend>찾는 거래 방식</legend><div class="radios"><label><input type="radio" name="vd" checked> 매매</label><label><input type="radio" name="vd"> 전세</label><label><input type="radio" name="vd"> 월세</label><label><input type="radio" name="vd"> 상가 임대</label></div></fieldset>
+      <div class="fld full"><label for="v-memo">원하는 조건</label><textarea id="v-memo" placeholder="예) 초등학교 가까운 25평 전세, 3억 5천 이내, 내년 2월 입주"></textarea></div>
+      <label class="agree full fld" style="flex-direction:row"><input type="checkbox" required><span>상담을 위한 개인정보 수집·이용에 동의합니다. (보관 기간 6개월)</span></label>
+      <div class="fld full"><button class="btn" type="submit">방문 예약 신청</button></div>
+      <p class="f-msg" role="status" aria-live="polite">미리보기 화면이라 실제로 접수되지 않아요.</p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="ft">
+  <div class="wrap">
+    <a class="logo" href="#top"><svg width="24" height="24" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="#0b7466"/><path d="M7 14.5 14 8l7 6.5V21a1 1 0 0 1-1 1h-3.5v-4.5h-5V22H8a1 1 0 0 1-1-1v-6.5Z" fill="#fff"/></svg>한빛 공인중개사</a>
+    <dl>
+      <div><dt>상호</dt><dd>한빛 공인중개사사무소</dd></div>
+      <div><dt>대표 공인중개사</dt><dd>박태오</dd></div>
+      <div><dt>중개사무소 등록번호</dt><dd>제00000-0000-00000호</dd></div>
+      <div><dt>사업자등록번호</dt><dd>000-00-00000</dd></div>
+      <div><dt>주소</dt><dd>대전광역시 유성구 도안대로 589, 1층 104호</dd></div>
+      <div><dt>전화</dt><dd>000-0000-0000</dd></div>
+    </dl>
+    <small>게시된 매물 정보는 등록일 기준이며 실제 거래 조건과 다를 수 있습니다. 계약 전 공부서류로 다시 확인해 주세요.<br>© 한빛 공인중개사사무소</small>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var burger=document.querySelector('.burger'),nav=document.getElementById('nav');
+  function setNav(o){nav.classList.toggle('open',o);burger.setAttribute('aria-expanded',o);burger.setAttribute('aria-label',o?'메뉴 닫기':'메뉴 열기')}
+  burger.addEventListener('click',function(){setNav(!nav.classList.contains('open'))});
+  nav.addEventListener('click',function(e){if(e.target.closest('a'))setNav(false)});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&nav.classList.contains('open')){setNav(false);burger.focus()}});
+
+  var grid=document.getElementById('grid'),cards=[].slice.call(grid.querySelectorAll('.card'));
+  var state={type:'all',deal:'all',sort:'date'};
+  var cnt=document.getElementById('cnt'),empty=document.getElementById('empty'),sort=document.getElementById('sort');
+  var keys={date:function(c){return -c.dataset.date},low:function(c){return +c.dataset.price},high:function(c){return -c.dataset.price},area:function(c){return -c.dataset.area}};
+  function render(){
+    var k=keys[state.sort],n=0;
+    cards.slice().sort(function(a,b){return k(a)-k(b)}).forEach(function(c){
+      var ok=(state.type==='all'||c.dataset.type===state.type)&&(state.deal==='all'||c.dataset.deal===state.deal);
+      c.hidden=!ok;if(ok)n++;grid.appendChild(c);
+    });
+    cnt.textContent=n;empty.classList.toggle('show',n===0);
+  }
+  function press(group,attr,val){
+    document.querySelectorAll('.chips.'+group+' .chip').forEach(function(b){b.setAttribute('aria-pressed',b.dataset[attr]===val)});
+  }
+  document.querySelector('.chips.type').addEventListener('click',function(e){var b=e.target.closest('.chip');if(!b)return;state.type=b.dataset.type;press('type','type',state.type);render()});
+  document.querySelector('.chips.deal').addEventListener('click',function(e){var b=e.target.closest('.chip');if(!b)return;state.deal=b.dataset.deal;press('deal','deal',state.deal);render()});
+  sort.addEventListener('change',function(){state.sort=sort.value;render()});
+
+  document.getElementById('qs').addEventListener('submit',function(e){
+    e.preventDefault();
+    state.deal=document.querySelector('input[name="qd"]:checked').value;
+    state.type=document.getElementById('qt').value;
+    press('type','type',state.type);press('deal','deal',state.deal);render();
+    document.getElementById('listings').scrollIntoView({behavior:'smooth'});
+  });
+
+  var sel=document.getElementById('v-item');
+  cards.forEach(function(c){
+    var name=c.querySelector('.name').textContent,price=c.querySelector('.price').textContent.replace('만원',' 만원');
+    var o=document.createElement('option');o.textContent=name+' ('+c.dataset.deal+' '+price+')';o.value=name;sel.appendChild(o);
+  });
+  grid.addEventListener('click',function(e){
+    var b=e.target.closest('[data-book]');if(!b)return;
+    sel.value=b.closest('.card').querySelector('.name').textContent;
+    document.getElementById('visit').scrollIntoView({behavior:'smooth'});
+    setTimeout(function(){document.getElementById('v-name').focus({preventScroll:true})},500);
+  });
+  var d=document.getElementById('v-date');d.min=new Date().toISOString().slice(0,10);
+
+  document.querySelectorAll('form.f').forEach(function(f){
+    f.addEventListener('submit',function(e){e.preventDefault();var m=f.querySelector('.f-msg');m.classList.add('show');m.setAttribute('tabindex','-1');m.focus()});
+  });
+})();
+</script>
+<script src="/assets/preview-bar.js" data-slug="pro-realestate" data-name="부동산 중개" defer></script>
+</body>
+</html>

@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,follow">
+<title>스튜디오 빛담 | 사진·영상 스튜디오 홈페이지 템플릿 · 비즈헬프</title>
+<meta name="description" content="촬영 갤러리, 촬영 패키지와 가격, 촬영 과정, 예약 문의를 담은 스튜디오 홈페이지">
+<meta name="theme-color" content="#0f0f10">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{
+  --bg:#0f0f10; --bg2:#171718; --line:#2a2a2c; --text:#e9e6e2; --muted:#a8a39d; --dim:#8c8781;
+  --accent:#e6a17a; --accent-ink:#1a120d;
+  --serif:"Gowun Batang",serif;
+  --sans:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --w:1280px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;background:var(--bg)}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);font-size:16px;line-height:1.7;word-break:keep-all;overflow-wrap:anywhere}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3{margin:0;font-weight:400;line-height:1.3;color:#fff}
+p{margin:0}
+ul,ol{margin:0;padding:0;list-style:none}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.wrap{width:100%;max-width:var(--w);margin:0 auto;padding:0 24px}
+section{scroll-margin-top:64px}
+.en{font-family:var(--sans);font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--accent);font-weight:500}
+@media (max-width:600px){.wrap{padding:0 16px}}
+
+/* header */
+.hd{position:sticky;top:0;z-index:40;background:rgba(15,15,16,.86);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.06)}
+.hd .wrap{height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{display:flex;align-items:baseline;gap:10px;text-decoration:none;white-space:nowrap}
+.logo b{font-family:var(--serif);font-size:22px;font-weight:700;color:#fff}
+.logo span{font-size:11px;letter-spacing:.3em;color:var(--muted)}
+.nav{display:flex;gap:28px;align-items:center}
+.nav a{text-decoration:none;font-size:14px;color:var(--muted);transition:color .2s}
+.nav a:hover{color:#fff}
+.nav .cta{color:var(--accent-ink);background:var(--accent);padding:8px 16px;border-radius:999px;font-weight:600}
+.nav .cta:hover{color:var(--accent-ink);background:#f0b590}
+.burger{display:none;width:44px;height:44px;background:none;border:0;padding:12px 10px;margin-right:-10px;cursor:pointer}
+.burger span{display:block;height:1.5px;background:#fff;margin:6px 0;transition:.2s}
+.burger[aria-expanded="true"] span:nth-child(1){transform:translateY(7.5px) rotate(45deg)}
+.burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+.burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
+@media (max-width:860px){
+  .burger{display:block}
+  .nav{display:none;position:fixed;top:64px;left:0;right:0;height:calc(100vh - 64px);overflow:auto;background:var(--bg);flex-direction:column;align-items:flex-start;gap:0;padding:20px 24px}
+  .nav.open{display:flex}
+  .nav a{font-family:var(--serif);font-size:26px;color:#fff;padding:12px 0}
+  .nav .cta{font-family:var(--sans);font-size:16px;margin-top:20px;padding:14px 22px}
+}
+
+/* hero */
+.hero{padding:72px 0 40px}
+.hero-txt{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:32px;align-items:end}
+.hero h1{font-family:var(--serif);font-size:clamp(34px,6.4vw,84px);line-height:1.18;letter-spacing:-.02em;margin-top:18px}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero-txt p{color:var(--muted);font-size:16px}
+.hero-txt .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:999px;border:1px solid var(--accent);background:var(--accent);color:var(--accent-ink);font-weight:600;font-size:15px;text-decoration:none;cursor:pointer}
+.btn:hover{background:#f0b590;border-color:#f0b590}
+.btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.3)}
+.btn.ghost:hover{border-color:#fff;background:rgba(255,255,255,.06)}
+.strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:56px;align-items:start}
+.strip figure{margin:0}
+.strip figure:nth-child(2){margin-top:64px}
+.strip figure:nth-child(3){margin-top:24px}
+.strip img{width:100%;aspect-ratio:3/4;object-fit:cover;filter:saturate(.92)}
+.strip figcaption{display:flex;justify-content:space-between;gap:8px;margin-top:10px;font-size:13px;color:var(--dim)}
+@media (max-width:860px){
+  .hero{padding:40px 0 24px}
+  .hero-txt{grid-template-columns:1fr;gap:16px}
+  .strip{gap:8px;margin-top:36px}
+  .strip figure:nth-child(2){margin-top:32px}
+  .strip figure:nth-child(3){margin-top:12px}
+  .strip figcaption span:last-child{display:none}
+  .strip figcaption{font-size:12px}
+}
+
+/* section */
+.sec{padding:110px 0}
+.sec.alt{background:var(--bg2)}
+.sh{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 40px;margin-bottom:40px}
+.sh h2{font-family:var(--serif);font-size:clamp(28px,4.4vw,52px);margin-top:10px;letter-spacing:-.01em}
+.sh p{color:var(--muted);max-width:30em}
+@media (max-width:860px){.sec{padding:72px 0}}
+
+/* gallery */
+.filters{display:flex;flex-wrap:wrap;gap:6px}
+.filters button{background:transparent;border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:14px;color:var(--muted);cursor:pointer}
+.filters button:hover{color:#fff;border-color:#555}
+.filters button[aria-pressed="true"]{background:#fff;color:#111;border-color:#fff}
+.masonry{column-count:3;column-gap:14px}
+.masonry li{break-inside:avoid;margin:0 0 14px}
+.masonry li[hidden]{display:none}
+.masonry button{display:block;width:100%;padding:0;border:0;background:#222;cursor:zoom-in;position:relative;overflow:hidden}
+.masonry img{width:100%;height:auto;transition:transform .5s ease,opacity .3s}
+.masonry button:hover img{transform:scale(1.03)}
+.masonry .cap{position:absolute;left:0;right:0;bottom:0;padding:28px 14px 12px;background:linear-gradient(transparent,rgba(0,0,0,.65));font-size:13px;color:#fff;text-align:left;opacity:0;transition:opacity .3s}
+.masonry button:hover .cap,.masonry button:focus-visible .cap{opacity:1}
+@media (max-width:900px){.masonry{column-count:2;column-gap:10px}.masonry li{margin-bottom:10px}}
+@media (hover:none){.masonry .cap{opacity:1;padding:20px 10px 8px;font-size:12px}}
+
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:2147483100;background:rgba(8,8,9,.96);display:grid;grid-template-columns:64px minmax(0,1fr) 64px;align-items:center}
+.lb[hidden]{display:none}
+.lb figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:14px;padding:56px 0 24px;max-height:100vh;min-width:0}
+.lb img{max-width:100%;max-height:calc(100vh - 140px);width:auto;height:auto;object-fit:contain}
+.lb figcaption{font-size:14px;color:var(--muted);text-align:center;padding:0 8px}
+.lb button{background:transparent;border:0;color:#fff;cursor:pointer;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;justify-self:center}
+.lb button:hover{background:rgba(255,255,255,.1)}
+.lb .x{position:absolute;top:12px;right:12px}
+.lb .count{position:absolute;top:24px;left:24px;font-size:13px;color:var(--dim);letter-spacing:.1em}
+@media (max-width:600px){
+  .lb{grid-template-columns:1fr;grid-template-rows:1fr auto}
+  .lb figure{grid-row:1;padding:64px 0 0}
+  .lb .prev,.lb .next{position:absolute;bottom:20px}
+  .lb .prev{left:20px}.lb .next{right:20px}
+  .lb img{max-height:calc(100vh - 200px)}
+}
+
+/* packages */
+.pk{border-top:1px solid var(--line)}
+.pk li{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.5fr) minmax(0,.8fr);gap:24px;padding:34px 0;border-bottom:1px solid var(--line);align-items:start;position:relative}
+.pk h3{font-family:var(--serif);font-size:clamp(22px,2.6vw,30px)}
+.pk .time{font-size:14px;color:var(--muted);margin-top:6px}
+.pk .best{display:inline-block;font-size:12px;font-weight:600;color:var(--accent-ink);background:var(--accent);padding:3px 10px;border-radius:999px;margin-bottom:10px}
+.pk ul{display:grid;gap:6px;font-size:15px;color:#d4d0cb}
+.pk ul li{display:block;padding:0 0 0 18px;border:0;position:relative}
+.pk ul li::before{content:"";position:absolute;left:0;top:11px;width:8px;height:1px;background:var(--accent)}
+.pk .price{text-align:right;font-family:var(--serif);font-size:clamp(24px,2.8vw,34px);color:#fff;white-space:nowrap}
+.pk .price small{display:block;font-family:var(--sans);font-size:13px;color:var(--dim)}
+.opts{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:28px;font-size:14px;color:var(--muted)}
+.opts b{color:#fff;font-weight:500;margin-left:6px}
+@media (max-width:860px){
+  .pk li{grid-template-columns:1fr;gap:14px;padding:28px 0}
+  .pk .price{text-align:left}
+}
+
+/* process */
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px;counter-reset:s}
+.steps li{border-top:1px solid var(--line);padding-top:22px}
+.steps li::before{counter-increment:s;content:counter(s,decimal-leading-zero);font-family:var(--serif);font-size:40px;color:var(--accent);display:block;line-height:1;margin-bottom:18px}
+.steps h3{font-size:18px;font-family:var(--sans);font-weight:600;margin-bottom:8px}
+.steps p{font-size:15px;color:var(--muted)}
+.steps .when{display:block;margin-top:12px;font-size:13px;color:var(--dim)}
+@media (max-width:1000px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.steps{grid-template-columns:1fr;gap:0}.steps li{display:grid;grid-template-columns:56px minmax(0,1fr);padding:20px 0}.steps li::before{font-size:28px;margin:0}}
+
+/* faq */
+.faq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;padding:22px 36px 22px 0;font-size:16px;font-weight:600;position:relative;color:#fff}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:4px;top:18px;font-size:22px;font-weight:300;color:var(--accent);transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{padding:0 0 22px;color:var(--muted);font-size:15px}
+@media (max-width:860px){.faq{grid-template-columns:1fr}}
+
+/* booking */
+.book{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:64px}
+.book-info h2{font-family:var(--serif);font-size:clamp(30px,4.4vw,52px);margin:10px 0 18px}
+.book-info p{color:var(--muted)}
+.book-info dl{margin:32px 0 0;display:grid;gap:0}
+.book-info dl div{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;padding:14px 0;border-top:1px solid var(--line);font-size:15px}
+.book-info dt{color:var(--dim)}
+.book-info dd{margin:0}
+form.f{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 18px}
+.fld{display:flex;flex-direction:column;gap:8px;min-width:0;border:0;margin:0;padding:0}
+.fld.full{grid-column:1/-1}
+.fld>label,.fld>legend{font-size:13px;color:var(--muted);padding:0}
+.fld input:not([type=radio]):not([type=checkbox]),.fld select,.fld textarea{width:100%;min-width:0;background:transparent;border:0;border-bottom:1px solid #444;border-radius:0;padding:10px 0;font-size:16px;color:#fff;color-scheme:dark}
+.fld select option{background:#1c1c1d;color:#fff}
+.fld textarea{min-height:100px;resize:vertical}
+.fld input:focus,.fld select:focus,.fld textarea:focus{outline:none;border-bottom-color:var(--accent)}
+.fld ::placeholder{color:#77726c}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg label{position:relative}
+.seg input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.seg span{display:inline-block;padding:8px 16px;border:1px solid #444;border-radius:999px;font-size:14px;color:#d4d0cb}
+.seg input:checked+span{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
+.seg input:focus-visible+span{outline:2px solid var(--accent);outline-offset:2px}
+.agree{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--muted)}
+.agree input{width:18px;height:18px;margin-top:3px;accent-color:var(--accent);flex:none}
+.f .btn{width:100%;min-height:54px;font-size:16px}
+.f-msg{grid-column:1/-1;display:none;padding:14px 16px;border:1px solid var(--accent);color:var(--accent);font-weight:600}
+.f-msg.show{display:block}
+@media (max-width:860px){.book{grid-template-columns:1fr;gap:40px}}
+@media (max-width:520px){form.f{grid-template-columns:1fr}}
+
+/* footer */
+.ft{border-top:1px solid var(--line);padding:56px 0 40px;font-size:14px;color:var(--dim)}
+.ft .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;align-items:flex-end}
+.ft .say{font-family:var(--serif);font-size:clamp(22px,3vw,32px);color:#fff}
+.ft nav{display:flex;gap:20px;flex-wrap:wrap}
+.ft nav a{text-decoration:none;color:var(--muted)}
+.ft nav a:hover{color:#fff}
+.ft address{font-style:normal;margin-top:32px;display:flex;flex-wrap:wrap;gap:4px 20px;line-height:1.8}
+.ft small{display:block;margin-top:16px;font-size:12.5px}
+</style>
+<meta property="og:type" content="website">
+<meta property="og:title" content="사진·영상 스튜디오 홈페이지 템플릿 · 비즈헬프">
+<meta property="og:description" content="촬영 갤러리, 촬영 패키지와 가격, 촬영 과정, 예약 문의를 담은 스튜디오 홈페이지">
+<meta property="og:url" content="https://m.bizhelp.kr/templates/folio-studio/">
+<meta property="og:image" content="https://m.bizhelp.kr/img/shots/folio-studio-og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="hd">
+  <div class="wrap">
+    <a class="logo" href="#top"><b>빛담</b><span>STUDIO</span></a>
+    <button class="burger" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
+    <nav class="nav" id="nav" aria-label="주요 메뉴">
+      <a href="#gallery">갤러리</a>
+      <a href="#package">패키지 · 가격</a>
+      <a href="#process">촬영 과정</a>
+      <a href="#faq">자주 묻는 질문</a>
+      <a href="#booking" class="cta">예약 문의</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero" aria-labelledby="hero-t">
+  <div class="wrap">
+    <div class="hero-txt">
+      <div>
+        <p class="en">Natural light studio · Busan</p>
+        <h1 id="hero-t">빛이 머무는 자리에서<br>가장 <em>편안한 얼굴</em>을</h1>
+      </div>
+      <div>
+        <p>광안리 바다가 보이는 3층 자연광 스튜디오입니다. 포즈를 외우지 않아도 괜찮아요. 이야기를 나누다 보면 사진은 저절로 찍힙니다.</p>
+        <div class="acts"><a class="btn" href="#booking">촬영 예약하기</a><a class="btn ghost" href="#gallery">작업 보기</a></div>
+      </div>
+    </div>
+    <div class="strip">
+      <figure><img src="https://images.unsplash.com/photo-1620315118895-4f3ed831d14d?auto=format&fit=crop&w=700&h=933&q=75" width="700" height="933" alt="꽃 장식 아치 앞에서 입을 맞추는 신랑 신부"><figcaption><span>웨딩</span><span>2026. 09</span></figcaption></figure>
+      <figure><img src="https://images.unsplash.com/photo-1636725518015-9450c7b61055?auto=format&fit=crop&w=700&h=933&q=75" width="700" height="933" alt="흰 커튼 앞 바닥에 나란히 앉아 웃는 커플"><figcaption><span>커플</span><span>2026. 10</span></figcaption></figure>
+      <figure><img src="https://images.unsplash.com/photo-1687298703924-0d11be697d8b?auto=format&fit=crop&w=700&h=933&q=75" width="700" height="933" alt="밝은 배경에서 어깨 너머로 카메라를 보는 여성 프로필"><figcaption><span>프로필</span><span>2026. 10</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="gallery" aria-labelledby="gal-t">
+  <div class="wrap">
+    <div class="sh">
+      <div><p class="en">Gallery</p><h2 id="gal-t">최근 촬영한 장면들</h2></div>
+      <div class="filters" role="group" aria-label="촬영 종류 거르기">
+        <button type="button" data-f="all" aria-pressed="true">전체</button>
+        <button type="button" data-f="wedding" aria-pressed="false">웨딩</button>
+        <button type="button" data-f="couple" aria-pressed="false">커플</button>
+        <button type="button" data-f="profile" aria-pressed="false">프로필</button>
+      </div>
+    </div>
+    <ul class="masonry" id="masonry">
+      <li data-c="wedding"><button type="button" data-full="https://images.unsplash.com/photo-1498979237786-9c35706bd45e?auto=format&fit=max&w=1800&q=80"><img src="https://images.unsplash.com/photo-1498979237786-9c35706bd45e?auto=format&fit=crop&w=800&q=70" width="800" height="533" loading="lazy" alt="해 질 녘 산을 바라보며 손을 잡은 신랑 신부"><span class="cap">웨딩 · 야외 스냅</span></button></li>
+      <li data-c="profile"><button type="button" data-full="https://images.unsplash.com/photo-1687298703924-0d11be697d8b?auto=format&fit=max&w=1800&q=80"><img src="https://images.unsplash.com/photo-1687298703924-0d11be697d8b?auto=format&fit=crop&w=800&q=70" width="800" height="1200" loading="lazy" alt="밝은 배경에서 어깨 너머로 카메라를 보는 여성"><span class="cap">프로필 · 스튜디오 화이트</span></button></li>
+      <li data-c="couple"><button type="button" data-full="https://images.unsplash.com/photo-1618806338489-4ede060592f3?auto=format&fit=max&w=1800&q=80"><img src="https://images.unsplash.com/photo-1618806338489-4ede060592f3?auto=format&fit=crop&w=800&q=70" width="800" height="1188" loading="lazy" alt="흰 셔츠를 입은 남자와 검은 재킷을 입은 여자가 마주 보는 장면"><span class="cap">커플 · 실내 무드</span></button></li>
+      <li data-c="wedding"><button type="button" data-full="https://images.unsplash.com/photo-1579227638706-d1e85cb8960f?auto=format&fit=max&w=1800&q=80"><img src="https://images.unsplash.com/photo-1579227638706-d1e85cb8960f?auto=format&fit=crop&w=800&q=70" width="800" height="1200" loading="lazy" alt="풍선을 든 신랑과 신부가 숲속 풀밭을 걷는 모습"><span class="cap">웨딩 · 숲 야외</span></button></li>
+      <li data-c="couple"><button type="button" data-full="https://images.unsplash.com/photo-1613715650665-dbe06b22af57?auto=format&fit=max&w=1800&q=80"><img src="https://images.unsplash.com/photo-1613715650665-dbe06b22af57?auto=format&fit=crop&w=800&q=70" width="800" height="533" loading="lazy" alt="바닷가에서 서로 바라보며 웃는 커플"><span class="cap">커플 · 광안리 해변</span></button></li>
+      <li data-c="profile"><button type="button" data-full="https://images.unsplash.com/photo-1641351841616-faa0d3760980?auto=format&fit=max&w=1800&q=80"><img src="https://images.unsplash.com/photo-1641351841616-faa0d3760980?auto=format&fit=crop&w=800&q=70" width="800" height="1200" loading="lazy" alt="흑백으로 찍은 여성의 옆모습 프로필"><span class="cap">프로필 · 흑백</span></button></li>
+      <li data-c="couple"><button type="button" data-full="https://images.unsplash.com/photo-1636725518015-9450c7b61055?auto=format&fit=max&w=1800&q=80"><img src="https://images.unsplash.com/photo-1636725518015-9450c7b61055?auto=format&fit=crop&w=800&q=70" width="800" height="1200" loading="lazy" alt="흰 커튼 앞 바닥에 나란히 앉아 웃는 커플"><span class="cap">커플 · 스튜디오 자연광</span></button></li>
+      <li data-c="wedding"><button type="button" data-full="https://images.unsplash.com/photo-1620315118895-4f3ed831d14d?auto=format&fit=max&w=1800&q=80"><img src="https://images.unsplash.com/photo-1620315118895-4f3ed831d14d?auto=format&fit=crop&w=800&q=70" width="800" height="533" loading="lazy" alt="꽃 장식 아치 앞에서 입을 맞추는 신랑 신부"><span class="cap">웨딩 · 스튜디오 아치</span></button></li>
+      <li data-c="profile"><button type="button" data-full="https://images.unsplash.com/photo-1696956994811-95c0a29c917c?auto=format&fit=max&w=1800&q=80"><img src="https://images.unsplash.com/photo-1696956994811-95c0a29c917c?auto=format&fit=crop&w=800&q=70" width="800" height="1422" loading="lazy" alt="분홍 꽃나무 아래에 선 여성"><span class="cap">프로필 · 봄 야외</span></button></li>
+      <li data-c="couple"><button type="button" data-full="https://images.unsplash.com/photo-1656949894977-798e0222ccec?auto=format&fit=max&w=1800&q=80"><img src="https://images.unsplash.com/photo-1656949894977-798e0222ccec?auto=format&fit=crop&w=800&q=70" width="800" height="1199" loading="lazy" alt="풀밭에 누워 웃고 있는 두 사람"><span class="cap">커플 · 풀밭 스냅</span></button></li>
+      <li data-c="profile"><button type="button" data-full="https://images.unsplash.com/photo-1589525231707-f2de2428f59c?auto=format&fit=max&w=1800&q=80"><img src="https://images.unsplash.com/photo-1589525231707-f2de2428f59c?auto=format&fit=crop&w=800&q=70" width="800" height="533" loading="lazy" alt="초록 배경 앞에서 정면을 바라보는 여성 인물 사진"><span class="cap">프로필 · 그린 배경</span></button></li>
+      <li data-c="couple"><button type="button" data-full="https://images.unsplash.com/photo-1546560534-a9644bda527a?auto=format&fit=max&w=1800&q=80"><img src="https://images.unsplash.com/photo-1546560534-a9644bda527a?auto=format&fit=crop&w=800&q=70" width="800" height="1247" loading="lazy" alt="어두운 배경에서 웃는 여성을 바라보는 남성"><span class="cap">커플 · 결혼기념일</span></button></li>
+    </ul>
+  </div>
+</section>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="사진 크게 보기" hidden>
+  <span class="count" id="lb-count" aria-live="polite"></span>
+  <button class="x" type="button" aria-label="닫기"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="1.6"/></svg></button>
+  <button class="prev" type="button" aria-label="이전 사진"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+  <figure><img id="lb-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt=""><figcaption id="lb-cap"></figcaption></figure>
+  <button class="next" type="button" aria-label="다음 사진"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+</div>
+
+<section class="sec alt" id="package" aria-labelledby="pk-t">
+  <div class="wrap">
+    <div class="sh">
+      <div><p class="en">Package</p><h2 id="pk-t">촬영 패키지와 가격</h2></div>
+      <p>모든 패키지에 촬영 원본 전체가 포함됩니다. 부가세 포함 금액이며, 예약금 5만원은 촬영 당일 잔금에서 빼 드립니다.</p>
+    </div>
+    <ul class="pk">
+      <li>
+        <div><h3>프로필</h3><p class="time">1시간 · 의상 2벌</p></div>
+        <ul><li>보정본 5장, 원본 전체</li><li>배경 2가지 (화이트 · 자연광 창가)</li><li>이력서 · SNS용 크기 따로 전달</li></ul>
+        <p class="price">150,000원<small>1인 기준</small></p>
+      </li>
+      <li>
+        <div><span class="best">가장 많이 찾는</span><h3>커플 스냅</h3><p class="time">2시간 · 스튜디오 + 광안리 해변</p></div>
+        <ul><li>보정본 15장, 원본 전체</li><li>일몰 시간에 맞춘 야외 촬영 30분</li><li>짧은 영상 클립 1개 (30초)</li></ul>
+        <p class="price">350,000원<small>2인 기준</small></p>
+      </li>
+      <li>
+        <div><h3>웨딩 스튜디오</h3><p class="time">4시간 · 드레스 3벌</p></div>
+        <ul><li>보정본 30장, 원본 전체</li><li>20×30 앨범 1권, 액자 1개</li><li>헤어 · 메이크업 업체 연계 (별도)</li></ul>
+        <p class="price">1,200,000원<small>평일 10% 할인</small></p>
+      </li>
+      <li>
+        <div><h3>가족</h3><p class="time">1시간 30분 · 최대 8인</p></div>
+        <ul><li>보정본 10장, 원본 전체</li><li>11×14 원목 액자 1개</li><li>돌 · 칠순 등 기념일 소품 준비</li></ul>
+        <p class="price">280,000원<small>8인 초과 시 1인 2만원</small></p>
+      </li>
+    </ul>
+    <p class="opts"><span>보정 추가<b>장당 15,000원</b></span><span>촬영 30분 연장<b>50,000원</b></span><span>부산 시내 출장<b>교통비 없음</b></span><span>반려동물 동반<b>무료</b></span></p>
+  </div>
+</section>
+
+<section class="sec" id="process" aria-labelledby="pr-t">
+  <div class="wrap">
+    <div class="sh">
+      <div><p class="en">Process</p><h2 id="pr-t">예약부터 사진을 받기까지</h2></div>
+      <p>사진이 처음이신 분도 걱정 없도록, 촬영 전에 한 번 꼭 이야기를 나눕니다.</p>
+    </div>
+    <ol class="steps">
+      <li><div><h3>예약 · 상담</h3><p>원하는 분위기의 사진을 몇 장 보내 주세요. 가능한 날짜를 안내드립니다.</p><span class="when">예약금 5만원</span></div></li>
+      <li><div><h3>사전 미팅</h3><p>의상 색 조합, 촬영 장소, 신경 쓰이는 각도를 미리 정합니다.</p><span class="when">촬영 3일 전 · 전화 20분</span></div></li>
+      <li><div><h3>촬영</h3><p>대화하듯 편하게 진행합니다. 중간중간 모니터로 같이 보며 고쳐 나가요.</p><span class="when">자연광 좋은 오전 · 일몰</span></div></li>
+      <li><div><h3>원본 전달 · 셀렉</h3><p>원본 전체를 온라인 앨범으로 보내 드리면 보정할 사진을 고르시면 됩니다.</p><span class="when">촬영 후 3일 안</span></div></li>
+      <li><div><h3>보정본 전달</h3><p>피부와 색감은 자연스럽게, 과한 체형 보정은 하지 않습니다. 수정 1회 포함.</p><span class="when">셀렉 후 14일 안</span></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec alt" id="faq" aria-labelledby="faq-t">
+  <div class="wrap">
+    <div class="sh"><div><p class="en">FAQ</p><h2 id="faq-t">자주 묻는 질문</h2></div></div>
+    <div class="faq">
+      <div>
+        <details><summary>비가 오면 야외 촬영은 어떻게 되나요?</summary><p>촬영 전날 오후 6시에 날씨를 보고 함께 정합니다. 날짜를 옮기거나 스튜디오 촬영으로 바꿀 수 있고, 추가 비용은 없습니다.</p></details>
+        <details><summary>원본 사진을 전부 받을 수 있나요?</summary><p>네. 흔들리거나 눈을 감은 컷만 빼고 촬영한 사진을 모두 고해상도로 드립니다. 보통 1시간에 200~300장 정도입니다.</p></details>
+      </div>
+      <div>
+        <details><summary>예약을 취소하면 예약금은 돌려받나요?</summary><p>촬영 7일 전까지는 전액, 3일 전까지는 50%를 돌려드립니다. 그 이후에는 한 번에 한해 날짜 변경으로 대신합니다.</p></details>
+        <details><summary>메이크업은 직접 해야 하나요?</summary><p>직접 하셔도 되고, 근처 제휴 샵을 안내받으실 수도 있습니다. 스튜디오에 파우더룸과 전신 거울이 있어 수정 메이크업이 편해요.</p></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="booking" aria-labelledby="bk-t">
+  <div class="wrap book">
+    <div class="book-info">
+      <p class="en">Booking</p>
+      <h2 id="bk-t">촬영 예약 문의</h2>
+      <p>원하는 날짜와 촬영 종류를 남겨 주시면 가능한 시간을 확인해 연락드립니다. 주말은 3~4주 전에 마감되는 편이에요.</p>
+      <dl>
+        <div><dt>운영</dt><dd>화–일 10:00–20:00 (월요일 휴무)</dd></div>
+        <div><dt>위치</dt><dd>부산광역시 수영구 광남로 112, 3층</dd></div>
+        <div><dt>주차</dt><dd>건물 지하 2시간 무료</dd></div>
+      </dl>
+    </div>
+    <form class="f" id="book-form" novalidate>
+      <div class="fld"><label for="b-kind">촬영 종류</label><select id="b-kind"><option>프로필</option><option>커플 스냅</option><option>웨딩 스튜디오</option><option>가족</option><option>기타 (내용에 적어 주세요)</option></select></div>
+      <div class="fld"><label for="b-date">희망 날짜</label><input id="b-date" type="date"></div>
+      <fieldset class="fld full"><legend>시간대</legend><div class="seg">
+        <label><input type="radio" name="bt" checked><span>오전</span></label>
+        <label><input type="radio" name="bt"><span>오후</span></label>
+        <label><input type="radio" name="bt"><span>일몰 무렵</span></label>
+      </div></fieldset>
+      <div class="fld"><label for="b-name">이름</label><input id="b-name" autocomplete="name" required></div>
+      <div class="fld"><label for="b-tel">연락처</label><input id="b-tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000" required></div>
+      <div class="fld"><label for="b-num">인원</label><input id="b-num" type="number" min="1" max="20" value="2" inputmode="numeric"></div>
+      <div class="fld"><label for="b-sns">인스타그램 (선택)</label><input id="b-sns" placeholder="@아이디"></div>
+      <div class="fld full"><label for="b-msg">원하는 분위기</label><textarea id="b-msg" placeholder="예) 결혼 1주년 기념이에요. 바다에서 자연스럽게 걷는 사진이 많았으면 좋겠어요."></textarea></div>
+      <label class="agree full"><input type="checkbox" required><span>예약 상담을 위한 개인정보 수집·이용에 동의합니다. (촬영 완료 후 1년 보관)</span></label>
+      <div class="fld full"><button class="btn" type="submit">예약 문의 보내기</button></div>
+      <p class="f-msg" role="status" aria-live="polite">미리보기 화면이라 실제로 접수되지 않아요.</p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="ft">
+  <div class="wrap">
+    <div class="row">
+      <p class="say">오늘의 얼굴을 오래 남기는 곳, 빛담</p>
+      <nav aria-label="하단 메뉴"><a href="#gallery">갤러리</a><a href="#package">가격</a><a href="#booking">예약</a></nav>
+    </div>
+    <address><span>상호: 스튜디오 빛담</span><span>대표: 문하늘</span><span>주소: 부산광역시 수영구 광남로 112, 3층</span><span>사업자등록번호: 000-00-00000</span><span>전화: 000-0000-0000</span></address>
+    <small>갤러리 사진은 촬영 고객의 게시 동의를 받아 올렸습니다. © 스튜디오 빛담</small>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var b=document.querySelector('.burger'),n=document.getElementById('nav');
+  function setNav(o){n.classList.toggle('open',o);b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'메뉴 닫기':'메뉴 열기');document.body.style.overflow=o?'hidden':''}
+  b.addEventListener('click',function(){setNav(!n.classList.contains('open'))});
+  n.addEventListener('click',function(e){if(e.target.closest('a'))setNav(false)});
+  addEventListener('resize',function(){if(innerWidth>860&&n.classList.contains('open'))setNav(false)});
+
+  // gallery filter
+  var items=[].slice.call(document.querySelectorAll('#masonry li'));
+  var fbtns=[].slice.call(document.querySelectorAll('.filters button'));
+  fbtns.forEach(function(btn){btn.addEventListener('click',function(){
+    var f=btn.dataset.f;
+    fbtns.forEach(function(x){x.setAttribute('aria-pressed',x===btn)});
+    items.forEach(function(li){li.hidden=!(f==='all'||li.dataset.c===f)});
+  })});
+
+  // lightbox
+  var lb=document.getElementById('lb'),img=document.getElementById('lb-img'),cap=document.getElementById('lb-cap'),cnt=document.getElementById('lb-count');
+  var x=lb.querySelector('.x'),prev=lb.querySelector('.prev'),next=lb.querySelector('.next');
+  var list=[],idx=0,opener=null;
+  function show(i){
+    idx=(i+list.length)%list.length;var t=list[idx],th=t.querySelector('img');
+    img.src=t.dataset.full;img.alt=th.alt;cap.textContent=t.querySelector('.cap').textContent;cnt.textContent=(idx+1)+' / '+list.length;
+  }
+  function open(t){
+    list=items.filter(function(li){return !li.hidden}).map(function(li){return li.querySelector('button')});
+    opener=t;show(list.indexOf(t));lb.hidden=false;document.body.style.overflow='hidden';x.focus();
+  }
+  function close(){lb.hidden=true;document.body.style.overflow='';img.src='data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';if(opener)opener.focus()}
+  document.getElementById('masonry').addEventListener('click',function(e){var t=e.target.closest('button');if(t)open(t)});
+  x.addEventListener('click',close);
+  prev.addEventListener('click',function(){show(idx-1)});
+  next.addEventListener('click',function(){show(idx+1)});
+  lb.addEventListener('click',function(e){if(e.target===lb||e.target.tagName==='FIGURE')close()});
+  document.addEventListener('keydown',function(e){
+    if(!lb.hidden){
+      if(e.key==='Escape'){close()}
+      else if(e.key==='ArrowLeft'){show(idx-1)}
+      else if(e.key==='ArrowRight'){show(idx+1)}
+      else if(e.key==='Tab'){var f=[x,prev,next],i=f.indexOf(document.activeElement);e.preventDefault();f[(i+(e.shiftKey?-1:1)+f.length)%f.length].focus()}
+    }else if(e.key==='Escape'&&n.classList.contains('open')){setNav(false);b.focus()}
+  });
+  var sx=0;
+  lb.addEventListener('touchstart',function(e){sx=e.touches[0].clientX},{passive:true});
+  lb.addEventListener('touchend',function(e){var d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>50)show(idx+(d<0?1:-1))});
+
+  var d=document.getElementById('b-date');d.min=new Date().toISOString().slice(0,10);
+  document.querySelectorAll('form.f').forEach(function(f){
+    f.addEventListener('submit',function(e){e.preventDefault();var m=f.querySelector('.f-msg');m.classList.add('show');m.setAttribute('tabindex','-1');m.focus()});
+  });
+})();
+</script>
+<script src="/assets/preview-bar.js" data-slug="folio-studio" data-name="사진·영상 스튜디오" defer></script>
+</body>
+</html>
