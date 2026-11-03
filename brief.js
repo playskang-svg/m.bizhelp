@@ -233,6 +233,7 @@ catch(x){M.textContent=x.message+' 잠시 뒤 다시 보내시거나 cosmos0302@
 
 async function submit(request, env, url, o) {
   if (request.headers.get('origin') !== url.origin) return json({ error: '허용되지 않은 요청이에요.' }, 403);
+  if (o.status !== 'paid') return json({ error: '착수금이 확인된 뒤에 보낼 수 있어요.' }, 403);
   const b = await request.json().catch(() => null);
   if (!b || typeof b !== 'object') return json({ error: '요청 형식을 확인해 주세요.' }, 400);
   if (b.website) return json({ ok: true }); // 봇용 숨김 칸
