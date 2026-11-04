@@ -137,7 +137,10 @@ details.card .card{border:0;padding:0;margin:0}
 .flow .when{display:inline-block;margin-top:6px;font-size:13px;font-weight:700;color:var(--accent);background:#fff1ec;padding:3px 10px;border-radius:999px}
 .ex{display:grid;grid-template-columns:1fr auto;gap:4px 12px;font-size:14px;margin-top:6px}.ex span{color:var(--sub)}.ex b{text-align:right;font-variant-numeric:tabular-nums}.ex .t{border-top:1px solid var(--line);padding-top:6px;font-weight:700;color:var(--ink)}
 .notice{margin-top:12px;padding:10px 12px;border-radius:10px;background:#fff8f6;border:1px solid #f3c2b8;font-size:14px}
-.vol{font-size:12px;color:var(--sub);margin-left:4px;font-style:normal}</style>`;
+.vol{font-size:12px;color:var(--sub);margin-left:4px;font-style:normal}
+.tg{padding:0 0 14px;margin:0 0 14px;border-bottom:1px solid var(--line)}.tg-h{display:flex;gap:8px;align-items:center;font-weight:700;font-size:16px;margin:0 0 6px}
+.tg-h span{width:24px;height:24px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:13px;flex:none}
+.tg-p{margin:8px 0 2px;font-size:14px}.tg-p b{color:var(--accent)}.tg-s{margin:0;font-size:14px;background:#f5f6f8;border-radius:10px;padding:8px 10px}</style>`;
 const page = (t, body, script = '') => shell(t, CSS + body, script);
 const ex = (plan) => won(Math.floor((PLANS[plan].price * RATE) / 100));
 
@@ -171,6 +174,32 @@ function keywordBlock() {
 <ul class="ul sub" style="margin-top:10px"><li>제목 앞쪽에 <b>지역+업종+홈페이지</b>를 넣고, 본문에 키워드를 2~3번 자연스럽게 써 주세요.</li>
 <li>한 글에 한 업종만 다루면 검색에 더 잘 걸려요. 업종별 템플릿 링크(파트너 화면에서 만들 수 있어요)를 함께 넣어 주세요.</li>
 <li>가격·기간은 이 화면에 적힌 사실만 쓰고, 써 보지 않은 후기를 지어내지 마세요.</li></ul></div>`;
+}
+
+// 소개할 손님 찾는 법: 검색으로 찾기 쉬운 세 유형. 상품 추천은 홈 가격 영역 기준
+const TARGETS = [
+  ['오래된 홈페이지를 쓰는 업체', [
+    '네이버에서 "ㅇㅇ 치과", "ㅇㅇ 인테리어"처럼 지역+업종으로 검색해 홈페이지를 열어 보세요.',
+    '휴대폰에서 글씨가 작게 보이거나 화면이 잘리는 곳, 주소창에 "주의 요함"이 뜨는 곳(https 아님)',
+    '맨 아래 저작권 연도가 몇 년 전이거나, 공지·사진이 오래 그대로인 곳',
+  ], '템플릿형·기업형', '"휴대폰에서 보기 편하게 새로 바꾸면 서버비 없이 19만원부터예요."'],
+  ['블로그·플레이스는 있는데 홈페이지가 없는 곳', [
+    '네이버 플레이스의 "홈페이지" 칸이 비었거나 블로그 주소만 걸린 가게·병원·공방',
+    '인스타그램 프로필 링크가 없거나 링크트리만 있는 곳',
+    '블로그 글은 꾸준한데 예약·문의를 댓글이나 전화로만 받는 곳',
+  ], '원페이지형·템플릿형', '"블로그 글은 그대로 두고, 검색에 걸리는 내 홈페이지를 하나 두면 믿음이 달라져요."'],
+  ['보험설계사·영업직 개인 소개 페이지', [
+    '보험·자동차·부동산·렌탈처럼 사람을 보고 계약하는 영업직',
+    '명함·문자에 넣을 내 소개 링크(경력, 자격, 상담 분야, 후기, 상담 신청)가 필요한 분',
+    '카카오톡 프로필이나 블로그 대신 깔끔한 한 장짜리 소개가 필요한 분',
+  ], '원페이지형(19만원)', '"명함에 QR 하나 넣으면 고객이 상담 전에 나를 먼저 알고 와요."'],
+];
+function targetsBlock() {
+  return `<div class="card">${TARGETS.map(([t, how, plan, say], i) => `<div class="tg"><p class="tg-h"><span>${i + 1}</span>${t}</p>
+<ul class="ul sub">${how.map((h) => `<li>${h}</li>`).join('')}</ul>
+<p class="tg-p">추천 상품 <b>${plan}</b></p><p class="tg-s">${say}</p></div>`).join('')}
+<p class="note">보험설계사 소개 페이지는 자기소개·상담 안내 중심으로 만들어요. 보험 상품을 광고하는 문구는 소속 회사·협회 광고 심의를 거쳐야 해서 넣지 않아요.</p>
+<p class="note">찾은 업체에 직접 연락할 때는 한 번만, 정중하게. 같은 곳에 반복 연락하거나 도배하면 금지 행위예요.</p></div>`;
 }
 
 // 지급 규정·일정 도식(모집 화면·파트너 화면 공통)
@@ -226,6 +255,9 @@ function landing(p) {
 <li>회사 소개서 대신 홈페이지가 필요한 제조·IT·세무·인테리어 업체</li>
 <li>스마트스토어 말고 자기 쇼핑몰을 갖고 싶은 판매자</li></ul>
 <p class="note">홍보에 쓰기 좋은 사실: 19만원부터, 템플릿 25종 미리보기, 서버비 0원, 도메인 없으면 bizhelp 무료 주소, 템플릿형 2주 오픈.</p></div>
+
+<h2>검색으로 손님 찾는 법</h2>
+${targetsBlock()}
 
 <h2>글 쓸 때 추천 키워드</h2>
 ${keywordBlock()}
@@ -314,6 +346,7 @@ ${sum('reclaim') ? `<p class="note">환불로 다음 지급에서 뺄 금액: ${
 ${p.payout_ready ? `<p class="sub">${esc(p.payout_hint || '등록됨')} · <a href="/partner/payout-info">바꾸기</a></p>` : `<p class="sub">${due ? `<b style="color:var(--accent)">지급할 수수료 ${won(due)}원이 있어요.</b> ` : ''}지급받으려면 정산 정보(실명·주민등록번호·계좌)를 한 번 등록해 주세요. 사이트가 아닌 비즈헬프 구글 비공개 시트에만 저장돼요.</p><a class="btn btn2" href="/partner/payout-info">정산 정보 등록</a>`}</div>
 <h2>지급 규정·일정</h2>
 ${payFlow()}
+<details class="card"><summary style="font-weight:600;cursor:pointer">검색으로 손님 찾는 법 보기</summary><div style="margin-top:12px">${targetsBlock()}</div></details>
 <details class="card"><summary style="font-weight:600;cursor:pointer">글 쓸 때 추천 키워드·조합 보기</summary><div style="margin-top:12px">${keywordBlock()}</div></details>
 <div class="card"><label>내 링크로 들어온 접수</label>${orders.length ? `<table class="tbl"><thead><tr><th>날짜</th><th>손님</th><th>결제</th><th>수수료</th></tr></thead><tbody>${orow}</tbody></table>` : '<p class="sub">아직 없어요. 링크를 공유해 보세요.</p>'}</div>
 ${pays.length ? `<div class="card"><label>지급 내역</label><table class="tbl"><thead><tr><th>지급일</th><th>수수료</th><th>세금</th><th>입금액</th></tr></thead><tbody>${prow}</tbody></table></div>` : ''}
