@@ -2,6 +2,7 @@
 // 주문·결제(/order, /admin)는 orders.js. 같은 D1의 orders 테이블을 쓴다.
 import templates from './templates.json';
 import { orderRoutes } from './orders.js';
+import { withRef } from './partners.js';
 
 const MAX_BODY_BYTES = 12_000;
 
@@ -76,7 +77,7 @@ export default {
     // 템플릿 목록은 홈에 있다
     if (url.pathname === '/templates' || url.pathname === '/templates/') return Response.redirect(new URL('/#templates', url), 302);
     const order = await orderRoutes(request, env, url, templates, ctx);
-    if (order) return order;
-    return env.ASSETS.fetch(request);
+    if (order) return withRef(request, env, url, ctx, order);
+    return withRef(request, env, url, ctx, await env.ASSETS.fetch(request)); // ?ref= 로 온 홈·템플릿에 추천 쿠키
   },
 };

@@ -1,0 +1,340 @@
+// 파트너(제휴 마케팅): 가입 → 추천 링크(?ref=코드) → 30일 쿠키 → 주문에 ref_code → 결제 확인 시 수수료(총 제작비의 20%)
+// 수수료는 30일 거치(hold) 뒤 확정, 확정 합계 1만원 이상이면 출금 신청 → 3.3% 원천징수 후 운영자가 이체.
+// 주민번호·계좌는 D1에 두지 않는다. /partner/payout-info가 서명한 링크로 구글 Apps Script 폼을 열고, 거기 시트에만 저장된다.
+import { PLANS, won, esc, json, html, shell, adminToken } from './orders.js';
+
+export const RATE = 20; // %, 파트너별 rate 칸으로 바꿀 수 있다
+const HOLD_DAYS = 30;
+const MIN_PAYOUT = 10000;
+const REF_DAYS = 30;
+const CODE_RE = /^[a-z0-9]{6}$/;
+const clip = (v, n) => (typeof v === 'string' ? v.trim().slice(0, n) : '');
+const enc = new TextEncoder();
+const hex = (buf) => [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join('');
+const cookieOf = (request, name) => ((request.headers.get('cookie') || '').split(/;\s*/).find((c) => c.startsWith(name + '=')) || '').slice(name.length + 1);
+const mask = (s) => { const t = String(s || ''); return t.length <= 1 ? '*' : t.length === 2 ? t[0] + '*' : t[0] + '*'.repeat(t.length - 2) + t[t.length - 1]; };
+const STATUS = { hold: '거치 중', confirmed: '확정', requested: '출금 신청', paid: '지급 완료', canceled: '취소(환불)' };
+
+async function hmacHex(secret, msg) {
+  const key = await crypto.subtle.importKey('raw', enc.encode(secret), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+  return hex(await crypto.subtle.sign('HMAC', key, enc.encode(msg)));
+}
+async function hashPw(pw, saltHex) {
+  const key = await crypto.subtle.importKey('raw', enc.encode(pw), 'PBKDF2', false, ['deriveBits']);
+  const salt = new Uint8Array(saltHex.match(/../g).map((h) => parseInt(h, 16)));
+  return hex(await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt, iterations: 100000 }, key, 256)); // Workers 상한 10만
+}
+const sameHex = (a, b) => a.length === b.length && [...a].reduce((d, c, i) => d | (c.charCodeAt(0) ^ b.charCodeAt(i)), 0) === 0;
+const randCode = () => [...crypto.getRandomValues(new Uint8Array(6))].map((b) => 'abcdefghjkmnpqrstuvwxyz23456789'[b % 31]).join('');
+
+/* ---------- 세션 ---------- */
+async function session(request, env) {
+  const [id, exp, sig] = cookieOf(request, 'mbp').split('.');
+  if (!id || !exp || !sig || !env.SESSION_SECRET || Number(exp) < Date.now() / 1000) return null;
+  if (!sameHex(sig, await hmacHex(env.SESSION_SECRET, `partner:${id}.${exp}`))) return null;
+  const p = await env.LEADS.prepare('SELECT * FROM partners WHERE id = ?').bind(Number(id)).first();
+  return p && p.status === 'active' ? p : null;
+}
+async function sessionCookie(env, id) {
+  const exp = Math.floor(Date.now() / 1000) + 30 * 86400;
+  return `mbp=${id}.${exp}.${await hmacHex(env.SESSION_SECRET, `partner:${id}.${exp}`)}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${30 * 86400}`;
+}
+const go = (location, cookie) => new Response(null, { status: 303, headers: { location, ...(cookie ? { 'set-cookie': cookie } : {}) } });
+
+/* ---------- 추적: 워커가 페이지를 내줄 때 ?ref= 를 쿠키로 남긴다 ---------- */
+export async function withRef(request, env, url, ctx, res) {
+  const code = (url.searchParams.get('ref') || '').toLowerCase();
+  if (!CODE_RE.test(code) || request.method !== 'GET') return res;
+  const out = new Response(res.body, res);
+  out.headers.append('set-cookie', `bh_ref=${code}; Path=/; Secure; SameSite=Lax; Max-Age=${REF_DAYS * 86400}`); // 마지막으로 누른 링크가 이긴다
+  ctx.waitUntil(env.LEADS.prepare("INSERT INTO partner_clicks (code, day, n) SELECT ?, date('now'), 1 WHERE EXISTS (SELECT 1 FROM partners WHERE code = ? AND status = 'active') ON CONFLICT(code, day) DO UPDATE SET n = n + 1").bind(code, code).run().catch(() => {}));
+  return out;
+}
+
+// 주문 생성 때: 쿠키의 코드가 살아 있는 파트너이고, 파트너 본인 주문이 아니면 코드를 돌려준다
+export async function refFor(request, env, email, phone) {
+  const code = cookieOf(request, 'bh_ref').toLowerCase();
+  if (!CODE_RE.test(code)) return null;
+  const p = await env.LEADS.prepare("SELECT email, phone FROM partners WHERE code = ? AND status = 'active'").bind(code).first();
+  if (!p || p.email === email || p.phone === phone) return null;
+  return code;
+}
+
+// 결제 확인(markPaid) 때: 총 제작비 기준 수수료를 거치 상태로 만든다
+export async function addCommission(env, o) {
+  if (!o.ref_code) return;
+  const p = await env.LEADS.prepare('SELECT id, rate FROM partners WHERE code = ?').bind(o.ref_code).first();
+  if (!p) return;
+  const base = PLANS[o.plan]?.price || o.amount;
+  await env.LEADS.prepare(`INSERT OR IGNORE INTO commissions (partner_id, order_id, base, rate, amount, hold_until) VALUES (?, ?, ?, ?, ?, datetime('now', '+${HOLD_DAYS} days'))`)
+    .bind(p.id, o.id, base, p.rate, Math.floor((base * p.rate) / 100)).run();
+}
+
+const settle = (env) => env.LEADS.prepare("UPDATE commissions SET status = 'confirmed' WHERE status = 'hold' AND hold_until <= datetime('now')").run();
+
+// 사업소득 3.3%: 소득세 3%(10원 미만 버림, 1,000원 미만이면 0) + 지방소득세 그 10%
+export function tax(gross) {
+  let inc = Math.floor((gross * 0.03) / 10) * 10;
+  if (inc < 1000) inc = 0;
+  const loc = Math.floor((inc * 0.1) / 10) * 10;
+  return { inc, loc, net: gross - inc - loc };
+}
+
+/* ---------- 정산 정보(구글) ---------- */
+async function payoutLink(env, p) {
+  const exp = Math.floor(Date.now() / 1000) + 30 * 60;
+  const sig = await hmacHex(env.FORM_SECRET, `payout:${p.id}.${exp}`);
+  return `${env.FORM_URL}?act=payout&p=${p.id}&exp=${exp}&sig=${sig}&n=${encodeURIComponent(p.name)}`;
+}
+async function syncPayout(env, p) {
+  if (!env.FORM_URL || !env.FORM_SECRET) return;
+  try {
+    const r = await fetch(env.FORM_URL, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ secret: env.FORM_SECRET, action: 'payoutStatus', id: String(p.id) }) });
+    const j = await r.json();
+    if (j.ok && j.info) await env.LEADS.prepare('UPDATE partners SET payout_ready = 1, payout_hint = ? WHERE id = ?').bind(`${j.info.bank} ****${j.info.last4}`.slice(0, 60), p.id).run();
+  } catch { /* 다음에 다시 */ }
+}
+
+/* ---------- 화면 ---------- */
+const CSS = `<style>.tbl{width:100%;border-collapse:collapse;font-size:14px}.tbl th,.tbl td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}.tbl th{color:var(--sub);font-weight:600}
+.stat{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.stat div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px}.stat b{display:block;font-size:20px}.stat span{font-size:13px;color:var(--sub)}
+.link{display:flex;gap:8px}.link input{flex:1;font:inherit;font-size:14px;padding:10px;border:1px solid var(--line);border-radius:10px}.link button{width:auto;font-size:14px;padding:10px 14px}
+select,input[type=password]{width:100%;font:inherit;padding:12px;border:1px solid var(--line);border-radius:10px;background:#fff}.sub{font-size:14px;color:var(--sub)}.btn2{background:#fff;color:var(--ink);border:1px solid var(--ink)}
+.ok{color:#0a7a3d;font-weight:600}.tag{font-size:12px;padding:2px 8px;border-radius:999px;background:#f0f1f3;white-space:nowrap}</style>`;
+const page = (t, body, script = '') => shell(t, CSS + body, script);
+const ex = (plan) => won(Math.floor((PLANS[plan].price * RATE) / 100));
+
+function landing(p) {
+  const rows = Object.entries(PLANS).map(([k, v]) => `<div class="row"><span>${v.name} (${won(v.price)}원)</span><b>${ex(k)}원</b></div>`).join('');
+  return page('파트너 모집', `
+<h1>소개하면 제작비의 ${RATE}%를 드려요</h1>
+<p class="lead">블로그·인스타·카페에 비즈헬프 홈페이지 제작을 소개해 주세요. 내 링크로 들어온 손님이 계약하면 총 제작비의 ${RATE}%를 정산해 드려요.</p>
+<div class="card"><label>한 건에 받는 수수료</label>${rows}<p class="note">착수금만이 아니라 총 제작비 기준이에요.</p></div>
+<div class="card"><label>이렇게 진행돼요</label>
+<div class="row"><span>1</span><b>가입하면 바로 내 링크 발급</b></div>
+<div class="row"><span>2</span><b>링크로 들어온 손님은 ${REF_DAYS}일 동안 내 손님</b></div>
+<div class="row"><span>3</span><b>손님 결제 확인 → 수수료 적립(${HOLD_DAYS}일 거치)</b></div>
+<div class="row"><span>4</span><b>확정 ${won(MIN_PAYOUT)}원부터 출금 신청 → 3.3% 공제 후 이체</b></div>
+<p class="note">거치 기간 안에 손님이 환불하면 그 건의 수수료는 취소돼요. 진행 현황은 파트너 화면에서 실시간으로 볼 수 있어요.</p></div>
+${p ? '<a class="btn" href="/partner/dashboard">내 파트너 화면</a>' : '<a class="btn" href="/partner/join">파트너 가입하기</a><p style="text-align:center;margin:12px 0 0"><a href="/partner/login">이미 가입했어요 · 로그인</a></p>'}
+<p class="note" style="margin-top:16px"><a href="/partner/terms">파트너 약관</a></p>`);
+}
+
+function terms() {
+  return page('파트너 약관', `<h1>파트너 약관</h1><div class="card sub">
+<p><b>1. 수수료</b> 파트너 링크로 들어와 ${REF_DAYS}일 안에 주문하고 결제가 확인된 건마다 해당 상품 총 제작비의 ${RATE}%를 드립니다(유지관리 월 요금 제외). 같은 손님이 여러 링크를 눌렀다면 마지막 링크가 인정됩니다.</p>
+<p><b>2. 거치와 확정</b> 수수료는 결제 확인 뒤 ${HOLD_DAYS}일 동안 거치되며 이 기간에 손님이 환불하면 취소됩니다. 거치가 끝나면 확정됩니다.</p>
+<p><b>3. 출금</b> 확정 수수료가 ${won(MIN_PAYOUT)}원 이상이면 출금 신청할 수 있습니다. 사업소득 원천징수(소득세 3%, 지방소득세 0.3%)를 뺀 금액을 등록한 본인 명의 계좌로 이체합니다. 원천징수 신고를 위해 실명·주민등록번호·계좌를 받으며, 이 정보는 사이트가 아닌 운영자의 구글 계정 비공개 시트에 보관됩니다.</p>
+<p><b>4. 광고 표시</b> 홍보 글에는 "수수료를 받는 광고(제휴 링크)"임을 글 앞부분에 분명히 밝혀야 합니다(추천·보증 등에 관한 표시·광고 심사지침).</p>
+<p><b>5. 금지</b> 본인·가족 주문, 허위·과장 내용(무료, 보장 등), 스팸·도배, 검색광고에 비즈헬프 상표 키워드 입찰, 다른 사람 명의 가입. 적발 시 수수료를 취소하고 이용을 중지할 수 있습니다.</p>
+<p><b>6. 다단계 아님</b> 파트너가 다른 파트너를 모집해서 받는 보상은 없습니다.</p>
+<p><b>7. 변경·해지</b> 수수료율과 조건은 7일 전에 이 화면에 알린 뒤 바꿀 수 있으며, 바뀌기 전 결제 건은 이전 조건을 따릅니다. 파트너는 언제든 탈퇴할 수 있고, 확정된 수수료는 지급합니다.</p>
+</div><a class="btn btn2" href="/partner">돌아가기</a>`);
+}
+
+function joinPage() {
+  return page('파트너 가입', `<h1>파트너 가입</h1><p class="lead">가입하면 바로 내 추천 링크가 나와요. 정산 정보(실명·계좌)는 첫 출금 전에 따로 받아요.</p>
+<form id="f" class="card" novalidate>
+<div class="f"><label for="email">이메일(아이디)</label><input type="email" id="email" name="email" autocomplete="email" required></div>
+<div class="f"><label for="pw">비밀번호 <small class="sub">8자 이상</small></label><input type="password" id="pw" name="pw" autocomplete="new-password" required></div>
+<div class="f"><label for="name">이름(실명)</label><input type="text" id="name" name="name" autocomplete="name" required></div>
+<div class="f"><label for="phone">휴대폰</label><input type="tel" id="phone" name="phone" autocomplete="tel" inputmode="tel" required></div>
+<div class="f"><label for="channel">주로 홍보할 곳</label><select id="channel" name="channel"><option>블로그</option><option>인스타그램</option><option>유튜브</option><option>카페·커뮤니티</option><option>스레드</option><option>지인 소개</option><option>기타</option></select></div>
+<div class="f"><label for="channelUrl">채널 주소 <small class="sub">선택</small></label><input type="text" id="channelUrl" name="channelUrl" placeholder="https://"></div>
+<label class="agree"><input type="checkbox" name="agree"> <span><a href="/partner/terms" target="_blank">파트너 약관</a>과 광고 표시 의무, 개인정보(이메일·이름·휴대폰·채널) 수집·이용에 동의해요. (필수)</span></label>
+<label class="agree" style="margin-top:8px"><input type="checkbox" name="marketing"> <span>새 상품·수수료 이벤트 안내를 이메일로 받을게요. (선택)</span></label>
+<input class="hp" name="website" tabindex="-1" autocomplete="off">
+<p class="err" id="m" role="alert"></p><button id="b">가입하고 링크 받기</button></form>
+<p style="text-align:center"><a href="/partner/login">이미 가입했어요 · 로그인</a></p>`,
+  `const f=document.getElementById('f'),m=document.getElementById('m'),b=document.getElementById('b');f.addEventListener('submit',async e=>{e.preventDefault();m.textContent='';b.disabled=true;
+const d={email:f.email.value,pw:f.pw.value,name:f.name.value,phone:f.phone.value,channel:f.channel.value,channelUrl:f.channelUrl.value,agree:f.agree.checked,marketing:f.marketing.checked,website:f.website.value};
+try{const r=await fetch('/api/partner/join',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(d)});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||'가입하지 못했어요.');location.href='/partner/dashboard'}catch(x){m.textContent=x.message;b.disabled=false}});`);
+}
+
+function loginPage() {
+  return page('파트너 로그인', `<h1>파트너 로그인</h1>
+<form id="f" class="card" novalidate>
+<div class="f"><label for="email">이메일</label><input type="email" id="email" name="email" autocomplete="email" required></div>
+<div class="f"><label for="pw">비밀번호</label><input type="password" id="pw" name="pw" autocomplete="current-password" required></div>
+<p class="err" id="m" role="alert"></p><button id="b">로그인</button></form>
+<p class="note" style="text-align:center">비밀번호를 잊었다면 가입한 이메일로 비즈헬프에 알려 주세요. 확인 후 임시 비밀번호를 보내 드려요.</p>
+<p style="text-align:center"><a href="/partner/join">처음이에요 · 가입하기</a></p>`,
+  `const f=document.getElementById('f'),m=document.getElementById('m'),b=document.getElementById('b');f.addEventListener('submit',async e=>{e.preventDefault();m.textContent='';b.disabled=true;
+try{const r=await fetch('/api/partner/login',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email:f.email.value,pw:f.pw.value})});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||'로그인하지 못했어요.');location.href='/partner/dashboard'}catch(x){m.textContent=x.message;b.disabled=false}});`);
+}
+
+async function dashboard(env, url, p, templates) {
+  await settle(env);
+  const link = `${url.origin}/?ref=${p.code}`;
+  const clicks = await env.LEADS.prepare("SELECT COALESCE(SUM(n),0) AS n FROM partner_clicks WHERE code = ? AND day >= date('now','-30 days')").bind(p.code).first();
+  const { results: orders } = await env.LEADS.prepare(
+    'SELECT o.id, o.created_at, o.plan, o.plan_name, o.status, o.name, c.amount, c.status AS cs, c.hold_until FROM orders o LEFT JOIN commissions c ON c.order_id = o.id WHERE o.ref_code = ? ORDER BY o.id DESC LIMIT 200',
+  ).bind(p.code).all();
+  const sum = (s) => orders.filter((o) => o.cs === s).reduce((a, o) => a + o.amount, 0);
+  const { results: pays } = await env.LEADS.prepare('SELECT * FROM payouts WHERE partner_id = ? ORDER BY id DESC LIMIT 50').bind(p.id).all();
+  const confirmed = sum('confirmed');
+  const canWithdraw = confirmed >= MIN_PAYOUT && p.payout_ready;
+  const t = tax(confirmed);
+  const orow = orders.map((o) => `<tr><td>${esc(o.created_at.slice(0, 10))}</td><td>${esc(mask(o.name))}<br><small class="sub">${esc(o.plan_name)}</small></td><td>${o.status === 'paid' ? '결제 완료' : o.status === 'pending' ? '결제 대기' : '취소'}</td><td>${o.cs ? `${won(o.amount)}원<br><span class="tag">${STATUS[o.cs]}${o.cs === 'hold' ? ` ~${esc(o.hold_until.slice(5, 10))}` : ''}</span>` : '-'}</td></tr>`).join('');
+  const prow = pays.map((x) => `<tr><td>${esc(x.requested_at.slice(0, 10))}</td><td>${won(x.gross)}원</td><td>${won(x.net)}원</td><td>${x.status === 'paid' ? `<span class="ok">지급 ${esc((x.paid_at || '').slice(0, 10))}</span>` : x.status === 'rejected' ? `반려${x.memo ? `<br><small class="sub">${esc(x.memo)}</small>` : ''}` : '처리 중'}</td></tr>`).join('');
+  const opts = templates.map((t2) => `<option value="${esc(t2.slug)}">${esc(t2.title)} · ${esc(t2.name)}</option>`).join('');
+  return page('파트너 화면', `
+<div class="top" style="margin-top:-8px"><span class="sub">${esc(p.name)} 파트너 · 코드 <b>${esc(p.code)}</b></span><a href="/partner/logout">로그아웃</a></div>
+<h1>내 추천 링크</h1>
+<div class="card"><div class="link"><input id="lk" value="${esc(link)}" readonly><button type="button" data-c="lk">복사</button></div>
+<p class="note">이 링크로 들어온 손님은 ${REF_DAYS}일 동안 내 손님으로 잡혀요. 홍보 글 앞부분에 "제휴 링크로 수수료를 받을 수 있어요"라고 꼭 적어 주세요.</p>
+<label for="tp" style="margin-top:14px">특정 템플릿으로 보내는 링크</label><select id="tp"><option value="">홈(전체 템플릿)</option>${opts}</select>
+<div class="link" style="margin-top:8px"><input id="lk2" value="${esc(link)}" readonly><button type="button" data-c="lk2">복사</button></div></div>
+<div class="stat">
+<div><span>최근 30일 클릭</span><b>${won(clicks.n)}</b></div><div><span>접수(주문)</span><b>${orders.length}건</b></div>
+<div><span>거치 중</span><b>${won(sum('hold'))}원</b></div><div><span>확정(출금 가능)</span><b>${won(confirmed)}원</b></div>
+<div><span>출금 신청</span><b>${won(sum('requested'))}원</b></div><div><span>지급 완료</span><b>${won(sum('paid'))}원</b></div></div>
+<div class="card" style="margin-top:14px"><label>출금</label>
+${p.payout_ready ? `<p class="sub">정산 계좌: <b>${esc(p.payout_hint || '등록됨')}</b> · <a href="/partner/payout-info">바꾸기</a></p>` : `<p class="sub">출금하려면 정산 정보(실명·주민등록번호·계좌)를 먼저 등록해 주세요. 사이트가 아닌 비즈헬프 구글 비공개 시트에만 저장돼요.</p><a class="btn btn2" href="/partner/payout-info">정산 정보 등록</a>`}
+${confirmed >= MIN_PAYOUT ? `<p class="sub" style="margin-top:12px">확정 ${won(confirmed)}원 − 소득세 ${won(t.inc)}원 − 지방소득세 ${won(t.loc)}원 = <b>${won(t.net)}원</b> 입금</p>` : `<p class="note">확정 금액이 ${won(MIN_PAYOUT)}원 이상이 되면 출금할 수 있어요.</p>`}
+${canWithdraw ? '<form method="post" action="/api/partner/withdraw" onsubmit="return confirm(\'출금을 신청할까요?\')"><button>출금 신청</button></form>' : ''}</div>
+<div class="card"><label>내 링크로 들어온 접수</label>${orders.length ? `<table class="tbl"><thead><tr><th>날짜</th><th>손님</th><th>결제</th><th>수수료</th></tr></thead><tbody>${orow}</tbody></table>` : '<p class="sub">아직 없어요. 링크를 공유해 보세요.</p>'}</div>
+${pays.length ? `<div class="card"><label>출금 내역</label><table class="tbl"><thead><tr><th>신청일</th><th>신청액</th><th>입금액</th><th>상태</th></tr></thead><tbody>${prow}</tbody></table></div>` : ''}
+<p class="note"><a href="/partner/terms">파트너 약관</a> · 시각은 UTC 기준이에요.</p>`,
+  `const L=${JSON.stringify(link)},O=${JSON.stringify(url.origin)},C=${JSON.stringify(p.code)};document.getElementById('tp').onchange=e=>{document.getElementById('lk2').value=e.target.value?O+'/templates/'+e.target.value+'/?ref='+C:L};
+document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{navigator.clipboard.writeText(document.getElementById(b.dataset.c).value).then(()=>{b.textContent='복사됨';setTimeout(()=>b.textContent='복사',1500)})});`);
+}
+
+/* ---------- API ---------- */
+async function join(request, env, url) {
+  if (request.headers.get('origin') !== url.origin) return json({ error: '허용되지 않은 요청이에요.' }, 403);
+  const b = await request.json().catch(() => ({}));
+  if (b?.website) return json({ ok: true });
+  const email = clip(b?.email, 100).toLowerCase();
+  if (!/^[^\s@<>"]+@[^\s@<>"]+\.[a-z]{2,}$/.test(email)) return json({ error: '이메일을 확인해 주세요.' }, 400);
+  const pw = typeof b?.pw === 'string' ? b.pw : '';
+  if (pw.length < 8 || pw.length > 100) return json({ error: '비밀번호는 8자 이상으로 정해 주세요.' }, 400);
+  const name = clip(b?.name, 30);
+  if (name.length < 2) return json({ error: '이름을 적어 주세요.' }, 400);
+  const phone = clip(b?.phone, 20).replace(/\D/g, '');
+  if (!/^01\d{8,9}$/.test(phone)) return json({ error: '휴대폰 번호를 확인해 주세요.' }, 400);
+  if (b?.agree !== true) return json({ error: '약관과 개인정보 수집에 동의해 주세요.' }, 400);
+  if (env.LEAD_RATE_LIMITER) {
+    const { success } = await env.LEAD_RATE_LIMITER.limit({ key: `pjoin:${request.headers.get('cf-connecting-ip') || 'x'}` });
+    if (!success) return json({ error: '잠시 뒤 다시 시도해 주세요.' }, 429);
+  }
+  const salt = hex(crypto.getRandomValues(new Uint8Array(16)));
+  const pwHash = await hashPw(pw, salt);
+  for (let i = 0; i < 5; i++) {
+    try {
+      const r = await env.LEADS.prepare('INSERT INTO partners (code, email, pw_hash, pw_salt, name, phone, channel, channel_url, marketing, rate) VALUES (?,?,?,?,?,?,?,?,?,?)')
+        .bind(randCode(), email, pwHash, salt, name, phone, clip(b?.channel, 20) || '기타', clip(b?.channelUrl, 200), b?.marketing === true ? 1 : 0, RATE).run();
+      return new Response(JSON.stringify({ ok: true }), { headers: { 'content-type': 'application/json', 'set-cookie': await sessionCookie(env, r.meta.last_row_id) } });
+    } catch (e) {
+      if (/UNIQUE.*email/i.test(e.message)) return json({ error: '이미 가입한 이메일이에요. 로그인해 주세요.' }, 409);
+      if (!/UNIQUE/i.test(e.message)) throw e; // 코드가 겹치면 다시
+    }
+  }
+  return json({ error: '잠시 뒤 다시 시도해 주세요.' }, 500);
+}
+
+async function login(request, env, url) {
+  if (request.headers.get('origin') !== url.origin) return json({ error: '허용되지 않은 요청이에요.' }, 403);
+  const b = await request.json().catch(() => ({}));
+  if (env.LEAD_RATE_LIMITER) {
+    const { success } = await env.LEAD_RATE_LIMITER.limit({ key: `plogin:${request.headers.get('cf-connecting-ip') || 'x'}` });
+    if (!success) return json({ error: '잠시 뒤 다시 시도해 주세요.' }, 429);
+  }
+  const p = await env.LEADS.prepare('SELECT * FROM partners WHERE email = ?').bind(clip(b?.email, 100).toLowerCase()).first();
+  const ok = p && sameHex(await hashPw(typeof b?.pw === 'string' ? b.pw.slice(0, 100) : '', p.pw_salt), p.pw_hash);
+  if (!ok) return json({ error: '이메일이나 비밀번호가 맞지 않아요.' }, 401);
+  if (p.status !== 'active') return json({ error: '이용이 중지된 계정이에요.' }, 403);
+  await env.LEADS.prepare("UPDATE partners SET last_login = datetime('now') WHERE id = ?").bind(p.id).run();
+  return new Response(JSON.stringify({ ok: true }), { headers: { 'content-type': 'application/json', 'set-cookie': await sessionCookie(env, p.id) } });
+}
+
+async function withdraw(request, env, url, p) {
+  if (request.headers.get('origin') !== url.origin) return html('forbidden', 403);
+  await settle(env);
+  if (!p.payout_ready) return go('/partner/dashboard');
+  const { results } = await env.LEADS.prepare("SELECT id, amount FROM commissions WHERE partner_id = ? AND status = 'confirmed'").bind(p.id).all();
+  const gross = results.reduce((a, c) => a + c.amount, 0);
+  if (gross < MIN_PAYOUT) return go('/partner/dashboard');
+  const t = tax(gross);
+  const r = await env.LEADS.prepare('INSERT INTO payouts (partner_id, gross, tax_income, tax_local, net) VALUES (?,?,?,?,?)').bind(p.id, gross, t.inc, t.loc, t.net).run();
+  const ids = results.map((c) => c.id);
+  await env.LEADS.prepare(`UPDATE commissions SET status = 'requested', payout_id = ? WHERE status = 'confirmed' AND id IN (${ids.map(() => '?').join(',')})`).bind(r.meta.last_row_id, ...ids).run();
+  return go('/partner/dashboard');
+}
+
+/* ---------- 관리 ---------- */
+async function adminPartners(request, env, url) {
+  if (!env.ADMIN_PASSWORD || !(cookieOf(request, 'mba') === (await adminToken(env)))) return go('/admin');
+  if (request.method === 'POST') {
+    if (request.headers.get('origin') !== url.origin) return html('forbidden', 403);
+    const f = await request.formData();
+    const id = Number(f.get('id'));
+    const act = f.get('act');
+    let msg = '';
+    if (act === 'cancel') await env.LEADS.prepare("UPDATE commissions SET status = 'canceled', note = ? WHERE id = ? AND status IN ('hold','confirmed')").bind(clip(f.get('note') || '환불', 100), id).run();
+    if (act === 'paid') {
+      await env.LEADS.prepare("UPDATE payouts SET status = 'paid', paid_at = datetime('now') WHERE id = ? AND status = 'requested'").bind(id).run();
+      await env.LEADS.prepare("UPDATE commissions SET status = 'paid' WHERE payout_id = ? AND status = 'requested'").bind(id).run();
+    }
+    if (act === 'reject') {
+      await env.LEADS.prepare("UPDATE payouts SET status = 'rejected', memo = ? WHERE id = ? AND status = 'requested'").bind(clip(f.get('note') || '', 100), id).run();
+      await env.LEADS.prepare("UPDATE commissions SET status = 'confirmed', payout_id = NULL WHERE payout_id = ? AND status = 'requested'").bind(id).run();
+    }
+    if (act === 'block' || act === 'unblock') await env.LEADS.prepare('UPDATE partners SET status = ? WHERE id = ?').bind(act === 'block' ? 'blocked' : 'active', id).run();
+    if (act === 'rate') await env.LEADS.prepare('UPDATE partners SET rate = ? WHERE id = ?').bind(Math.max(0, Math.min(50, Number(f.get('rate')) || RATE)), id).run();
+    if (act === 'resetpw') {
+      const tmp = randCode() + randCode();
+      const salt = hex(crypto.getRandomValues(new Uint8Array(16)));
+      await env.LEADS.prepare('UPDATE partners SET pw_hash = ?, pw_salt = ? WHERE id = ?').bind(await hashPw(tmp, salt), salt, id).run();
+      msg = `?tmp=${id}:${tmp}`;
+    }
+    return go('/admin/partners' + msg);
+  }
+  await settle(env);
+  const { results: ps } = await env.LEADS.prepare(`SELECT p.*, (SELECT COUNT(*) FROM orders o WHERE o.ref_code = p.code) AS orders,
+    (SELECT COALESCE(SUM(n),0) FROM partner_clicks k WHERE k.code = p.code AND k.day >= date('now','-30 days')) AS clicks,
+    (SELECT COALESCE(SUM(amount),0) FROM commissions c WHERE c.partner_id = p.id AND c.status IN ('hold','confirmed','requested')) AS owed
+    FROM partners p ORDER BY p.id DESC LIMIT 300`).all();
+  const { results: pays } = await env.LEADS.prepare("SELECT y.*, p.name, p.email, p.code, p.payout_hint FROM payouts y JOIN partners p ON p.id = y.partner_id ORDER BY (y.status = 'requested') DESC, y.id DESC LIMIT 100").all();
+  const { results: cs } = await env.LEADS.prepare('SELECT c.*, p.name AS pname, p.code, o.name AS oname, o.plan_name FROM commissions c JOIN partners p ON p.id = c.partner_id JOIN orders o ON o.id = c.order_id ORDER BY c.id DESC LIMIT 200').all();
+  const btn = (act, id, label, extra = '') => `<form method="post" style="display:inline"><input type="hidden" name="act" value="${act}"><input type="hidden" name="id" value="${id}">${extra}<button style="font-size:12px;padding:4px 8px">${label}</button></form>`;
+  const tmp = (url.searchParams.get('tmp') || '').split(':');
+  const sheet = 'https://docs.google.com/spreadsheets/u/0/?q=' + encodeURIComponent('비즈헬프 파트너 정산정보');
+  return html(`<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>파트너 관리</title>
+<style>body{font:14px/1.5 system-ui,'Malgun Gothic',sans-serif;margin:0;padding:20px;background:#f7f7f8;color:#18191b}table{width:100%;border-collapse:collapse;background:#fff;margin-bottom:24px}th,td{padding:7px 9px;border-bottom:1px solid #eee;text-align:left;vertical-align:top}th{background:#18191b;color:#fff;white-space:nowrap}small{color:#666}.wrap{overflow-x:auto}button{background:#18191b;color:#fff;border:0;border-radius:6px;cursor:pointer}input{font:inherit;padding:3px 6px;width:70px}h2{font-size:16px;margin:18px 0 8px}</style></head>
+<body><p><a href="/admin">← 주문 관리</a></p><h1 style="font-size:20px">파트너 관리</h1>
+${tmp.length === 2 ? `<p style="background:#fff3cd;padding:10px">${esc(tmp[0])}번 파트너 임시 비밀번호: <b>${esc(tmp[1])}</b> (이 화면을 벗어나면 다시 볼 수 없어요. 파트너에게 전달 후 로그인해서 쓰라고 안내)</p>` : ''}
+<h2>출금 신청 · 지급</h2><p>정산 계좌·주민번호는 구글 시트 <a href="${sheet}" target="_blank" rel="noopener">비즈헬프 파트너 정산정보</a>에서 확인해 이체한 뒤 "지급 완료"를 누르세요.</p>
+<div class="wrap"><table><thead><tr><th>번호</th><th>신청</th><th>파트너</th><th>신청액</th><th>소득세/지방세</th><th>이체할 금액</th><th>상태</th><th></th></tr></thead><tbody>
+${pays.map((y) => `<tr><td>${y.id}</td><td>${esc(y.requested_at)}</td><td>${esc(y.name)} (${esc(y.code)})<br><small>${esc(y.email)} · ${esc(y.payout_hint || '')}</small></td><td>${won(y.gross)}</td><td>${won(y.tax_income)} / ${won(y.tax_local)}</td><td><b>${won(y.net)}</b></td><td>${{ requested: '신청', paid: '지급 ' + esc(y.paid_at || ''), rejected: '반려' }[y.status]}</td><td>${y.status === 'requested' ? btn('paid', y.id, '지급 완료') + ' ' + btn('reject', y.id, '반려', '<input name="note" placeholder="사유">') : ''}</td></tr>`).join('') || '<tr><td colspan="8">없어요.</td></tr>'}</tbody></table></div>
+<h2>수수료</h2><div class="wrap"><table><thead><tr><th>번호</th><th>파트너</th><th>주문</th><th>기준/율</th><th>수수료</th><th>상태</th><th></th></tr></thead><tbody>
+${cs.map((c) => `<tr><td>${c.id}</td><td>${esc(c.pname)} (${esc(c.code)})</td><td>${c.order_id}번 ${esc(c.oname)}<br><small>${esc(c.plan_name)}</small></td><td>${won(c.base)} × ${c.rate}%</td><td>${won(c.amount)}</td><td>${STATUS[c.status]}${c.status === 'hold' ? `<br><small>~${esc(c.hold_until)}</small>` : ''}${c.note ? `<br><small>${esc(c.note)}</small>` : ''}</td><td>${['hold', 'confirmed'].includes(c.status) ? btn('cancel', c.id, '취소(환불)', '<input name="note" placeholder="사유">') : ''}</td></tr>`).join('') || '<tr><td colspan="7">없어요.</td></tr>'}</tbody></table></div>
+<h2>파트너 ${ps.length}명</h2><div class="wrap"><table><thead><tr><th>번호</th><th>가입</th><th>파트너</th><th>채널</th><th>클릭30일/주문</th><th>미지급 수수료</th><th>정산정보</th><th>율</th><th></th></tr></thead><tbody>
+${ps.map((p) => `<tr><td>${p.id}</td><td>${esc(p.created_at)}</td><td>${esc(p.name)} <b>${esc(p.code)}</b><br><small>${esc(p.email)} · ${esc(p.phone)}</small></td><td>${esc(p.channel)}<br><small>${esc(p.channel_url || '')}</small></td><td>${p.clicks} / ${p.orders}</td><td>${won(p.owed)}</td><td>${p.payout_ready ? esc(p.payout_hint || '등록') : '-'}</td><td>${btn('rate', p.id, '저장', `<input name="rate" value="${p.rate}">`)}</td><td>${p.status === 'active' ? btn('block', p.id, '중지') : btn('unblock', p.id, '해제')} ${btn('resetpw', p.id, '임시 비번')}</td></tr>`).join('') || '<tr><td colspan="9">아직 없어요.</td></tr>'}</tbody></table></div>
+</body></html>`, 200, { 'x-frame-options': 'DENY' });
+}
+
+/* ---------- 라우팅 ---------- */
+export async function partnerRoutes(request, env, url, templates, ctx) {
+  const path = url.pathname.replace(/\/$/, '') || '/';
+  if (path === '/admin/partners') return adminPartners(request, env, url);
+  if (!path.startsWith('/partner') && !path.startsWith('/api/partner')) return null;
+  if (!env.SESSION_SECRET) return html('파트너 프로그램을 준비 중이에요.', 503);
+  if (path === '/partner/terms') return terms();
+  if (path === '/api/partner/join' && request.method === 'POST') return join(request, env, url);
+  if (path === '/api/partner/login' && request.method === 'POST') return login(request, env, url);
+  const p = await session(request, env);
+  if (path === '/partner') return landing(p);
+  if (path === '/partner/join') return p ? go('/partner/dashboard') : joinPage();
+  if (path === '/partner/login') return p ? go('/partner/dashboard') : loginPage();
+  if (path === '/partner/logout') return go('/partner', 'mbp=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0');
+  if (!p) return go('/partner/login');
+  if (path === '/partner/dashboard') return dashboard(env, url, p, templates);
+  if (path === '/partner/payout-info') {
+    if (!env.FORM_URL || !env.FORM_SECRET) return page('준비 중', '<h1>정산 정보 등록을 준비 중이에요</h1><p class="lead">잠시 뒤 다시 시도해 주세요.</p>');
+    return go(await payoutLink(env, p));
+  }
+  if (path === '/partner/sync') { await syncPayout(env, p); return go('/partner/dashboard'); }
+  if (path === '/api/partner/withdraw' && request.method === 'POST') return withdraw(request, env, url, p);
+  return null;
+}

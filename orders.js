@@ -2,6 +2,7 @@
 // 결제가 확인되면 결제 화면이 제작 의뢰서로 자동 이동한다. FORM_URL(구글 Apps Script 폼)이 있으면 그쪽 링크를 메일로 보내고, 없으면 내장 의뢰서(brief.js, /request/<token>)를 쓴다.
 import { popbillReady, recentDeposits } from './popbill.js';
 import { briefRoutes } from './brief.js';
+import { partnerRoutes, refFor, addCommission } from './partners.js';
 
 // 결제 금액은 제작비의 절반(착수금). 나머지 절반은 오픈 전에 따로 받는다(FAQ).
 export const PLANS = {
@@ -15,10 +16,10 @@ const BANK = { name: '하나은행', number: '676-910744-19007', holder: '박서
 const PAYAPP_ENDPOINT = 'https://api.payapp.kr/oapi/v2';
 const BANK_WATCH_DAYS = 3; // 이 기간이 지난 계좌이체 주문은 자동 확인을 멈추고 관리 화면에서 처리
 
-const won = (n) => Number(n).toLocaleString('ko-KR');
-const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
-const json = (data, status = 200) => new Response(JSON.stringify(data), { status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', 'x-robots-tag': 'noindex' } });
-const html = (body, status = 200, extra = {}) => new Response(body, { status, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'x-robots-tag': 'noindex', ...extra } });
+export const won = (n) => Number(n).toLocaleString('ko-KR');
+export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+export const json = (data, status = 200) => new Response(JSON.stringify(data), { status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', 'x-robots-tag': 'noindex' } });
+export const html = (body, status = 200, extra = {}) => new Response(body, { status, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'x-robots-tag': 'noindex', ...extra } });
 const sha256 = async (s) => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)))].map((b) => b.toString(16).padStart(2, '0')).join('');
 const clip = (v, n) => (typeof v === 'string' ? v.trim().slice(0, n) : '');
 
@@ -34,7 +35,9 @@ const byId = (env, id) => env.LEADS.prepare('SELECT * FROM orders WHERE id = ?')
 async function markPaid(env, o, ref) {
   const r = await env.LEADS.prepare("UPDATE orders SET status = 'paid', paid_at = datetime('now'), pay_ref = ? WHERE id = ? AND status = 'pending'").bind(ref, o.id).run();
   if (!r.meta.changes) return; // 이미 처리됨(페이앱 통보는 여러 번 온다)
-  await invite(env, await byId(env, o.id));
+  const paid = await byId(env, o.id);
+  await addCommission(env, paid);
+  await invite(env, paid);
 }
 
 export async function invite(env, o) {
@@ -81,9 +84,10 @@ async function createOrder(request, env, url) {
   const token = crypto.randomUUID();
   // 입금자명: 이름 앞 세 글자 + 숫자 4자리(같은 이름·금액이 겹쳐도 구분)
   const depositor = method === 'bank' ? `${name.replace(/\s/g, '').slice(0, 3)}${String(crypto.getRandomValues(new Uint16Array(1))[0] % 9000 + 1000)}` : null;
+  const ref = await refFor(request, env, email, phone);
   const ins = await env.LEADS.prepare(
-    "INSERT INTO orders (token, plan, plan_name, amount, tpl, name, phone, email, method, depositor, status) VALUES (?,?,?,?,?,?,?,?,?,?, 'pending')",
-  ).bind(token, b.plan, plan.name, amount, tpl, name, phone, email, method, depositor).run();
+    "INSERT INTO orders (token, plan, plan_name, amount, tpl, name, phone, email, method, depositor, status, ref_code) VALUES (?,?,?,?,?,?,?,?,?,?, 'pending', ?)",
+  ).bind(token, b.plan, plan.name, amount, tpl, name, phone, email, method, depositor, ref).run();
   const id = ins.meta.last_row_id;
 
   if (method === 'card') {
@@ -174,7 +178,7 @@ export async function checkBankDeposits(env) {
 }
 
 /* ---------- 화면 ---------- */
-const shell = (title, body, script = '') => html(`<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+export const shell = (title, body, script = '') => html(`<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
 <title>${esc(title)} · 비즈헬프 홈페이지</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <style>
@@ -266,7 +270,7 @@ setTimeout(t,++n<30?5000:20000)})();`);
 }
 
 /* ---------- 관리 (주문 목록, 수동 입금 확인) ---------- */
-async function adminToken(env) {
+export async function adminToken(env) {
   const h = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(`m-bizhelp-admin:${env.ADMIN_PASSWORD}`));
   return [...new Uint8Array(h)].map((b) => b.toString(16).padStart(2, '0')).join('');
 }
@@ -296,7 +300,7 @@ async function admin(request, env, url) {
   const rows = results.map((o) => `<tr><td>${o.id}</td><td>${esc(o.created_at)}</td><td>${esc(o.name)}<br><small>${esc(o.phone)} · ${esc(o.email)}</small></td><td>${esc(o.plan_name)}<br><small>${esc(o.tpl || '')}</small></td><td>${won(o.amount)}</td><td>${o.method === 'bank' ? `계좌 ${esc(o.depositor)}` : '카드'}</td><td><b>${{ pending: '대기', paid: '결제완료', canceled: '취소' }[o.status] || esc(o.status)}</b><br><small>${esc(o.paid_at || '')}</small></td><td><small>${briefCell(o)}</small></td><td>${o.status === 'pending' ? `<form method="post" action="/admin/paid" onsubmit="return confirm('${o.id}번 입금을 확인했나요?')"><input type="hidden" name="id" value="${o.id}"><button style="font-size:13px;padding:6px 10px">입금 확인</button></form>` : o.status === 'paid' ? `<form method="post" action="/admin/invite"><input type="hidden" name="id" value="${o.id}"><button style="font-size:13px;padding:6px 10px;background:#fff;color:#18191b;border:1px solid #ccc">의뢰서 재발송</button></form>` : ''}</td></tr>`).join('');
   return html(`<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>주문 관리</title>
 <style>body{font:14px/1.5 system-ui,'Malgun Gothic',sans-serif;margin:0;padding:20px;background:#f7f7f8;color:#18191b}table{width:100%;border-collapse:collapse;background:#fff}th,td{padding:8px 10px;border-bottom:1px solid #eee;text-align:left;vertical-align:top}th{background:#18191b;color:#fff;white-space:nowrap}small{color:#666}.wrap{overflow-x:auto}button{background:#18191b;color:#fff;border:0;border-radius:8px;cursor:pointer}</style></head>
-<body><h1 style="font-size:20px">주문 관리 · ${results.length}건</h1><p>${popbillReady(env) ? `주문 후 ${BANK_WATCH_DAYS}일 동안 고객의 입금 대기 화면이나 이 관리 화면이 열릴 때, 최대 1분에 한 번 입금을 조회해요.` : '팝빌 운영 연결과 자동 확인 활성화가 완료되지 않아 현재 수동으로 입금을 확인해요.'} 자동 확인이 안 되면 통장을 보고 "입금 확인"을 눌러 주세요.</p>
+<body><p style="float:right"><a href="/admin/partners">파트너 관리 →</a></p><h1 style="font-size:20px">주문 관리 · ${results.length}건</h1><p>${popbillReady(env) ? `주문 후 ${BANK_WATCH_DAYS}일 동안 고객의 입금 대기 화면이나 이 관리 화면이 열릴 때, 최대 1분에 한 번 입금을 조회해요.` : '팝빌 운영 연결과 자동 확인 활성화가 완료되지 않아 현재 수동으로 입금을 확인해요.'} 자동 확인이 안 되면 통장을 보고 "입금 확인"을 눌러 주세요.</p>
 <div class="wrap"><table><thead><tr><th>번호</th><th>주문 시각(UTC)</th><th>고객</th><th>상품</th><th>금액</th><th>방법</th><th>상태</th><th>의뢰서</th><th></th></tr></thead><tbody>${rows || '<tr><td colspan="9">주문이 없어요.</td></tr>'}</tbody></table></div></body></html>`, 200, { 'x-frame-options': 'DENY' });
 }
 
@@ -305,6 +309,8 @@ export async function orderRoutes(request, env, url, templates, ctx) {
   const p = url.pathname;
   const br = await briefRoutes(request, env, url, templates, ctx);
   if (br) return br;
+  const pr = await partnerRoutes(request, env, url, templates, ctx);
+  if (pr) return pr;
   if (p === '/order' || p === '/order/') return orderPage(env, url, templates);
   if (p === '/api/order' && request.method === 'POST') return createOrder(request, env, url);
   if (p === '/api/pay/feedback' && request.method === 'POST') return payappFeedback(request, env);
