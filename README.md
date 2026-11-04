@@ -13,3 +13,16 @@
   3. `node scripts/build.mjs` → 템플릿 OG 태그·sitemap
   4. `node scripts/og-home.mjs` → 홈 공유 이미지
 - 배포: `npx wrangler deploy` (수동)
+
+## 팝빌 연결 절차
+
+- 2026-11-04 연동신청 접수 완료, 신청 아이디 `adbles`. 팝빌의 테스트 환경·API Key 발급 메일 대기. 재신청하지 않는다.
+- 발급된 `POPBILL_LINK_ID`, `POPBILL_SECRET_KEY`, 팝빌회원 사업자번호(숫자 10자리) `POPBILL_CORP_NUM`, `POPBILL_USER_ID`를 설정한다. 테스트는 `POPBILL_TEST=true`로 분리한다.
+- 로컬 검증값은 git 제외된 `.popbill.local`에만 보관하고 `node --env-file=.popbill.local scripts/check-popbill.mjs`를 실행한다. 인증과 계좌목록만 읽으며 비밀키·계좌잔액·거래내역은 출력하지 않는다.
+- 은행의 빠른조회 서비스를 먼저 신청한 다음 팝빌 계좌관리에 등록한다. 하나은행 코드는 `0081`. `POPBILL_ACCOUNT`에는 하이픈 없는 계좌번호를 넣는다. 은행 비밀번호·생년월일은 팝빌 등록 화면에서 직접 입력하며 사이트 Worker에 보관하지 않는다.
+- Sandbox 확인 뒤 팝빌에 별도 운영전환을 신청한다. 테스트 계좌·데이터는 운영으로 자동 이관되지 않으므로 운영 계좌를 별도 등록한다.
+- 운영 인증·계좌·입금 조회를 검증한 후에만 `POPBILL_TEST=false`, `POPBILL_AUTO_CONFIRM=true`로 자동확인을 켠다. 테스트 환경과 설정 누락 상태에서는 실제 주문을 자동으로 결제완료 처리하지 않는다.
+- 자동확인은 현재 고객 입금대기 화면 또는 관리자 화면 조회 시 최대 1분에 한 번 실행된다. 화면이 모두 닫힌 동안 독립적으로 실행되는 크론은 연결돼 있지 않다.
+- 주문 이후의 입금시각·금액·전체 입금자명이 유일하게 맞아야 자동확인한다. 숫자만 같거나 중복·모호한 입금은 수동 확인한다.
+- 합성 데이터 검증: `node --test scripts/popbill.test.mjs`. 실제 API/입금 확인 성공과 구분해 기록한다.
+- 공식 절차: https://developers.popbill.com/guide/easyfinbank/getting-started/environment-set-up

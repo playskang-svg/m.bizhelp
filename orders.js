@@ -131,17 +131,25 @@ async function payappFeedback(request, env) {
 
 /* ---------- 계좌이체 자동 확인 (cron) ---------- */
 export function matchDeposits(orders, deposits, usedRefs = new Set()) {
-  const hits = [];
-  const used = new Set(usedRefs);
-  for (const o of orders) {
-    const code = String(o.depositor || '').slice(-4);
-    const same = deposits.filter((d) => d.amount === o.amount && !used.has(d.tid));
-    let d = same.find((x) => code && x.text.includes(code));
-    // 숫자를 빼먹고 이름만 적은 경우: 같은 금액 대기 주문이 하나뿐일 때만 이름으로 맞춘다
-    if (!d && orders.filter((x) => x.amount === o.amount).length === 1) d = same.find((x) => x.text.replace(/\s/g, '').includes(o.name.replace(/\s/g, '').slice(0, 3)));
-    if (d) { used.add(d.tid); hits.push([o, d]); }
-  }
-  return hits;
+  const norm = (v) => String(v || '').normalize('NFKC').replace(/\s/g, '').toLowerCase();
+  const bankTime = (at) => {
+    const m = String(at || '').match(/^(\d{4})(\d{2})(\d{2})(\d{2})(\d{2})(\d{2})$/);
+    return m ? Date.parse(`${m[1]}-${m[2]}-${m[3]}T${m[4]}:${m[5]}:${m[6]}+09:00`) : NaN;
+  };
+  const candidates = orders.map((o) => {
+    const depositor = norm(o.depositor);
+    // D1 datetime('now')는 UTC, 은행 거래일시는 한국 시간이다.
+    const created = Date.parse(String(o.created_at || '').replace(/^(\d{4}-\d{2}-\d{2}) (\d{2}:\d{2}:\d{2})$/, '$1T$2Z'));
+    const matching = deposits.filter((d) => d.tid && !usedRefs.has(d.tid)
+      && Number.isSafeInteger(d.amount) && d.amount > 0 && d.amount === o.amount
+      && depositor.length > 4 && /\d{4}$/.test(depositor) && norm(d.text).includes(depositor)
+      && Number.isFinite(created) && bankTime(d.at) >= created);
+    // 같은 거래가 페이지에 중복되거나 다른 주문과 겹쳐도 자동으로 추정하지 않는다.
+    return [o, matching];
+  });
+  return candidates.filter(([, ds]) => ds.length === 1
+    && candidates.filter(([, others]) => others.some((d) => d.tid === ds[0].tid)).length === 1)
+    .map(([o, ds]) => [o, ds[0]]);
 }
 
 // 크론 대신: 입금 대기 화면이 5초마다 상태를 물을 때 전체에서 1분에 한 번만 팝빌을 부른다
@@ -200,7 +208,7 @@ function orderPage(env, url, templates) {
   const opts = Object.entries(PLANS).map(([k, p]) => `<label class="opt"><input type="radio" name="plan" value="${k}" data-price="${p.price}"${k === plan ? ' checked' : ''}>${p.name}<small>제작비 ${won(p.price)}원</small></label>`).join('');
   return shell('결제하고 시작하기', `
 <h1>결제하고 바로 시작하기</h1>
-<p class="lead">착수금(제작비의 절반)을 결제하시면 제작 의뢰서가 바로 열려요. 나머지 절반은 오픈 전에 내시면 돼요.</p>
+<p class="lead">착수금(제작비의 절반)의 입금이 확인되면 제작 의뢰서가 열려요. 나머지 절반은 오픈 전에 내시면 돼요.</p>
 <form id="f" novalidate>
 <div class="card"><label>상품</label><div class="opts">${opts}</div>
 ${tpl ? `<p class="note">고른 템플릿: <b>${esc(tpl.title)}</b> (${esc(tpl.name)}) · <a href="/templates/${esc(tpl.slug)}/" target="_blank" rel="noopener">미리보기</a></p>` : '<p class="note">템플릿은 의뢰서에서 고르셔도 돼요. <a href="/#templates">템플릿 보기</a></p>'}
@@ -287,7 +295,7 @@ async function admin(request, env, url) {
   const rows = results.map((o) => `<tr><td>${o.id}</td><td>${esc(o.created_at)}</td><td>${esc(o.name)}<br><small>${esc(o.phone)} · ${esc(o.email)}</small></td><td>${esc(o.plan_name)}<br><small>${esc(o.tpl || '')}</small></td><td>${won(o.amount)}</td><td>${o.method === 'bank' ? `계좌 ${esc(o.depositor)}` : '카드'}</td><td><b>${{ pending: '대기', paid: '결제완료', canceled: '취소' }[o.status] || esc(o.status)}</b><br><small>${esc(o.paid_at || '')}</small></td><td><small>${briefCell(o)}</small></td><td>${o.status === 'pending' ? `<form method="post" action="/admin/paid" onsubmit="return confirm('${o.id}번 입금을 확인했나요?')"><input type="hidden" name="id" value="${o.id}"><button style="font-size:13px;padding:6px 10px">입금 확인</button></form>` : o.status === 'paid' ? `<form method="post" action="/admin/invite"><input type="hidden" name="id" value="${o.id}"><button style="font-size:13px;padding:6px 10px;background:#fff;color:#18191b;border:1px solid #ccc">의뢰서 재발송</button></form>` : ''}</td></tr>`).join('');
   return html(`<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>주문 관리</title>
 <style>body{font:14px/1.5 system-ui,'Malgun Gothic',sans-serif;margin:0;padding:20px;background:#f7f7f8;color:#18191b}table{width:100%;border-collapse:collapse;background:#fff}th,td{padding:8px 10px;border-bottom:1px solid #eee;text-align:left;vertical-align:top}th{background:#18191b;color:#fff;white-space:nowrap}small{color:#666}.wrap{overflow-x:auto}button{background:#18191b;color:#fff;border:0;border-radius:8px;cursor:pointer}</style></head>
-<body><h1 style="font-size:20px">주문 관리 · ${results.length}건</h1><p>계좌이체는 ${BANK_WATCH_DAYS}일 동안 1분마다 자동 확인해요${popbillReady(env) ? '' : ' (팝빌 연동값이 없어 지금은 꺼져 있어요)'}. 자동 확인이 안 되면 통장을 보고 "입금 확인"을 눌러 주세요.</p>
+<body><h1 style="font-size:20px">주문 관리 · ${results.length}건</h1><p>${popbillReady(env) ? `주문 후 ${BANK_WATCH_DAYS}일 동안 고객의 입금 대기 화면이나 이 관리 화면이 열릴 때, 최대 1분에 한 번 입금을 조회해요.` : '팝빌 운영 연결과 자동 확인 활성화가 완료되지 않아 현재 수동으로 입금을 확인해요.'} 자동 확인이 안 되면 통장을 보고 "입금 확인"을 눌러 주세요.</p>
 <div class="wrap"><table><thead><tr><th>번호</th><th>주문 시각(UTC)</th><th>고객</th><th>상품</th><th>금액</th><th>방법</th><th>상태</th><th>의뢰서</th><th></th></tr></thead><tbody>${rows || '<tr><td colspan="9">주문이 없어요.</td></tr>'}</tbody></table></div></body></html>`, 200, { 'x-frame-options': 'DENY' });
 }
 
