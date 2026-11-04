@@ -87,7 +87,7 @@ export default {
 
 async function route(request, env, ctx, url) {
     // 홍보용 짧은 주소: partner.bizhelp.kr/<경로> → m.bizhelp.kr/partner/<경로> (로그인·추천 쿠키를 한 도메인에 두려고 화면은 m에만)
-    if (url.hostname === 'partner.bizhelp.kr') {
+    if (url.hostname === 'partner.bizhelp.kr' || url.hostname === 'partners.bizhelp.kr') { // s 붙여 치는 경우도 받는다
       const rest = url.pathname.replace(/^\/+|\/+$/g, '');
       return Response.redirect(`https://m.bizhelp.kr/partner${rest ? '/' + rest : ''}${url.search}`, 301);
     }

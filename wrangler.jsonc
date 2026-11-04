@@ -20,7 +20,8 @@
   // POPBILL_TEST=true는 Sandbox 검증용. 운영 검증 후 POPBILL_AUTO_CONFIRM=true를 설정해야 실제 주문 자동확인 활성화.
   "routes": [
     { "pattern": "m.bizhelp.kr", "custom_domain": true },
-    { "pattern": "partner.bizhelp.kr", "custom_domain": true }
+    { "pattern": "partner.bizhelp.kr", "custom_domain": true },
+    { "pattern": "partners.bizhelp.kr", "custom_domain": true }
   ],
   "assets": {
     "directory": "./public",
