@@ -23,7 +23,7 @@ const png = await renderCard({
   layout: 'article',
   badge: '홈페이지 제작',
   title: '홈페이지 제작 19만원부터',
-  hook: `템플릿 ${list.length}종 중 고르면 2주 안에 홈페이지가 열려요`,
+  hook: `템플릿 ${list.length}종 중 고르면 1주일이면 홈페이지 완성`,
   footerText: '제작비 19만원부터 · 서버비 0원',
   cta: '템플릿 보기 →',
   bgImage: `data:image/jpeg;base64,${bg.toString('base64')}`,

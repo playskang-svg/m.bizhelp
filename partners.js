@@ -147,7 +147,7 @@ const ex = (plan) => won(Math.floor((PLANS[plan].price * RATE) / 100));
 // 상품 설명은 홈(public/index.html) 가격 영역과 같게 유지한다. 홈 가격·구성이 바뀌면 여기도 고친다
 const PLAN_INFO = {
   one: { what: '업체 소개·이벤트·개인 프로필을 한 장에', days: '제작 1주', items: ['섹션 8개까지', '문의 폼 하나', '휴대폰 화면 맞춤'] },
-  tpl: { what: '업종별 템플릿 25종 중 하나를 업체 내용으로', days: '제작 2주', items: ['메뉴 5개, 공지 게시판 하나', '지도와 문의 폼', '가장 많이 고르는 상품'] },
+  tpl: { what: '업종별 템플릿 27종 중 하나를 업체 내용으로', days: '제작 1주', items: ['메뉴 5개, 공지 게시판 하나', '지도와 문의 폼', '가장 많이 고르는 상품'] },
   biz: { what: '메뉴가 많고 직접 글을 올리는 회사', days: '제작 2~3주', items: ['메뉴 12개, 게시판 3개까지', '공지·글 올리는 관리자 화면', '영문 페이지는 따로 견적'] },
   shop: { what: '상품을 팔고 주문을 받는 온라인 매장', days: '제작 3~4주', items: ['상품 50개 등록', '장바구니·주문 관리·회원 기능', '결제는 고객 명의 PG 연결'] },
 };
@@ -165,7 +165,7 @@ const COMBOS = [
   ['고민 + 해결', '홈페이지 호스팅 비용, 매년 서버비 안 내는 방법'],
   ['비교', '홈페이지 직접 만들기 vs 맡기기, 시간과 비용 비교'],
   ['체크리스트', '병원 홈페이지에 꼭 들어가야 할 7가지(진료시간·예약·오시는 길)'],
-  ['템플릿 소개', '한의원 홈페이지 템플릿 미리보기, 이런 화면으로 2주 만에'],
+  ['템플릿 소개', '한의원 홈페이지 템플릿 미리보기, 이런 화면으로 1주일 만에'],
 ];
 function keywordBlock() {
   const chips = Object.entries(KEYWORDS).map(([g, ks]) => `<p class="kg">${g}</p><div class="chips">${ks.map(([k, n]) => `<span>${k}${n ? `<em class="vol">${won(n)}</em>` : ""}</span>`).join('')}</div>`).join('');
@@ -232,10 +232,10 @@ function landing(p) {
   return page('파트너 모집', `
 <h1>소개하면 제작비의 ${RATE}%를 드려요</h1>
 <p class="lead">블로그·인스타에 비즈헬프 홈페이지 제작을 소개해 주세요. 내 링크로 들어온 손님이 계약하면 총 제작비의 ${RATE}%를 정산해 드려요.</p>
-<a class="intro" href="/" target="_blank" rel="noopener"><img src="/img/og-home.png" alt="비즈헬프 홈페이지 제작 사이트 첫 화면: 템플릿 25종 중 고르면 2주 안에 홈페이지가 열려요" width="1200" height="630"><span>소개할 사이트 둘러보기 →</span></a>
+<a class="intro" href="/" target="_blank" rel="noopener"><img src="/img/og-home.png" alt="비즈헬프 홈페이지 제작 사이트 첫 화면: 템플릿 27종 중 고르면 1주일이면 홈페이지 완성" width="1200" height="630"><span>소개할 사이트 둘러보기 →</span></a>
 
 <h2>어떤 상품인가요</h2>
-<div class="card"><p style="margin:0 0 10px">작은 가게, 병원, 회사가 <b>업종별 템플릿 25종</b> 중 하나를 고르면 그 업체 내용으로 바꿔 <b>1~4주 안에</b> 홈페이지를 열어 드리는 서비스예요.</p>
+<div class="card"><p style="margin:0 0 10px">작은 가게, 병원, 회사가 <b>업종별 템플릿 27종</b> 중 하나를 고르면 그 업체 내용으로 바꿔 <b>1~4주 안에</b> 홈페이지를 열어 드리는 서비스예요.</p>
 <div class="row"><span>제작비</span><b>19만원부터</b></div>
 <div class="row"><span>서버비·보안인증서(SSL)</span><b>해마다 0원</b></div>
 <div class="row"><span>기본 포함</span><b>휴대폰 화면 맞춤, 네이버·구글 검색 등록, 문의 폼, 수정 2회</b></div>
@@ -254,7 +254,7 @@ function landing(p) {
 <li>예약·진료 안내가 필요한 치과, 한의원, 미용실, 필라테스</li>
 <li>회사 소개서 대신 홈페이지가 필요한 제조·IT·세무·인테리어 업체</li>
 <li>스마트스토어 말고 자기 쇼핑몰을 갖고 싶은 판매자</li></ul>
-<p class="note">홍보에 쓰기 좋은 사실: 19만원부터, 템플릿 25종 미리보기, 서버비 0원, 도메인 없으면 bizhelp 무료 주소, 템플릿형 2주 오픈.</p></div>
+<p class="note">홍보에 쓰기 좋은 사실: 19만원부터, 템플릿 27종 미리보기, 서버비 0원, 도메인 없으면 bizhelp 무료 주소, 템플릿형 1주일 완성.</p></div>
 
 <h2>검색으로 손님 찾는 법</h2>
 ${targetsBlock()}
