@@ -155,7 +155,7 @@ function depositCard(o) {
 <p class="hint">${depositNote(o)}</p></div>`;
 }
 
-function formPage(o, templates, prev) {
+function formPage(o, templates, prev, sample = false) {
   const form = formOf(o.plan);
   const tpl = templates.find((t) => t.slug === o.tpl);
   const pre = { name: o.name, phone: fmtPhone(String(o.phone || '')), email: o.email || '', reference: tpl ? `https://m.bizhelp.kr/templates/${tpl.slug}/` : '', ...(prev ? JSON.parse(prev.data) : {}) };
@@ -177,14 +177,15 @@ function formPage(o, templates, prev) {
   const files = (prev && JSON.parse(prev.data).files) || [];
   return page('제작 의뢰서', `
 <h1>${prev ? '의뢰서 고치기' : '홈페이지 제작 의뢰서'}</h1>
-<p class="lead">${esc(o.name)}님, 주문 ${o.id}번 · <b>${esc(form.title)}</b>. <span style="color:var(--req)">필수</span> 표시만 채우면 보낼 수 있어요. 나머지는 아는 만큼만 적어 주세요.</p>
+${sample ? `<div class="card pay"><b>미리보기 화면이에요</b><p class="hint" style="margin:2px 0 0">실제 주문하면 이 의뢰서가 열려요. 여기서는 보내기·사진 올리기가 동작하지 않아요. 다른 종류: ${Object.entries(PLAN_FORMS).map(([k, f]) => `<a href="/request/sample/${k}">${esc(f.title.split(' · ')[0])}</a>`).join(' · ')}</p></div>` : ''}
+<p class="lead">${sample ? '' : `${esc(o.name)}님, 주문 ${o.id}번 · `}<b>${esc(form.title)}</b>. <span style="color:var(--req)">필수</span> 표시만 채우면 보낼 수 있어요. 나머지는 아는 만큼만 적어 주세요.</p>
 ${depositCard(o)}
 <form id="f" novalidate>${body}
 <div class="card"><h2>사진·로고</h2><p class="hint" style="margin:0 0 10px">가게·제품·프로필 사진, 로고를 골라 올리세요. 누르면 바로 올라가요(사진은 자동으로 줄여서 보내요, PDF도 돼요).</p>
 <input type="file" id="up" accept="image/*,application/pdf" multiple hidden><button type="button" class="up" id="upb">사진 올리기</button><ul class="files" id="fl"></ul></div>
 <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
 <div class="card"><label class="consent"><input type="checkbox" name="consent"${prev ? ' checked' : ''}><span>홈페이지 제작을 위해 입력한 정보와 올린 사진을 수집·이용하는 데 동의해요. 제작 완료 후 1년간 보관하고 삭제해요.</span></label></div>
-<button type="submit" id="btn">${prev ? '고친 내용 보내기' : '의뢰서 보내기'}</button><p class="msg" id="msg" role="alert"></p></form>`, `
+<button type="submit" id="btn"${sample ? ' disabled' : ''}>${sample ? '미리보기에서는 보낼 수 없어요' : prev ? '고친 내용 보내기' : '의뢰서 보내기'}</button><p class="msg" id="msg" role="alert"></p></form>`, `
 const F=document.getElementById('f'),B=document.getElementById('btn'),M=document.getElementById('msg'),T=${JSON.stringify(o.token)},REQ=${req},K='brief2:'+T,PAID=${o.status === 'paid'};
 let FILES=${JSON.stringify(files)};
 document.querySelectorAll('.copy').forEach(b=>b.onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(b.dataset.c).then(()=>{b.textContent='복사됨';setTimeout(()=>b.textContent='복사',1500)})});
@@ -311,6 +312,13 @@ function adminBriefPage(o, b) {
 /* ---------- 라우팅 ---------- */
 export async function briefRoutes(request, env, url, templates, ctx) {
   const p = url.pathname;
+  // 주문 없이 의뢰서 4종 미리보기(상담·홍보용). 보내기·업로드는 막힌다
+  const sm = p.match(/^\/request\/sample\/(one|tpl|biz|shop)$/);
+  if (sm) {
+    const plan = sm[1];
+    const price = { one: 190000, tpl: 390000, biz: 690000, shop: 990000 }[plan];
+    return formPage({ id: 0, token: 'sample', plan, plan_name: formOf(plan).title, name: '', phone: '', email: '', status: 'pending', method: 'bank', amount: price / 2, depositor: '홍길동1234' }, templates, null, true);
+  }
   let m = p.match(/^\/(request|api\/request)\/([0-9a-f-]{36})(\/upload)?$/);
   if (m) {
     const o = await byToken(env, m[2]);
