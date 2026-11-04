@@ -74,7 +74,7 @@ export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
     // http로 오면 https로(존 설정 "Always Use HTTPS"를 바꿀 권한이 없어 워커에서 한다. run_worker_first: true)
-    if (url.protocol === 'http:') {
+    if (url.protocol === 'http:' && !env.DEV) { // 로컬 wrangler dev는 --var DEV:1 로 http 그대로
       url.protocol = 'https:';
       return new Response(null, { status: 301, headers: { location: url.toString(), 'strict-transport-security': HSTS } });
     }

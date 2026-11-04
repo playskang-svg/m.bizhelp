@@ -1,11 +1,11 @@
 // 파트너(제휴 마케팅): 가입 → 추천 링크(?ref=코드) → 30일 쿠키 → 주문에 ref_code → 결제 확인 시 수수료(총 제작비의 20%)
-// 수수료는 30일 거치(hold) 뒤 확정, 확정 합계 1만원 이상이면 출금 신청 → 3.3% 원천징수 후 운영자가 이체.
+// 수수료는 두 번: 착수금 결제 당일 착수금×20%(1차), 잔금 결제 후 3일 이내 잔금×20%(2차). 출금 신청 없이 지급 예정으로 쌓이고
+// 운영자가 3.3% 원천징수 후 이체 → 관리 화면 "지급 완료". 환불·취소 건은 수수료 없음(지급 뒤 환불은 다음 지급에서 뺀다).
 // 주민번호·계좌는 D1에 두지 않는다. /partner/payout-info가 서명한 링크로 구글 Apps Script 폼을 열고, 거기 시트에만 저장된다.
 import { PLANS, won, esc, json, html, shell, adminToken } from './orders.js';
 
 export const RATE = 20; // %, 파트너별 rate 칸으로 바꿀 수 있다
-const HOLD_DAYS = 30;
-const MIN_PAYOUT = 10000;
+const FINAL_DAYS = 3; // 잔금 결제 후 2차 지급 기한
 const REF_DAYS = 30;
 const CODE_RE = /^[a-z0-9]{6}$/;
 const clip = (v, n) => (typeof v === 'string' ? v.trim().slice(0, n) : '');
@@ -13,7 +13,8 @@ const enc = new TextEncoder();
 const hex = (buf) => [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join('');
 const cookieOf = (request, name) => ((request.headers.get('cookie') || '').split(/;\s*/).find((c) => c.startsWith(name + '=')) || '').slice(name.length + 1);
 const mask = (s) => { const t = String(s || ''); return t.length <= 1 ? '*' : t.length === 2 ? t[0] + '*' : t[0] + '*'.repeat(t.length - 2) + t[t.length - 1]; };
-const STATUS = { hold: '거치 중', confirmed: '확정', requested: '출금 신청', paid: '지급 완료', canceled: '취소(환불)' };
+const STATUS = { due: '지급 예정', paid: '지급 완료', canceled: '취소(환불)', reclaim: '환불 · 다음 지급에서 차감', reclaimed: '차감 완료' };
+const STAGE = { deposit: '1차 · 착수금', final: '2차 · 잔금' };
 
 async function hmacHex(secret, msg) {
   const key = await crypto.subtle.importKey('raw', enc.encode(secret), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
@@ -60,17 +61,23 @@ export async function refFor(request, env, email, phone) {
   return code;
 }
 
-// 결제 확인(markPaid) 때: 총 제작비 기준 수수료를 거치 상태로 만든다
-export async function addCommission(env, o) {
+// 착수금 결제 확인(markPaid) → stage deposit(당일 지급), 잔금 확인(관리 "잔금 확인") → stage final(3일 이내 지급)
+export async function addCommission(env, o, stage = 'deposit') {
   if (!o.ref_code) return;
-  const p = await env.LEADS.prepare('SELECT id, rate FROM partners WHERE code = ?').bind(o.ref_code).first();
+  const p = await env.LEADS.prepare('SELECT id, rate, name, code, payout_ready FROM partners WHERE code = ?').bind(o.ref_code).first();
   if (!p) return;
-  const base = PLANS[o.plan]?.price || o.amount;
-  await env.LEADS.prepare(`INSERT OR IGNORE INTO commissions (partner_id, order_id, base, rate, amount, hold_until) VALUES (?, ?, ?, ?, ?, datetime('now', '+${HOLD_DAYS} days'))`)
-    .bind(p.id, o.id, base, p.rate, Math.floor((base * p.rate) / 100)).run();
+  const price = PLANS[o.plan]?.price || o.amount * 2;
+  const base = stage === 'deposit' ? o.amount : price - o.amount;
+  const amount = Math.floor((base * p.rate) / 100);
+  const due = stage === 'deposit' ? "datetime('now')" : `datetime('now', '+${FINAL_DAYS} days')`;
+  const r = await env.LEADS.prepare(`INSERT OR IGNORE INTO commissions (partner_id, order_id, stage, base, rate, amount, due_at) VALUES (?, ?, ?, ?, ?, ?, ${due})`)
+    .bind(p.id, o.id, stage, base, p.rate, amount).run();
+  if (!r.meta.changes) return;
+  await notify(env, null, `파트너 수수료 ${stage === 'deposit' ? '오늘' : `${FINAL_DAYS}일 안에`} 지급: ${p.name} ${won(amount)}원`, [
+    `${p.name} (${p.code}) · 주문 ${o.id}번 ${o.plan_name} · ${STAGE[stage]} ${won(base)}원 × ${p.rate}% = ${won(amount)}원`,
+    p.payout_ready ? '정산정보 등록됨. 관리 화면에서 이체할 금액을 확인하고 이체 후 "지급 완료"를 눌러 주세요.' : '정산정보 미등록: 파트너가 등록하면 그날 지급해요.',
+  ]);
 }
-
-const settle = (env) => env.LEADS.prepare("UPDATE commissions SET status = 'confirmed' WHERE status = 'hold' AND hold_until <= datetime('now')").run();
 
 // 사업소득 3.3%: 소득세 3%(10원 미만 버림, 1,000원 미만이면 0) + 지방소득세 그 10%
 export function tax(gross) {
@@ -94,15 +101,18 @@ async function syncPayout(env, p, ctx) {
     if (!j.ok || !j.info) return;
     const hint = `${j.info.bank} ****${j.info.last4}`.slice(0, 60);
     await env.LEADS.prepare('UPDATE partners SET payout_ready = 1, payout_hint = ? WHERE id = ?').bind(hint, p.id).run();
-    if (hint !== p.payout_hint) notify(env, ctx, `파트너 정산정보 ${p.payout_ready ? '변경' : '등록'}: ${p.name}`, [`${p.name} (${p.code}) · ${hint}`, '실명·주민번호·계좌는 구글 시트 "비즈헬프 파트너 정산정보"에 있어요.']);
+    if (hint === p.payout_hint) return;
+    const owed = await env.LEADS.prepare("SELECT COALESCE(SUM(amount),0) AS n FROM commissions WHERE partner_id = ? AND status = 'due'").bind(p.id).first();
+    notify(env, ctx, `파트너 정산정보 ${p.payout_ready ? '변경' : '등록'}: ${p.name}`, [`${p.name} (${p.code}) · ${hint}`, '실명·주민번호·계좌는 구글 시트 "비즈헬프 파트너 정산정보"에 있어요.', ...(owed.n ? [`밀린 지급 예정 수수료 ${won(owed.n)}원: 오늘 지급해 주세요.`] : [])]);
   } catch { /* 다음에 다시 */ }
 }
 
-// 운영자 Gmail 알림(Apps Script notify). 응답을 늦추지 않게 waitUntil로 보낸다
+// 운영자 Gmail 알림(Apps Script notify). ctx가 있으면 응답 뒤에 보내고, 없으면 돌려준 promise를 기다린다
 function notify(env, ctx, subject, lines) {
   if (!env.FORM_URL || !env.FORM_SECRET) return;
   const send = fetch(env.FORM_URL, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ secret: env.FORM_SECRET, action: 'notify', subject, body: [...lines, '', '관리: https://m.bizhelp.kr/admin/partners'].join('\n') }) }).catch(() => {});
-  ctx ? ctx.waitUntil(send) : send;
+  if (ctx) ctx.waitUntil(send);
+  return send;
 }
 
 /* ---------- 화면 ---------- */
@@ -120,7 +130,14 @@ h2{font-size:19px;letter-spacing:-.02em;margin:26px 0 10px}.ul{margin:0;padding-
 .plan .sub{margin:4px 0 6px}.plan ul{margin:0;padding-left:18px;font-size:14px}.fee{margin:10px 0 0;padding-top:10px;border-top:1px solid var(--line);font-size:15px}.fee b{color:var(--accent);font-size:18px}
 .ban{border-color:#f3c2b8;background:#fff8f6}
 .kg{font-size:13px;color:var(--sub);margin:10px 0 6px}.chips{display:flex;flex-wrap:wrap;gap:6px}.chips span{font-size:14px;padding:5px 10px;border-radius:999px;background:#f0f1f3}
-details.card .card{border:0;padding:0;margin:0}</style>`;
+details.card .card{border:0;padding:0;margin:0}
+.flow{list-style:none;margin:0;padding:0;position:relative}.flow:before{content:"";position:absolute;left:15px;top:8px;bottom:8px;width:2px;background:var(--line)}
+.flow li{position:relative;padding:0 0 16px 44px}.flow li:last-child{padding-bottom:0}.flow .n{position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:#fff;border:2px solid var(--line);display:grid;place-items:center;font-size:14px;font-weight:700}
+.flow .pay .n{background:var(--accent);border-color:var(--accent);color:#fff}.flow b{display:block;font-size:16px}.flow small{display:block;color:var(--sub);font-size:13px;margin-top:2px}
+.flow .when{display:inline-block;margin-top:6px;font-size:13px;font-weight:700;color:var(--accent);background:#fff1ec;padding:3px 10px;border-radius:999px}
+.ex{display:grid;grid-template-columns:1fr auto;gap:4px 12px;font-size:14px;margin-top:6px}.ex span{color:var(--sub)}.ex b{text-align:right;font-variant-numeric:tabular-nums}.ex .t{border-top:1px solid var(--line);padding-top:6px;font-weight:700;color:var(--ink)}
+.notice{margin-top:12px;padding:10px 12px;border-radius:10px;background:#fff8f6;border:1px solid #f3c2b8;font-size:14px}
+.vol{font-size:12px;color:var(--sub);margin-left:4px;font-style:normal}</style>`;
 const page = (t, body, script = '') => shell(t, CSS + body, script);
 const ex = (plan) => won(Math.floor((PLANS[plan].price * RATE) / 100));
 
@@ -132,27 +149,48 @@ const PLAN_INFO = {
   shop: { what: '상품을 팔고 주문을 받는 온라인 매장', days: '제작 3~4주', items: ['상품 50개 등록', '장바구니·주문 관리·회원 기능', '결제는 고객 명의 PG 연결'] },
 };
 const SHOTS = [['clinic-dental', '치과'], ['food-cafe', '카페'], ['corp-tech', 'IT 회사'], ['shop-fashion', '패션 쇼핑몰']];
-// 파트너 글감: 핵심 키워드 + 업종 + 지역 + 의도를 조합해 롱테일 제목을 만든다(검색량 수치는 확인 전이라 표시하지 않음)
+// 파트너 글감. 숫자는 월 검색량(PC+모바일, 마피아넷 조회). 큰 키워드는 경쟁이 세서 지역·업종을 붙인 롱테일 제목을 권한다
+const KW_DATE = '2026-11-04';
 const KEYWORDS = {
-  '핵심': ['홈페이지 제작', '홈페이지 제작 비용', '저렴한 홈페이지 제작', '소상공인 홈페이지', '자영업자 홈페이지 만들기', '반응형 홈페이지', '홈페이지 템플릿', '원페이지 홈페이지'],
-  '업종': ['병원 홈페이지', '치과 홈페이지', '한의원 홈페이지', '미용실 홈페이지', '카페 홈페이지', '식당 홈페이지', '인테리어 홈페이지', '회사 홈페이지 제작', '쇼핑몰 제작'],
-  '혜택·고민': ['서버비 없는 홈페이지', '무료 도메인 홈페이지', '홈페이지 유지관리 비용', '네이버 검색 등록', '홈페이지 리뉴얼'],
+  '큰 키워드(제목 뒤쪽에)': [['홈페이지 제작', 14080], ['홈페이지 제작 업체', 2980], ['홈페이지 만들기', 2590], ['쇼핑몰 제작', 1310], ['홈페이지 제작 비용', 1040], ['반응형 홈페이지', 640], ['무료 홈페이지 만들기', 460]],
+  '업종(제목 앞쪽에)': [['병원 홈페이지 제작', 2070], ['회사 홈페이지 제작', 290], ['인테리어 홈페이지 제작', 160], ['치과 홈페이지 제작', 120], ['중소기업 홈페이지 제작', 120], ['소상공인 홈페이지', 90], ['한의원 홈페이지', 50], ['카페 홈페이지', 50], ['미용실 홈페이지', 40]],
+  '고민·비용(경쟁 적은 편)': [['홈페이지 리뉴얼', 240], ['홈페이지 유지보수', 190], ['쇼핑몰 제작 비용', 160], ['천안 홈페이지 제작', 150], ['홈페이지 제작 견적', 120], ['홈페이지 템플릿', 80], ['홈페이지 호스팅 비용', 70]],
 };
 const COMBOS = [
   ['지역 + 업종 + 제작', '천안 치과 홈페이지 제작, 강남 미용실 홈페이지 만들기'],
-  ['업종 + 비용', '카페 홈페이지 제작 비용 얼마? 19만원부터 3년 총비용 정리'],
-  ['고민 + 해결', '서버비 없는 홈페이지, 매년 호스팅비 안 내는 방법'],
+  ['업종 + 비용', '병원 홈페이지 제작 비용 얼마? 19만원부터 3년 총비용 정리'],
+  ['고민 + 해결', '홈페이지 호스팅 비용, 매년 서버비 안 내는 방법'],
   ['비교', '홈페이지 직접 만들기 vs 맡기기, 시간과 비용 비교'],
   ['체크리스트', '병원 홈페이지에 꼭 들어가야 할 7가지(진료시간·예약·오시는 길)'],
   ['템플릿 소개', '한의원 홈페이지 템플릿 미리보기, 이런 화면으로 2주 만에'],
 ];
 function keywordBlock() {
-  const chips = Object.entries(KEYWORDS).map(([g, ks]) => `<p class="kg">${g}</p><div class="chips">${ks.map((k) => `<span>${k}</span>`).join('')}</div>`).join('');
-  return `<div class="card"><label>추천 키워드 ${Object.values(KEYWORDS).flat().length}개</label>${chips}
+  const chips = Object.entries(KEYWORDS).map(([g, ks]) => `<p class="kg">${g}</p><div class="chips">${ks.map(([k, n]) => `<span>${k}<em class="vol">${won(n)}</em></span>`).join('')}</div>`).join('');
+  return `<div class="card"><label>추천 키워드 ${Object.values(KEYWORDS).flat().length}개 <small class="sub">· 숫자는 월 검색량(${KW_DATE} 조회)</small></label>${chips}
 <label style="margin-top:16px">이렇게 조합해서 글을 써 보세요</label>${COMBOS.map(([t, e]) => `<div class="row"><span>${t}</span><b>${e}</b></div>`).join('')}
 <ul class="ul sub" style="margin-top:10px"><li>제목 앞쪽에 <b>지역+업종+홈페이지</b>를 넣고, 본문에 키워드를 2~3번 자연스럽게 써 주세요.</li>
 <li>한 글에 한 업종만 다루면 검색에 더 잘 걸려요. 업종별 템플릿 링크(파트너 화면에서 만들 수 있어요)를 함께 넣어 주세요.</li>
 <li>가격·기간은 이 화면에 적힌 사실만 쓰고, 써 보지 않은 후기를 지어내지 마세요.</li></ul></div>`;
+}
+
+// 지급 규정·일정 도식(모집 화면·파트너 화면 공통)
+function payFlow(plan = 'tpl') {
+  const v = PLANS[plan];
+  const half = Math.round(v.price / 2);
+  const c = Math.floor((half * RATE) / 100);
+  const t = tax(c);
+  return `<div class="card"><ol class="flow">
+<li><span class="n">1</span><b>손님이 내 링크로 들어와요</b><small>${REF_DAYS}일 안에 주문하면 내 손님으로 잡혀요</small></li>
+<li class="pay"><span class="n">2</span><b>손님이 착수금(제작비 절반)을 결제해요</b><small>1차 수수료 = 착수금 × ${RATE}%</small><span class="when">결제 당일 지급</span></li>
+<li><span class="n">3</span><b>홈페이지를 만들어요</b><small>상품에 따라 1~4주</small></li>
+<li class="pay"><span class="n">4</span><b>손님이 잔금(나머지 절반)을 결제해요</b><small>2차 수수료 = 잔금 × ${RATE}%</small><span class="when">결제 후 ${FINAL_DAYS}일 이내 지급</span></li>
+</ol>
+<p style="margin:16px 0 0;font-weight:700">예: ${v.name} ${won(v.price)}원</p>
+<div class="ex"><span>1차 착수금 ${won(half)}원 × ${RATE}%</span><b>${won(c)}원</b><span>2차 잔금 ${won(half)}원 × ${RATE}%</span><b>${won(c)}원</b>
+<span>원천징수 3.3% (회당 소득세 ${won(t.inc)} + 지방세 ${won(t.loc)})</span><b>−${won((t.inc + t.loc) * 2)}원</b><span class="t">통장에 들어오는 돈</span><b class="t">${won(t.net * 2)}원</b></div>
+<ul class="ul sub" style="margin-top:12px"><li>지급 전에 정산 정보(실명·계좌)를 한 번 등록해 주세요. 등록 전이면 등록한 날 지급해요.</li>
+<li>본인 명의 계좌로만 보내요. 소득세가 1,000원 미만인 회차는 세금을 떼지 않아요.</li></ul>
+<p class="notice"><b>환불·취소된 주문은 수수료를 드리지 않아요.</b> 지급 전이면 그 수수료가 취소되고, 이미 받은 수수료는 다음 지급에서 빼요. 양해 부탁드려요.</p></div>`;
 }
 
 const BANNED = ['맘카페·육아 커뮤니티, 지역 맘카페와 아파트·동네 주민 카페', '단톡방·오픈채팅·밴드에 반복 올리기, 댓글·쪽지 도배', '지식인·카페에서 질문과 답변을 혼자 꾸미는 셀프 홍보', '"무료", "100% 보장", "1등" 같은 사실 아닌 표현', '비즈헬프 직원·공식 계정인 척하기', '검색광고에 "비즈헬프" 키워드 입찰'];
@@ -179,7 +217,7 @@ function landing(p) {
 
 <h2>상품별 수수료</h2>
 <div class="plans">${plans}</div>
-<p class="note" style="margin:-4px 0 14px">수수료는 착수금이 아니라 총 제작비 기준이에요. 유지관리 월 요금은 수수료가 없어요.</p>
+<p class="note" style="margin:-4px 0 14px">총 제작비 기준이에요. 착수금 때 절반, 잔금 때 절반을 나눠 드려요. 유지관리 월 요금은 수수료가 없어요.</p>
 
 <h2>이런 분께 소개하면 좋아요</h2>
 <div class="card"><ul class="ul">
@@ -192,13 +230,8 @@ function landing(p) {
 <h2>글 쓸 때 추천 키워드</h2>
 ${keywordBlock()}
 
-<h2>이렇게 진행돼요</h2>
-<div class="card">
-<div class="row"><span>1</span><b>가입하면 바로 내 링크 발급</b></div>
-<div class="row"><span>2</span><b>링크로 들어온 손님은 ${REF_DAYS}일 동안 내 손님</b></div>
-<div class="row"><span>3</span><b>손님 결제 확인 → 수수료 적립(${HOLD_DAYS}일 거치)</b></div>
-<div class="row"><span>4</span><b>확정 ${won(MIN_PAYOUT)}원부터 출금 신청 → 3.3% 공제 후 이체</b></div>
-<p class="note">거치 기간 안에 손님이 환불하면 그 건의 수수료는 취소돼요. 진행 현황은 파트너 화면에서 실시간으로 볼 수 있어요.</p></div>
+<h2>수수료는 이렇게 받아요</h2>
+${payFlow()}
 
 <h2>이런 곳·이런 방식은 금지예요</h2>
 <div class="card ban"><ul class="ul">${BANNED.map((b) => `<li>${b}</li>`).join('')}</ul>
@@ -210,17 +243,17 @@ ${cta}
 function terms() {
   return page('파트너 약관', `<h1>파트너 약관</h1><div class="card sub">
 <p><b>1. 수수료</b> 파트너 링크로 들어와 ${REF_DAYS}일 안에 주문하고 결제가 확인된 건마다 해당 상품 총 제작비의 ${RATE}%를 드립니다(유지관리 월 요금 제외). 같은 손님이 여러 링크를 눌렀다면 마지막 링크가 인정됩니다.</p>
-<p><b>2. 거치와 확정</b> 수수료는 결제 확인 뒤 ${HOLD_DAYS}일 동안 거치되며 이 기간에 손님이 환불하면 취소됩니다. 거치가 끝나면 확정됩니다.</p>
-<p><b>3. 출금</b> 확정 수수료가 ${won(MIN_PAYOUT)}원 이상이면 출금 신청할 수 있습니다. 사업소득 원천징수(소득세 3%, 지방소득세 0.3%)를 뺀 금액을 등록한 본인 명의 계좌로 이체합니다. 원천징수 신고를 위해 실명·주민등록번호·계좌를 받으며, 이 정보는 사이트가 아닌 운영자의 구글 계정 비공개 시트에 보관됩니다.</p>
+<p><b>2. 지급 일정</b> 수수료는 두 번 나눠 지급합니다. 손님의 착수금 결제가 확인된 날 착수금의 ${RATE}%(1차)를, 잔금 결제가 확인된 뒤 ${FINAL_DAYS}일 이내에 잔금의 ${RATE}%(2차)를 지급합니다. 정산 정보 등록 전에 생긴 수수료는 등록한 날 지급합니다.</p>
+<p><b>3. 지급 방법·환불</b> 사업소득 원천징수(소득세 3%, 지방소득세 0.3%, 소득세 1,000원 미만 회차는 제외)를 뺀 금액을 등록한 본인 명의 계좌로 이체합니다. 환불·취소된 주문에는 수수료를 지급하지 않습니다. 지급 전이면 해당 수수료를 취소하고, 이미 지급했으면 다음 지급액에서 뺍니다. 원천징수 신고를 위해 실명·주민등록번호·계좌를 받으며, 이 정보는 사이트가 아닌 운영자의 구글 계정 비공개 시트에 보관됩니다.</p>
 <p><b>4. 광고 표시</b> 홍보 글에는 "수수료를 받는 광고(제휴 링크)"임을 글 앞부분에 분명히 밝혀야 합니다(추천·보증 등에 관한 표시·광고 심사지침).</p>
 <p><b>5. 금지</b> 맘카페·육아 커뮤니티, 지역 맘카페와 아파트·동네 주민 카페 홍보, 단톡방·오픈채팅·밴드 반복 게시와 댓글·쪽지 도배, 질문과 답변을 혼자 꾸미는 셀프 홍보, 허위·과장 표현(무료, 100% 보장, 1등 등), 비즈헬프 직원·공식 계정 사칭, 검색광고에 비즈헬프 상표 키워드 입찰, 본인·가족 주문, 다른 사람 명의 가입. 적발 시 해당 수수료를 취소하고 이용을 중지할 수 있습니다.</p>
 <p><b>6. 다단계 아님</b> 파트너가 다른 파트너를 모집해서 받는 보상은 없습니다.</p>
-<p><b>7. 변경·해지</b> 수수료율과 조건은 7일 전에 이 화면에 알린 뒤 바꿀 수 있으며, 바뀌기 전 결제 건은 이전 조건을 따릅니다. 파트너는 언제든 탈퇴할 수 있고, 확정된 수수료는 지급합니다.</p>
+<p><b>7. 변경·해지</b> 수수료율과 조건은 7일 전에 이 화면에 알린 뒤 바꿀 수 있으며, 바뀌기 전 결제 건은 이전 조건을 따릅니다. 파트너는 언제든 탈퇴할 수 있고, 이미 생긴 수수료는 지급합니다.</p>
 </div><a class="btn btn2" href="/partner">돌아가기</a>`);
 }
 
 function joinPage() {
-  return page('파트너 가입', `<h1>파트너 가입</h1><p class="lead">가입하면 바로 내 추천 링크가 나와요. 정산 정보(실명·계좌)는 첫 출금 전에 따로 받아요.</p>
+  return page('파트너 가입', `<h1>파트너 가입</h1><p class="lead">가입하면 바로 내 추천 링크가 나와요. 정산 정보(실명·계좌)는 첫 지급 전에 따로 받아요.</p>
 <form id="f" class="card" novalidate>
 <div class="f"><label for="email">이메일(아이디)</label><input type="email" id="email" name="email" autocomplete="email" required></div>
 <div class="f"><label for="pw">비밀번호 <small class="sub">8자 이상</small></label><input type="password" id="pw" name="pw" autocomplete="new-password" required></div>
@@ -228,7 +261,7 @@ function joinPage() {
 <div class="f"><label for="phone">휴대폰</label><input type="tel" id="phone" name="phone" autocomplete="tel" inputmode="tel" required></div>
 <div class="f"><label for="channel">주로 홍보할 곳</label><select id="channel" name="channel"><option>블로그</option><option>인스타그램</option><option>유튜브</option><option>카페·커뮤니티(맘카페 제외)</option><option>스레드</option><option>지인 소개</option><option>기타</option></select></div>
 <div class="f"><label for="channelUrl">채널 주소 <small class="sub">선택</small></label><input type="text" id="channelUrl" name="channelUrl" placeholder="https://"></div>
-<label class="agree"><input type="checkbox" name="agree"> <span><a href="/partner/terms" target="_blank">파트너 약관</a>(맘카페 등 금지 채널 포함)과 광고 표시 의무, 개인정보(이메일·이름·휴대폰·채널) 수집·이용에 동의해요. (필수)</span></label>
+<label class="agree"><input type="checkbox" name="agree"> <span><a href="/partner/terms" target="_blank">파트너 약관</a>(맘카페 등 금지 채널, 환불·취소 건 수수료 없음 포함)과 광고 표시 의무, 개인정보(이메일·이름·휴대폰·채널) 수집·이용에 동의해요. (필수)</span></label>
 <label class="agree" style="margin-top:8px"><input type="checkbox" name="marketing"> <span>새 상품·수수료 이벤트 안내를 이메일로 받을게요. (선택)</span></label>
 <input class="hp" name="website" tabindex="-1" autocomplete="off">
 <p class="err" id="m" role="alert"></p><button id="b">가입하고 링크 받기</button></form>
@@ -251,19 +284,20 @@ try{const r=await fetch('/api/partner/login',{method:'POST',headers:{'content-ty
 }
 
 async function dashboard(env, url, p, templates) {
-  await settle(env);
   const link = `${url.origin}/?ref=${p.code}`;
   const clicks = await env.LEADS.prepare("SELECT COALESCE(SUM(n),0) AS n FROM partner_clicks WHERE code = ? AND day >= date('now','-30 days')").bind(p.code).first();
-  const { results: orders } = await env.LEADS.prepare(
-    'SELECT o.id, o.created_at, o.plan, o.plan_name, o.status, o.name, c.amount, c.status AS cs, c.hold_until FROM orders o LEFT JOIN commissions c ON c.order_id = o.id WHERE o.ref_code = ? ORDER BY o.id DESC LIMIT 200',
-  ).bind(p.code).all();
-  const sum = (s) => orders.filter((o) => o.cs === s).reduce((a, o) => a + o.amount, 0);
+  const { results: orders } = await env.LEADS.prepare('SELECT id, created_at, plan_name, status, name, final_paid_at FROM orders WHERE ref_code = ? ORDER BY id DESC LIMIT 200').bind(p.code).all();
+  const { results: cs } = await env.LEADS.prepare('SELECT order_id, stage, amount, status, due_at FROM commissions WHERE partner_id = ? ORDER BY id').bind(p.id).all();
   const { results: pays } = await env.LEADS.prepare('SELECT * FROM payouts WHERE partner_id = ? ORDER BY id DESC LIMIT 50').bind(p.id).all();
-  const confirmed = sum('confirmed');
-  const canWithdraw = confirmed >= MIN_PAYOUT && p.payout_ready;
-  const t = tax(confirmed);
-  const orow = orders.map((o) => `<tr><td>${esc(o.created_at.slice(0, 10))}</td><td>${esc(mask(o.name))}<br><small class="sub">${esc(o.plan_name)}</small></td><td>${o.status === 'paid' ? '결제 완료' : o.status === 'pending' ? '결제 대기' : '취소'}</td><td>${o.cs ? `${won(o.amount)}원<br><span class="tag">${STATUS[o.cs]}${o.cs === 'hold' ? ` ~${esc(o.hold_until.slice(5, 10))}` : ''}</span>` : '-'}</td></tr>`).join('');
-  const prow = pays.map((x) => `<tr><td>${esc(x.requested_at.slice(0, 10))}</td><td>${won(x.gross)}원</td><td>${won(x.net)}원</td><td>${x.status === 'paid' ? `<span class="ok">지급 ${esc((x.paid_at || '').slice(0, 10))}</span>` : x.status === 'rejected' ? `반려${x.memo ? `<br><small class="sub">${esc(x.memo)}</small>` : ''}` : '처리 중'}</td></tr>`).join('');
+  const sum = (...st) => cs.filter((c) => st.includes(c.status)).reduce((a, c) => a + c.amount, 0);
+  const due = sum('due');
+  const payState = (o) => (o.status === 'pending' ? '결제 대기' : o.status === 'canceled' ? '취소' : o.final_paid_at ? '잔금까지 결제' : '착수금 결제');
+  const orow = orders.map((o) => {
+    const mine = cs.filter((c) => c.order_id === o.id);
+    const cell = mine.length ? mine.map((c) => `${STAGE[c.stage]} ${won(c.amount)}원<br><span class="tag">${STATUS[c.status]}${c.status === 'due' ? ` · ${esc(c.due_at.slice(5, 10))}까지` : ''}</span>`).join('<br>') : '-';
+    return `<tr><td>${esc(o.created_at.slice(0, 10))}</td><td>${esc(mask(o.name))}<br><small class="sub">${esc(o.plan_name)}</small></td><td>${payState(o)}</td><td>${cell}</td></tr>`;
+  }).join('');
+  const prow = pays.map((x) => `<tr><td>${esc((x.paid_at || x.requested_at).slice(0, 10))}</td><td>${won(x.gross + (x.deduct || 0))}원${x.deduct ? `<br><small class="sub">환불 차감 −${won(x.deduct)}</small>` : ''}</td><td>−${won(x.tax_income + x.tax_local)}</td><td><b>${won(x.net)}원</b></td></tr>`).join('');
   const opts = templates.map((t2) => `<option value="${esc(t2.slug)}">${esc(t2.title)} · ${esc(t2.name)}</option>`).join('');
   return page('파트너 화면', `
 <div class="top" style="margin-top:-8px"><span class="sub">${esc(p.name)} 파트너 · 코드 <b>${esc(p.code)}</b></span><a href="/partner/logout">로그아웃</a></div>
@@ -274,16 +308,16 @@ async function dashboard(env, url, p, templates) {
 <div class="link" style="margin-top:8px"><input id="lk2" value="${esc(link)}" readonly><button type="button" data-c="lk2">복사</button></div></div>
 <div class="stat">
 <div><span>최근 30일 클릭</span><b>${won(clicks.n)}</b></div><div><span>접수(주문)</span><b>${orders.length}건</b></div>
-<div><span>거치 중</span><b>${won(sum('hold'))}원</b></div><div><span>확정(출금 가능)</span><b>${won(confirmed)}원</b></div>
-<div><span>출금 신청</span><b>${won(sum('requested'))}원</b></div><div><span>지급 완료</span><b>${won(sum('paid'))}원</b></div></div>
-<div class="card" style="margin-top:14px"><label>출금</label>
-${p.payout_ready ? `<p class="sub">정산 계좌: <b>${esc(p.payout_hint || '등록됨')}</b> · <a href="/partner/payout-info">바꾸기</a></p>` : `<p class="sub">출금하려면 정산 정보(실명·주민등록번호·계좌)를 먼저 등록해 주세요. 사이트가 아닌 비즈헬프 구글 비공개 시트에만 저장돼요.</p><a class="btn btn2" href="/partner/payout-info">정산 정보 등록</a>`}
-${confirmed >= MIN_PAYOUT ? `<p class="sub" style="margin-top:12px">확정 ${won(confirmed)}원 − 소득세 ${won(t.inc)}원 − 지방소득세 ${won(t.loc)}원 = <b>${won(t.net)}원</b> 입금</p>` : `<p class="note">확정 금액이 ${won(MIN_PAYOUT)}원 이상이 되면 출금할 수 있어요.</p>`}
-${canWithdraw ? '<form method="post" action="/api/partner/withdraw" onsubmit="return confirm(\'출금을 신청할까요?\')"><button>출금 신청</button></form>' : ''}</div>
+<div><span>지급 예정</span><b>${won(due)}원</b></div><div><span>지급 완료</span><b>${won(sum('paid', 'reclaim', 'reclaimed'))}원</b></div></div>
+${sum('reclaim') ? `<p class="note">환불로 다음 지급에서 뺄 금액: ${won(sum('reclaim'))}원</p>` : ''}
+<div class="card" style="margin-top:14px"><label>정산 계좌</label>
+${p.payout_ready ? `<p class="sub">${esc(p.payout_hint || '등록됨')} · <a href="/partner/payout-info">바꾸기</a></p>` : `<p class="sub">${due ? `<b style="color:var(--accent)">지급할 수수료 ${won(due)}원이 있어요.</b> ` : ''}지급받으려면 정산 정보(실명·주민등록번호·계좌)를 한 번 등록해 주세요. 사이트가 아닌 비즈헬프 구글 비공개 시트에만 저장돼요.</p><a class="btn btn2" href="/partner/payout-info">정산 정보 등록</a>`}</div>
+<h2>지급 규정·일정</h2>
+${payFlow()}
 <details class="card"><summary style="font-weight:600;cursor:pointer">글 쓸 때 추천 키워드·조합 보기</summary><div style="margin-top:12px">${keywordBlock()}</div></details>
 <div class="card"><label>내 링크로 들어온 접수</label>${orders.length ? `<table class="tbl"><thead><tr><th>날짜</th><th>손님</th><th>결제</th><th>수수료</th></tr></thead><tbody>${orow}</tbody></table>` : '<p class="sub">아직 없어요. 링크를 공유해 보세요.</p>'}</div>
-${pays.length ? `<div class="card"><label>출금 내역</label><table class="tbl"><thead><tr><th>신청일</th><th>신청액</th><th>입금액</th><th>상태</th></tr></thead><tbody>${prow}</tbody></table></div>` : ''}
-<p class="note"><a href="/partner/terms">파트너 약관</a> · 시각은 UTC 기준이에요.</p>`,
+${pays.length ? `<div class="card"><label>지급 내역</label><table class="tbl"><thead><tr><th>지급일</th><th>수수료</th><th>세금</th><th>입금액</th></tr></thead><tbody>${prow}</tbody></table></div>` : ''}
+<p class="note"><a href="/partner/terms">파트너 약관</a> · 날짜는 UTC 기준이에요.</p>`,
   `const L=${JSON.stringify(link)},O=${JSON.stringify(url.origin)},C=${JSON.stringify(p.code)};document.getElementById('tp').onchange=e=>{document.getElementById('lk2').value=e.target.value?O+'/templates/'+e.target.value+'/?ref='+C:L};
 document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{navigator.clipboard.writeText(document.getElementById(b.dataset.c).value).then(()=>{b.textContent='복사됨';setTimeout(()=>b.textContent='복사',1500)})});`);
 }
@@ -338,22 +372,23 @@ async function login(request, env, url) {
   return new Response(JSON.stringify({ ok: true }), { headers: { 'content-type': 'application/json', 'set-cookie': await sessionCookie(env, p.id) } });
 }
 
-async function withdraw(request, env, url, p, ctx) {
-  if (request.headers.get('origin') !== url.origin) return html('forbidden', 403);
-  await settle(env);
-  if (!p.payout_ready) return go('/partner/dashboard');
-  const { results } = await env.LEADS.prepare("SELECT id, amount FROM commissions WHERE partner_id = ? AND status = 'confirmed'").bind(p.id).all();
-  const gross = results.reduce((a, c) => a + c.amount, 0);
-  if (gross < MIN_PAYOUT) return go('/partner/dashboard');
+/* ---------- 관리 ---------- */
+// 수수료 1건 지급: 환불 차감(reclaim)을 이번 금액 안에서 먼저 빼고 3.3% 원천징수 → payouts 기록
+async function payCommission(env, id) {
+  const c = await env.LEADS.prepare("SELECT c.*, p.payout_ready FROM commissions c JOIN partners p ON p.id = c.partner_id WHERE c.id = ? AND c.status = 'due'").bind(id).first();
+  if (!c || !c.payout_ready) return;
+  const { results: rec } = await env.LEADS.prepare("SELECT id, amount FROM commissions WHERE partner_id = ? AND status = 'reclaim' ORDER BY id").bind(c.partner_id).all();
+  let deduct = 0;
+  const used = [];
+  for (const r of rec) { if (deduct + r.amount > c.amount) break; deduct += r.amount; used.push(r.id); }
+  const gross = c.amount - deduct;
   const t = tax(gross);
-  const r = await env.LEADS.prepare('INSERT INTO payouts (partner_id, gross, tax_income, tax_local, net) VALUES (?,?,?,?,?)').bind(p.id, gross, t.inc, t.loc, t.net).run();
-  const ids = results.map((c) => c.id);
-  await env.LEADS.prepare(`UPDATE commissions SET status = 'requested', payout_id = ? WHERE status = 'confirmed' AND id IN (${ids.map(() => '?').join(',')})`).bind(r.meta.last_row_id, ...ids).run();
-  notify(env, ctx, `파트너 출금 신청: ${p.name} ${won(t.net)}원 이체`, [`${p.name} (${p.code}) · ${p.payout_hint || ''}`, `신청 ${won(gross)}원 − 소득세 ${won(t.inc)}원 − 지방소득세 ${won(t.loc)}원 = 이체 ${won(t.net)}원`, `수수료 ${ids.length}건`, '계좌는 구글 시트 "비즈헬프 파트너 정산정보"에서 확인 후 이체하고 관리 화면에서 지급 완료를 눌러 주세요.']);
-  return go('/partner/dashboard');
+  const y = await env.LEADS.prepare("INSERT INTO payouts (partner_id, gross, tax_income, tax_local, net, status, paid_at, deduct, memo) VALUES (?,?,?,?,?, 'paid', datetime('now'), ?, ?)")
+    .bind(c.partner_id, gross, t.inc, t.loc, t.net, deduct, `주문 ${c.order_id}번 ${STAGE[c.stage]}`).run();
+  await env.LEADS.prepare("UPDATE commissions SET status = 'paid', payout_id = ? WHERE id = ?").bind(y.meta.last_row_id, c.id).run();
+  if (used.length) await env.LEADS.prepare(`UPDATE commissions SET status = 'reclaimed', payout_id = ? WHERE id IN (${used.map(() => '?').join(',')})`).bind(y.meta.last_row_id, ...used).run();
 }
 
-/* ---------- 관리 ---------- */
 async function adminPartners(request, env, url) {
   if (!env.ADMIN_PASSWORD || !(cookieOf(request, 'mba') === (await adminToken(env)))) return go('/admin');
   if (request.method === 'POST') {
@@ -362,14 +397,10 @@ async function adminPartners(request, env, url) {
     const id = Number(f.get('id'));
     const act = f.get('act');
     let msg = '';
-    if (act === 'cancel') await env.LEADS.prepare("UPDATE commissions SET status = 'canceled', note = ? WHERE id = ? AND status IN ('hold','confirmed')").bind(clip(f.get('note') || '환불', 100), id).run();
-    if (act === 'paid') {
-      await env.LEADS.prepare("UPDATE payouts SET status = 'paid', paid_at = datetime('now') WHERE id = ? AND status = 'requested'").bind(id).run();
-      await env.LEADS.prepare("UPDATE commissions SET status = 'paid' WHERE payout_id = ? AND status = 'requested'").bind(id).run();
-    }
-    if (act === 'reject') {
-      await env.LEADS.prepare("UPDATE payouts SET status = 'rejected', memo = ? WHERE id = ? AND status = 'requested'").bind(clip(f.get('note') || '', 100), id).run();
-      await env.LEADS.prepare("UPDATE commissions SET status = 'confirmed', payout_id = NULL WHERE payout_id = ? AND status = 'requested'").bind(id).run();
+    if (act === 'pay') await payCommission(env, id);
+    if (act === 'cancel') { // 환불·취소: 지급 전이면 취소, 지급 뒤면 다음 지급에서 차감
+      const note = clip(f.get('note') || '환불', 100);
+      await env.LEADS.prepare("UPDATE commissions SET status = CASE status WHEN 'due' THEN 'canceled' ELSE 'reclaim' END, note = ? WHERE id = ? AND status IN ('due','paid')").bind(note, id).run();
     }
     if (act === 'block' || act === 'unblock') await env.LEADS.prepare('UPDATE partners SET status = ? WHERE id = ?').bind(act === 'block' ? 'blocked' : 'active', id).run();
     if (act === 'rate') await env.LEADS.prepare('UPDATE partners SET rate = ? WHERE id = ?').bind(Math.max(0, Math.min(50, Number(f.get('rate')) || RATE)), id).run();
@@ -381,26 +412,32 @@ async function adminPartners(request, env, url) {
     }
     return go('/admin/partners' + msg);
   }
-  await settle(env);
   const { results: ps } = await env.LEADS.prepare(`SELECT p.*, (SELECT COUNT(*) FROM orders o WHERE o.ref_code = p.code) AS orders,
     (SELECT COALESCE(SUM(n),0) FROM partner_clicks k WHERE k.code = p.code AND k.day >= date('now','-30 days')) AS clicks,
-    (SELECT COALESCE(SUM(amount),0) FROM commissions c WHERE c.partner_id = p.id AND c.status IN ('hold','confirmed','requested')) AS owed
+    (SELECT COALESCE(SUM(amount),0) FROM commissions c WHERE c.partner_id = p.id AND c.status = 'due') AS owed
     FROM partners p ORDER BY p.id DESC LIMIT 300`).all();
-  const { results: pays } = await env.LEADS.prepare("SELECT y.*, p.name, p.email, p.code, p.payout_hint FROM payouts y JOIN partners p ON p.id = y.partner_id ORDER BY (y.status = 'requested') DESC, y.id DESC LIMIT 100").all();
-  const { results: cs } = await env.LEADS.prepare('SELECT c.*, p.name AS pname, p.code, o.name AS oname, o.plan_name FROM commissions c JOIN partners p ON p.id = c.partner_id JOIN orders o ON o.id = c.order_id ORDER BY c.id DESC LIMIT 200').all();
+  const { results: cs } = await env.LEADS.prepare(`SELECT c.*, p.name AS pname, p.code, p.payout_ready, p.payout_hint, o.name AS oname, o.plan_name,
+    (SELECT COALESCE(SUM(amount),0) FROM commissions r WHERE r.partner_id = c.partner_id AND r.status = 'reclaim') AS rec
+    FROM commissions c JOIN partners p ON p.id = c.partner_id JOIN orders o ON o.id = c.order_id ORDER BY (c.status = 'due') DESC, c.due_at, c.id DESC LIMIT 300`).all();
+  const { results: pays } = await env.LEADS.prepare('SELECT y.*, p.name, p.code FROM payouts y JOIN partners p ON p.id = y.partner_id ORDER BY y.id DESC LIMIT 100').all();
   const btn = (act, id, label, extra = '') => `<form method="post" style="display:inline"><input type="hidden" name="act" value="${act}"><input type="hidden" name="id" value="${id}">${extra}<button style="font-size:12px;padding:4px 8px">${label}</button></form>`;
   const tmp = (url.searchParams.get('tmp') || '').split(':');
   const sheet = 'https://docs.google.com/spreadsheets/u/0/?q=' + encodeURIComponent('비즈헬프 파트너 정산정보');
+  const preview = (c) => { const d = Math.min(c.rec, c.amount); const t = tax(c.amount - d); return `${d ? `차감 −${won(d)} · ` : ''}세금 −${won(t.inc + t.loc)} → <b>${won(t.net)}</b>`; };
+  const dueRows = cs.filter((c) => c.status === 'due');
+  const late = (c) => c.due_at.slice(0, 10) < new Date().toISOString().slice(0, 10);
   return html(`<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>파트너 관리</title>
-<style>body{font:14px/1.5 system-ui,'Malgun Gothic',sans-serif;margin:0;padding:20px;background:#f7f7f8;color:#18191b}table{width:100%;border-collapse:collapse;background:#fff;margin-bottom:24px}th,td{padding:7px 9px;border-bottom:1px solid #eee;text-align:left;vertical-align:top}th{background:#18191b;color:#fff;white-space:nowrap}small{color:#666}.wrap{overflow-x:auto}button{background:#18191b;color:#fff;border:0;border-radius:6px;cursor:pointer}input{font:inherit;padding:3px 6px;width:70px}h2{font-size:16px;margin:18px 0 8px}</style></head>
+<style>body{font:14px/1.5 system-ui,'Malgun Gothic',sans-serif;margin:0;padding:20px;background:#f7f7f8;color:#18191b}table{width:100%;border-collapse:collapse;background:#fff;margin-bottom:24px}th,td{padding:7px 9px;border-bottom:1px solid #eee;text-align:left;vertical-align:top}th{background:#18191b;color:#fff;white-space:nowrap}small{color:#666}.wrap{overflow-x:auto}button{background:#18191b;color:#fff;border:0;border-radius:6px;cursor:pointer}input{font:inherit;padding:3px 6px;width:70px}h2{font-size:16px;margin:18px 0 8px}.late{color:#c0392b;font-weight:700}</style></head>
 <body><p><a href="/admin">← 주문 관리</a></p><h1 style="font-size:20px">파트너 관리</h1>
 ${tmp.length === 2 ? `<p style="background:#fff3cd;padding:10px">${esc(tmp[0])}번 파트너 임시 비밀번호: <b>${esc(tmp[1])}</b> (이 화면을 벗어나면 다시 볼 수 없어요. 파트너에게 전달 후 로그인해서 쓰라고 안내)</p>` : ''}
-<h2>출금 신청 · 지급</h2><p>정산 계좌·주민번호는 구글 시트 <a href="${sheet}" target="_blank" rel="noopener">비즈헬프 파트너 정산정보</a>에서 확인해 이체한 뒤 "지급 완료"를 누르세요.</p>
-<div class="wrap"><table><thead><tr><th>번호</th><th>신청</th><th>파트너</th><th>신청액</th><th>소득세/지방세</th><th>이체할 금액</th><th>상태</th><th></th></tr></thead><tbody>
-${pays.map((y) => `<tr><td>${y.id}</td><td>${esc(y.requested_at)}</td><td>${esc(y.name)} (${esc(y.code)})<br><small>${esc(y.email)} · ${esc(y.payout_hint || '')}</small></td><td>${won(y.gross)}</td><td>${won(y.tax_income)} / ${won(y.tax_local)}</td><td><b>${won(y.net)}</b></td><td>${{ requested: '신청', paid: '지급 ' + esc(y.paid_at || ''), rejected: '반려' }[y.status]}</td><td>${y.status === 'requested' ? btn('paid', y.id, '지급 완료') + ' ' + btn('reject', y.id, '반려', '<input name="note" placeholder="사유">') : ''}</td></tr>`).join('') || '<tr><td colspan="8">없어요.</td></tr>'}</tbody></table></div>
-<h2>수수료</h2><div class="wrap"><table><thead><tr><th>번호</th><th>파트너</th><th>주문</th><th>기준/율</th><th>수수료</th><th>상태</th><th></th></tr></thead><tbody>
-${cs.map((c) => `<tr><td>${c.id}</td><td>${esc(c.pname)} (${esc(c.code)})</td><td>${c.order_id}번 ${esc(c.oname)}<br><small>${esc(c.plan_name)}</small></td><td>${won(c.base)} × ${c.rate}%</td><td>${won(c.amount)}</td><td>${STATUS[c.status]}${c.status === 'hold' ? `<br><small>~${esc(c.hold_until)}</small>` : ''}${c.note ? `<br><small>${esc(c.note)}</small>` : ''}</td><td>${['hold', 'confirmed'].includes(c.status) ? btn('cancel', c.id, '취소(환불)', '<input name="note" placeholder="사유">') : ''}</td></tr>`).join('') || '<tr><td colspan="7">없어요.</td></tr>'}</tbody></table></div>
-<h2>파트너 ${ps.length}명</h2><div class="wrap"><table><thead><tr><th>번호</th><th>가입</th><th>파트너</th><th>채널</th><th>클릭30일/주문</th><th>미지급 수수료</th><th>정산정보</th><th>율</th><th></th></tr></thead><tbody>
+<h2>지급할 수수료 · ${dueRows.length}건</h2><p>1차(착수금)는 결제 당일, 2차(잔금)는 ${FINAL_DAYS}일 안에 지급. 계좌·주민번호는 구글 시트 <a href="${sheet}" target="_blank" rel="noopener">비즈헬프 파트너 정산정보</a>에서 확인해 이체한 뒤 "지급 완료"를 누르세요. 잔금은 <a href="/admin">주문 관리</a>에서 "잔금 확인"을 눌러야 2차가 생겨요.</p>
+<div class="wrap"><table><thead><tr><th>기한</th><th>파트너</th><th>주문</th><th>구분</th><th>수수료</th><th>이체할 금액</th><th></th></tr></thead><tbody>
+${dueRows.map((c) => `<tr><td class="${late(c) ? 'late' : ''}">${esc(c.due_at.slice(0, 10))}${late(c) ? '<br>지남' : ''}</td><td>${esc(c.pname)} (${esc(c.code)})<br><small>${c.payout_ready ? esc(c.payout_hint || '') : '정산정보 미등록'}</small></td><td>${c.order_id}번 ${esc(c.oname)}<br><small>${esc(c.plan_name)}</small></td><td>${STAGE[c.stage]}</td><td>${won(c.base)} × ${c.rate}% = ${won(c.amount)}</td><td>${preview(c)}</td><td>${c.payout_ready ? btn('pay', c.id, '지급 완료') : ''} ${btn('cancel', c.id, '취소(환불)', '<input name="note" placeholder="사유">')}</td></tr>`).join('') || '<tr><td colspan="7">없어요.</td></tr>'}</tbody></table></div>
+<h2>수수료 전체</h2><div class="wrap"><table><thead><tr><th>번호</th><th>파트너</th><th>주문</th><th>구분</th><th>수수료</th><th>상태</th><th></th></tr></thead><tbody>
+${cs.filter((c) => c.status !== 'due').map((c) => `<tr><td>${c.id}</td><td>${esc(c.pname)} (${esc(c.code)})</td><td>${c.order_id}번 ${esc(c.oname)}</td><td>${STAGE[c.stage]}</td><td>${won(c.amount)}</td><td>${STATUS[c.status]}${c.note ? `<br><small>${esc(c.note)}</small>` : ''}</td><td>${c.status === 'paid' ? btn('cancel', c.id, '환불(다음 지급 차감)', '<input name="note" placeholder="사유">') : ''}</td></tr>`).join('') || '<tr><td colspan="7">없어요.</td></tr>'}</tbody></table></div>
+<h2>지급 내역</h2><div class="wrap"><table><thead><tr><th>번호</th><th>지급일</th><th>파트너</th><th>내용</th><th>지급 기준</th><th>차감</th><th>소득세/지방세</th><th>이체액</th></tr></thead><tbody>
+${pays.map((y) => `<tr><td>${y.id}</td><td>${esc(y.paid_at || '')}</td><td>${esc(y.name)} (${esc(y.code)})</td><td>${esc(y.memo || '')}</td><td>${won(y.gross)}</td><td>${won(y.deduct || 0)}</td><td>${won(y.tax_income)} / ${won(y.tax_local)}</td><td><b>${won(y.net)}</b></td></tr>`).join('') || '<tr><td colspan="8">없어요.</td></tr>'}</tbody></table></div>
+<h2>파트너 ${ps.length}명</h2><div class="wrap"><table><thead><tr><th>번호</th><th>가입</th><th>파트너</th><th>채널</th><th>클릭30일/주문</th><th>지급 예정</th><th>정산정보</th><th>율</th><th></th></tr></thead><tbody>
 ${ps.map((p) => `<tr><td>${p.id}</td><td>${esc(p.created_at)}</td><td>${esc(p.name)} <b>${esc(p.code)}</b><br><small>${esc(p.email)} · ${esc(p.phone)}</small></td><td>${esc(p.channel)}<br><small>${esc(p.channel_url || '')}</small></td><td>${p.clicks} / ${p.orders}</td><td>${won(p.owed)}</td><td>${p.payout_ready ? esc(p.payout_hint || '등록') : '-'}</td><td>${btn('rate', p.id, '저장', `<input name="rate" value="${p.rate}">`)}</td><td>${p.status === 'active' ? btn('block', p.id, '중지') : btn('unblock', p.id, '해제')} ${btn('resetpw', p.id, '임시 비번')}</td></tr>`).join('') || '<tr><td colspan="9">아직 없어요.</td></tr>'}</tbody></table></div>
 </body></html>`, 200, { 'x-frame-options': 'DENY' });
 }
@@ -426,6 +463,5 @@ export async function partnerRoutes(request, env, url, templates, ctx) {
     return go(await payoutLink(env, p));
   }
   if (path === '/partner/sync') { await syncPayout(env, p, ctx); return go('/partner/dashboard'); }
-  if (path === '/api/partner/withdraw' && request.method === 'POST') return withdraw(request, env, url, p, ctx);
   return null;
 }
