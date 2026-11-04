@@ -232,7 +232,7 @@ function landing(p) {
   return page('파트너 모집', `
 <h1>소개하면 제작비의 ${RATE}%를 드려요</h1>
 <p class="lead">블로그·인스타에 비즈헬프 홈페이지 제작을 소개해 주세요. 내 링크로 들어온 손님이 계약하면 총 제작비의 ${RATE}%를 정산해 드려요.</p>
-<a class="intro" href="/" target="_blank" rel="noopener"><img src="/img/og-home.jpg" alt="비즈헬프 홈페이지 제작 사이트 첫 화면: 템플릿 27종 중 고르면 1주일이면 홈페이지 완성" width="1200" height="630"><span>소개할 사이트 둘러보기 →</span></a>
+<a class="intro" href="/" target="_blank" rel="noopener"><img src="/img/og-home.jpg" alt="비즈헬프 홈페이지 제작 사이트 첫 화면: 템플릿 27종 중 고르면 1주일 이내 홈페이지 완성" width="1200" height="630"><span>소개할 사이트 둘러보기 →</span></a>
 
 <h2>어떤 상품인가요</h2>
 <div class="card"><p style="margin:0 0 10px">작은 가게, 병원, 회사가 <b>업종별 템플릿 27종</b> 중 하나를 고르면 그 업체 내용으로 바꿔 <b>1~4주 안에</b> 홈페이지를 열어 드리는 서비스예요.</p>
