@@ -12,7 +12,7 @@ export const PLANS = {
   shop: { name: '쇼핑몰형', price: 990000 },
 };
 const DEPOSIT_RATE = 0.5;
-const BANK = { name: '하나은행', number: '676-910744-19007', holder: '박서희' };
+export const BANK = { name: '하나은행', number: '676-910744-19007', holder: '박서희' };
 const PAYAPP_ENDPOINT = 'https://api.payapp.kr/oapi/v2';
 const BANK_WATCH_DAYS = 3; // 이 기간이 지난 계좌이체 주문은 자동 확인을 멈추고 관리 화면에서 처리
 
@@ -28,6 +28,8 @@ const payappReady = (env) => { const p = payapp(env); return !!(p.userId && p.li
 // 의뢰서는 항상 사이트 안(/request/<token>, 결제 확인된 주문만). FORM_URL(Apps Script)은 메일 발송·드라이브 저장에만 쓴다
 const formLink = (env, o) => `/request/${o.token}`;
 
+// 입금 안내 문구(의뢰서 화면에서도 쓴다)
+export const depositNote = () => '입금자명을 위 이름으로 바꿔서 보내 주시고, 금액도 정확히 맞춰 주세요. 영업시간 안에 확인해 드려요.';
 const byToken = (env, token) => env.LEADS.prepare('SELECT * FROM orders WHERE token = ?').bind(token).first();
 const byId = (env, id) => env.LEADS.prepare('SELECT * FROM orders WHERE id = ?').bind(id).first();
 
@@ -41,6 +43,11 @@ async function markPaid(env, o, ref) {
 }
 
 export async function invite(env, o) {
+  // 의뢰서를 이미 보냈으면(입금 전 작성) 링크 메일은 보내지 않는다
+  if (await env.LEADS.prepare('SELECT 1 FROM briefs WHERE order_id = ?').bind(o.id).first()) {
+    await env.LEADS.prepare("UPDATE orders SET invited_at = datetime('now') WHERE id = ?").bind(o.id).run(); // 드라이브 저장 오류 표시는 그대로 둔다
+    return;
+  }
   if (!env.FORM_URL || !env.FORM_SECRET) {
     await env.LEADS.prepare('UPDATE orders SET invite_error = ? WHERE id = ?').bind(`메일 발송 없음 · 의뢰서 주소 /request/${o.token}`, o.id).run();
     return;
@@ -99,7 +106,7 @@ async function createOrder(request, env, url) {
         cmd: 'payrequest', userid: P.userId,
         goodname: `홈페이지 제작 착수금 (${plan.name})`, price: String(amount), recvphone: phone,
         memo: `비즈헬프 홈페이지 제작 주문 ${id}`, smsuse: 'n',
-        feedbackurl: `${url.origin}/api/pay/feedback`, returnurl: `${url.origin}/order/${token}`,
+        feedbackurl: `${url.origin}/api/pay/feedback`, returnurl: `${url.origin}/request/${token}`,
         var1: String(id), checkretry: 'y',
       }),
     });
@@ -178,8 +185,8 @@ export async function checkBankDeposits(env) {
 }
 
 /* ---------- 화면 ---------- */
-export const shell = (title, body, script = '') => html(`<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
-<title>${esc(title)} · 비즈헬프 홈페이지</title>
+export const shell = (title, body, script = '', opt = {}) => html(`<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>${esc(title)} · 비즈헬프 홈페이지</title>${opt.head || ''}
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <style>
 :root{--ink:#18191b;--sub:#5f646d;--line:#e4e6ea;--bg:#f7f7f8;--accent:#ff4a1f}
@@ -202,8 +209,8 @@ button:disabled{opacity:.6}.err{color:#c02a12;font-size:14px;min-height:1em;marg
 .wait{display:flex;gap:10px;align-items:center;color:var(--sub);font-size:14px}.dot{width:10px;height:10px;border-radius:50%;background:var(--accent);animation:p 1.2s infinite}
 @keyframes p{50%{opacity:.25}}@media (prefers-reduced-motion:reduce){.dot{animation:none}}
 .hp{position:absolute;left:-9999px}footer{font-size:12px;color:var(--sub);margin-top:28px;line-height:1.7}
-</style></head><body><main><div class="top"><b><a href="/" style="text-decoration:none">비즈헬프 홈페이지</a></b><a href="/#faq">자주 묻는 질문</a></div>${body}
-<footer>운영 애드블스 · 대표 박서희 · 사업자등록번호 479-93-02093 · cosmos0302@kakao.com<br><a href="/privacy">개인정보 처리 안내</a></footer></main><script>${script}</script></body></html>`);
+</style></head><body><main><div class="top"><b><a href="/" style="text-decoration:none">${opt.brand || '비즈헬프 홈페이지'}</a></b><a href="/#faq">자주 묻는 질문</a></div>${body}
+<footer>운영 애드블스 · 대표 박서희 · 사업자등록번호 479-93-02093<br><a href="/privacy">개인정보 처리 안내</a></footer></main><script>${script}</script></body></html>`);
 
 function orderPage(env, url, templates) {
   const plan = PLANS[url.searchParams.get('plan')] ? url.searchParams.get('plan') : 'tpl';
@@ -213,7 +220,7 @@ function orderPage(env, url, templates) {
   const opts = Object.entries(PLANS).map(([k, p]) => `<label class="opt"><input type="radio" name="plan" value="${k}" data-price="${p.price}"${k === plan ? ' checked' : ''}>${p.name}<small>제작비 ${won(p.price)}원</small></label>`).join('');
   return shell('결제하고 시작하기', `
 <h1>결제하고 바로 시작하기</h1>
-<p class="lead">착수금(제작비의 절반)의 입금이 확인되면 제작 의뢰서가 열려요. 나머지 절반은 오픈 전에 내시면 돼요.</p>
+<p class="lead">결제하기를 누르면 입금 안내와 함께 제작 의뢰서가 바로 열려요. 착수금(제작비의 절반) 입금이 확인되면 제작을 시작하고, 나머지 절반은 오픈 전에 내시면 돼요.</p>
 <form id="f" novalidate>
 <div class="card"><label>상품</label><div class="opts">${opts}</div>
 ${tpl ? `<p class="note">고른 템플릿: <b>${esc(tpl.title)}</b> (${esc(tpl.name)}) · <a href="/templates/${esc(tpl.slug)}/" target="_blank" rel="noopener">미리보기</a></p>` : '<p class="note">템플릿은 의뢰서에서 고르셔도 돼요. <a href="/#templates">템플릿 보기</a></p>'}
@@ -242,7 +249,7 @@ if(!d.agree){err.textContent='안내를 확인하고 동의해 주세요.';retur
 go.disabled=true;go.textContent='처리 중...';
 try{const r=await fetch('/api/order',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(d)});const j=await r.json();
 if(!r.ok)throw new Error(j.error||'잠시 뒤 다시 시도해 주세요.');
-location.href=j.payurl||('/order/'+j.token)}catch(x){err.textContent=x.message;go.disabled=false;go.textContent='결제하기'}});`);
+location.href=j.payurl||('/request/'+j.token)}catch(x){err.textContent=x.message;go.disabled=false;go.textContent='결제하기'}});`);
 }
 
 function statusPage(env, o) {
@@ -260,7 +267,8 @@ ${bank ? `<div class="card">
 <div class="row"><span>입금자명</span><b class="acc">${esc(o.depositor)}<button type="button" class="copy" data-c="${esc(o.depositor)}">복사</button></b></div>
 </div><p class="note" style="margin:-4px 0 14px">입금자명을 <b>${esc(o.depositor)}</b>로 바꿔서 보내 주셔야 자동으로 확인돼요. 금액도 정확히 맞춰 주세요.</p>` : ''}
 <div class="card"><div class="wait" id="w"><span class="dot"></span><span id="wt">${bank ? '입금을 기다리고 있어요' : '결제 결과를 기다리고 있어요'}</span></div></div>
-<p class="note">이 화면을 닫아도 괜찮아요. 이 주소를 다시 열면 이어서 진행돼요. 하루가 지나도 확인되지 않으면 이 메일로 회신해 주세요: cosmos0302@kakao.com</p>`, `
+<a class="btn" href="/request/${esc(o.token)}">입금 확인 전에 의뢰서 먼저 쓰기</a>
+<p class="note">이 화면을 닫아도 괜찮아요. 이 주소를 다시 열면 이어서 진행돼요.</p>`, `
 document.querySelectorAll('.copy').forEach(b=>b.onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(b.dataset.c).then(()=>{b.textContent='복사됨';setTimeout(()=>b.textContent='복사',1500)})});
 const T=${JSON.stringify(o.token)};let n=0;
 (async function t(){try{const j=await (await fetch('/api/order/'+T,{cache:'no-store'})).json();
