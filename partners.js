@@ -86,13 +86,23 @@ async function payoutLink(env, p) {
   const sig = await hmacHex(env.FORM_SECRET, `payout:${p.id}.${exp}`);
   return `${env.FORM_URL}?act=payout&p=${p.id}&exp=${exp}&sig=${sig}&n=${encodeURIComponent(p.name)}`;
 }
-async function syncPayout(env, p) {
+async function syncPayout(env, p, ctx) {
   if (!env.FORM_URL || !env.FORM_SECRET) return;
   try {
     const r = await fetch(env.FORM_URL, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ secret: env.FORM_SECRET, action: 'payoutStatus', id: String(p.id) }) });
     const j = await r.json();
-    if (j.ok && j.info) await env.LEADS.prepare('UPDATE partners SET payout_ready = 1, payout_hint = ? WHERE id = ?').bind(`${j.info.bank} ****${j.info.last4}`.slice(0, 60), p.id).run();
+    if (!j.ok || !j.info) return;
+    const hint = `${j.info.bank} ****${j.info.last4}`.slice(0, 60);
+    await env.LEADS.prepare('UPDATE partners SET payout_ready = 1, payout_hint = ? WHERE id = ?').bind(hint, p.id).run();
+    if (hint !== p.payout_hint) notify(env, ctx, `파트너 정산정보 ${p.payout_ready ? '변경' : '등록'}: ${p.name}`, [`${p.name} (${p.code}) · ${hint}`, '실명·주민번호·계좌는 구글 시트 "비즈헬프 파트너 정산정보"에 있어요.']);
   } catch { /* 다음에 다시 */ }
+}
+
+// 운영자 Gmail 알림(Apps Script notify). 응답을 늦추지 않게 waitUntil로 보낸다
+function notify(env, ctx, subject, lines) {
+  if (!env.FORM_URL || !env.FORM_SECRET) return;
+  const send = fetch(env.FORM_URL, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ secret: env.FORM_SECRET, action: 'notify', subject, body: [...lines, '', '관리: https://m.bizhelp.kr/admin/partners'].join('\n') }) }).catch(() => {});
+  ctx ? ctx.waitUntil(send) : send;
 }
 
 /* ---------- 화면 ---------- */
@@ -201,7 +211,7 @@ document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{navigator.clipbo
 }
 
 /* ---------- API ---------- */
-async function join(request, env, url) {
+async function join(request, env, url, ctx) {
   if (request.headers.get('origin') !== url.origin) return json({ error: '허용되지 않은 요청이에요.' }, 403);
   const b = await request.json().catch(() => ({}));
   if (b?.website) return json({ ok: true });
@@ -222,8 +232,10 @@ async function join(request, env, url) {
   const pwHash = await hashPw(pw, salt);
   for (let i = 0; i < 5; i++) {
     try {
+      const code = randCode();
       const r = await env.LEADS.prepare('INSERT INTO partners (code, email, pw_hash, pw_salt, name, phone, channel, channel_url, marketing, rate) VALUES (?,?,?,?,?,?,?,?,?,?)')
-        .bind(randCode(), email, pwHash, salt, name, phone, clip(b?.channel, 20) || '기타', clip(b?.channelUrl, 200), b?.marketing === true ? 1 : 0, RATE).run();
+        .bind(code, email, pwHash, salt, name, phone, clip(b?.channel, 20) || '기타', clip(b?.channelUrl, 200), b?.marketing === true ? 1 : 0, RATE).run();
+      notify(env, ctx, `파트너 가입: ${name} (${clip(b?.channel, 20) || '기타'})`, [`이름 ${name}`, `이메일 ${email}`, `휴대폰 ${phone}`, `채널 ${clip(b?.channel, 20)} ${clip(b?.channelUrl, 200)}`, `코드 ${code}`]);
       return new Response(JSON.stringify({ ok: true }), { headers: { 'content-type': 'application/json', 'set-cookie': await sessionCookie(env, r.meta.last_row_id) } });
     } catch (e) {
       if (/UNIQUE.*email/i.test(e.message)) return json({ error: '이미 가입한 이메일이에요. 로그인해 주세요.' }, 409);
@@ -248,7 +260,7 @@ async function login(request, env, url) {
   return new Response(JSON.stringify({ ok: true }), { headers: { 'content-type': 'application/json', 'set-cookie': await sessionCookie(env, p.id) } });
 }
 
-async function withdraw(request, env, url, p) {
+async function withdraw(request, env, url, p, ctx) {
   if (request.headers.get('origin') !== url.origin) return html('forbidden', 403);
   await settle(env);
   if (!p.payout_ready) return go('/partner/dashboard');
@@ -259,6 +271,7 @@ async function withdraw(request, env, url, p) {
   const r = await env.LEADS.prepare('INSERT INTO payouts (partner_id, gross, tax_income, tax_local, net) VALUES (?,?,?,?,?)').bind(p.id, gross, t.inc, t.loc, t.net).run();
   const ids = results.map((c) => c.id);
   await env.LEADS.prepare(`UPDATE commissions SET status = 'requested', payout_id = ? WHERE status = 'confirmed' AND id IN (${ids.map(() => '?').join(',')})`).bind(r.meta.last_row_id, ...ids).run();
+  notify(env, ctx, `파트너 출금 신청: ${p.name} ${won(t.net)}원 이체`, [`${p.name} (${p.code}) · ${p.payout_hint || ''}`, `신청 ${won(gross)}원 − 소득세 ${won(t.inc)}원 − 지방소득세 ${won(t.loc)}원 = 이체 ${won(t.net)}원`, `수수료 ${ids.length}건`, '계좌는 구글 시트 "비즈헬프 파트너 정산정보"에서 확인 후 이체하고 관리 화면에서 지급 완료를 눌러 주세요.']);
   return go('/partner/dashboard');
 }
 
@@ -321,7 +334,7 @@ export async function partnerRoutes(request, env, url, templates, ctx) {
   if (!path.startsWith('/partner') && !path.startsWith('/api/partner')) return null;
   if (!env.SESSION_SECRET) return html('파트너 프로그램을 준비 중이에요.', 503);
   if (path === '/partner/terms') return terms();
-  if (path === '/api/partner/join' && request.method === 'POST') return join(request, env, url);
+  if (path === '/api/partner/join' && request.method === 'POST') return join(request, env, url, ctx);
   if (path === '/api/partner/login' && request.method === 'POST') return login(request, env, url);
   const p = await session(request, env);
   if (path === '/partner') return landing(p);
@@ -334,7 +347,7 @@ export async function partnerRoutes(request, env, url, templates, ctx) {
     if (!env.FORM_URL || !env.FORM_SECRET) return page('준비 중', '<h1>정산 정보 등록을 준비 중이에요</h1><p class="lead">잠시 뒤 다시 시도해 주세요.</p>');
     return go(await payoutLink(env, p));
   }
-  if (path === '/partner/sync') { await syncPayout(env, p); return go('/partner/dashboard'); }
-  if (path === '/api/partner/withdraw' && request.method === 'POST') return withdraw(request, env, url, p);
+  if (path === '/partner/sync') { await syncPayout(env, p, ctx); return go('/partner/dashboard'); }
+  if (path === '/api/partner/withdraw' && request.method === 'POST') return withdraw(request, env, url, p, ctx);
   return null;
 }
