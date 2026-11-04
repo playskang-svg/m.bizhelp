@@ -3,6 +3,9 @@
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // 휴대폰 목업 속 공사 과정 영상: 움직임 줄이기·데이터 절약이면 멈춘 첫 장면만
+  const phVid = document.getElementById('ph-vid');
+  if (phVid && (reduce || (navigator.connection && navigator.connection.saveData))) { phVid.removeAttribute('autoplay'); phVid.preload = 'none'; phVid.pause(); }
   const fine = matchMedia('(hover: hover) and (pointer: fine)');
   const wide = matchMedia('(min-width: 960px)');
   const narrow = matchMedia('(max-width: 759px)');
