@@ -266,7 +266,7 @@
     out.setAttribute('aria-labelledby', b.id);
     const price = Number(b.dataset.price);
     $('#c-name').textContent = b.dataset.name;
-    [['#c-price', price], ['#c-total', price + DOMAIN3]].forEach(([s, v]) => {
+    [['#c-price', price], ['#c-total', price + DOMAIN3], ['#c-free', price]].forEach(([s, v]) => { // c-free: 무료 주소(bizhelp 하위)면 도메인 0원
       const el = $(s);
       el.textContent = won(v);
       if (!reduce) { el.classList.remove('tick'); void el.offsetWidth; el.classList.add('tick'); }

@@ -118,7 +118,9 @@ h2{font-size:19px;letter-spacing:-.02em;margin:26px 0 10px}.ul{margin:0;padding-
 .shots img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top}.shots span{display:block;padding:7px 10px;font-size:14px;font-weight:600}
 .plans{display:grid;gap:10px;margin-bottom:10px}.plan{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px}.ph{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}.ph b{font-size:17px}.ph span{font-size:14px;color:var(--sub)}
 .plan .sub{margin:4px 0 6px}.plan ul{margin:0;padding-left:18px;font-size:14px}.fee{margin:10px 0 0;padding-top:10px;border-top:1px solid var(--line);font-size:15px}.fee b{color:var(--accent);font-size:18px}
-.ban{border-color:#f3c2b8;background:#fff8f6}</style>`;
+.ban{border-color:#f3c2b8;background:#fff8f6}
+.kg{font-size:13px;color:var(--sub);margin:10px 0 6px}.chips{display:flex;flex-wrap:wrap;gap:6px}.chips span{font-size:14px;padding:5px 10px;border-radius:999px;background:#f0f1f3}
+details.card .card{border:0;padding:0;margin:0}</style>`;
 const page = (t, body, script = '') => shell(t, CSS + body, script);
 const ex = (plan) => won(Math.floor((PLANS[plan].price * RATE) / 100));
 
@@ -130,6 +132,29 @@ const PLAN_INFO = {
   shop: { what: '상품을 팔고 주문을 받는 온라인 매장', days: '제작 3~4주', items: ['상품 50개 등록', '장바구니·주문 관리·회원 기능', '결제는 고객 명의 PG 연결'] },
 };
 const SHOTS = [['clinic-dental', '치과'], ['food-cafe', '카페'], ['corp-tech', 'IT 회사'], ['shop-fashion', '패션 쇼핑몰']];
+// 파트너 글감: 핵심 키워드 + 업종 + 지역 + 의도를 조합해 롱테일 제목을 만든다(검색량 수치는 확인 전이라 표시하지 않음)
+const KEYWORDS = {
+  '핵심': ['홈페이지 제작', '홈페이지 제작 비용', '저렴한 홈페이지 제작', '소상공인 홈페이지', '자영업자 홈페이지 만들기', '반응형 홈페이지', '홈페이지 템플릿', '원페이지 홈페이지'],
+  '업종': ['병원 홈페이지', '치과 홈페이지', '한의원 홈페이지', '미용실 홈페이지', '카페 홈페이지', '식당 홈페이지', '인테리어 홈페이지', '회사 홈페이지 제작', '쇼핑몰 제작'],
+  '혜택·고민': ['서버비 없는 홈페이지', '무료 도메인 홈페이지', '홈페이지 유지관리 비용', '네이버 검색 등록', '홈페이지 리뉴얼'],
+};
+const COMBOS = [
+  ['지역 + 업종 + 제작', '천안 치과 홈페이지 제작, 강남 미용실 홈페이지 만들기'],
+  ['업종 + 비용', '카페 홈페이지 제작 비용 얼마? 19만원부터 3년 총비용 정리'],
+  ['고민 + 해결', '서버비 없는 홈페이지, 매년 호스팅비 안 내는 방법'],
+  ['비교', '홈페이지 직접 만들기 vs 맡기기, 시간과 비용 비교'],
+  ['체크리스트', '병원 홈페이지에 꼭 들어가야 할 7가지(진료시간·예약·오시는 길)'],
+  ['템플릿 소개', '한의원 홈페이지 템플릿 미리보기, 이런 화면으로 2주 만에'],
+];
+function keywordBlock() {
+  const chips = Object.entries(KEYWORDS).map(([g, ks]) => `<p class="kg">${g}</p><div class="chips">${ks.map((k) => `<span>${k}</span>`).join('')}</div>`).join('');
+  return `<div class="card"><label>추천 키워드 ${Object.values(KEYWORDS).flat().length}개</label>${chips}
+<label style="margin-top:16px">이렇게 조합해서 글을 써 보세요</label>${COMBOS.map(([t, e]) => `<div class="row"><span>${t}</span><b>${e}</b></div>`).join('')}
+<ul class="ul sub" style="margin-top:10px"><li>제목 앞쪽에 <b>지역+업종+홈페이지</b>를 넣고, 본문에 키워드를 2~3번 자연스럽게 써 주세요.</li>
+<li>한 글에 한 업종만 다루면 검색에 더 잘 걸려요. 업종별 템플릿 링크(파트너 화면에서 만들 수 있어요)를 함께 넣어 주세요.</li>
+<li>가격·기간은 이 화면에 적힌 사실만 쓰고, 써 보지 않은 후기를 지어내지 마세요.</li></ul></div>`;
+}
+
 const BANNED = ['맘카페·육아 커뮤니티, 지역 맘카페와 아파트·동네 주민 카페', '단톡방·오픈채팅·밴드에 반복 올리기, 댓글·쪽지 도배', '지식인·카페에서 질문과 답변을 혼자 꾸미는 셀프 홍보', '"무료", "100% 보장", "1등" 같은 사실 아닌 표현', '비즈헬프 직원·공식 계정인 척하기', '검색광고에 "비즈헬프" 키워드 입찰'];
 
 function landing(p) {
@@ -163,6 +188,9 @@ function landing(p) {
 <li>회사 소개서 대신 홈페이지가 필요한 제조·IT·세무·인테리어 업체</li>
 <li>스마트스토어 말고 자기 쇼핑몰을 갖고 싶은 판매자</li></ul>
 <p class="note">홍보에 쓰기 좋은 사실: 19만원부터, 템플릿 25종 미리보기, 서버비 0원, 도메인 없으면 bizhelp 무료 주소, 템플릿형 2주 오픈.</p></div>
+
+<h2>글 쓸 때 추천 키워드</h2>
+${keywordBlock()}
 
 <h2>이렇게 진행돼요</h2>
 <div class="card">
@@ -252,6 +280,7 @@ async function dashboard(env, url, p, templates) {
 ${p.payout_ready ? `<p class="sub">정산 계좌: <b>${esc(p.payout_hint || '등록됨')}</b> · <a href="/partner/payout-info">바꾸기</a></p>` : `<p class="sub">출금하려면 정산 정보(실명·주민등록번호·계좌)를 먼저 등록해 주세요. 사이트가 아닌 비즈헬프 구글 비공개 시트에만 저장돼요.</p><a class="btn btn2" href="/partner/payout-info">정산 정보 등록</a>`}
 ${confirmed >= MIN_PAYOUT ? `<p class="sub" style="margin-top:12px">확정 ${won(confirmed)}원 − 소득세 ${won(t.inc)}원 − 지방소득세 ${won(t.loc)}원 = <b>${won(t.net)}원</b> 입금</p>` : `<p class="note">확정 금액이 ${won(MIN_PAYOUT)}원 이상이 되면 출금할 수 있어요.</p>`}
 ${canWithdraw ? '<form method="post" action="/api/partner/withdraw" onsubmit="return confirm(\'출금을 신청할까요?\')"><button>출금 신청</button></form>' : ''}</div>
+<details class="card"><summary style="font-weight:600;cursor:pointer">글 쓸 때 추천 키워드·조합 보기</summary><div style="margin-top:12px">${keywordBlock()}</div></details>
 <div class="card"><label>내 링크로 들어온 접수</label>${orders.length ? `<table class="tbl"><thead><tr><th>날짜</th><th>손님</th><th>결제</th><th>수수료</th></tr></thead><tbody>${orow}</tbody></table>` : '<p class="sub">아직 없어요. 링크를 공유해 보세요.</p>'}</div>
 ${pays.length ? `<div class="card"><label>출금 내역</label><table class="tbl"><thead><tr><th>신청일</th><th>신청액</th><th>입금액</th><th>상태</th></tr></thead><tbody>${prow}</tbody></table></div>` : ''}
 <p class="note"><a href="/partner/terms">파트너 약관</a> · 시각은 UTC 기준이에요.</p>`,
