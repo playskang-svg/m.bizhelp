@@ -147,7 +147,7 @@ function landing(p) {
 <div class="row"><span>제작비</span><b>19만원부터</b></div>
 <div class="row"><span>서버비·보안인증서(SSL)</span><b>해마다 0원</b></div>
 <div class="row"><span>기본 포함</span><b>휴대폰 화면 맞춤, 네이버·구글 검색 등록, 문의 폼, 수정 2회</b></div>
-<div class="row"><span>따로 드는 돈</span><b>도메인 연 2만원 안팎(실비)</b></div>
+<div class="row"><span>도메인</span><b>업체이름.bizhelp.kr 무료 제공 (내 도메인은 연 2만원 안팎 실비)</b></div>
 <div class="row"><span>결제</span><b>착수금 절반 → 오픈 전 나머지 절반</b></div></div>
 <div class="shots">${shots}</div>
 <p class="note" style="margin:-4px 0 14px">템플릿을 누르면 실제 화면을 볼 수 있어요. 업체명·사진은 예시예요.</p>
@@ -162,7 +162,7 @@ function landing(p) {
 <li>예약·진료 안내가 필요한 치과, 한의원, 미용실, 필라테스</li>
 <li>회사 소개서 대신 홈페이지가 필요한 제조·IT·세무·인테리어 업체</li>
 <li>스마트스토어 말고 자기 쇼핑몰을 갖고 싶은 판매자</li></ul>
-<p class="note">홍보에 쓰기 좋은 사실: 19만원부터, 템플릿 25종 미리보기, 서버비 0원, 템플릿형 2주 오픈.</p></div>
+<p class="note">홍보에 쓰기 좋은 사실: 19만원부터, 템플릿 25종 미리보기, 서버비 0원, 도메인 없으면 bizhelp 무료 주소, 템플릿형 2주 오픈.</p></div>
 
 <h2>이렇게 진행돼요</h2>
 <div class="card">

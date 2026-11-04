@@ -31,7 +31,7 @@ export const FIELDS = [
   ['1. 기본정보 · SNS·외부 채널', 'youtube', '유튜브', 'text', '', ''],
   ['1. 기본정보 · SNS·외부 채널', 'otherSns', '페이스북/스레드/틱톡', 'text', '', ''],
   ['1. 기본정보 · SNS·외부 채널', 'otherChannel', '네이버 예약/스마트스토어/기타', 'text', '', ''],
-  ['1. 기본정보 · SNS·외부 채널', 'domain', '사용 중인 도메인', 'text', 'req', '없으면 "없음"'],
+  ['1. 기본정보 · SNS·외부 채널', 'domain', '사용 중인 도메인', 'text', 'req', '없으면 "없음" (업체이름.bizhelp.kr 무료 주소를 드려요)'],
 
   ['2. 사업설명 · 소개', 'oneLine', '한 줄 소개', 'text', 'req', ''],
   ['2. 사업설명 · 소개', 'target', '주 고객', 'textarea', 'req', '누가, 어떤 고민으로 찾아오는지'],
@@ -122,7 +122,7 @@ export function buildBrief(o, data) {
   const v = (k) => clean(data[k]);
   const ref = v('reference');
   const own = /m\.bizhelp\.kr\/templates\//.test(ref);
-  const site = v('name') + (v('domain') && v('domain') !== '없음' ? ' / ' + v('domain') : ' / 도메인 없음(추천 필요)');
+  const site = v('name') + (v('domain') && v('domain') !== '없음' ? ' / ' + v('domain') : ' / 도메인 없음(무료 주소 <영문 업체명>.bizhelp.kr 배정, 고객이 원하면 도메인 추천)');
   let last = '';
   const info = [];
   for (const f of FIELDS) {
