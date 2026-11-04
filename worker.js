@@ -68,9 +68,24 @@ async function lead(request, env, url) {
   return json({ ok: true });
 }
 
+const HSTS = 'max-age=31536000'; // 하위 도메인 전체(includeSubDomains)는 다른 bizhelp 사이트 확인 전이라 걸지 않는다
+
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
+    // http로 오면 https로(존 설정 "Always Use HTTPS"를 바꿀 권한이 없어 워커에서 한다. run_worker_first: true)
+    if (url.protocol === 'http:') {
+      url.protocol = 'https:';
+      return new Response(null, { status: 301, headers: { location: url.toString(), 'strict-transport-security': HSTS } });
+    }
+    const res = await route(request, env, ctx, url);
+    const out = new Response(res.body, res);
+    out.headers.set('strict-transport-security', HSTS);
+    return out;
+  },
+};
+
+async function route(request, env, ctx, url) {
     // 홍보용 짧은 주소: partner.bizhelp.kr/<경로> → m.bizhelp.kr/partner/<경로> (로그인·추천 쿠키를 한 도메인에 두려고 화면은 m에만)
     if (url.hostname === 'partner.bizhelp.kr') {
       const rest = url.pathname.replace(/^\/+|\/+$/g, '');
@@ -84,5 +99,4 @@ export default {
     const order = await orderRoutes(request, env, url, templates, ctx);
     if (order) return withRef(request, env, url, ctx, order);
     return withRef(request, env, url, ctx, await env.ASSETS.fetch(request)); // ?ref= 로 온 홈·템플릿에 추천 쿠키
-  },
-};
+}
