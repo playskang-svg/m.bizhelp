@@ -19,12 +19,13 @@
   // FORM_URL/FORM_SECRET(의뢰서 발송, request-form Apps Script), ADMIN_PASSWORD(/admin)
   // POPBILL_TEST=true는 Sandbox 검증용. 운영 검증 후 POPBILL_AUTO_CONFIRM=true를 설정해야 실제 주문 자동확인 활성화.
   "routes": [
-    { "pattern": "m.bizhelp.kr", "custom_domain": true }
+    { "pattern": "m.bizhelp.kr", "custom_domain": true },
+    { "pattern": "partner.bizhelp.kr", "custom_domain": true }
   ],
   "assets": {
     "directory": "./public",
     "binding": "ASSETS",
     "not_found_handling": "404-page",
-    "run_worker_first": ["/", "/templates/*", "/partner", "/partner/*", "/api/*", "/templates", "/order", "/order/*", "/admin", "/admin/*", "/request", "/request/*"]
+    "run_worker_first": ["/", "/join", "/login", "/terms", "/dashboard", "/templates/*", "/partner", "/partner/*", "/api/*", "/templates", "/order", "/order/*", "/admin", "/admin/*", "/request", "/request/*"]
   }
 }

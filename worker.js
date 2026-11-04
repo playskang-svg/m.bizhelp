@@ -71,6 +71,11 @@ async function lead(request, env, url) {
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
+    // 홍보용 짧은 주소: partner.bizhelp.kr/<경로> → m.bizhelp.kr/partner/<경로> (로그인·추천 쿠키를 한 도메인에 두려고 화면은 m에만)
+    if (url.hostname === 'partner.bizhelp.kr') {
+      const rest = url.pathname.replace(/^\/+|\/+$/g, '');
+      return Response.redirect(`https://m.bizhelp.kr/partner${rest ? '/' + rest : ''}${url.search}`, 301);
+    }
     if (url.pathname === '/api/lead') {
       return request.method === 'POST' ? lead(request, env, url) : json({ error: '허용되지 않은 요청이에요.' }, 405);
     }
