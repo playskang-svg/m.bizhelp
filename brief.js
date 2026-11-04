@@ -231,7 +231,7 @@ document.getElementById('app').innerHTML='<div class="done"><h2>의뢰서가 접
 catch(x){M.textContent=x.message+' 잠시 뒤 다시 보내시거나 cosmos0302@kakao.com으로 메일 주세요.';B.disabled=false;B.textContent='제작 의뢰 보내기'}});`);
 }
 
-async function submit(request, env, url, o) {
+async function submit(request, env, url, o, ctx) {
   if (request.headers.get('origin') !== url.origin) return json({ error: '허용되지 않은 요청이에요.' }, 403);
   if (o.status !== 'paid') return json({ error: '착수금이 확인된 뒤에 보낼 수 있어요.' }, 403);
   const b = await request.json().catch(() => null);
@@ -252,7 +252,26 @@ async function submit(request, env, url, o) {
     if (/UNIQUE/i.test(e.message)) return json({ error: '이 주문의 의뢰서는 이미 접수됐어요. 고칠 내용은 cosmos0302@kakao.com으로 보내 주세요.' }, 409);
     throw e;
   }
+  ctx ? ctx.waitUntil(toDrive(env, o, data, brief)) : await toDrive(env, o, data, brief); // 구글 쪽은 10초 넘게 걸려 응답 뒤에 보낸다
   return json({ ok: true });
+}
+
+// FORM_URL(Apps Script)이 있으면 구글 시트·드라이브 폴더·운영자 메일까지. 실패해도 접수는 D1에 남고 관리 목록에 오류가 보인다
+async function toDrive(env, o, data, brief) {
+  if (!env.FORM_URL || !env.FORM_SECRET) return;
+  let err = null;
+  try {
+    const r = await fetch(env.FORM_URL, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ secret: env.FORM_SECRET, action: 'submit', lead: String(o.id), data, brief }),
+    });
+    const j = await r.json().catch(() => ({}));
+    if (!j.ok) err = j.error || `HTTP ${r.status}`;
+  } catch (e) {
+    err = e.message;
+  }
+  if (err) await env.LEADS.prepare('UPDATE orders SET invite_error = ? WHERE id = ?').bind(`드라이브 저장 실패: ${String(err).slice(0, 250)}`, o.id).run();
 }
 
 async function adminAuthed(request, env) {
@@ -282,13 +301,13 @@ function adminBriefPage(o, b) {
 }
 
 /* ---------- 라우팅 ---------- */
-export async function briefRoutes(request, env, url, templates) {
+export async function briefRoutes(request, env, url, templates, ctx) {
   const p = url.pathname;
   let m = p.match(/^\/(request|api\/request)\/([0-9a-f-]{36})$/);
   if (m) {
     const o = await byToken(env, m[2]);
     if (!o) return m[1] === 'request' ? page('주문 없음', '<h1>주문을 찾을 수 없어요</h1><p class="lead">주소를 다시 확인해 주세요.</p>') : json({ error: 'not found' }, 404);
-    if (m[1] === 'api/request') return request.method === 'POST' ? submit(request, env, url, o) : json({ error: '허용되지 않은 요청이에요.' }, 405);
+    if (m[1] === 'api/request') return request.method === 'POST' ? submit(request, env, url, o, ctx) : json({ error: '허용되지 않은 요청이에요.' }, 405);
     if (o.status !== 'paid') return page('결제 확인 전', `<h1>결제가 확인되면 열려요</h1><p class="lead">착수금이 확인된 뒤에 의뢰서를 작성할 수 있어요.</p><a class="btn" href="/order/${esc(o.token)}">결제 상태 보기</a>`);
     if (await briefOf(env, o.id)) return page('접수 완료', `<h1>의뢰서가 이미 접수됐어요</h1><p class="lead">보내 주신 내용으로 초안을 준비하고 있어요. 고칠 내용은 cosmos0302@kakao.com으로 보내 주세요.</p><a class="btn" href="/">홈으로</a>`);
     return formPage(o, templates);

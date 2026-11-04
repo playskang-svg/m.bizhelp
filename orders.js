@@ -24,7 +24,8 @@ const clip = (v, n) => (typeof v === 'string' ? v.trim().slice(0, n) : '');
 
 const payapp = (env) => ({ userId: env.PAYAPP_USER_ID, linkKey: env.PAYAPP_LINK_KEY, linkVal: env.PAYAPP_LINK_VAL, apiKey: env.PAYAPP_API_KEY });
 const payappReady = (env) => { const p = payapp(env); return !!(p.userId && p.linkKey && p.linkVal); };
-const formLink = (env, o) => env.FORM_URL ? `${env.FORM_URL}?lead=${o.id}${o.tpl ? `&tpl=${encodeURIComponent(o.tpl)}` : ''}` : `/request/${o.token}`;
+// 의뢰서는 항상 사이트 안(/request/<token>, 결제 확인된 주문만). FORM_URL(Apps Script)은 메일 발송·드라이브 저장에만 쓴다
+const formLink = (env, o) => `/request/${o.token}`;
 
 const byToken = (env, token) => env.LEADS.prepare('SELECT * FROM orders WHERE token = ?').bind(token).first();
 const byId = (env, id) => env.LEADS.prepare('SELECT * FROM orders WHERE id = ?').bind(id).first();
@@ -45,7 +46,7 @@ export async function invite(env, o) {
     const r = await fetch(env.FORM_URL, {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ secret: env.FORM_SECRET, action: 'invite', lead: String(o.id), tpl: o.tpl || '', name: o.name, email: o.email }),
+      body: JSON.stringify({ secret: env.FORM_SECRET, action: 'invite', lead: String(o.id), tpl: o.tpl || '', name: o.name, email: o.email, link: `https://m.bizhelp.kr/request/${o.token}` }),
     });
     const j = await r.json().catch(() => ({}));
     if (!j.ok) throw new Error(j.error || `HTTP ${r.status}`);
@@ -291,7 +292,7 @@ async function admin(request, env, url) {
   const { results } = await env.LEADS.prepare('SELECT * FROM orders ORDER BY id DESC LIMIT 300').all();
   const { results: briefRows } = await env.LEADS.prepare('SELECT order_id, created_at FROM briefs').all();
   const bmap = new Map(briefRows.map((b) => [b.order_id, b.created_at]));
-  const briefCell = (o) => bmap.has(o.id) ? `<a href="/admin/brief/${o.id}">의뢰서 보기</a><br>${esc(bmap.get(o.id))}` : o.status === 'paid' ? `작성 전 · <a href="/request/${esc(o.token)}">링크</a>${o.invited_at ? `<br>발송 ${esc(o.invited_at)}` : ''}` : esc(o.invite_error || '');
+  const briefCell = (o) => bmap.has(o.id) ? `<a href="/admin/brief/${o.id}">의뢰서 보기</a><br>${esc(bmap.get(o.id))}${/^드라이브/.test(o.invite_error || '') ? `<br><b style="color:#c0392b">${esc(o.invite_error)}</b>` : ''}` : o.status === 'paid' ? `작성 전 · <a href="/request/${esc(o.token)}">링크</a>${o.invited_at ? `<br>발송 ${esc(o.invited_at)}` : ''}` : esc(o.invite_error || '');
   const rows = results.map((o) => `<tr><td>${o.id}</td><td>${esc(o.created_at)}</td><td>${esc(o.name)}<br><small>${esc(o.phone)} · ${esc(o.email)}</small></td><td>${esc(o.plan_name)}<br><small>${esc(o.tpl || '')}</small></td><td>${won(o.amount)}</td><td>${o.method === 'bank' ? `계좌 ${esc(o.depositor)}` : '카드'}</td><td><b>${{ pending: '대기', paid: '결제완료', canceled: '취소' }[o.status] || esc(o.status)}</b><br><small>${esc(o.paid_at || '')}</small></td><td><small>${briefCell(o)}</small></td><td>${o.status === 'pending' ? `<form method="post" action="/admin/paid" onsubmit="return confirm('${o.id}번 입금을 확인했나요?')"><input type="hidden" name="id" value="${o.id}"><button style="font-size:13px;padding:6px 10px">입금 확인</button></form>` : o.status === 'paid' ? `<form method="post" action="/admin/invite"><input type="hidden" name="id" value="${o.id}"><button style="font-size:13px;padding:6px 10px;background:#fff;color:#18191b;border:1px solid #ccc">의뢰서 재발송</button></form>` : ''}</td></tr>`).join('');
   return html(`<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>주문 관리</title>
 <style>body{font:14px/1.5 system-ui,'Malgun Gothic',sans-serif;margin:0;padding:20px;background:#f7f7f8;color:#18191b}table{width:100%;border-collapse:collapse;background:#fff}th,td{padding:8px 10px;border-bottom:1px solid #eee;text-align:left;vertical-align:top}th{background:#18191b;color:#fff;white-space:nowrap}small{color:#666}.wrap{overflow-x:auto}button{background:#18191b;color:#fff;border:0;border-radius:8px;cursor:pointer}</style></head>
@@ -302,7 +303,7 @@ async function admin(request, env, url) {
 /* ---------- 라우팅 ---------- */
 export async function orderRoutes(request, env, url, templates, ctx) {
   const p = url.pathname;
-  const br = await briefRoutes(request, env, url, templates);
+  const br = await briefRoutes(request, env, url, templates, ctx);
   if (br) return br;
   if (p === '/order' || p === '/order/') return orderPage(env, url, templates);
   if (p === '/api/order' && request.method === 'POST') return createOrder(request, env, url);
