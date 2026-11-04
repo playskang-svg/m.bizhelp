@@ -110,23 +110,72 @@ const CSS = `<style>.tbl{width:100%;border-collapse:collapse;font-size:14px}.tbl
 .stat{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.stat div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px}.stat b{display:block;font-size:20px}.stat span{font-size:13px;color:var(--sub)}
 .link{display:flex;gap:8px}.link input{flex:1;font:inherit;font-size:14px;padding:10px;border:1px solid var(--line);border-radius:10px}.link button{width:auto;font-size:14px;padding:10px 14px}
 select,input[type=password]{width:100%;font:inherit;padding:12px;border:1px solid var(--line);border-radius:10px;background:#fff}.sub{font-size:14px;color:var(--sub)}.btn2{background:#fff;color:var(--ink);border:1px solid var(--ink)}
-.ok{color:#0a7a3d;font-weight:600}.tag{font-size:12px;padding:2px 8px;border-radius:999px;background:#f0f1f3;white-space:nowrap}</style>`;
+.ok{color:#0a7a3d;font-weight:600}.tag{font-size:12px;padding:2px 8px;border-radius:999px;background:#f0f1f3;white-space:nowrap}
+h2{font-size:19px;letter-spacing:-.02em;margin:26px 0 10px}.ul{margin:0;padding-left:18px}.ul li{margin:4px 0}
+.intro{display:block;position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line);text-decoration:none;margin-bottom:6px}.intro img{display:block;width:100%;height:auto}
+.intro span{position:absolute;right:10px;bottom:10px;background:var(--ink);color:#fff;font-size:14px;font-weight:700;padding:8px 12px;border-radius:999px}
+.shots{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:10px}.shots a{display:block;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;text-decoration:none}
+.shots img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top}.shots span{display:block;padding:7px 10px;font-size:14px;font-weight:600}
+.plans{display:grid;gap:10px;margin-bottom:10px}.plan{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px}.ph{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}.ph b{font-size:17px}.ph span{font-size:14px;color:var(--sub)}
+.plan .sub{margin:4px 0 6px}.plan ul{margin:0;padding-left:18px;font-size:14px}.fee{margin:10px 0 0;padding-top:10px;border-top:1px solid var(--line);font-size:15px}.fee b{color:var(--accent);font-size:18px}
+.ban{border-color:#f3c2b8;background:#fff8f6}</style>`;
 const page = (t, body, script = '') => shell(t, CSS + body, script);
 const ex = (plan) => won(Math.floor((PLANS[plan].price * RATE) / 100));
 
+// 상품 설명은 홈(public/index.html) 가격 영역과 같게 유지한다. 홈 가격·구성이 바뀌면 여기도 고친다
+const PLAN_INFO = {
+  one: { what: '업체 소개·이벤트·개인 프로필을 한 장에', days: '제작 1주', items: ['섹션 8개까지', '문의 폼 하나', '휴대폰 화면 맞춤'] },
+  tpl: { what: '업종별 템플릿 25종 중 하나를 업체 내용으로', days: '제작 2주', items: ['메뉴 5개, 공지 게시판 하나', '지도와 문의 폼', '가장 많이 고르는 상품'] },
+  biz: { what: '메뉴가 많고 직접 글을 올리는 회사', days: '제작 2~3주', items: ['메뉴 12개, 게시판 3개까지', '공지·글 올리는 관리자 화면', '영문 페이지는 따로 견적'] },
+  shop: { what: '상품을 팔고 주문을 받는 온라인 매장', days: '제작 3~4주', items: ['상품 50개 등록', '장바구니·주문 관리·회원 기능', '결제는 고객 명의 PG 연결'] },
+};
+const SHOTS = [['clinic-dental', '치과'], ['food-cafe', '카페'], ['corp-tech', 'IT 회사'], ['shop-fashion', '패션 쇼핑몰']];
+const BANNED = ['맘카페·육아 커뮤니티, 지역 맘카페와 아파트·동네 주민 카페', '단톡방·오픈채팅·밴드에 반복 올리기, 댓글·쪽지 도배', '지식인·카페에서 질문과 답변을 혼자 꾸미는 셀프 홍보', '"무료", "100% 보장", "1등" 같은 사실 아닌 표현', '비즈헬프 직원·공식 계정인 척하기', '검색광고에 "비즈헬프" 키워드 입찰'];
+
 function landing(p) {
-  const rows = Object.entries(PLANS).map(([k, v]) => `<div class="row"><span>${v.name} (${won(v.price)}원)</span><b>${ex(k)}원</b></div>`).join('');
+  const plans = Object.entries(PLANS).map(([k, v]) => `<div class="plan"><div class="ph"><b>${v.name}</b><span>${won(v.price)}원 · ${PLAN_INFO[k].days}</span></div>
+<p class="sub">${PLAN_INFO[k].what}</p><ul>${PLAN_INFO[k].items.map((i) => `<li>${i}</li>`).join('')}</ul><p class="fee">내 수수료 <b>${ex(k)}원</b></p></div>`).join('');
+  const shots = SHOTS.map(([slug, label]) => `<a href="/templates/${slug}/" target="_blank" rel="noopener"><img src="/img/shots/${slug}-d.webp" alt="${label} 템플릿 화면" loading="lazy" width="640" height="400"><span>${label}</span></a>`).join('');
+  const cta = p ? '<a class="btn" href="/partner/dashboard">내 파트너 화면</a>' : '<a class="btn" href="/partner/join">파트너 가입하고 링크 받기</a><p style="text-align:center;margin:12px 0 0"><a href="/partner/login">이미 가입했어요 · 로그인</a></p>';
   return page('파트너 모집', `
 <h1>소개하면 제작비의 ${RATE}%를 드려요</h1>
-<p class="lead">블로그·인스타·카페에 비즈헬프 홈페이지 제작을 소개해 주세요. 내 링크로 들어온 손님이 계약하면 총 제작비의 ${RATE}%를 정산해 드려요.</p>
-<div class="card"><label>한 건에 받는 수수료</label>${rows}<p class="note">착수금만이 아니라 총 제작비 기준이에요.</p></div>
-<div class="card"><label>이렇게 진행돼요</label>
+<p class="lead">블로그·인스타에 비즈헬프 홈페이지 제작을 소개해 주세요. 내 링크로 들어온 손님이 계약하면 총 제작비의 ${RATE}%를 정산해 드려요.</p>
+<a class="intro" href="/" target="_blank" rel="noopener"><img src="/img/og-home.png" alt="비즈헬프 홈페이지 제작 사이트 첫 화면: 템플릿 25종 중 고르면 2주 안에 홈페이지가 열려요" width="1200" height="630"><span>소개할 사이트 둘러보기 →</span></a>
+
+<h2>어떤 상품인가요</h2>
+<div class="card"><p style="margin:0 0 10px">작은 가게, 병원, 회사가 <b>업종별 템플릿 25종</b> 중 하나를 고르면 그 업체 내용으로 바꿔 <b>1~4주 안에</b> 홈페이지를 열어 드리는 서비스예요.</p>
+<div class="row"><span>제작비</span><b>19만원부터</b></div>
+<div class="row"><span>서버비·보안인증서(SSL)</span><b>해마다 0원</b></div>
+<div class="row"><span>기본 포함</span><b>휴대폰 화면 맞춤, 네이버·구글 검색 등록, 문의 폼, 수정 2회</b></div>
+<div class="row"><span>따로 드는 돈</span><b>도메인 연 2만원 안팎(실비)</b></div>
+<div class="row"><span>결제</span><b>착수금 절반 → 오픈 전 나머지 절반</b></div></div>
+<div class="shots">${shots}</div>
+<p class="note" style="margin:-4px 0 14px">템플릿을 누르면 실제 화면을 볼 수 있어요. 업체명·사진은 예시예요.</p>
+
+<h2>상품별 수수료</h2>
+<div class="plans">${plans}</div>
+<p class="note" style="margin:-4px 0 14px">수수료는 착수금이 아니라 총 제작비 기준이에요. 유지관리 월 요금은 수수료가 없어요.</p>
+
+<h2>이런 분께 소개하면 좋아요</h2>
+<div class="card"><ul class="ul">
+<li>홈페이지 없이 네이버 플레이스·인스타만 쓰는 동네 가게, 카페, 식당</li>
+<li>예약·진료 안내가 필요한 치과, 한의원, 미용실, 필라테스</li>
+<li>회사 소개서 대신 홈페이지가 필요한 제조·IT·세무·인테리어 업체</li>
+<li>스마트스토어 말고 자기 쇼핑몰을 갖고 싶은 판매자</li></ul>
+<p class="note">홍보에 쓰기 좋은 사실: 19만원부터, 템플릿 25종 미리보기, 서버비 0원, 템플릿형 2주 오픈.</p></div>
+
+<h2>이렇게 진행돼요</h2>
+<div class="card">
 <div class="row"><span>1</span><b>가입하면 바로 내 링크 발급</b></div>
 <div class="row"><span>2</span><b>링크로 들어온 손님은 ${REF_DAYS}일 동안 내 손님</b></div>
 <div class="row"><span>3</span><b>손님 결제 확인 → 수수료 적립(${HOLD_DAYS}일 거치)</b></div>
 <div class="row"><span>4</span><b>확정 ${won(MIN_PAYOUT)}원부터 출금 신청 → 3.3% 공제 후 이체</b></div>
 <p class="note">거치 기간 안에 손님이 환불하면 그 건의 수수료는 취소돼요. 진행 현황은 파트너 화면에서 실시간으로 볼 수 있어요.</p></div>
-${p ? '<a class="btn" href="/partner/dashboard">내 파트너 화면</a>' : '<a class="btn" href="/partner/join">파트너 가입하기</a><p style="text-align:center;margin:12px 0 0"><a href="/partner/login">이미 가입했어요 · 로그인</a></p>'}
+
+<h2>이런 곳·이런 방식은 금지예요</h2>
+<div class="card ban"><ul class="ul">${BANNED.map((b) => `<li>${b}</li>`).join('')}</ul>
+<p class="note">걸리면 그 수수료를 취소하고 파트너 이용을 중지해요. 홍보 글 앞부분에는 "제휴 링크로 수수료를 받을 수 있어요"라고 꼭 적어 주세요.</p></div>
+${cta}
 <p class="note" style="margin-top:16px"><a href="/partner/terms">파트너 약관</a></p>`);
 }
 
@@ -136,7 +185,7 @@ function terms() {
 <p><b>2. 거치와 확정</b> 수수료는 결제 확인 뒤 ${HOLD_DAYS}일 동안 거치되며 이 기간에 손님이 환불하면 취소됩니다. 거치가 끝나면 확정됩니다.</p>
 <p><b>3. 출금</b> 확정 수수료가 ${won(MIN_PAYOUT)}원 이상이면 출금 신청할 수 있습니다. 사업소득 원천징수(소득세 3%, 지방소득세 0.3%)를 뺀 금액을 등록한 본인 명의 계좌로 이체합니다. 원천징수 신고를 위해 실명·주민등록번호·계좌를 받으며, 이 정보는 사이트가 아닌 운영자의 구글 계정 비공개 시트에 보관됩니다.</p>
 <p><b>4. 광고 표시</b> 홍보 글에는 "수수료를 받는 광고(제휴 링크)"임을 글 앞부분에 분명히 밝혀야 합니다(추천·보증 등에 관한 표시·광고 심사지침).</p>
-<p><b>5. 금지</b> 본인·가족 주문, 허위·과장 내용(무료, 보장 등), 스팸·도배, 검색광고에 비즈헬프 상표 키워드 입찰, 다른 사람 명의 가입. 적발 시 수수료를 취소하고 이용을 중지할 수 있습니다.</p>
+<p><b>5. 금지</b> 맘카페·육아 커뮤니티, 지역 맘카페와 아파트·동네 주민 카페 홍보, 단톡방·오픈채팅·밴드 반복 게시와 댓글·쪽지 도배, 질문과 답변을 혼자 꾸미는 셀프 홍보, 허위·과장 표현(무료, 100% 보장, 1등 등), 비즈헬프 직원·공식 계정 사칭, 검색광고에 비즈헬프 상표 키워드 입찰, 본인·가족 주문, 다른 사람 명의 가입. 적발 시 해당 수수료를 취소하고 이용을 중지할 수 있습니다.</p>
 <p><b>6. 다단계 아님</b> 파트너가 다른 파트너를 모집해서 받는 보상은 없습니다.</p>
 <p><b>7. 변경·해지</b> 수수료율과 조건은 7일 전에 이 화면에 알린 뒤 바꿀 수 있으며, 바뀌기 전 결제 건은 이전 조건을 따릅니다. 파트너는 언제든 탈퇴할 수 있고, 확정된 수수료는 지급합니다.</p>
 </div><a class="btn btn2" href="/partner">돌아가기</a>`);
@@ -149,9 +198,9 @@ function joinPage() {
 <div class="f"><label for="pw">비밀번호 <small class="sub">8자 이상</small></label><input type="password" id="pw" name="pw" autocomplete="new-password" required></div>
 <div class="f"><label for="name">이름(실명)</label><input type="text" id="name" name="name" autocomplete="name" required></div>
 <div class="f"><label for="phone">휴대폰</label><input type="tel" id="phone" name="phone" autocomplete="tel" inputmode="tel" required></div>
-<div class="f"><label for="channel">주로 홍보할 곳</label><select id="channel" name="channel"><option>블로그</option><option>인스타그램</option><option>유튜브</option><option>카페·커뮤니티</option><option>스레드</option><option>지인 소개</option><option>기타</option></select></div>
+<div class="f"><label for="channel">주로 홍보할 곳</label><select id="channel" name="channel"><option>블로그</option><option>인스타그램</option><option>유튜브</option><option>카페·커뮤니티(맘카페 제외)</option><option>스레드</option><option>지인 소개</option><option>기타</option></select></div>
 <div class="f"><label for="channelUrl">채널 주소 <small class="sub">선택</small></label><input type="text" id="channelUrl" name="channelUrl" placeholder="https://"></div>
-<label class="agree"><input type="checkbox" name="agree"> <span><a href="/partner/terms" target="_blank">파트너 약관</a>과 광고 표시 의무, 개인정보(이메일·이름·휴대폰·채널) 수집·이용에 동의해요. (필수)</span></label>
+<label class="agree"><input type="checkbox" name="agree"> <span><a href="/partner/terms" target="_blank">파트너 약관</a>(맘카페 등 금지 채널 포함)과 광고 표시 의무, 개인정보(이메일·이름·휴대폰·채널) 수집·이용에 동의해요. (필수)</span></label>
 <label class="agree" style="margin-top:8px"><input type="checkbox" name="marketing"> <span>새 상품·수수료 이벤트 안내를 이메일로 받을게요. (선택)</span></label>
 <input class="hp" name="website" tabindex="-1" autocomplete="off">
 <p class="err" id="m" role="alert"></p><button id="b">가입하고 링크 받기</button></form>
