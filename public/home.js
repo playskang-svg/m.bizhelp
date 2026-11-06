@@ -288,13 +288,14 @@
   // 주소에 담긴 상품·템플릿을 폼에 미리 넣기 (?plan= / ?tpl=)
   const form = $('#lead-form');
   const f = form.elements;
-  const PLAN = { one: '원페이지형', tpl: '템플릿형', biz: '기업형', shop: '쇼핑몰형' };
+  const PLAN = { one: '원페이지형', tpl: '템플릿형', biz: '기업형', shop: '쇼핑몰형', etc: '기타 상담(게시판,그룹웨어,유지보수 등)', other: '기타 상담(게시판,그룹웨어,유지보수 등)' };
   const applyParams = (qs) => {
     const p = qs.get('plan');
     if (PLAN[p]) f.plan.value = PLAN[p];
+    else if (p && [...f.plan.options].some((o) => o.value === p)) f.plan.value = p;
     const t = qs.get('tpl');
     if (t && [...f.tpl.options].some((o) => o.value === t)) f.tpl.value = t;
-    return Boolean(PLAN[p] || t);
+    return Boolean(PLAN[p] || (p && f.plan.value === p) || t);
   };
   applyParams(new URLSearchParams(location.search));
   // 같은 페이지 안에서는 새로고침 없이 폼으로 이동한다
