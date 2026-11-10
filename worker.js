@@ -3,6 +3,8 @@
 import templates from './templates.json';
 import { orderRoutes } from './orders.js';
 import { withRef } from './partners.js';
+import { freeRoutes } from './free.js';
+export { FreeMailer } from './free.js'; // Durable Object(wrangler.jsonc FREE_MAILER)
 
 const MAX_BODY_BYTES = 12_000;
 
@@ -18,7 +20,7 @@ function json(data, status = 200) {
   });
 }
 
-async function readSmallBody(request) {
+async function readSmallBody(request, max = MAX_BODY_BYTES) {
   if (!request.body) return '';
   const reader = request.body.getReader();
   const chunks = [];
@@ -27,7 +29,7 @@ async function readSmallBody(request) {
     const { done, value } = await reader.read();
     if (done) break;
     size += value.byteLength;
-    if (size > MAX_BODY_BYTES) {
+    if (size > max) {
       await reader.cancel();
       return null;
     }
@@ -94,6 +96,8 @@ async function route(request, env, ctx, url) {
     if (url.pathname === '/api/lead') {
       return request.method === 'POST' ? lead(request, env, url) : json({ error: '허용되지 않은 요청이에요.' }, 405);
     }
+    const free = await freeRoutes(request, env, url, ctx, readSmallBody); // 무료 원페이지(/free, /api/free, /p/<슬러그>)
+    if (free) return free;
     // 템플릿 목록은 홈에 있다
     if (url.pathname === '/templates' || url.pathname === '/templates/') return Response.redirect(new URL('/#templates', url), 302);
     const order = await orderRoutes(request, env, url, templates, ctx);

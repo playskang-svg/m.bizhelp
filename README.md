@@ -5,6 +5,7 @@
 - `public/index.html` + `home.css` + `home.js` 홈(2026-11-03 리디자인: 히어로 영상, 스크롤 쇼케이스, 템플릿 25종, 가격·3년 계산기, 상담 신청). 템플릿을 더하면 카드·칩 숫자·폼 선택지·쇼케이스를 직접 고친다.
 - `worker.js` 상담 신청 API(`/api/lead` → D1 `bizhelp-leads`, 접수 내역은 db.bizhelp.kr), `orders.js`·`popbill.js` 주문·결제(/order, /admin)
 - `brief.js` 내장 제작 의뢰서(`/request/<token>`, 결제 확인된 주문만) → D1 `briefs` → `/admin/brief/<번호>`에서 작업지시서 복사. 흐름 점검: `npx wrangler dev --port 8788` + `.dev.vars`(ADMIN_PASSWORD) 뒤 `node C:/Users/sgk76/ego/m-bizhelp-final-20261103/flow-test.mjs http://127.0.0.1:8788 <비밀번호>`
+- `free.js`(생성·메일·라우팅), `free-data.js`(업종 11종·대표색·링크 이름 규칙), `free-ui.js`(폼·생성 페이지 화면) 무료 원페이지(2026-11-10): 홈 "무료 페이지 생성" → `/free` 폼(업체명·업종·한 줄 소개·소개(비우면 업종 기본 문구)·연락처(입력하는 대로 하이픈)·이메일·주소·링크 최대 4개(주소만 붙이면 인스타그램·블로그·카카오 등 이름이 자동으로 붙음)·사진 1~2장(타일에서 고르거나 끌어다 놓기, 바꾸기·삭제), 브라우저에서 1280px JPEG로 줄임) → `POST /api/free` → D1 `free_pages` → `m.bizhelp.kr/p/<슬러그>`(영문 상호면 `영문-무작위5자`, 한글뿐이면 무작위 5자). 페이지는 `FREE_DELAY_MIN`분(기본 10) 뒤 열리고, 그 시각에 Durable Object `FreeMailer` 알람이 신청 이메일로 주소 메일을 보낸다(실패 시 5분 뒤 재시도, 최대 4번). 주소는 응답에 싣지 않고 메일로만 알린다. 접수는 `leads`에도 남는다. 한도: IP 1분 5회, 같은 이메일 하루 3개, 전체 하루 `FREE_DAILY_MAX`(80, Gmail 100통 한도 안쪽). 메일은 Apps Script `action: 'mail'`(붙이는 법 `apps-script-mail.gs`). 테이블 `sql/free.sql`, 내리기 명령도 그 파일 맨 위. 시험 `node --test scripts/free.test.mjs`
 - `templates.json` 템플릿 목록. 템플릿 페이지는 `public/templates/<slug>/index.html` 한 파일씩
 - `public/img/brand/` 히어로 영상·사진(MonoGPT Seedance 2.5 / Nano Banana Pro). 원본은 `scripts/brand-media.mjs`로 줄인다.
 - 템플릿을 고치거나 더하면:
