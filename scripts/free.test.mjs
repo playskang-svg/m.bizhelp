@@ -3,11 +3,12 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { makeSlug, parseFree, isLive, renderPage, freeMail, delayMin, CATS } from '../free.js';
 
-const ok = { name: '온담 한식당', cat: 'food', tagline: '집밥 맛집', phone: '010-1234-5678', email: 'A@b.com', agree: true };
+const ok = { name: '온담 한식당', cat: 'etc', tagline: '집밥 맛집', phone: '010-1234-5678', email: 'A@b.com', agree: true };
 
 test('업종: 필수이고 목록에 있는 값만, 모든 업종에 기본 문구와 안내 3칸', () => {
   assert.match(parseFree({ ...ok, cat: '' }).error, /업종/);
   assert.match(parseFree({ ...ok, cat: 'toString' }).error, /업종/);
+  assert.match(parseFree({ ...ok, cat: 'food' }).error, /유료/);
   for (const c of Object.values(CATS)) assert.ok(c.label && c.about && c.pts.length === 3 && c.pts.every(([t, d]) => t && d));
 });
 
@@ -34,9 +35,9 @@ test('입력 검사: 필수·형식·동의', () => {
   assert.match(parseFree({ ...ok, agree: false }).error, /동의/);
 });
 
-test('이미지: JPEG base64만, 크기 제한, 최대 2장', () => {
+test('이미지: JPEG base64만, 크기 제한, 최대 3장', () => {
   const jpg = 'data:image/jpeg;base64,/9j/4AAQSkZJRg==';
-  assert.equal(parseFree({ ...ok, images: [jpg, jpg, jpg] }).data.imgs.length, 2);
+  assert.equal(parseFree({ ...ok, images: [jpg, jpg, jpg] }).data.imgs.filter(Boolean).length, 3);
   assert.ok(parseFree({ ...ok, images: ['data:image/svg+xml;base64,PHN2Zz4='] }).error);
   assert.ok(parseFree({ ...ok, images: ['data:image/jpeg;base64,AAAA'] }).error); // JPEG 시작 바이트가 아님
   assert.ok(parseFree({ ...ok, images: ['data:image/jpeg;base64,/9j/' + 'A'.repeat(420_000)] }).error);
@@ -80,4 +81,19 @@ test('페이지: 링크 이름·문자 버튼(휴대폰만)', () => {
   assert.ok(h.includes('인스타그램') && h.includes('홈페이지') && h.includes('sms:01012345678') && !h.includes('javascript:alert'));
   assert.ok(!renderPage({ ...row, phone: '02-123-4567' }, 'https://m.bizhelp.kr').includes('sms:'));
   assert.ok(renderPage({ ...row, links: 'not json' }, 'https://m.bizhelp.kr').includes('온담')); // 깨진 값에도 페이지는 열린다
+});
+
+test('간편가입: 이름·휴대폰·이메일·필수 동의, 광고성 수신은 따로', async () => {
+  const { parseSignup } = await import('../free.js');
+  const base = { name: '홍길동', phone: '010-1234-5678', email: 'A@B.com', terms: true };
+  assert.deepEqual(parseSignup(base).data, { name: '홍길동', phone: '010-1234-5678', email: 'a@b.com', marketing: 0 });
+  assert.equal(parseSignup({ ...base, marketing: true }).data.marketing, 1);
+  assert.match(parseSignup({ ...base, terms: false }).error, /필수/);
+  assert.match(parseSignup({ ...base, phone: '041-555-1234' }).error, /휴대폰/);
+  assert.match(parseSignup({ ...base, name: ' ' }).error, /이름/);
+});
+
+test('무료 페이지 아래에 유료형 전환 링크', () => {
+  const h = renderPage({ slug: 'k3x9a', name: '온담', cat: 'food', tagline: 't', about: '', phone: '010-1234-5678', addr: '' }, 'https://m.bizhelp.kr');
+  assert.ok(h.includes('/free?up=k3x9a#upgrade'));
 });

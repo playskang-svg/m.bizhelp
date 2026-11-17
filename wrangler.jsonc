@@ -7,7 +7,7 @@
   // 무료 원페이지: 공개 시각(FREE_DELAY_MIN분 뒤)에 주소 메일을 보내는 알람. FREE_DAILY_MAX는 Gmail 하루 발송 한도(100통) 안쪽으로 둔다
   "durable_objects": { "bindings": [{ "name": "FREE_MAILER", "class_name": "FreeMailer" }] },
   "migrations": [{ "tag": "free-mailer-v1", "new_sqlite_classes": ["FreeMailer"] }],
-  "vars": { "FREE_DELAY_MIN": "10", "FREE_DAILY_MAX": "80" },
+  "vars": { "FREE_DELAY_MIN": "0", "FREE_DAILY_MAX": "80" },
   "ratelimits": [{
     "name": "LEAD_RATE_LIMITER",
     "namespace_id": "2026110301",

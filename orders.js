@@ -231,8 +231,8 @@ ${tpl ? `<p class="note">고른 템플릿: <b>${esc(tpl.title)}</b> (${esc(tpl.n
 <div class="f" style="margin:0"><label for="email">이메일</label><input type="email" id="email" name="email" autocomplete="email" required><p class="note">결제 확인과 제작 진행 안내에 써요.</p></div>
 </div>
 <div class="card"><label>결제 방법</label><div class="opts">
-<label class="opt"><input type="radio" name="method" value="bank" checked>계좌이체<small>${popbillReady(env) ? '입금하면 몇 분 안에 자동 확인' : '입금 뒤 영업시간 안에 확인해 드려요'}</small></label>
-${card ? '<label class="opt"><input type="radio" name="method" value="card">카드 결제<small>바로 확인</small></label>' : ''}
+${card ? '<label class="opt"><input type="radio" name="method" value="card" checked>카드 결제<small>결제하면 바로 확인</small></label>' : ''}
+<label class="opt"><input type="radio" name="method" value="bank"${card ? '' : ' checked'}>계좌이체<small>${popbillReady(env) ? '입금하면 몇 분 안에 자동 확인' : '입금 뒤 영업시간 안에 확인해 드려요'}</small></label>
 </div></div>
 <div class="card"><div class="sum"><span>지금 결제할 착수금</span><b><span id="amt"></span>원</b></div>
 <p class="note">제작비 <span id="full"></span>원 중 절반이에요. 부가세 별도 표기 없음.</p></div>

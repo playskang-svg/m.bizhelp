@@ -616,3 +616,10 @@
   addEventListener('resize', onScroll);
   onScroll();
 })();
+
+(function () {
+  const s = document.getElementById('demo-screen'); if (!s) return;
+  const f = s.querySelector('iframe');
+  function fit() { const k = s.clientWidth / 375; f.style.transform = `scale(${k})`; f.style.height = `${s.clientHeight / k}px`; }
+  fit(); if (window.ResizeObserver) new ResizeObserver(fit).observe(s);
+})();

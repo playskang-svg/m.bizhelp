@@ -141,7 +141,7 @@ details.card .card{border:0;padding:0;margin:0}
 .tg{padding:0 0 14px;margin:0 0 14px;border-bottom:1px solid var(--line)}.tg-h{display:flex;gap:8px;align-items:center;font-weight:700;font-size:16px;margin:0 0 6px}
 .tg-h span{width:24px;height:24px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:13px;flex:none}
 .tg-p{margin:8px 0 2px;font-size:14px}.tg-p b{color:var(--accent)}.tg-s{margin:0;font-size:14px;background:#f5f6f8;border-radius:10px;padding:8px 10px}</style>`;
-const page = (t, body, script = '') => shell(t, CSS + body, script);
+const page = (t, body, script = '', opt) => shell(t, CSS + body, script, opt);
 const ex = (plan) => won(Math.floor((PLANS[plan].price * RATE) / 100));
 
 // 상품 설명은 홈(public/index.html) 가격 영역과 같게 유지한다. 홈 가격·구성이 바뀌면 여기도 고친다
@@ -228,10 +228,14 @@ function landing(p) {
   const plans = Object.entries(PLANS).map(([k, v]) => `<div class="plan"><div class="ph"><b>${v.name}</b><span>${won(v.price)}원 · ${PLAN_INFO[k].days}</span></div>
 <p class="sub">${PLAN_INFO[k].what}</p><ul>${PLAN_INFO[k].items.map((i) => `<li>${i}</li>`).join('')}</ul><p class="fee">내 수수료 <b>${ex(k)}원</b></p></div>`).join('');
   const shots = SHOTS.map(([slug, label]) => `<a href="/templates/${slug}/" target="_blank" rel="noopener"><img src="/img/shots/${slug}-d.webp" alt="${label} 템플릿 화면" loading="lazy" width="640" height="400"><span>${label}</span></a>`).join('');
-  const cta = p ? '<a class="btn" href="/partner/dashboard">내 파트너 화면</a>' : '<a class="btn" href="/partner/join">파트너 가입하고 링크 받기</a><p style="text-align:center;margin:12px 0 0"><a href="/partner/login">이미 가입했어요 · 로그인</a></p>';
+  const cta = p ? '<a class="btn" href="/partner/dashboard">내 파트너 화면</a>' : '<a class="btn" href="/partner/join">링크 발급 받기</a><p style="text-align:center;margin:12px 0 0"><a href="/partner/login">이미 가입했어요 · 로그인</a></p>';
+  const topLink = `<p style="margin:0 0 16px;font-weight:700">${p ? '<a href="/partner/dashboard">내 파트너 화면 →</a>' : '<a href="/partner/join" style="color:var(--accent)">링크 발급 받기 →</a> <span style="font-weight:400;color:var(--sub)">· <a href="/partner/login">로그인</a></span>'}</p>`;
+  const ogT = '온라인 부업 추천! 비즈헬프 홈페이지 파트너 모집';
+  const ogD = `발급받은 내 링크로 들어온 손님이 계약하면 총 제작비의 ${RATE}%를 지급해 드려요.`;
+  const head = `<meta property="og:type" content="website"><meta property="og:title" content="${ogT}"><meta property="og:description" content="${ogD}"><meta property="og:image" content="https://m.bizhelp.kr/img/og-partner-croc.png"><meta property="og:url" content="https://partner.bizhelp.kr/"><meta name="twitter:card" content="summary_large_image">`;
   return page('파트너 모집', `
 <h1>소개하면 제작비의 ${RATE}%를 드려요</h1>
-<p class="lead">블로그·인스타에 비즈헬프 홈페이지 제작을 소개해 주세요. 내 링크로 들어온 손님이 계약하면 총 제작비의 ${RATE}%를 정산해 드려요.</p>
+<p class="lead">블로그·인스타에 비즈헬프 홈페이지 제작을 소개해 주세요. 발급받은 내 링크로 들어온 손님이 계약하면 총 제작비의 ${RATE}%를 지급해 드려요.</p>${topLink}
 <a class="intro" href="/" target="_blank" rel="noopener"><img src="/img/og-home.jpg" alt="비즈헬프 홈페이지 제작 사이트 첫 화면: 템플릿 27종 중 고르면 1주일 이내 홈페이지 완성" width="1200" height="630"><span>소개할 사이트 둘러보기 →</span></a>
 
 <h2>어떤 상품인가요</h2>
@@ -269,7 +273,7 @@ ${payFlow()}
 <div class="card ban"><ul class="ul">${BANNED.map((b) => `<li>${b}</li>`).join('')}</ul>
 <p class="note">걸리면 그 수수료를 취소하고 파트너 이용을 중지해요. 홍보 글 앞부분에는 "제휴 링크로 수수료를 받을 수 있어요"라고 꼭 적어 주세요.</p></div>
 ${cta}
-<p class="note" style="margin-top:16px"><a href="/partner/terms">파트너 약관</a></p>`);
+<p class="note" style="margin-top:16px"><a href="/partner/terms">파트너 약관</a></p>`, '', { brand: '비즈헬프 홈페이지 파트너 모집', head });
 }
 
 function terms() {
