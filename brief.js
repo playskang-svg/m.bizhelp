@@ -77,7 +77,7 @@ const briefOf = (env, orderId) => env.LEADS.prepare('SELECT * FROM briefs WHERE 
 const fmtPhone = (d) => (d.length === 11 ? d.replace(/(\d{3})(\d{4})(\d{4})/, '$1-$2-$3') : d.length === 10 ? d.replace(/(\d{2,3})(\d{3,4})(\d{4})/, '$1-$2-$3') : d);
 
 const page = (title, body, script = '') => new Response(`<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
-<title>${esc(title)} · 비즈헬프 홈페이지</title>
+<title>${esc(title)} · 비즈헬프 웹솔루션</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <style>
 :root{--ink:#18191b;--sub:#5f646d;--line:#e4e6ea;--bg:#f7f7f8;--accent:#ff4a1f;--req:#c02a12;--ok:#0a7a3d}
@@ -105,8 +105,8 @@ button:disabled{opacity:.6;cursor:wait}.msg{margin-top:12px;font-size:14px;color
 .kv{margin:0 0 10px}.kv b{display:block;font-size:13px;color:var(--sub);font-weight:600}.kv p{margin:2px 0 0;white-space:pre-wrap}
 pre{white-space:pre-wrap;font:14px/1.55 ui-monospace,Consolas,monospace;background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;max-height:70vh;overflow:auto}
 footer{font-size:12px;color:var(--sub);margin-top:28px;line-height:1.7}
-</style></head><body><main id="app"><div class="top"><b><a href="/" style="text-decoration:none">비즈헬프 홈페이지</a></b><a href="/#faq">자주 묻는 질문</a></div>${body}
-<footer>운영 애드블스 · 대표 박서희 · 사업자등록번호 479-93-02093<br><a href="/privacy">개인정보 처리 안내</a></footer></main><script>${script}</script></body></html>`, { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'x-robots-tag': 'noindex' } });
+</style></head><body><main id="app"><div class="top"><b><a href="/" style="text-decoration:none">비즈헬프 웹솔루션</a></b><a href="/#faq">자주 묻는 질문</a></div>${body}
+<footer>운영 애드블스 · 대표 박서희 · 사업자등록번호 479-93-02093<br><a href="/terms">이용약관</a> · <a href="/privacy">개인정보처리방침</a></footer></main><script>${script}</script></body></html>`, { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'x-robots-tag': 'noindex' } });
 
 const payState = (o) => (o.status === 'paid' ? `착수금 ${won(o.amount)}원 확인(${o.paid_at || ''})` : `입금 확인 전 · 착수금 ${won(o.amount)}원 · 입금자명 ${o.depositor || '-'}`);
 const dataLines = (plan, data) => fieldsOf(plan).filter(([k]) => clean(data[k])).map(([k, label]) => `- ${label}: ${clean(data[k]).replace(/\n/g, '\n  ')}`);

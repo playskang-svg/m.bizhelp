@@ -1,0 +1,35 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "public/b/blog-site.css"
+        ],
+        "createdAt": "2026-11-19T07:06:10.466Z",
+        "reason": "project rule: C:/Window_DEV/CLAUDE.md requires H2 소제목 박스 with 6px left accent bar"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "public/blog.html"
+        ],
+        "createdAt": "2026-12-04T01:18:11.760Z",
+        "reason": "agent: full-width section band, text is inset 16px by the inner .wrap (width min(100% - 32px, 1040px)); checked in 375px and 800px screenshots"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "public/detail.html"
+        ],
+        "createdAt": "2026-12-04T01:18:12.215Z",
+        "reason": "agent: full-width section band, text is inset 16px by the inner .wrap (width min(100% - 32px, 1040px)); checked in 375px and 800px screenshots"
+      }
+    ]
+  }
+}

@@ -31,7 +31,8 @@ CREATE TABLE IF NOT EXISTS free_pages (
   biz TEXT NOT NULL DEFAULT '',
   pts TEXT NOT NULL DEFAULT '',
   mailed_at TEXT,
-  mail_error TEXT
+  mail_error TEXT,
+  plan TEXT NOT NULL DEFAULT 'free'  -- free · pro · demo (sql/free-seo.sql)
 );
 CREATE INDEX IF NOT EXISTS free_pages_email ON free_pages (email, created_at);
 CREATE INDEX IF NOT EXISTS free_pages_created ON free_pages (created_at);

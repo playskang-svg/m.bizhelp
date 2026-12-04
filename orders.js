@@ -186,7 +186,7 @@ export async function checkBankDeposits(env) {
 
 /* ---------- 화면 ---------- */
 export const shell = (title, body, script = '', opt = {}) => html(`<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
-<title>${esc(title)} · 비즈헬프 홈페이지</title>${opt.head || ''}
+<title>${esc(title)} · ${opt.site || '비즈헬프 웹솔루션'}</title>${opt.head || ''}
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <style>
 :root{--ink:#18191b;--sub:#5f646d;--line:#e4e6ea;--bg:#f7f7f8;--accent:#ff4a1f}
@@ -209,8 +209,8 @@ button:disabled{opacity:.6}.err{color:#c02a12;font-size:14px;min-height:1em;marg
 .wait{display:flex;gap:10px;align-items:center;color:var(--sub);font-size:14px}.dot{width:10px;height:10px;border-radius:50%;background:var(--accent);animation:p 1.2s infinite}
 @keyframes p{50%{opacity:.25}}@media (prefers-reduced-motion:reduce){.dot{animation:none}}
 .hp{position:absolute;left:-9999px}footer{font-size:12px;color:var(--sub);margin-top:28px;line-height:1.7}
-</style></head><body><main><div class="top"><b><a href="/" style="text-decoration:none">${opt.brand || '비즈헬프 홈페이지'}</a></b><a href="/#faq">자주 묻는 질문</a></div>${body}
-<footer>운영 애드블스 · 대표 박서희 · 사업자등록번호 479-93-02093<br><a href="/privacy">개인정보 처리 안내</a></footer></main><script>${script}</script></body></html>`);
+</style></head><body><main><div class="top"><b><a href="/" style="text-decoration:none">${opt.brand || opt.site || '비즈헬프 웹솔루션'}</a></b><a href="/#faq">자주 묻는 질문</a></div>${body}
+<footer>운영 애드블스 · 대표 박서희 · 사업자등록번호 479-93-02093<br><a href="/terms">이용약관</a> · <a href="/privacy">개인정보처리방침</a></footer></main><script>${script}</script></body></html>`);
 
 function orderPage(env, url, templates) {
   const plan = PLANS[url.searchParams.get('plan')] ? url.searchParams.get('plan') : 'tpl';

@@ -135,8 +135,8 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .hero-media img, .hero-video { animation: kb 18s var(--ease) both; transform-origin: 50% 30%; }
 .hero-video { opacity: 0; transition: opacity 1.6s ease; }
 .hero.is-playing .hero-video { opacity: 1; }
-/* phone band: hero-m.webp is the 49%–94% slice of the 16:9 frame at full height, so the video is sized to the same scale (height = width / .8) and centred at 71.5% */
-@media (max-width: 759px) { .hero-video { bottom: auto; top: calc(-.14 * (125vw - 100%)); height: 125vw; object-position: 71.5% 50%; } }
+/* phone band: hero-b-m.webp is the 50%–95% slice of the 16:9 frame at full height, so the video is sized to the same scale (height = width / .8) and shifted to the same slice (91% = .50 / .55) */
+@media (max-width: 759px) { .hero-video { bottom: auto; top: calc(-.14 * (125vw - 100%)); height: 125vw; object-position: 91% 50%; } }
 @keyframes kb { from { transform: scale(1.09); } to { transform: scale(1); } }
 .hero-scrim { position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(20, 23, 32, .55) 0, rgba(20, 23, 32, 0) 120px); pointer-events: none; }
 .hero-scrim::after, .dark::before { content: ""; position: absolute; inset: 0; background-image: var(--noise); opacity: .07; mix-blend-mode: overlay; pointer-events: none; }
@@ -198,7 +198,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 /* tablet keeps the phone composition (photo on top, copy on solid ink) with a one-row stats strip */
 @media (min-width: 760px) {
   .hero-media { height: 56svh; }
-  .hero-media img, .hero-video { object-position: 60% 22%; }
+  .hero-media img, .hero-video { object-position: 90% 50%; }
   .hero-in { padding-top: max(calc(var(--nav-h) + 220px), calc(56svh - 60px)); }
   .hero-sub { font-size: 17px; }
   .stats { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 32px; padding: 6px 24px; }
@@ -208,10 +208,12 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 }
 @media (min-width: 1024px) {
   .hero-media { inset: 0; height: auto; min-height: 0; -webkit-mask-image: none; mask-image: none; }
+  .hero-mid { background: none; } /* the bright studio video needs no warm light or floor shadow; the dark stays on the left under the copy */
   .hero-media img, .hero-video { object-position: 70% 50%; }
   .hero-scrim { background:
       linear-gradient(90deg, rgba(20, 23, 32, .95) 0%, rgba(20, 23, 32, .88) 26%, rgba(20, 23, 32, .55) 46%, rgba(20, 23, 32, .1) 66%, rgba(20, 23, 32, 0) 80%),
-      linear-gradient(0deg, var(--ink) 0%, rgba(20, 23, 32, .82) 12%, rgba(20, 23, 32, .3) 26%, rgba(20, 23, 32, 0) 40%),
+      radial-gradient(75% 55% at 18% 100%, rgba(20, 23, 32, .95) 0%, rgba(20, 23, 32, .7) 45%, rgba(20, 23, 32, 0) 100%),
+      linear-gradient(0deg, rgba(20, 23, 32, .6) 0%, rgba(20, 23, 32, 0) 10%),
       linear-gradient(180deg, rgba(20, 23, 32, .45) 0%, rgba(20, 23, 32, 0) 18%); }
   .hero-in { padding: calc(var(--nav-h) + 48px) 0 40px; }
   .hero-copy { margin-block: auto; }
@@ -225,12 +227,13 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   .stats b { font-size: 28px; }
   .stats li > span { font-size: 13px; white-space: nowrap; }
 }
-/* small laptops: slide the photo right so the copy ends on the wall, not on the sweater */
+/* small laptops: keep the shop (right 60% of the frame) inside the view */
 @media (min-width: 1024px) and (max-width: 1279px) {
-  .hero-media img, .hero-video { object-position: 32% 50%; }
+  .hero-media img, .hero-video { object-position: 85% 50%; }
   .hero-scrim { background:
       linear-gradient(90deg, rgba(20, 23, 32, .95) 0%, rgba(20, 23, 32, .9) 34%, rgba(20, 23, 32, .66) 52%, rgba(20, 23, 32, .12) 70%, rgba(20, 23, 32, 0) 82%),
-      linear-gradient(0deg, var(--ink) 0%, rgba(20, 23, 32, .82) 12%, rgba(20, 23, 32, .3) 26%, rgba(20, 23, 32, 0) 40%),
+      radial-gradient(75% 55% at 18% 100%, rgba(20, 23, 32, .95) 0%, rgba(20, 23, 32, .7) 45%, rgba(20, 23, 32, 0) 100%),
+      linear-gradient(0deg, rgba(20, 23, 32, .6) 0%, rgba(20, 23, 32, 0) 10%),
       linear-gradient(180deg, rgba(20, 23, 32, .45) 0%, rgba(20, 23, 32, 0) 18%); }
 }
 @media (min-width: 1280px) {
@@ -914,4 +917,18 @@ img.is-broken { visibility: hidden; }
 @media (min-width: 960px) {
   .hero-demo { position: absolute; right: 0; top: calc(var(--nav-h) + 20px); margin: 0; }
   .demo-phone { width: clamp(170px, 25svh, 250px); }
+}
+/* desktop: the hero video shows its own phone, so the example phone steps aside and its button joins the copy's button row (primary first) */
+@media (min-width: 1024px) {
+  .hero-in { display: grid; grid-template-columns: auto 1fr; grid-template-rows: 1fr auto auto auto auto 1fr auto; column-gap: 12px; }
+  .hero-copy { display: contents; }
+  .hero-kicker, .hero h1, .hero-sub { grid-column: 1 / -1; }
+  .hero-kicker { grid-row: 2; }
+  .hero h1 { grid-row: 3; max-width: 780px; }
+  .hero-sub { grid-row: 4; }
+  .hero-demo { position: static; grid-row: 5; grid-column: 1; margin: 36px 0 0; }
+  .hero-cta { grid-row: 5; grid-column: 2; }
+  .stats { grid-row: 7; grid-column: 1 / -1; justify-self: start; }
+  .demo-phone { display: none; }
+  .demo-btn { min-height: 58px; padding: 0 30px; }
 }

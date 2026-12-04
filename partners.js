@@ -273,7 +273,7 @@ ${payFlow()}
 <div class="card ban"><ul class="ul">${BANNED.map((b) => `<li>${b}</li>`).join('')}</ul>
 <p class="note">걸리면 그 수수료를 취소하고 파트너 이용을 중지해요. 홍보 글 앞부분에는 "제휴 링크로 수수료를 받을 수 있어요"라고 꼭 적어 주세요.</p></div>
 ${cta}
-<p class="note" style="margin-top:16px"><a href="/partner/terms">파트너 약관</a></p>`, '', { brand: '비즈헬프 홈페이지 파트너 모집', head });
+<p class="note" style="margin-top:16px"><a href="/partner/terms">파트너 약관</a></p>`, '', { brand: '비즈헬프 웹솔루션 파트너 모집', head });
 }
 
 function terms() {

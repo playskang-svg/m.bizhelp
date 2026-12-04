@@ -82,7 +82,7 @@
       const cur = links.find((a) => vis.get(a.hash.slice(1)));
       links.forEach((a) => { if (a === cur) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
     }, { rootMargin: '-40% 0px -55% 0px' });
-    links.forEach((a) => { const s = $(a.hash); if (s) io.observe(s); });
+    links.forEach((a) => { const s = a.hash && $(a.hash); if (s) io.observe(s); }); // /blog처럼 다른 페이지 링크는 hash가 비어 있다
   }
 
   // 히어로 숫자 세기 (실제 숫자만)

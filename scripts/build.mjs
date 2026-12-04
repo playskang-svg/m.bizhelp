@@ -43,7 +43,10 @@ const today = new Date().toISOString().slice(0, 10);
 await fs.writeFile(path.join(PUB, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>${SITE}/</loc><lastmod>${today}</lastmod></url>
+  <url><loc>${SITE}/blog</loc><lastmod>${today}</lastmod></url>
+  <url><loc>${SITE}/detail</loc><lastmod>${today}</lastmod></url>
   <url><loc>${SITE}/privacy</loc><lastmod>${today}</lastmod></url>
+  <url><loc>${SITE}/terms</loc><lastmod>${today}</lastmod></url>
 </urlset>
 `);
 
