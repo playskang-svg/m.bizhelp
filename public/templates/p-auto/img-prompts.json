@@ -4,7 +4,10 @@
     "src": "https://images.unsplash.com/photo-1698491973400-65c0cc1fb0ce?auto=format&fit=crop&w=1800&h=1100&q=72",
     "ratio": "16:9",
     "prompt": "Dramatic low-angle shot of a glossy red sports coupe in a dark premium detailing studio, LED light strips reflecting on paint, moody cinematic contrast, photorealistic, Korean detailing studio in Seoul, Korean technicians when people appear, no brand logos, no text, no license plate text, no watermark",
-    "alt": "어두운 작업장의 붉은 스포츠카"
+    "alt": "어두운 작업장의 붉은 스포츠카",
+    "out": "/templates/p-auto/img/hero.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/f8dc1496-33fa-42f7-b826-9b9b9ccbe083/image-studio-f8dc1496-33fa-42f7-b826-9b9b9ccbe083-1.png",
+    "cost": 98
   },
   {
     "id": "hero-video",
@@ -18,7 +21,10 @@
     "src": "https://images.unsplash.com/photo-1761312834150-4beefff097a7?auto=format&fit=crop&w=1800&h=1100&q=72",
     "ratio": "16:9",
     "prompt": "Extreme close-up of a polished car body panel and headlight under studio lights, mirror-like reflection, photorealistic, Korean detailing studio in Seoul, Korean technicians when people appear, no brand logos, no text, no license plate text, no watermark",
-    "alt": "광택이 오른 차량 표면 근접 사진"
+    "alt": "광택이 오른 차량 표면 근접 사진",
+    "out": "/templates/p-auto/img/scrub.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/5715706a-6357-48ac-aa88-12fc2f9ecc15/image-studio-5715706a-6357-48ac-aa88-12fc2f9ecc15-1.png",
+    "cost": 97
   },
   {
     "id": "scrub-video",
@@ -32,83 +38,119 @@
     "src": "https://images.unsplash.com/photo-1654862848927-fd91673f954c?auto=format&fit=crop&w=900&h=1000&q=72",
     "ratio": "4:5",
     "prompt": "Imported sedan on a lift in a clean modern Korean auto repair shop, diagnostic tablet, photorealistic, Korean detailing studio in Seoul, Korean technicians when people appear, no brand logos, no text, no license plate text, no watermark",
-    "alt": "정비 리프트 위의 차량"
+    "alt": "정비 리프트 위의 차량",
+    "out": "/templates/p-auto/img/svc-repair.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/eeefe4df-3033-4671-baea-09e1a010bf2b/image-studio-eeefe4df-3033-4671-baea-09e1a010bf2b-1.png",
+    "cost": 97
   },
   {
     "id": "svc-polish",
     "src": "https://images.unsplash.com/photo-1633014041037-f5446fb4ce99?auto=format&fit=crop&w=900&h=1000&q=72",
     "ratio": "4:5",
     "prompt": "Korean technician machine-polishing a black car hood, foam pad, inspection light, photorealistic, Korean detailing studio in Seoul, Korean technicians when people appear, no brand logos, no text, no license plate text, no watermark",
-    "alt": "광택 작업"
+    "alt": "광택 작업",
+    "out": "/templates/p-auto/img/svc-polish.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/12343326-87ff-4624-a476-97aae46105f0/image-studio-12343326-87ff-4624-a476-97aae46105f0-1.png",
+    "cost": 97
   },
   {
     "id": "svc-ppf",
     "src": "https://images.unsplash.com/photo-1708805282683-50a060eba80f?auto=format&fit=crop&w=900&h=1000&q=72",
     "ratio": "4:5",
     "prompt": "Technician applying clear paint protection film to a car bumper with squeegee, photorealistic, Korean detailing studio in Seoul, Korean technicians when people appear, no brand logos, no text, no license plate text, no watermark",
-    "alt": "보호 필름 작업"
+    "alt": "보호 필름 작업",
+    "out": "/templates/p-auto/img/svc-ppf.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/0530245a-b906-49a3-8411-0a811980ae35/image-studio-0530245a-b906-49a3-8411-0a811980ae35-1.png",
+    "cost": 97
   },
   {
     "id": "svc-interior",
     "src": "https://images.unsplash.com/photo-1667321206703-38b0596b395d?auto=format&fit=crop&w=900&h=1000&q=72",
     "ratio": "4:5",
     "prompt": "Luxury car interior with clean leather seats after detailing, soft light, photorealistic, Korean detailing studio in Seoul, Korean technicians when people appear, no brand logos, no text, no license plate text, no watermark",
-    "alt": "차량 실내"
+    "alt": "차량 실내",
+    "out": "/templates/p-auto/img/svc-interior.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/c2178d21-8657-49a6-8689-6dda899c0e8d/image-studio-c2178d21-8657-49a6-8689-6dda899c0e8d-1.png",
+    "cost": 97
   },
   {
     "id": "svc-wash",
     "src": "https://images.unsplash.com/photo-1652987086612-d948b775d358?auto=format&fit=crop&w=900&h=1000&q=72",
     "ratio": "4:5",
     "prompt": "Foam hand wash of a dark car in a covered wash bay, water droplets, photorealistic, Korean detailing studio in Seoul, Korean technicians when people appear, no brand logos, no text, no license plate text, no watermark",
-    "alt": "거품 세차"
+    "alt": "거품 세차",
+    "out": "/templates/p-auto/img/svc-wash.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/68ee5ca0-1049-4263-8aa2-bd6ea263ff7c/image-studio-68ee5ca0-1049-4263-8aa2-bd6ea263ff7c-1.png",
+    "cost": 97
   },
   {
     "id": "svc-storage",
     "src": "https://images.unsplash.com/photo-1598472057716-dcc2419b3d01?auto=format&fit=crop&w=900&h=1000&q=72",
     "ratio": "4:5",
     "prompt": "Sports car parked in a minimal clean garage with spotlight, photorealistic, Korean detailing studio in Seoul, Korean technicians when people appear, no brand logos, no text, no license plate text, no watermark",
-    "alt": "차고의 스포츠카"
+    "alt": "차고의 스포츠카",
+    "out": "/templates/p-auto/img/svc-storage.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/67a26772-d208-4bb3-b0ea-0e4f91a9be04/image-studio-67a26772-d208-4bb3-b0ea-0e4f91a9be04-1.png",
+    "cost": 97
   },
   {
     "id": "gallery-1",
     "src": "https://images.unsplash.com/photo-1761312834150-4beefff097a7?auto=format&fit=crop&w=600&h=800&q=72",
     "ratio": "3:4",
     "prompt": "Detailing work detail shot 1: polished headlight, photorealistic, Korean detailing studio in Seoul, Korean technicians when people appear, no brand logos, no text, no license plate text, no watermark",
-    "alt": "디테일링 작업 사진 1"
+    "alt": "디테일링 작업 사진 1",
+    "out": "/templates/p-auto/img/gallery-1.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/6eb083bd-4976-4f83-9a21-7cf89d180e7f/image-studio-6eb083bd-4976-4f83-9a21-7cf89d180e7f-1.png",
+    "cost": 97
   },
   {
     "id": "gallery-2",
     "src": "https://images.unsplash.com/photo-1520340356584-f9917d1eea6f?auto=format&fit=crop&w=600&h=800&q=72",
     "ratio": "3:4",
     "prompt": "Detailing work detail shot 2: wheel and brake caliper close-up, photorealistic, Korean detailing studio in Seoul, Korean technicians when people appear, no brand logos, no text, no license plate text, no watermark",
-    "alt": "디테일링 작업 사진 2"
+    "alt": "디테일링 작업 사진 2",
+    "out": "/templates/p-auto/img/gallery-2.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/cba07812-6415-469f-9fb7-3abaca0e8a59/image-studio-cba07812-6415-469f-9fb7-3abaca0e8a59-1.png",
+    "cost": 97
   },
   {
     "id": "gallery-3",
     "src": "https://images.unsplash.com/photo-1606873650325-b0db3fdc2c71?auto=format&fit=crop&w=600&h=800&q=72",
     "ratio": "3:4",
     "prompt": "Detailing work detail shot 3: stitched leather steering wheel, photorealistic, Korean detailing studio in Seoul, Korean technicians when people appear, no brand logos, no text, no license plate text, no watermark",
-    "alt": "디테일링 작업 사진 3"
+    "alt": "디테일링 작업 사진 3",
+    "out": "/templates/p-auto/img/gallery-3.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/23cb30c8-a88d-47f0-adaf-8db9ab8b6aea/image-studio-23cb30c8-a88d-47f0-adaf-8db9ab8b6aea-1.png",
+    "cost": 97
   },
   {
     "id": "gallery-4",
     "src": "https://images.unsplash.com/photo-1632823469850-2f77dd9c7f93?auto=format&fit=crop&w=600&h=800&q=72",
     "ratio": "3:4",
     "prompt": "Detailing work detail shot 4: water beading on ceramic coating, photorealistic, Korean detailing studio in Seoul, Korean technicians when people appear, no brand logos, no text, no license plate text, no watermark",
-    "alt": "디테일링 작업 사진 4"
+    "alt": "디테일링 작업 사진 4",
+    "out": "/templates/p-auto/img/gallery-4.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/643f347a-1643-4f44-8693-c00852d3c9ca/image-studio-643f347a-1643-4f44-8693-c00852d3c9ca-1.png",
+    "cost": 97
   },
   {
     "id": "gallery-5",
     "src": "https://images.unsplash.com/photo-1607860108855-64acf2078ed9?auto=format&fit=crop&w=600&h=800&q=72",
     "ratio": "3:4",
     "prompt": "Detailing work detail shot 5: technician inspecting paint with light, photorealistic, Korean detailing studio in Seoul, Korean technicians when people appear, no brand logos, no text, no license plate text, no watermark",
-    "alt": "디테일링 작업 사진 5"
+    "alt": "디테일링 작업 사진 5",
+    "out": "/templates/p-auto/img/gallery-5.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/61865cf6-7c03-46e2-9ca8-ccf275b372fd/image-studio-61865cf6-7c03-46e2-9ca8-ccf275b372fd-1.png",
+    "cost": 97
   },
   {
     "id": "gallery-6",
     "src": "https://images.unsplash.com/photo-1698491973400-65c0cc1fb0ce?auto=format&fit=crop&w=600&h=800&q=72",
     "ratio": "3:4",
     "prompt": "Detailing work detail shot 6: finished car under studio light, photorealistic, Korean detailing studio in Seoul, Korean technicians when people appear, no brand logos, no text, no license plate text, no watermark",
-    "alt": "디테일링 작업 사진 6"
+    "alt": "디테일링 작업 사진 6",
+    "out": "/templates/p-auto/img/gallery-6.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/a156c45e-48b0-4968-9844-eefc2242ace0/image-studio-a156c45e-48b0-4968-9844-eefc2242ace0-1.png",
+    "cost": 97
   }
 ]

@@ -154,7 +154,7 @@ button,input,select{font:inherit}
 .routes{list-style:none;padding:0;margin:24px 0 0}
 .routes li{display:grid;grid-template-columns:110px 1fr;gap:12px;padding:16px 0;border-bottom:1px solid var(--line);font-size:15px}
 .routes b{font-family:var(--lat);font-size:24px;font-weight:500;color:var(--sea)}
-.map{aspect-ratio:4/3;border-radius:20px;background:linear-gradient(rgba(15,90,95,.35),rgba(15,90,95,.35)),url("https://images.unsplash.com/photo-1499793983690-e29da59ef1c2?auto=format&fit=crop&w=1000&q=55") center/cover;display:grid;place-items:center;color:#fff;font-size:14px}
+.map{aspect-ratio:4/3;border-radius:20px;background:linear-gradient(rgba(15,90,95,.35),rgba(15,90,95,.35)),url("/templates/p-poolvilla/img/map-bg.webp") center/cover;display:grid;place-items:center;color:#fff;font-size:14px}
 @media(max-width:860px){.loc{grid-template-columns:1fr}}
 .faq{max-width:860px;margin:40px auto 0}
 .faq details{border-bottom:1px solid var(--line)}
@@ -191,7 +191,7 @@ button,input,select{font:inherit}
 
 <main id="main">
 <section class="hero" id="top" aria-label="첫 화면">
- <video id="heroVideo" data-slot="hero-video" autoplay muted loop playsinline preload="metadata" poster="https://images.unsplash.com/photo-1600011689032-8b628b8a8747?auto=format&fit=crop&w=1920&q=65" aria-hidden="true">
+ <video id="heroVideo" data-slot="hero-video" autoplay muted loop playsinline preload="metadata" poster="/templates/p-poolvilla/img/hero.webp" aria-hidden="true">
   <source src="https://videos.pexels.com/video-files/29743154/12785060_1280_720_30fps.mp4" type="video/mp4">
  </video>
  <div class="hero-in">
@@ -210,7 +210,7 @@ button,input,select{font:inherit}
 
 <section class="sec" id="about">
  <div class="wrap intro">
-  <div class="intro-img reveal"><img data-slot="about" src="https://images.unsplash.com/photo-1584132967334-10e028bd69f7?auto=format&fit=crop&w=900&q=70" alt="바다가 내려다보이는 나무 데크와 수영장" loading="lazy" width="720" height="900"></div>
+  <div class="intro-img reveal"><img data-slot="about" src="/templates/p-poolvilla/img/about.webp" alt="바다가 내려다보이는 나무 데크와 수영장" loading="lazy" width="720" height="900"></div>
   <div class="reveal">
    <span class="lat">About Haedam</span>
    <h2 class="h2">아무것도 하지 않아도<br>충분한 곳</h2>
@@ -231,8 +231,8 @@ button,input,select{font:inherit}
   <article class="villa reveal">
    <div class="v-media">
     <div class="slides" tabindex="0" aria-label="오션 스위트 사진">
-     <img data-slot="villa1-1" src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=1100&q=70" alt="흰 외벽의 독채와 직사각형 수영장" loading="lazy">
-     <img data-slot="villa1-2" src="https://images.unsplash.com/photo-1596394516093-501ba68a0ba6?auto=format&fit=crop&w=1100&q=70" alt="창밖으로 산과 바다가 보이는 침실" loading="lazy">
+     <img data-slot="villa1-1" src="/templates/p-poolvilla/img/villa1-1.webp" alt="흰 외벽의 독채와 직사각형 수영장" loading="lazy">
+     <img data-slot="villa1-2" src="/templates/p-poolvilla/img/villa1-2.webp" alt="창밖으로 산과 바다가 보이는 침실" loading="lazy">
     </div>
     <div class="s-nav"><button type="button" data-dir="-1" aria-label="이전 사진">‹</button><button type="button" data-dir="1" aria-label="다음 사진">›</button></div>
    </div>
@@ -251,8 +251,8 @@ button,input,select{font:inherit}
   <article class="villa reveal">
    <div class="v-media">
     <div class="slides" tabindex="0" aria-label="선셋 빌라 사진">
-     <img data-slot="villa2-1" src="https://images.unsplash.com/photo-1580587771525-78b9dba3b914?auto=format&fit=crop&w=1100&q=70" alt="잔디 마당과 수영장이 있는 현대식 독채" loading="lazy">
-     <img data-slot="villa2-2" src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=1100&q=70" alt="흰 침구가 깔린 아늑한 침실" loading="lazy">
+     <img data-slot="villa2-1" src="/templates/p-poolvilla/img/villa2-1.webp" alt="잔디 마당과 수영장이 있는 현대식 독채" loading="lazy">
+     <img data-slot="villa2-2" src="/templates/p-poolvilla/img/villa2-2.webp" alt="흰 침구가 깔린 아늑한 침실" loading="lazy">
     </div>
     <div class="s-nav"><button type="button" data-dir="-1" aria-label="이전 사진">‹</button><button type="button" data-dir="1" aria-label="다음 사진">›</button></div>
    </div>
@@ -271,8 +271,8 @@ button,input,select{font:inherit}
   <article class="villa reveal">
    <div class="v-media">
     <div class="slides" tabindex="0" aria-label="가든 빌라 사진">
-     <img data-slot="villa3-1" src="https://images.unsplash.com/photo-1602343168117-bb8ffe3e2e9f?auto=format&fit=crop&w=1100&q=70" alt="두 층짜리 흰 건물 앞 수영장" loading="lazy">
-     <img data-slot="villa3-2" src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1100&q=70" alt="저녁 조명이 켜진 수영장과 선베드" loading="lazy">
+     <img data-slot="villa3-1" src="/templates/p-poolvilla/img/villa3-1.webp" alt="두 층짜리 흰 건물 앞 수영장" loading="lazy">
+     <img data-slot="villa3-2" src="/templates/p-poolvilla/img/villa3-2.webp" alt="저녁 조명이 켜진 수영장과 선베드" loading="lazy">
     </div>
     <div class="s-nav"><button type="button" data-dir="-1" aria-label="이전 사진">‹</button><button type="button" data-dir="1" aria-label="다음 사진">›</button></div>
    </div>
@@ -292,7 +292,7 @@ button,input,select{font:inherit}
 
 <section class="scrub" id="day" aria-label="해담에서의 하루">
  <div class="scrub-stick">
-  <img class="poster" data-slot="scrub-poster" src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&w=1600&q=60" alt="" aria-hidden="true">
+  <img class="poster" data-slot="scrub-poster" src="/templates/p-poolvilla/img/scrub-poster.webp" alt="" aria-hidden="true">
   <video data-slot="scrub-video" muted playsinline preload="auto" aria-hidden="true"><source src="https://videos.pexels.com/video-files/29395554/12661406_1280_720_50fps.mp4" type="video/mp4"></video>
   <div class="tl">
    <div class="tl-times" aria-hidden="true"><span>15:00</span><span>16:30</span><span>18:40</span><span>22:00</span></div>
@@ -352,12 +352,12 @@ button,input,select{font:inherit}
  <div class="wrap">
   <div class="reveal" style="margin-bottom:34px"><span class="lat">Gallery</span><h2 class="h2">사진으로 미리 머물기</h2></div>
   <div class="gal">
-   <img data-slot="gal-1" src="https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&w=700&q=65" alt="바다를 향해 열린 수영장" loading="lazy">
-   <img data-slot="gal-2" src="https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?auto=format&fit=crop&w=700&h=900&q=65" alt="해 질 녘 야자수 아래 수영장" loading="lazy">
-   <img data-slot="gal-3" src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=700&q=65" alt="창가의 침대와 협탁" loading="lazy">
-   <img data-slot="gal-4" src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&w=700&h=900&q=65" alt="초록 숲에 둘러싸인 수영장" loading="lazy">
-   <img data-slot="gal-5" src="https://images.unsplash.com/photo-1600011689032-8b628b8a8747?auto=format&fit=crop&w=700&q=65" alt="노을 진 하늘을 비추는 수영장" loading="lazy">
-   <img data-slot="gal-6" src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=700&q=65" alt="저녁 조명이 켜진 테라스" loading="lazy">
+   <img data-slot="gal-1" src="/templates/p-poolvilla/img/gal-1.webp" alt="바다를 향해 열린 수영장" loading="lazy">
+   <img data-slot="gal-2" src="/templates/p-poolvilla/img/gal-2.webp" alt="해 질 녘 야자수 아래 수영장" loading="lazy">
+   <img data-slot="gal-3" src="/templates/p-poolvilla/img/gal-3.webp" alt="창가의 침대와 협탁" loading="lazy">
+   <img data-slot="gal-4" src="/templates/p-poolvilla/img/gal-4.webp" alt="초록 숲에 둘러싸인 수영장" loading="lazy">
+   <img data-slot="gal-5" src="/templates/p-poolvilla/img/gal-5.webp" alt="노을 진 하늘을 비추는 수영장" loading="lazy">
+   <img data-slot="gal-6" src="/templates/p-poolvilla/img/gal-6.webp" alt="저녁 조명이 켜진 테라스" loading="lazy">
   </div>
  </div>
 </section>

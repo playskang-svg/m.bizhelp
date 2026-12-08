@@ -4,7 +4,10 @@
     "src": "https://assets.mixkit.co/videos/52111/52111-thumb-720-0.jpg",
     "ratio": "3:4",
     "prompt": "vertical shot of a Korean man in black training gear doing a heavy barbell deadlift, dramatic rim light, dark gym. Setting: a dark industrial personal training gym in Daegu with black rubber floors and lime green accent lights. photorealistic, shot in South Korea, Korean people, natural skin texture, soft natural light, shallow depth of field, editorial commercial photography, no text, no letters, no logos, no watermark.",
-    "alt": "바벨 운동을 하는 모습"
+    "alt": "바벨 운동을 하는 모습",
+    "out": "/templates/p-gym/img/hero.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/71ca9db9-10d1-4baa-b7c3-d1ae727bc9ad/image-studio-71ca9db9-10d1-4baa-b7c3-d1ae727bc9ad-1.png",
+    "cost": 98
   },
   {
     "id": "hero-video",
@@ -18,7 +21,10 @@
     "src": "https://assets.mixkit.co/videos/52317/52317-thumb-720-0.jpg",
     "ratio": "16:9",
     "prompt": "Korean personal trainer spotting a client on a bench press, focused expressions, dark gym with green accent light. Setting: a dark industrial personal training gym in Daegu with black rubber floors and lime green accent lights. photorealistic, shot in South Korea, Korean people, natural skin texture, soft natural light, shallow depth of field, editorial commercial photography, no text, no letters, no logos, no watermark.",
-    "alt": "트레이너가 보조하는 벤치프레스"
+    "alt": "트레이너가 보조하는 벤치프레스",
+    "out": "/templates/p-gym/img/process.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/0fb4bc6d-bff5-4349-ab58-0be2319e44c0/image-studio-0fb4bc6d-bff5-4349-ab58-0be2319e44c0-1.png",
+    "cost": 98
   },
   {
     "id": "process-video",
@@ -32,48 +38,69 @@
     "src": "https://assets.mixkit.co/videos/52112/52112-thumb-720-0.jpg",
     "ratio": "16:9",
     "prompt": "Korean woman doing kettlebell swings with a trainer counting, dark gym. Setting: a dark industrial personal training gym in Daegu with black rubber floors and lime green accent lights. photorealistic, shot in South Korea, Korean people, natural skin texture, soft natural light, shallow depth of field, editorial commercial photography, no text, no letters, no logos, no watermark.",
-    "alt": "다이어트 PT"
+    "alt": "다이어트 PT",
+    "out": "/templates/p-gym/img/img-01.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/3be42b1a-1828-474a-9311-36e4a317d03c/image-studio-3be42b1a-1828-474a-9311-36e4a317d03c-1.png",
+    "cost": 98
   },
   {
     "id": "img-02",
     "src": "https://assets.mixkit.co/videos/52099/52099-thumb-720-0.jpg",
     "ratio": "16:9",
     "prompt": "Korean man doing a squat with perfect form, trainer checking his posture. Setting: a dark industrial personal training gym in Daegu with black rubber floors and lime green accent lights. photorealistic, shot in South Korea, Korean people, natural skin texture, soft natural light, shallow depth of field, editorial commercial photography, no text, no letters, no logos, no watermark.",
-    "alt": "근력·체형 PT"
+    "alt": "근력·체형 PT",
+    "out": "/templates/p-gym/img/img-02.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/1f2bcb0c-c900-4168-8be4-7136a5f55152/image-studio-1f2bcb0c-c900-4168-8be4-7136a5f55152-1.png",
+    "cost": 98
   },
   {
     "id": "img-03",
     "src": "https://assets.mixkit.co/videos/52097/52097-thumb-720-0.jpg",
     "ratio": "16:9",
     "prompt": "trainer helping a Korean middle-aged man with resistance band rehab exercise. Setting: a dark industrial personal training gym in Daegu with black rubber floors and lime green accent lights. photorealistic, shot in South Korea, Korean people, natural skin texture, soft natural light, shallow depth of field, editorial commercial photography, no text, no letters, no logos, no watermark.",
-    "alt": "재활 운동"
+    "alt": "재활 운동",
+    "out": "/templates/p-gym/img/img-03.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/7993c6f7-f626-4dc7-b3fd-dc11c5b00c89/image-studio-7993c6f7-f626-4dc7-b3fd-dc11c5b00c89-1.png",
+    "cost": 98
   },
   {
     "id": "img-04",
     "src": "https://assets.mixkit.co/videos/52102/52102-thumb-720-0.jpg",
     "ratio": "3:4",
     "prompt": "portrait of a muscular Korean male head trainer in his 30s, black t-shirt, arms crossed. Setting: a dark industrial personal training gym in Daegu with black rubber floors and lime green accent lights. photorealistic, shot in South Korea, Korean people, natural skin texture, soft natural light, shallow depth of field, editorial commercial photography, no text, no letters, no logos, no watermark.",
-    "alt": "대표 강준"
+    "alt": "대표 강준",
+    "out": "/templates/p-gym/img/img-04.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/4c7d6115-5fb3-44a9-9da2-907ce1644b81/image-studio-4c7d6115-5fb3-44a9-9da2-907ce1644b81-1.png",
+    "cost": 98
   },
   {
     "id": "img-05",
     "src": "https://assets.mixkit.co/videos/50972/50972-thumb-720-0.jpg",
     "ratio": "3:4",
     "prompt": "portrait of a Korean male coach with a clipboard and stopwatch. Setting: a dark industrial personal training gym in Daegu with black rubber floors and lime green accent lights. photorealistic, shot in South Korea, Korean people, natural skin texture, soft natural light, shallow depth of field, editorial commercial photography, no text, no letters, no logos, no watermark.",
-    "alt": "코치 민호"
+    "alt": "코치 민호",
+    "out": "/templates/p-gym/img/img-05.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/365b6566-d199-4192-ac2d-2eaf9af2168d/image-studio-365b6566-d199-4192-ac2d-2eaf9af2168d-1.png",
+    "cost": 98
   },
   {
     "id": "img-06",
     "src": "https://assets.mixkit.co/videos/52111/52111-thumb-720-0.jpg",
     "ratio": "3:4",
     "prompt": "portrait of a fit Korean female coach holding dumbbells, confident smile. Setting: a dark industrial personal training gym in Daegu with black rubber floors and lime green accent lights. photorealistic, shot in South Korea, Korean people, natural skin texture, soft natural light, shallow depth of field, editorial commercial photography, no text, no letters, no logos, no watermark.",
-    "alt": "코치 서아"
+    "alt": "코치 서아",
+    "out": "/templates/p-gym/img/img-06.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/2bcf27de-be2d-4c9e-9783-876cc27a369e/image-studio-2bcf27de-be2d-4c9e-9783-876cc27a369e-1.png",
+    "cost": 98
   },
   {
     "id": "img-07",
     "src": "https://assets.mixkit.co/videos/52089/52089-thumb-720-0.jpg",
     "ratio": "3:4",
     "prompt": "portrait of a Korean male coach stretching a client's shoulder on a mat. Setting: a dark industrial personal training gym in Daegu with black rubber floors and lime green accent lights. photorealistic, shot in South Korea, Korean people, natural skin texture, soft natural light, shallow depth of field, editorial commercial photography, no text, no letters, no logos, no watermark.",
-    "alt": "코치 태윤"
+    "alt": "코치 태윤",
+    "out": "/templates/p-gym/img/img-07.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/1a4ea52a-7a18-4f11-8ec3-582c6418e195/image-studio-1a4ea52a-7a18-4f11-8ec3-582c6418e195-1.png",
+    "cost": 98
   }
 ]

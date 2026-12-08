@@ -5,7 +5,10 @@
     "ratio": "16:9",
     "prompt": "Korean bride and groom under a flower arch at an outdoor wedding, candid moment, soft golden light, Korean setting, Korean people where people appear, no text, no letters, no logos, no signage, photorealistic photo, natural light, 35mm",
     "alt": "꽃 장식 아치 앞 신랑 신부",
-    "page": "index"
+    "page": "index",
+    "out": "/templates/folio-multi/img/hero.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/52478da7-81eb-44c8-a8be-a675029b94cd/image-studio-52478da7-81eb-44c8-a8be-a675029b94cd-1.png",
+    "cost": 97
   },
   {
     "id": "a2",
@@ -13,7 +16,10 @@
     "ratio": "3:4",
     "prompt": "Studio profile portrait of a Korean woman in her 30s looking over her shoulder, clean light background, Korean setting, Korean people where people appear, no text, no letters, no logos, no signage, photorealistic photo, natural light, 35mm",
     "alt": "어깨 너머로 카메라를 보는 여성",
-    "page": "index"
+    "page": "index",
+    "out": "/templates/folio-multi/img/a2.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/0894bd52-7d76-4da3-8a74-af7d1dd72747/image-studio-0894bd52-7d76-4da3-8a74-af7d1dd72747-1.png",
+    "cost": 97
   },
   {
     "id": "a3",
@@ -21,7 +27,10 @@
     "ratio": "4:3",
     "prompt": "Korean couple sitting on the floor in front of white curtains laughing, pre-wedding photo, natural light, Korean setting, Korean people where people appear, no text, no letters, no logos, no signage, photorealistic photo, natural light, 35mm",
     "alt": "바닥에 앉아 웃는 커플",
-    "page": "index"
+    "page": "index",
+    "out": "/templates/folio-multi/img/a3.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/d5e618a6-58a6-40a0-a1cc-9fce1f5ca0cb/image-studio-d5e618a6-58a6-40a0-a1cc-9fce1f5ca0cb-1.png",
+    "cost": 97
   },
   {
     "id": "a4",
@@ -29,7 +38,10 @@
     "ratio": "4:3",
     "prompt": "Brand photo of a small Korean cafe interior with coffee cups on a wooden counter, styled product shot, Korean setting, Korean people where people appear, no text, no letters, no logos, no signage, photorealistic photo, natural light, 35mm",
     "alt": "카페 내부",
-    "page": "index"
+    "page": "index",
+    "out": "/templates/folio-multi/img/a4.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/5f71e3ee-dafc-4ef3-9e37-f1edc2496af8/image-studio-5f71e3ee-dafc-4ef3-9e37-f1edc2496af8-1.png",
+    "cost": 97
   },
   {
     "id": "a5",
@@ -37,7 +49,10 @@
     "ratio": "3:4",
     "prompt": "Two Korean models in black and white outfits facing each other, fashion profile shoot, studio, Korean setting, Korean people where people appear, no text, no letters, no logos, no signage, photorealistic photo, natural light, 35mm",
     "alt": "마주 보는 두 사람",
-    "page": "index"
+    "page": "index",
+    "out": "/templates/folio-multi/img/a5.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/2578ad14-4460-4dc5-8cc5-397ccf381d75/image-studio-2578ad14-4460-4dc5-8cc5-397ccf381d75-1.png",
+    "cost": 97
   },
   {
     "id": "a6",
@@ -45,7 +60,10 @@
     "ratio": "4:3",
     "prompt": "Korean couple laughing on a beach at sunset, pre-wedding snapshot, wind in hair, Korean setting, Korean people where people appear, no text, no letters, no logos, no signage, photorealistic photo, natural light, 35mm",
     "alt": "바닷가 커플",
-    "page": "index"
+    "page": "index",
+    "out": "/templates/folio-multi/img/a6.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/874385e0-daa2-4513-b72e-6b307f700887/image-studio-874385e0-daa2-4513-b72e-6b307f700887-1.png",
+    "cost": 97
   },
   {
     "id": "a7",
@@ -53,7 +71,10 @@
     "ratio": "1:1",
     "prompt": "Styled food photography of Korean dish on a blue ceramic plate for a restaurant brand, top light, Korean setting, Korean people where people appear, no text, no letters, no logos, no signage, photorealistic photo, natural light, 35mm",
     "alt": "도자기 접시 요리",
-    "page": "index"
+    "page": "index",
+    "out": "/templates/folio-multi/img/a7.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/e87c4a0b-11e6-4048-8b96-ae6ec5f4da50/image-studio-e87c4a0b-11e6-4048-8b96-ae6ec5f4da50-1.png",
+    "cost": 119
   },
   {
     "id": "a1",
@@ -61,7 +82,10 @@
     "ratio": "3:4",
     "prompt": "Korean bride and groom under a flower arch at an outdoor wedding, candid moment, soft golden light, Korean setting, Korean people where people appear, no text, no letters, no logos, no signage, photorealistic photo, natural light, 35mm",
     "alt": "꽃 장식 아치 앞 신랑 신부",
-    "page": "works/"
+    "page": "works/",
+    "out": "/templates/folio-multi/img/a1.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/f4186fab-7513-4cfc-9402-5696c329c984/image-studio-f4186fab-7513-4cfc-9402-5696c329c984-1.png",
+    "cost": 97
   },
   {
     "id": "a8",
@@ -69,7 +93,10 @@
     "ratio": "4:3",
     "prompt": "Korean bride and groom walking through a green forest meadow holding balloons, wide shot, Korean setting, Korean people where people appear, no text, no letters, no logos, no signage, photorealistic photo, natural light, 35mm",
     "alt": "숲속을 걷는 신랑 신부",
-    "page": "works/"
+    "page": "works/",
+    "out": "/templates/folio-multi/img/a8.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/b3161fc1-6c31-4786-8d78-d86959150f23/image-studio-b3161fc1-6c31-4786-8d78-d86959150f23-1.png",
+    "cost": 97
   },
   {
     "id": "me",
@@ -77,6 +104,9 @@
     "ratio": "4:5",
     "prompt": "Portrait of a Korean female photographer in her 30s holding a film camera, smiling, natural window light, minimal studio, Korean setting, Korean people where people appear, no text, no letters, no logos, no signage, photorealistic photo, natural light, 35mm",
     "alt": "미소 짓는 작가",
-    "page": "about/"
+    "page": "about/",
+    "out": "/templates/folio-multi/img/me.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/58d74ff9-87d9-4e48-b080-10293b0eeccc/image-studio-58d74ff9-87d9-4e48-b080-10293b0eeccc-1.png",
+    "cost": 97
   }
 ]

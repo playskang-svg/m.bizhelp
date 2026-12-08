@@ -1,266 +1,353 @@
 [
- {
-  "id": "hero",
-  "src": "https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=1920&q=65",
-  "ratio": "16:9",
-  "prompt": "Elegant boutique hotel room in Seoul Bukchon, king bed with crisp white linen, large window overlooking traditional hanok roofs, morning light, photorealistic editorial photography, set in South Korea, any people are Korean, no text, no letters, no logos, no watermark",
-  "alt": "한옥 지붕이 보이는 객실",
-  "file": "index.html"
- },
- {
-  "id": "hero-video",
-  "type": "video",
-  "src": "https://videos.pexels.com/video-files/19403230/19403230-hd_1280_720_25fps.mp4",
-  "from": "hero",
-  "ratio": "16:9",
-  "prompt": "Slow gimbal glide through the room toward the window, sheer curtains moving softly, 5 seconds"
- },
- {
-  "id": "scrub-poster",
-  "src": "https://images.unsplash.com/photo-1445019980597-93fa8acb246c?auto=format&fit=crop&w=1600&q=60",
-  "ratio": "16:9",
-  "prompt": "Hotel room balcony window at dawn overlooking hanok roofs and Bukhansan mountains, photorealistic editorial photography, set in South Korea, any people are Korean, no text, no letters, no logos, no watermark",
-  "alt": "새벽 창",
-  "file": "index.html"
- },
- {
-  "id": "scrub-video",
-  "type": "video",
-  "src": "https://videos.pexels.com/video-files/31245009/13344917_1280_720_25fps.mp4",
-  "from": "scrub-poster",
-  "ratio": "16:9",
-  "prompt": "From the poster frame: silhouette of a Korean woman opening curtains, light flooding in, 5 seconds, slow motion"
- },
- {
-  "id": "room-1",
-  "src": "https://images.unsplash.com/photo-1631049307264-da0ec9d70304?auto=format&fit=crop&w=800&q=68",
-  "ratio": "4:3",
-  "prompt": "Bright deluxe double room, king bed, day bed by the window, minimal Korean wood details, photorealistic editorial photography, set in South Korea, any people are Korean, no text, no letters, no logos, no watermark",
-  "alt": "디럭스 더블",
-  "file": "index.html"
- },
- {
-  "id": "room-2",
-  "src": "https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=800&q=68",
-  "ratio": "4:3",
-  "prompt": "Premier room with warm lighting, view of hanok roof tiles through the window, photorealistic editorial photography, set in South Korea, any people are Korean, no text, no letters, no logos, no watermark",
-  "alt": "프리미어 한옥뷰",
-  "file": "index.html"
- },
- {
-  "id": "room-3",
-  "src": "https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=800&q=68",
-  "ratio": "4:3",
-  "prompt": "Suite living room connected to bedroom, terrace door, refined neutral tones, photorealistic editorial photography, set in South Korea, any people are Korean, no text, no letters, no logos, no watermark",
-  "alt": "스위트",
-  "file": "index.html"
- },
- {
-  "id": "dining-preview",
-  "src": "https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=1200&q=68",
-  "ratio": "1:1",
-  "prompt": "Sunny courtyard terrace restaurant of a Korean boutique hotel, set tables, plants, photorealistic editorial photography, set in South Korea, any people are Korean, no text, no letters, no logos, no watermark",
-  "alt": "테라스 레스토랑",
-  "file": "index.html"
- },
- {
-  "id": "offer-1",
-  "src": "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=1000&q=65",
-  "ratio": "4:5",
-  "prompt": "Hotel courtyard at night with warm lights and a calm reflecting pool, photorealistic editorial photography, set in South Korea, any people are Korean, no text, no letters, no logos, no watermark",
-  "alt": "연박 할인",
-  "file": "index.html"
- },
- {
-  "id": "offer-2",
-  "src": "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=700&q=65",
-  "ratio": "4:5",
-  "prompt": "Dinner table with wine glasses and Korean fusion course dish, candlelight, photorealistic editorial photography, set in South Korea, any people are Korean, no text, no letters, no logos, no watermark",
-  "alt": "디너 패키지",
-  "file": "index.html"
- },
- {
-  "id": "offer-3",
-  "src": "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=700&q=65",
-  "ratio": "4:5",
-  "prompt": "Suite lounge sofa by a big window with flowers and a cake, photorealistic editorial photography, set in South Korea, any people are Korean, no text, no letters, no logos, no watermark",
-  "alt": "기념일 스위트",
-  "file": "index.html"
- },
- {
-  "id": "rooms-hero",
-  "src": "https://images.unsplash.com/photo-1578683010236-d716f9a3f461?auto=format&fit=crop&w=1920&q=65",
-  "ratio": "16:9",
-  "prompt": "Wide shot of a modern hotel room with sofa and big window, soft daylight, photorealistic editorial photography, set in South Korea, any people are Korean, no text, no letters, no logos, no watermark",
-  "alt": "객실",
-  "file": "rooms/index.html"
- },
- {
-  "id": "rooms-hero-video",
-  "type": "video",
-  "src": "https://videos.pexels.com/video-files/19403230/19403230-hd_1280_720_25fps.mp4",
-  "from": "rooms-hero",
-  "ratio": "16:9",
-  "prompt": "Slow lateral move across the room revealing the bed and window, 5 seconds"
- },
- {
-  "id": "deluxe-1",
-  "src": "https://images.unsplash.com/photo-1631049307264-da0ec9d70304?auto=format&fit=crop&w=1000&q=68",
-  "ratio": "4:3",
-  "prompt": "Deluxe double room, king bed, large window, photorealistic editorial photography, set in South Korea, any people are Korean, no text, no letters, no logos, no watermark",
-  "alt": "디럭스 더블",
-  "file": "rooms/index.html"
- },
- {
-  "id": "deluxe-2",
-  "src": "https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&w=500&q=65",
-  "ratio": "1:1",
-  "prompt": "Close-up of white bedding and pillows, photorealistic editorial photography, set in South Korea, any people are Korean, no text, no letters, no logos, no watermark",
-  "alt": "침구",
-  "file": "rooms/index.html"
- },
- {
-  "id": "deluxe-3",
-  "src": "https://images.unsplash.com/photo-1584132967334-10e028bd69f7?auto=format&fit=crop&w=500&q=65",
-  "ratio": "1:1",
-  "prompt": "Room deck with outside greenery view, photorealistic editorial photography, set in South Korea, any people are Korean, no text, no letters, no logos, no watermark",
-  "alt": "객실 데크",
-  "file": "rooms/index.html"
- },
- {
-  "id": "hanok-1",
-  "src": "https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=1000&q=68",
-  "ratio": "4:3",
-  "prompt": "Premier room in warm evening light, view of hanok roofs, photorealistic editorial photography, set in South Korea, any people are Korean, no text, no letters, no logos, no watermark",
-  "alt": "프리미어 객실",
-  "file": "rooms/index.html"
- },
- {
-  "id": "hanok-2",
-  "src": "https://images.unsplash.com/photo-1445019980597-93fa8acb246c?auto=format&fit=crop&w=500&q=65",
-  "ratio": "1:1",
-  "prompt": "Window view of mountains from a balcony, photorealistic editorial photography, set in South Korea, any people are Korean, no text, no letters, no logos, no watermark",
-  "alt": "발코니 전망",
-  "file": "rooms/index.html"
- },
- {
-  "id": "hanok-3",
-  "src": "https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&w=500&q=65",
-  "ratio": "1:1",
-  "prompt": "Wooden headboard and bedside lamp, photorealistic editorial photography, set in South Korea, any people are Korean, no text, no letters, no logos, no watermark",
-  "alt": "침대",
-  "file": "rooms/index.html"
- },
- {
-  "id": "family-1",
-  "src": "https://images.unsplash.com/photo-1578683010236-d716f9a3f461?auto=format&fit=crop&w=1000&q=68",
-  "ratio": "4:3",
-  "prompt": "Family twin room with two double beds and a sofa, photorealistic editorial photography, set in South Korea, any people are Korean, no text, no letters, no logos, no watermark",
-  "alt": "패밀리 트윈",
-  "file": "rooms/index.html"
- },
- {
-  "id": "family-2",
-  "src": "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=500&q=65",
-  "ratio": "1:1",
-  "prompt": "Bed and bedside table with linen, photorealistic editorial photography, set in South Korea, any people are Korean, no text, no letters, no logos, no watermark",
-  "alt": "침대",
-  "file": "rooms/index.html"
- },
- {
-  "id": "family-3",
-  "src": "https://images.unsplash.com/photo-1564501049412-61c2a3083791?auto=format&fit=crop&w=500&q=65",
-  "ratio": "1:1",
-  "prompt": "Hotel courtyard garden, photorealistic editorial photography, set in South Korea, any people are Korean, no text, no letters, no logos, no watermark",
-  "alt": "중정",
-  "file": "rooms/index.html"
- },
- {
-  "id": "suite-1",
-  "src": "https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=1000&q=68",
-  "ratio": "4:3",
-  "prompt": "Top-floor suite with separated living room and bedroom, photorealistic editorial photography, set in South Korea, any people are Korean, no text, no letters, no logos, no watermark",
-  "alt": "스위트",
-  "file": "rooms/index.html"
- },
- {
-  "id": "suite-2",
-  "src": "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=500&q=65",
-  "ratio": "1:1",
-  "prompt": "Lounge sofa in front of a big window, photorealistic editorial photography, set in South Korea, any people are Korean, no text, no letters, no logos, no watermark",
-  "alt": "라운지",
-  "file": "rooms/index.html"
- },
- {
-  "id": "suite-3",
-  "src": "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=500&q=65",
-  "ratio": "1:1",
-  "prompt": "Hotel exterior at night with warm lights, photorealistic editorial photography, set in South Korea, any people are Korean, no text, no letters, no logos, no watermark",
-  "alt": "호텔 외관",
-  "file": "rooms/index.html"
- },
- {
-  "id": "dining-hero",
-  "src": "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1920&q=65",
-  "ratio": "16:9",
-  "prompt": "Plated Korean course on a white tablecloth, wine glasses, elegant hotel restaurant, photorealistic editorial photography, set in South Korea, any people are Korean, no text, no letters, no logos, no watermark",
-  "alt": "다이닝",
-  "file": "dining/index.html"
- },
- {
-  "id": "dining-hero-video",
-  "type": "video",
-  "src": "https://videos.pexels.com/video-files/19905887/19905887-hd_1280_720_24fps.mp4",
-  "from": "dining-hero",
-  "ratio": "16:9",
-  "prompt": "Chef hands plating a dish in a hotel kitchen, slow dolly in, 5 seconds"
- },
- {
-  "id": "breakfast",
-  "src": "https://images.unsplash.com/photo-1599940778173-e276d4acb2bb?auto=format&fit=crop&w=1200&q=68",
-  "ratio": "1:1",
-  "prompt": "Korean hotel breakfast: bread, coffee and a small hansik bansang tray on a white table, photorealistic editorial photography, set in South Korea, any people are Korean, no text, no letters, no logos, no watermark",
-  "alt": "조식",
-  "file": "dining/index.html"
- },
- {
-  "id": "madang-1",
-  "src": "https://images.unsplash.com/photo-1544148103-0773bf10d330?auto=format&fit=crop&w=800&q=66",
-  "ratio": "4:3",
-  "prompt": "Restaurant interior with window tables facing a courtyard, photorealistic editorial photography, set in South Korea, any people are Korean, no text, no letters, no logos, no watermark",
-  "alt": "마당 내부",
-  "file": "dining/index.html"
- },
- {
-  "id": "madang-2",
-  "src": "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=66",
-  "ratio": "4:3",
-  "prompt": "Several bowls of seasonal Korean dishes on a table, photorealistic editorial photography, set in South Korea, any people are Korean, no text, no letters, no logos, no watermark",
-  "alt": "마당 요리",
-  "file": "dining/index.html"
- },
- {
-  "id": "madang-3",
-  "src": "https://images.unsplash.com/photo-1428515613728-6b4607e44363?auto=format&fit=crop&w=800&q=66",
-  "ratio": "4:3",
-  "prompt": "Open kitchen with Korean cooks working, photorealistic editorial photography, set in South Korea, any people are Korean, no text, no letters, no logos, no watermark",
-  "alt": "오픈 키친",
-  "file": "dining/index.html"
- },
- {
-  "id": "cheoma",
-  "src": "https://images.unsplash.com/photo-1572116469696-31de0f17cc34?auto=format&fit=crop&w=1200&q=66",
-  "ratio": "1:1",
-  "prompt": "Rooftop bar with backlit bottles and view of hanok roofs at dusk, photorealistic editorial photography, set in South Korea, any people are Korean, no text, no letters, no logos, no watermark",
-  "alt": "루프탑 바",
-  "file": "dining/index.html"
- },
- {
-  "id": "map-bg",
-  "src": "https://images.unsplash.com/photo-1568084680786-a84f91d1153c?auto=format&fit=crop&w=1000&q=55",
-  "ratio": "16:9",
-  "prompt": "Aerial view of Bukchon hanok village roofs in Seoul at sunset, photorealistic editorial photography, set in South Korea, any people are Korean, no text, no letters, no logos, no watermark",
-  "alt": "북촌 전경",
-  "file": "style.css"
- }
+  {
+    "id": "hero",
+    "src": "https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=1920&q=65",
+    "ratio": "16:9",
+    "prompt": "Elegant boutique hotel room in Seoul Bukchon, king bed with crisp white linen, large window overlooking traditional hanok roofs, morning light, photorealistic editorial photography, set in South Korea, any people are Korean, no text, no letters, no logos, no watermark",
+    "alt": "한옥 지붕이 보이는 객실",
+    "file": "index.html",
+    "out": "/templates/p-hotel/img/hero.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/225a983f-1b21-4434-b647-51dcc4317503/image-studio-225a983f-1b21-4434-b647-51dcc4317503-1.png",
+    "cost": 97
+  },
+  {
+    "id": "hero-video",
+    "type": "video",
+    "src": "https://videos.pexels.com/video-files/19403230/19403230-hd_1280_720_25fps.mp4",
+    "from": "hero",
+    "ratio": "16:9",
+    "prompt": "Slow gimbal glide through the room toward the window, sheer curtains moving softly, 5 seconds"
+  },
+  {
+    "id": "scrub-poster",
+    "src": "https://images.unsplash.com/photo-1445019980597-93fa8acb246c?auto=format&fit=crop&w=1600&q=60",
+    "ratio": "16:9",
+    "prompt": "Hotel room balcony window at dawn overlooking hanok roofs and Bukhansan mountains, photorealistic editorial photography, set in South Korea, any people are Korean, no text, no letters, no logos, no watermark",
+    "alt": "새벽 창",
+    "file": "index.html",
+    "out": "/templates/p-hotel/img/scrub-poster.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/fc289042-710f-4ae6-810d-f605d6d0b506/image-studio-fc289042-710f-4ae6-810d-f605d6d0b506-1.png",
+    "cost": 97
+  },
+  {
+    "id": "scrub-video",
+    "type": "video",
+    "src": "https://videos.pexels.com/video-files/31245009/13344917_1280_720_25fps.mp4",
+    "from": "scrub-poster",
+    "ratio": "16:9",
+    "prompt": "From the poster frame: silhouette of a Korean woman opening curtains, light flooding in, 5 seconds, slow motion"
+  },
+  {
+    "id": "room-1",
+    "src": "https://images.unsplash.com/photo-1631049307264-da0ec9d70304?auto=format&fit=crop&w=800&q=68",
+    "ratio": "4:3",
+    "prompt": "Bright deluxe double room, king bed, day bed by the window, minimal Korean wood details, photorealistic editorial photography, set in South Korea, any people are Korean, no text, no letters, no logos, no watermark",
+    "alt": "디럭스 더블",
+    "file": "index.html",
+    "out": "/templates/p-hotel/img/room-1.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/eddbdda6-8edd-42c4-b03d-0f2d9fc2fa8e/image-studio-eddbdda6-8edd-42c4-b03d-0f2d9fc2fa8e-1.png",
+    "cost": 97
+  },
+  {
+    "id": "room-2",
+    "src": "https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=800&q=68",
+    "ratio": "4:3",
+    "prompt": "Premier room with warm lighting, view of hanok roof tiles through the window, photorealistic editorial photography, set in South Korea, any people are Korean, no text, no letters, no logos, no watermark",
+    "alt": "프리미어 한옥뷰",
+    "file": "index.html",
+    "out": "/templates/p-hotel/img/room-2.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/9643fa1f-d5e4-4302-b60c-441e1ef5b27a/image-studio-9643fa1f-d5e4-4302-b60c-441e1ef5b27a-1.png",
+    "cost": 97
+  },
+  {
+    "id": "room-3",
+    "src": "https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=800&q=68",
+    "ratio": "4:3",
+    "prompt": "Suite living room connected to bedroom, terrace door, refined neutral tones, photorealistic editorial photography, set in South Korea, any people are Korean, no text, no letters, no logos, no watermark",
+    "alt": "스위트",
+    "file": "index.html",
+    "out": "/templates/p-hotel/img/room-3.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/e2e4ead7-390d-47d9-ad23-707ce9b88022/image-studio-e2e4ead7-390d-47d9-ad23-707ce9b88022-1.png",
+    "cost": 97
+  },
+  {
+    "id": "dining-preview",
+    "src": "https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=1200&q=68",
+    "ratio": "1:1",
+    "prompt": "Sunny courtyard terrace restaurant of a Korean boutique hotel, set tables, plants, photorealistic editorial photography, set in South Korea, any people are Korean, no text, no letters, no logos, no watermark",
+    "alt": "테라스 레스토랑",
+    "file": "index.html",
+    "out": "/templates/p-hotel/img/dining-preview.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/2b5af64f-b98f-46d7-832f-ec70b20fa41e/image-studio-2b5af64f-b98f-46d7-832f-ec70b20fa41e-1.png",
+    "cost": 119
+  },
+  {
+    "id": "offer-1",
+    "src": "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=1000&q=65",
+    "ratio": "4:5",
+    "prompt": "Hotel courtyard at night with warm lights and a calm reflecting pool, photorealistic editorial photography, set in South Korea, any people are Korean, no text, no letters, no logos, no watermark",
+    "alt": "연박 할인",
+    "file": "index.html",
+    "out": "/templates/p-hotel/img/offer-1.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/72ca3ad5-8d41-4df8-a4e8-f73fa0fc1882/image-studio-72ca3ad5-8d41-4df8-a4e8-f73fa0fc1882-1.png",
+    "cost": 97
+  },
+  {
+    "id": "offer-2",
+    "src": "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=700&q=65",
+    "ratio": "4:5",
+    "prompt": "Dinner table with wine glasses and Korean fusion course dish, candlelight, photorealistic editorial photography, set in South Korea, any people are Korean, no text, no letters, no logos, no watermark",
+    "alt": "디너 패키지",
+    "file": "index.html",
+    "out": "/templates/p-hotel/img/offer-2.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/37b81bd2-4308-4326-9ec7-7964e0ca322e/image-studio-37b81bd2-4308-4326-9ec7-7964e0ca322e-1.png",
+    "cost": 97
+  },
+  {
+    "id": "offer-3",
+    "src": "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=700&q=65",
+    "ratio": "4:5",
+    "prompt": "Suite lounge sofa by a big window with flowers and a cake, photorealistic editorial photography, set in South Korea, any people are Korean, no text, no letters, no logos, no watermark",
+    "alt": "기념일 스위트",
+    "file": "index.html",
+    "out": "/templates/p-hotel/img/offer-3.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/89827889-d07c-4faf-8986-73dfcc5bd26d/image-studio-89827889-d07c-4faf-8986-73dfcc5bd26d-1.png",
+    "cost": 97
+  },
+  {
+    "id": "rooms-hero",
+    "src": "https://images.unsplash.com/photo-1578683010236-d716f9a3f461?auto=format&fit=crop&w=1920&q=65",
+    "ratio": "16:9",
+    "prompt": "Wide shot of a modern hotel room with sofa and big window, soft daylight, photorealistic editorial photography, set in South Korea, any people are Korean, no text, no letters, no logos, no watermark",
+    "alt": "객실",
+    "file": "rooms/index.html",
+    "out": "/templates/p-hotel/img/rooms-hero.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/539686e7-ab0a-4a31-9412-7bf78045cddb/image-studio-539686e7-ab0a-4a31-9412-7bf78045cddb-1.png",
+    "cost": 97
+  },
+  {
+    "id": "rooms-hero-video",
+    "type": "video",
+    "src": "https://videos.pexels.com/video-files/19403230/19403230-hd_1280_720_25fps.mp4",
+    "from": "rooms-hero",
+    "ratio": "16:9",
+    "prompt": "Slow lateral move across the room revealing the bed and window, 5 seconds"
+  },
+  {
+    "id": "deluxe-1",
+    "src": "https://images.unsplash.com/photo-1631049307264-da0ec9d70304?auto=format&fit=crop&w=1000&q=68",
+    "ratio": "4:3",
+    "prompt": "Deluxe double room, king bed, large window, photorealistic editorial photography, set in South Korea, any people are Korean, no text, no letters, no logos, no watermark",
+    "alt": "디럭스 더블",
+    "file": "rooms/index.html",
+    "out": "/templates/p-hotel/img/deluxe-1.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/a5232ca6-fb37-4358-a2f4-cd178378e93a/image-studio-a5232ca6-fb37-4358-a2f4-cd178378e93a-1.png",
+    "cost": 97
+  },
+  {
+    "id": "deluxe-2",
+    "src": "https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&w=500&q=65",
+    "ratio": "1:1",
+    "prompt": "Close-up of white bedding and pillows, photorealistic editorial photography, set in South Korea, any people are Korean, no text, no letters, no logos, no watermark",
+    "alt": "침구",
+    "file": "rooms/index.html",
+    "out": "/templates/p-hotel/img/deluxe-2.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/4c65a189-ce8c-472b-8fd7-53833c37b2cf/image-studio-4c65a189-ce8c-472b-8fd7-53833c37b2cf-1.png",
+    "cost": 119
+  },
+  {
+    "id": "deluxe-3",
+    "src": "https://images.unsplash.com/photo-1584132967334-10e028bd69f7?auto=format&fit=crop&w=500&q=65",
+    "ratio": "1:1",
+    "prompt": "Room deck with outside greenery view, photorealistic editorial photography, set in South Korea, any people are Korean, no text, no letters, no logos, no watermark",
+    "alt": "객실 데크",
+    "file": "rooms/index.html",
+    "out": "/templates/p-hotel/img/deluxe-3.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/2814ad5f-54ca-487c-90ce-44ed98a33922/image-studio-2814ad5f-54ca-487c-90ce-44ed98a33922-1.png",
+    "cost": 119
+  },
+  {
+    "id": "hanok-1",
+    "src": "https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=1000&q=68",
+    "ratio": "4:3",
+    "prompt": "Premier room in warm evening light, view of hanok roofs, photorealistic editorial photography, set in South Korea, any people are Korean, no text, no letters, no logos, no watermark",
+    "alt": "프리미어 객실",
+    "file": "rooms/index.html",
+    "out": "/templates/p-hotel/img/hanok-1.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/93bcb266-77b1-41a7-a54a-6673e140cd1a/image-studio-93bcb266-77b1-41a7-a54a-6673e140cd1a-1.png",
+    "cost": 97
+  },
+  {
+    "id": "hanok-2",
+    "src": "https://images.unsplash.com/photo-1445019980597-93fa8acb246c?auto=format&fit=crop&w=500&q=65",
+    "ratio": "1:1",
+    "prompt": "Window view of mountains from a balcony, photorealistic editorial photography, set in South Korea, any people are Korean, no text, no letters, no logos, no watermark",
+    "alt": "발코니 전망",
+    "file": "rooms/index.html",
+    "out": "/templates/p-hotel/img/hanok-2.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/fed17d99-bb63-47b9-933e-7511a9522ae0/image-studio-fed17d99-bb63-47b9-933e-7511a9522ae0-1.png",
+    "cost": 119
+  },
+  {
+    "id": "hanok-3",
+    "src": "https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&w=500&q=65",
+    "ratio": "1:1",
+    "prompt": "Wooden headboard and bedside lamp, photorealistic editorial photography, set in South Korea, any people are Korean, no text, no letters, no logos, no watermark",
+    "alt": "침대",
+    "file": "rooms/index.html",
+    "out": "/templates/p-hotel/img/hanok-3.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/2475ce44-4ebe-47ec-8ff0-05b7b851e119/image-studio-2475ce44-4ebe-47ec-8ff0-05b7b851e119-1.png",
+    "cost": 119
+  },
+  {
+    "id": "family-1",
+    "src": "https://images.unsplash.com/photo-1578683010236-d716f9a3f461?auto=format&fit=crop&w=1000&q=68",
+    "ratio": "4:3",
+    "prompt": "Family twin room with two double beds and a sofa, photorealistic editorial photography, set in South Korea, any people are Korean, no text, no letters, no logos, no watermark",
+    "alt": "패밀리 트윈",
+    "file": "rooms/index.html",
+    "out": "/templates/p-hotel/img/family-1.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/59993be8-71e8-41ef-8970-566f4f58995d/image-studio-59993be8-71e8-41ef-8970-566f4f58995d-1.png",
+    "cost": 97
+  },
+  {
+    "id": "family-2",
+    "src": "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=500&q=65",
+    "ratio": "1:1",
+    "prompt": "Bed and bedside table with linen, photorealistic editorial photography, set in South Korea, any people are Korean, no text, no letters, no logos, no watermark",
+    "alt": "침대",
+    "file": "rooms/index.html",
+    "out": "/templates/p-hotel/img/family-2.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/e9674dc6-3b41-48f0-996e-a87810a30025/image-studio-e9674dc6-3b41-48f0-996e-a87810a30025-1.png",
+    "cost": 119
+  },
+  {
+    "id": "family-3",
+    "src": "https://images.unsplash.com/photo-1564501049412-61c2a3083791?auto=format&fit=crop&w=500&q=65",
+    "ratio": "1:1",
+    "prompt": "Hotel courtyard garden, photorealistic editorial photography, set in South Korea, any people are Korean, no text, no letters, no logos, no watermark",
+    "alt": "중정",
+    "file": "rooms/index.html",
+    "out": "/templates/p-hotel/img/family-3.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/65879775-fa6f-4536-be61-d0b5daef1db8/image-studio-65879775-fa6f-4536-be61-d0b5daef1db8-1.png",
+    "cost": 119
+  },
+  {
+    "id": "suite-1",
+    "src": "https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=1000&q=68",
+    "ratio": "4:3",
+    "prompt": "Top-floor suite with separated living room and bedroom, photorealistic editorial photography, set in South Korea, any people are Korean, no text, no letters, no logos, no watermark",
+    "alt": "스위트",
+    "file": "rooms/index.html",
+    "out": "/templates/p-hotel/img/suite-1.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/b6b281fa-7282-47be-af6d-21b56a2510a1/image-studio-b6b281fa-7282-47be-af6d-21b56a2510a1-1.png",
+    "cost": 97
+  },
+  {
+    "id": "suite-2",
+    "src": "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=500&q=65",
+    "ratio": "1:1",
+    "prompt": "Lounge sofa in front of a big window, photorealistic editorial photography, set in South Korea, any people are Korean, no text, no letters, no logos, no watermark",
+    "alt": "라운지",
+    "file": "rooms/index.html",
+    "out": "/templates/p-hotel/img/suite-2.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/624fd83b-626a-4d2f-88e6-7a97126e35e6/image-studio-624fd83b-626a-4d2f-88e6-7a97126e35e6-1.png",
+    "cost": 119
+  },
+  {
+    "id": "suite-3",
+    "src": "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=500&q=65",
+    "ratio": "1:1",
+    "prompt": "Hotel exterior at night with warm lights, photorealistic editorial photography, set in South Korea, any people are Korean, no text, no letters, no logos, no watermark",
+    "alt": "호텔 외관",
+    "file": "rooms/index.html",
+    "out": "/templates/p-hotel/img/suite-3.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/72f46a77-9c86-4b5d-b400-d38ae8b0d783/image-studio-72f46a77-9c86-4b5d-b400-d38ae8b0d783-1.png",
+    "cost": 119
+  },
+  {
+    "id": "dining-hero",
+    "src": "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1920&q=65",
+    "ratio": "16:9",
+    "prompt": "Plated Korean course on a white tablecloth, wine glasses, elegant hotel restaurant, photorealistic editorial photography, set in South Korea, any people are Korean, no text, no letters, no logos, no watermark",
+    "alt": "다이닝",
+    "file": "dining/index.html",
+    "out": "/templates/p-hotel/img/dining-hero.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/5071b433-61e2-4c68-8076-6f4cc4d83173/image-studio-5071b433-61e2-4c68-8076-6f4cc4d83173-1.png",
+    "cost": 97
+  },
+  {
+    "id": "dining-hero-video",
+    "type": "video",
+    "src": "https://videos.pexels.com/video-files/19905887/19905887-hd_1280_720_24fps.mp4",
+    "from": "dining-hero",
+    "ratio": "16:9",
+    "prompt": "Chef hands plating a dish in a hotel kitchen, slow dolly in, 5 seconds"
+  },
+  {
+    "id": "breakfast",
+    "src": "https://images.unsplash.com/photo-1599940778173-e276d4acb2bb?auto=format&fit=crop&w=1200&q=68",
+    "ratio": "1:1",
+    "prompt": "Korean hotel breakfast: bread, coffee and a small hansik bansang tray on a white table, photorealistic editorial photography, set in South Korea, any people are Korean, no text, no letters, no logos, no watermark",
+    "alt": "조식",
+    "file": "dining/index.html",
+    "out": "/templates/p-hotel/img/breakfast.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/00708e5a-b34d-4b5b-ba39-f7ee7a5de3f1/image-studio-00708e5a-b34d-4b5b-ba39-f7ee7a5de3f1-1.png",
+    "cost": 119
+  },
+  {
+    "id": "madang-1",
+    "src": "https://images.unsplash.com/photo-1544148103-0773bf10d330?auto=format&fit=crop&w=800&q=66",
+    "ratio": "4:3",
+    "prompt": "Restaurant interior with window tables facing a courtyard, photorealistic editorial photography, set in South Korea, any people are Korean, no text, no letters, no logos, no watermark",
+    "alt": "마당 내부",
+    "file": "dining/index.html",
+    "out": "/templates/p-hotel/img/madang-1.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/c5a23446-3ad6-4b6f-a674-cb20d5195185/image-studio-c5a23446-3ad6-4b6f-a674-cb20d5195185-1.png",
+    "cost": 97
+  },
+  {
+    "id": "madang-2",
+    "src": "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=66",
+    "ratio": "4:3",
+    "prompt": "Several bowls of seasonal Korean dishes on a table, photorealistic editorial photography, set in South Korea, any people are Korean, no text, no letters, no logos, no watermark",
+    "alt": "마당 요리",
+    "file": "dining/index.html",
+    "out": "/templates/p-hotel/img/madang-2.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/ec743604-b6da-4fc2-ac3f-df220eddd56f/image-studio-ec743604-b6da-4fc2-ac3f-df220eddd56f-1.png",
+    "cost": 97
+  },
+  {
+    "id": "madang-3",
+    "src": "https://images.unsplash.com/photo-1428515613728-6b4607e44363?auto=format&fit=crop&w=800&q=66",
+    "ratio": "4:3",
+    "prompt": "Open kitchen with Korean cooks working, photorealistic editorial photography, set in South Korea, any people are Korean, no text, no letters, no logos, no watermark",
+    "alt": "오픈 키친",
+    "file": "dining/index.html",
+    "out": "/templates/p-hotel/img/madang-3.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/99ec45e2-27ed-475e-ae7d-55ce4bfaf028/image-studio-99ec45e2-27ed-475e-ae7d-55ce4bfaf028-1.png",
+    "cost": 97
+  },
+  {
+    "id": "cheoma",
+    "src": "https://images.unsplash.com/photo-1572116469696-31de0f17cc34?auto=format&fit=crop&w=1200&q=66",
+    "ratio": "1:1",
+    "prompt": "Rooftop bar with backlit bottles and view of hanok roofs at dusk, photorealistic editorial photography, set in South Korea, any people are Korean, no text, no letters, no logos, no watermark",
+    "alt": "루프탑 바",
+    "file": "dining/index.html",
+    "out": "/templates/p-hotel/img/cheoma.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/f4e7a74d-8abe-44cf-b8e8-0a29bcfb6abf/image-studio-f4e7a74d-8abe-44cf-b8e8-0a29bcfb6abf-1.png",
+    "cost": 119
+  },
+  {
+    "id": "map-bg",
+    "src": "https://images.unsplash.com/photo-1568084680786-a84f91d1153c?auto=format&fit=crop&w=1000&q=55",
+    "ratio": "16:9",
+    "prompt": "Aerial view of Bukchon hanok village roofs in Seoul at sunset, photorealistic editorial photography, set in South Korea, any people are Korean, no text, no letters, no logos, no watermark",
+    "alt": "북촌 전경",
+    "file": "style.css",
+    "out": "/templates/p-hotel/img/map-bg.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/67ae4fc7-cfbb-4b53-a4e2-79a2a3e14a27/image-studio-67ae4fc7-cfbb-4b53-a4e2-79a2a3e14a27-1.png",
+    "cost": 97
+  }
 ]

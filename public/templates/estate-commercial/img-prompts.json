@@ -1,65 +1,92 @@
 [
- {
-  "id": "hero",
-  "src": "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1800&h=1100&q=70",
-  "ratio": "16:9",
-  "prompt": "Dusk street view of a busy commercial district near a subway station in Seoul, Korea, mid-rise office buildings with ground-floor retail shops lit up, pedestrians, cinematic blue hour, photorealistic, natural light, no text, no signage text, no logos, no watermark",
-  "alt": "역세권 상업 지역 거리"
- },
- {
-  "id": "l1",
-  "src": "https://images.unsplash.com/photo-1604328698692-f76ea9498e76?auto=format&fit=crop&w=800&h=560&q=70",
-  "ratio": "16:11",
-  "prompt": "Empty ground-floor corner retail space for lease in Seoul with large glass storefront windows, clean concrete floor, daylight, photorealistic, natural light, no text, no signage text, no logos, no watermark",
-  "alt": "유리 진열창이 있는 1층 상가"
- },
- {
-  "id": "l2",
-  "src": "https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=800&h=560&q=70",
-  "ratio": "16:11",
-  "prompt": "Empty small office for lease in a Korean office building, large windows with city view, white walls, gray carpet tiles, bright daylight, photorealistic, natural light, no text, no signage text, no logos, no watermark",
-  "alt": "창이 넓은 빈 사무실"
- },
- {
-  "id": "l3",
-  "src": "https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=800&h=560&q=70",
-  "ratio": "16:11",
-  "prompt": "Interior of a vacant cafe space near a Korean university, wooden counter left from previous tenant, warm lighting, empty tables, photorealistic, natural light, no text, no signage text, no logos, no watermark",
-  "alt": "카페로 쓰던 매장 내부"
- },
- {
-  "id": "l4",
-  "src": "https://images.unsplash.com/photo-1497215842964-222b430dc094?auto=format&fit=crop&w=800&h=560&q=70",
-  "ratio": "16:11",
-  "prompt": "Furnished mid-size office in Seoul business district with a glass-walled meeting room and desks, modern, no people, photorealistic, natural light, no text, no signage text, no logos, no watermark",
-  "alt": "회의실이 있는 사무실"
- },
- {
-  "id": "l5",
-  "src": "https://images.unsplash.com/photo-1555636222-cae831e670b3?auto=format&fit=crop&w=800&h=560&q=70",
-  "ratio": "16:11",
-  "prompt": "Small ground-floor shop for lease in a Korean residential neighborhood street near apartment complex, rolling shutter half open, afternoon light, photorealistic, natural light, no text, no signage text, no logos, no watermark",
-  "alt": "주택가 골목의 작은 상가"
- },
- {
-  "id": "l6",
-  "src": "https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=800&h=560&q=70",
-  "ratio": "16:11",
-  "prompt": "High-ceiling unit inside a Korean knowledge industry center (jisik saneop center), concrete floor, wide loading door, bright, photorealistic, natural light, no text, no signage text, no logos, no watermark",
-  "alt": "천장이 높은 업무 공간"
- },
- {
-  "id": "agent",
-  "src": "https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=900&h=900&q=70",
-  "ratio": "1:1",
-  "prompt": "Korean real estate agent in her 40s in business attire handing keys to a young Korean shop owner in front of an empty retail space, friendly professional, photorealistic, natural light, no text, no signage text, no logos, no watermark",
-  "alt": "상가 열쇠를 건네는 중개사"
- },
- {
-  "id": "meet",
-  "src": "https://images.unsplash.com/photo-1517502884422-41eaead166d4?auto=format&fit=crop&w=1000&h=700&q=70",
-  "ratio": "16:10",
-  "prompt": "Korean commercial real estate agent showing a floor plan and map to a client at a consultation table in a small brokerage office, laptop open, photorealistic, natural light, no text, no signage text, no logos, no watermark",
-  "alt": "상담 테이블에서 대화하는 모습"
- }
+  {
+    "id": "hero",
+    "src": "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1800&h=1100&q=70",
+    "ratio": "16:9",
+    "prompt": "Dusk street view of a busy commercial district near a subway station in Seoul, Korea, mid-rise office buildings with ground-floor retail shops lit up, pedestrians, cinematic blue hour, photorealistic, natural light, no text, no signage text, no logos, no watermark",
+    "alt": "역세권 상업 지역 거리",
+    "out": "/templates/estate-commercial/img/hero.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/280417fd-f835-4803-ab42-f0f0ae277257/image-studio-280417fd-f835-4803-ab42-f0f0ae277257-1.png",
+    "cost": 97
+  },
+  {
+    "id": "l1",
+    "src": "https://images.unsplash.com/photo-1604328698692-f76ea9498e76?auto=format&fit=crop&w=800&h=560&q=70",
+    "ratio": "16:11",
+    "prompt": "Empty ground-floor corner retail space for lease in Seoul with large glass storefront windows, clean concrete floor, daylight, photorealistic, natural light, no text, no signage text, no logos, no watermark",
+    "alt": "유리 진열창이 있는 1층 상가",
+    "out": "/templates/estate-commercial/img/l1.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/343f8b3c-3bc4-42e4-bfbd-8ec2d599182b/image-studio-343f8b3c-3bc4-42e4-bfbd-8ec2d599182b-1.png",
+    "cost": 97
+  },
+  {
+    "id": "l2",
+    "src": "https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=800&h=560&q=70",
+    "ratio": "16:11",
+    "prompt": "Empty small office for lease in a Korean office building, large windows with city view, white walls, gray carpet tiles, bright daylight, photorealistic, natural light, no text, no signage text, no logos, no watermark",
+    "alt": "창이 넓은 빈 사무실",
+    "out": "/templates/estate-commercial/img/l2.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/191da69e-f3e9-4657-bc3f-97914d652897/image-studio-191da69e-f3e9-4657-bc3f-97914d652897-1.png",
+    "cost": 97
+  },
+  {
+    "id": "l3",
+    "src": "https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=800&h=560&q=70",
+    "ratio": "16:11",
+    "prompt": "Interior of a vacant cafe space near a Korean university, wooden counter left from previous tenant, warm lighting, empty tables, photorealistic, natural light, no text, no signage text, no logos, no watermark",
+    "alt": "카페로 쓰던 매장 내부",
+    "out": "/templates/estate-commercial/img/l3.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/88e01eec-2885-4565-80d9-9aea710e8a33/image-studio-88e01eec-2885-4565-80d9-9aea710e8a33-1.png",
+    "cost": 97
+  },
+  {
+    "id": "l4",
+    "src": "https://images.unsplash.com/photo-1497215842964-222b430dc094?auto=format&fit=crop&w=800&h=560&q=70",
+    "ratio": "16:11",
+    "prompt": "Furnished mid-size office in Seoul business district with a glass-walled meeting room and desks, modern, no people, photorealistic, natural light, no text, no signage text, no logos, no watermark",
+    "alt": "회의실이 있는 사무실",
+    "out": "/templates/estate-commercial/img/l4.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/5f74ea28-0f4d-4e2b-9e78-30ac3d509020/image-studio-5f74ea28-0f4d-4e2b-9e78-30ac3d509020-1.png",
+    "cost": 97
+  },
+  {
+    "id": "l5",
+    "src": "https://images.unsplash.com/photo-1555636222-cae831e670b3?auto=format&fit=crop&w=800&h=560&q=70",
+    "ratio": "16:11",
+    "prompt": "Small ground-floor shop for lease in a Korean residential neighborhood street near apartment complex, rolling shutter half open, afternoon light, photorealistic, natural light, no text, no signage text, no logos, no watermark",
+    "alt": "주택가 골목의 작은 상가",
+    "out": "/templates/estate-commercial/img/l5.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/9e0b9555-f96d-4810-8738-6f74ac21a180/image-studio-9e0b9555-f96d-4810-8738-6f74ac21a180-1.png",
+    "cost": 97
+  },
+  {
+    "id": "l6",
+    "src": "https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=800&h=560&q=70",
+    "ratio": "16:11",
+    "prompt": "High-ceiling unit inside a Korean knowledge industry center (jisik saneop center), concrete floor, wide loading door, bright, photorealistic, natural light, no text, no signage text, no logos, no watermark",
+    "alt": "천장이 높은 업무 공간",
+    "out": "/templates/estate-commercial/img/l6.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/dfd1d1f7-af52-4619-9cd9-0eae7c0738c8/image-studio-dfd1d1f7-af52-4619-9cd9-0eae7c0738c8-1.png",
+    "cost": 97
+  },
+  {
+    "id": "agent",
+    "src": "https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=900&h=900&q=70",
+    "ratio": "1:1",
+    "prompt": "Korean real estate agent in her 40s in business attire handing keys to a young Korean shop owner in front of an empty retail space, friendly professional, photorealistic, natural light, no text, no signage text, no logos, no watermark",
+    "alt": "상가 열쇠를 건네는 중개사",
+    "out": "/templates/estate-commercial/img/agent.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/67f5d7b3-2944-41f8-b241-4aa85ecacecf/image-studio-67f5d7b3-2944-41f8-b241-4aa85ecacecf-1.png",
+    "cost": 119
+  },
+  {
+    "id": "meet",
+    "src": "https://images.unsplash.com/photo-1517502884422-41eaead166d4?auto=format&fit=crop&w=1000&h=700&q=70",
+    "ratio": "16:10",
+    "prompt": "Korean commercial real estate agent showing a floor plan and map to a client at a consultation table in a small brokerage office, laptop open, photorealistic, natural light, no text, no signage text, no logos, no watermark",
+    "alt": "상담 테이블에서 대화하는 모습",
+    "out": "/templates/estate-commercial/img/meet.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/dcb8ae35-47df-41dd-80a8-f1017635fc4f/image-studio-dcb8ae35-47df-41dd-80a8-f1017635fc4f-1.png",
+    "cost": 97
+  }
 ]

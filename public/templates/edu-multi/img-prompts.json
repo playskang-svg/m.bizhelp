@@ -5,7 +5,10 @@
     "ratio": "16:10",
     "prompt": "Korean middle school students studying math together at desks in a bright small academy classroom, teacher helping, no text, no letters, no logos, no signage, photorealistic photo, natural light",
     "alt": "학원 교실에서 공부하는 학생들",
-    "page": "index"
+    "page": "index",
+    "out": "/templates/edu-multi/img/hero.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/1f148ebf-8ff9-4190-9c62-5efa9a5121a2/image-studio-1f148ebf-8ff9-4190-9c62-5efa9a5121a2-1.png",
+    "cost": 97
   },
   {
     "id": "study",
@@ -13,7 +16,10 @@
     "ratio": "4:3",
     "prompt": "Korean teacher sitting beside an elementary student reviewing a workbook at a desk in a warm classroom, no text, no letters, no logos, no signage, photorealistic photo, natural light",
     "alt": "선생님이 학생 옆에서 문제를 봐 주는 모습",
-    "page": "index"
+    "page": "index",
+    "out": "/templates/edu-multi/img/study.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/3b846b55-0ccb-4594-bbc9-0aba2a3632a4/image-studio-3b846b55-0ccb-4594-bbc9-0aba2a3632a4-1.png",
+    "cost": 97
   },
   {
     "id": "t1",
@@ -21,7 +27,10 @@
     "ratio": "1:1",
     "prompt": "Korean male teacher in his 40s explaining a math problem at a whiteboard in a small classroom, no text, no letters, no logos, no signage, photorealistic photo, natural light",
     "alt": "[이름] 원장 사진",
-    "page": "teacher"
+    "page": "teacher",
+    "out": "/templates/edu-multi/img/t1.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/daa58a65-c014-466a-b10a-8f5fe04ff0e9/image-studio-daa58a65-c014-466a-b10a-8f5fe04ff0e9-1.png",
+    "cost": 119
   },
   {
     "id": "t2",
@@ -29,7 +38,10 @@
     "ratio": "1:1",
     "prompt": "Korean female English teacher in her 30s smiling in front of a classroom with students, no text, no letters, no logos, no signage, photorealistic photo, natural light",
     "alt": "[이름] 선생님 사진",
-    "page": "teacher"
+    "page": "teacher",
+    "out": "/templates/edu-multi/img/t2.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/dee51570-9c46-4ff7-8b88-55d50e79a1fc/image-studio-dee51570-9c46-4ff7-8b88-55d50e79a1fc-1.png",
+    "cost": 119
   },
   {
     "id": "t3",
@@ -37,7 +49,10 @@
     "ratio": "1:1",
     "prompt": "Korean female teacher talking kindly with an elementary student at a low table, face partly turned away, no text, no letters, no logos, no signage, photorealistic photo, natural light",
     "alt": "[이름] 선생님 사진",
-    "page": "teacher"
+    "page": "teacher",
+    "out": "/templates/edu-multi/img/t3.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/369b017a-06bc-4f96-836d-4d9c33c35f60/image-studio-369b017a-06bc-4f96-836d-4d9c33c35f60-1.png",
+    "cost": 119
   },
   {
     "id": "report",
@@ -45,7 +60,10 @@
     "ratio": "4:3",
     "prompt": "Close-up of a Korean student hand solving math problems in a notebook with a pencil on a desk, no text, no letters, no logos, no signage, photorealistic photo, natural light",
     "alt": "연습장에 문제를 푸는 학생의 손",
-    "page": "teacher"
+    "page": "teacher",
+    "out": "/templates/edu-multi/img/report.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/960ab207-fd08-461f-a0b6-85e21efe4c58/image-studio-960ab207-fd08-461f-a0b6-85e21efe4c58-1.png",
+    "cost": 97
   },
   {
     "id": "counsel",
@@ -53,6 +71,9 @@
     "ratio": "16:10",
     "prompt": "Bright academy counseling room with a wooden table and chairs by a window in Korea, no text, no letters, no logos, no signage, photorealistic photo, natural light",
     "alt": "창가 상담실",
-    "page": "consult"
+    "page": "consult",
+    "out": "/templates/edu-multi/img/counsel.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/53b8191e-6c84-4d2d-8131-0cf3b0549014/image-studio-53b8191e-6c84-4d2d-8131-0cf3b0549014-1.png",
+    "cost": 97
   }
 ]

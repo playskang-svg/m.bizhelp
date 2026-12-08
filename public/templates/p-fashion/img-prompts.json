@@ -4,7 +4,10 @@
     "src": "https://images.unsplash.com/photo-1633381521050-26bb467d9d5a?auto=format&fit=crop&w=1800&h=1100&q=72",
     "ratio": "16:9",
     "prompt": "Minimal fashion studio shoot, Korean female model in an oversized black tailored blazer, soft grey seamless backdrop, photographer's strobe light visible at edge, quiet luxury mood, photorealistic fashion editorial, Korean model, Seoul setting, no text, no logo, no watermark",
-    "alt": "스튜디오에서 블레이저를 입은 모델"
+    "alt": "스튜디오에서 블레이저를 입은 모델",
+    "out": "/templates/p-fashion/img/hero.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/0829cc21-0884-41d2-8683-79d785c9a0ce/image-studio-0829cc21-0884-41d2-8683-79d785c9a0ce-1.png",
+    "cost": 97
   },
   {
     "id": "hero-video",
@@ -18,7 +21,10 @@
     "src": "https://images.unsplash.com/photo-1603189343302-e603f7add05a?auto=format&fit=crop&w=1800&h=1100&q=72",
     "ratio": "16:9",
     "prompt": "Korean model in oatmeal knit standing among multiple mirrors, reflections repeating, warm neutral palette, photorealistic fashion editorial, Korean model, Seoul setting, no text, no logo, no watermark",
-    "alt": "거울 사이에 선 니트 차림 모델"
+    "alt": "거울 사이에 선 니트 차림 모델",
+    "out": "/templates/p-fashion/img/scrub.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/7f3d01f3-5042-45dd-a49a-4c7cd5b39a61/image-studio-7f3d01f3-5042-45dd-a49a-4c7cd5b39a61-1.png",
+    "cost": 97
   },
   {
     "id": "scrub-video",
@@ -32,139 +38,199 @@
     "src": "https://images.unsplash.com/photo-1539533018447-63fcce2678e3?auto=format&fit=crop&w=900&h=1200&q=72",
     "ratio": "3:4",
     "prompt": "Korean model in a camel belted wool coat on stone stairs in Seongsu, autumn light, photorealistic fashion editorial, Korean model, Seoul setting, no text, no logo, no watermark",
-    "alt": "카멜 코트를 입은 모델"
+    "alt": "카멜 코트를 입은 모델",
+    "out": "/templates/p-fashion/img/cat-outer.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/7aa4fd1a-a59a-4d06-a856-fe18c3f2aabb/image-studio-7aa4fd1a-a59a-4d06-a856-fe18c3f2aabb-1.png",
+    "cost": 97
   },
   {
     "id": "cat-top",
     "src": "https://images.unsplash.com/photo-1500621679649-37b519bef4fd?auto=format&fit=crop&w=900&h=1200&q=72",
     "ratio": "3:4",
     "prompt": "Korean model in a crisp white poplin shirt and white trousers, clean studio, photorealistic fashion editorial, Korean model, Seoul setting, no text, no logo, no watermark",
-    "alt": "흰 셔츠를 입은 모델"
+    "alt": "흰 셔츠를 입은 모델",
+    "out": "/templates/p-fashion/img/cat-top.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/f007850b-4fbf-4b9a-a2a1-b1d4f6097f6b/image-studio-f007850b-4fbf-4b9a-a2a1-b1d4f6097f6b-1.png",
+    "cost": 97
   },
   {
     "id": "cat-bottom",
     "src": "https://images.unsplash.com/photo-1613915617430-8ab0fd7c6baf?auto=format&fit=crop&w=900&h=1200&q=72",
     "ratio": "3:4",
     "prompt": "Korean model in charcoal wide wool slacks, full-length shot, concrete wall, photorealistic fashion editorial, Korean model, Seoul setting, no text, no logo, no watermark",
-    "alt": "와이드 슬랙스를 입은 모델"
+    "alt": "와이드 슬랙스를 입은 모델",
+    "out": "/templates/p-fashion/img/cat-bottom.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/46d40b4e-9514-4d0b-8aec-08ee9da825d1/image-studio-46d40b4e-9514-4d0b-8aec-08ee9da825d1-1.png",
+    "cost": 97
   },
   {
     "id": "product-p1",
     "src": "https://images.unsplash.com/photo-1539533018447-63fcce2678e3?auto=format&fit=crop&w=900&h=1200&q=72",
     "ratio": "3:4",
     "prompt": "E-commerce product-on-model shot: camel belted wool long coat, Korean model, light grey studio background, full outfit visible, photorealistic fashion editorial, Korean model, Seoul setting, no text, no logo, no watermark",
-    "alt": "울 블렌드 벨티드 코트 착용 사진"
+    "alt": "울 블렌드 벨티드 코트 착용 사진",
+    "out": "/templates/p-fashion/img/product-p1.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/f81680cf-4508-4886-9365-ef1f3f4fdb36/image-studio-f81680cf-4508-4886-9365-ef1f3f4fdb36-1.png",
+    "cost": 97
   },
   {
     "id": "product-p2",
     "src": "https://images.unsplash.com/photo-1647719518553-2a8091862f3f?auto=format&fit=crop&w=900&h=1200&q=72",
     "ratio": "3:4",
     "prompt": "E-commerce product-on-model shot: oversized mid-blue denim jacket, Korean model, light grey studio background, full outfit visible, photorealistic fashion editorial, Korean model, Seoul setting, no text, no logo, no watermark",
-    "alt": "오버핏 데님 재킷 착용 사진"
+    "alt": "오버핏 데님 재킷 착용 사진",
+    "out": "/templates/p-fashion/img/product-p2.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/403df066-d023-4343-bbee-d36ef648afa9/image-studio-403df066-d023-4343-bbee-d36ef648afa9-1.png",
+    "cost": 97
   },
   {
     "id": "product-p3",
     "src": "https://images.unsplash.com/photo-1500621679649-37b519bef4fd?auto=format&fit=crop&w=900&h=1200&q=72",
     "ratio": "3:4",
     "prompt": "E-commerce product-on-model shot: white cotton poplin shirt, Korean model, light grey studio background, full outfit visible, photorealistic fashion editorial, Korean model, Seoul setting, no text, no logo, no watermark",
-    "alt": "코튼 포플린 셔츠 착용 사진"
+    "alt": "코튼 포플린 셔츠 착용 사진",
+    "out": "/templates/p-fashion/img/product-p3.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/e1d2248f-1029-4eda-8758-116e27b8e996/image-studio-e1d2248f-1029-4eda-8758-116e27b8e996-1.png",
+    "cost": 97
   },
   {
     "id": "product-p4",
     "src": "https://images.unsplash.com/photo-1604882767135-b41fac508fff?auto=format&fit=crop&w=900&h=1200&q=72",
     "ratio": "3:4",
     "prompt": "E-commerce product-on-model shot: brown double-face half coat, Korean model, light grey studio background, full outfit visible, photorealistic fashion editorial, Korean model, Seoul setting, no text, no logo, no watermark",
-    "alt": "더블 페이스 하프 코트 착용 사진"
+    "alt": "더블 페이스 하프 코트 착용 사진",
+    "out": "/templates/p-fashion/img/product-p4.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/2f352615-79eb-474d-b925-ebe815186343/image-studio-2f352615-79eb-474d-b925-ebe815186343-1.png",
+    "cost": 97
   },
   {
     "id": "product-p5",
     "src": "https://images.unsplash.com/photo-1603189343302-e603f7add05a?auto=format&fit=crop&w=900&h=1200&q=72",
     "ratio": "3:4",
     "prompt": "E-commerce product-on-model shot: oatmeal relaxed knit pullover, Korean model, light grey studio background, full outfit visible, photorealistic fashion editorial, Korean model, Seoul setting, no text, no logo, no watermark",
-    "alt": "릴랙스 니트 풀오버 착용 사진"
+    "alt": "릴랙스 니트 풀오버 착용 사진",
+    "out": "/templates/p-fashion/img/product-p5.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/bd1af539-3f12-4a65-bd9d-e92dea13f896/image-studio-bd1af539-3f12-4a65-bd9d-e92dea13f896-1.png",
+    "cost": 97
   },
   {
     "id": "product-p6",
     "src": "https://images.unsplash.com/photo-1613915617430-8ab0fd7c6baf?auto=format&fit=crop&w=900&h=1200&q=72",
     "ratio": "3:4",
     "prompt": "E-commerce product-on-model shot: charcoal wide wool slacks, Korean model, light grey studio background, full outfit visible, photorealistic fashion editorial, Korean model, Seoul setting, no text, no logo, no watermark",
-    "alt": "와이드 울 슬랙스 착용 사진"
+    "alt": "와이드 울 슬랙스 착용 사진",
+    "out": "/templates/p-fashion/img/product-p6.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/b881f3d9-f43f-4d5d-9608-12335b564525/image-studio-b881f3d9-f43f-4d5d-9608-12335b564525-1.png",
+    "cost": 97
   },
   {
     "id": "product-p7",
     "src": "https://images.unsplash.com/photo-1633381521050-26bb467d9d5a?auto=format&fit=crop&w=900&h=1200&q=72",
     "ratio": "3:4",
     "prompt": "E-commerce product-on-model shot: black soft tailored blazer, Korean model, light grey studio background, full outfit visible, photorealistic fashion editorial, Korean model, Seoul setting, no text, no logo, no watermark",
-    "alt": "테일러드 블레이저 착용 사진"
+    "alt": "테일러드 블레이저 착용 사진",
+    "out": "/templates/p-fashion/img/product-p7.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/ee3605ed-8656-4a56-9b9b-ffdb9096093f/image-studio-ee3605ed-8656-4a56-9b9b-ffdb9096093f-1.png",
+    "cost": 97
   },
   {
     "id": "product-p8",
     "src": "https://images.unsplash.com/photo-1664076423411-e570cfdfcbed?auto=format&fit=crop&w=900&h=1200&q=72",
     "ratio": "3:4",
     "prompt": "E-commerce product-on-model shot: ivory pleated midi skirt, Korean model, light grey studio background, full outfit visible, photorealistic fashion editorial, Korean model, Seoul setting, no text, no logo, no watermark",
-    "alt": "플리츠 미디 스커트 착용 사진"
+    "alt": "플리츠 미디 스커트 착용 사진",
+    "out": "/templates/p-fashion/img/product-p8.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/fce58b8b-eec1-4181-baba-30bac7601ceb/image-studio-fce58b8b-eec1-4181-baba-30bac7601ceb-1.png",
+    "cost": 97
   },
   {
     "id": "detail-1",
     "src": "https://images.unsplash.com/photo-1612423284934-2850a4ea6b0f?auto=format&fit=crop&w=600&h=800&q=72",
     "ratio": "3:4",
     "prompt": "Close-up of garments on a wooden hanger rail in a minimal showroom, fabric texture detail, photorealistic fashion editorial, Korean model, Seoul setting, no text, no logo, no watermark",
-    "alt": "상품 디테일"
+    "alt": "상품 디테일",
+    "out": "/templates/p-fashion/img/detail-1.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/08bdcc74-909b-4f9f-a164-37a9eeaa567e/image-studio-08bdcc74-909b-4f9f-a164-37a9eeaa567e-1.png",
+    "cost": 97
   },
   {
     "id": "detail-2",
     "src": "https://images.unsplash.com/photo-1603400521630-9f2de124b33b?auto=format&fit=crop&w=600&h=800&q=72",
     "ratio": "3:4",
     "prompt": "Neutral-tone clothes on a rack, wool and knit texture, soft daylight, photorealistic fashion editorial, Korean model, Seoul setting, no text, no logo, no watermark",
-    "alt": "원단 디테일"
+    "alt": "원단 디테일",
+    "out": "/templates/p-fashion/img/detail-2.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/9b40c7fa-546c-40e7-9438-c9f703f02cfa/image-studio-9b40c7fa-546c-40e7-9438-c9f703f02cfa-1.png",
+    "cost": 97
   },
   {
     "id": "store",
     "src": "https://images.unsplash.com/photo-1445205170230-053b83016050?auto=format&fit=crop&w=1200&h=1400&q=72",
     "ratio": "4:5",
     "prompt": "Interior of a minimal fashion flagship showroom in Seongsu Seoul, concrete and oak fixtures, clothes on rails, photorealistic fashion editorial, Korean model, Seoul setting, no text, no logo, no watermark",
-    "alt": "성수 쇼룸 내부"
+    "alt": "성수 쇼룸 내부",
+    "out": "/templates/p-fashion/img/store.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/35ad0fdb-fe99-4488-8a21-31092fdb0744/image-studio-35ad0fdb-fe99-4488-8a21-31092fdb0744-1.png",
+    "cost": 97
   },
   {
     "id": "look-1",
     "src": "https://images.unsplash.com/photo-1603189343302-e603f7add05a?auto=format&fit=crop&w=700&h=930&q=72",
     "ratio": "3:4",
     "prompt": "Winter lookbook image 1, Korean model, layered neutral outfit, Seoul street or studio, photorealistic fashion editorial, Korean model, Seoul setting, no text, no logo, no watermark",
-    "alt": "룩북 사진 1"
+    "alt": "룩북 사진 1",
+    "out": "/templates/p-fashion/img/look-1.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/c5e393c9-93bd-4076-b124-fea8b6fd1669/image-studio-c5e393c9-93bd-4076-b124-fea8b6fd1669-1.png",
+    "cost": 97
   },
   {
     "id": "look-2",
     "src": "https://images.unsplash.com/photo-1613915617430-8ab0fd7c6baf?auto=format&fit=crop&w=700&h=930&q=72",
     "ratio": "3:4",
     "prompt": "Winter lookbook image 2, Korean model, layered neutral outfit, Seoul street or studio, photorealistic fashion editorial, Korean model, Seoul setting, no text, no logo, no watermark",
-    "alt": "룩북 사진 2"
+    "alt": "룩북 사진 2",
+    "out": "/templates/p-fashion/img/look-2.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/d010571c-d606-4f27-9d9e-ec445dc2f744/image-studio-d010571c-d606-4f27-9d9e-ec445dc2f744-1.png",
+    "cost": 97
   },
   {
     "id": "look-3",
     "src": "https://images.unsplash.com/photo-1633381521050-26bb467d9d5a?auto=format&fit=crop&w=700&h=930&q=72",
     "ratio": "3:4",
     "prompt": "Winter lookbook image 3, Korean model, layered neutral outfit, Seoul street or studio, photorealistic fashion editorial, Korean model, Seoul setting, no text, no logo, no watermark",
-    "alt": "룩북 사진 3"
+    "alt": "룩북 사진 3",
+    "out": "/templates/p-fashion/img/look-3.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/8b0695f0-442b-4865-925b-05c2ecfe53d3/image-studio-8b0695f0-442b-4865-925b-05c2ecfe53d3-1.png",
+    "cost": 97
   },
   {
     "id": "look-4",
     "src": "https://images.unsplash.com/photo-1664076423411-e570cfdfcbed?auto=format&fit=crop&w=700&h=930&q=72",
     "ratio": "3:4",
     "prompt": "Winter lookbook image 4, Korean model, layered neutral outfit, Seoul street or studio, photorealistic fashion editorial, Korean model, Seoul setting, no text, no logo, no watermark",
-    "alt": "룩북 사진 4"
+    "alt": "룩북 사진 4",
+    "out": "/templates/p-fashion/img/look-4.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/f917d536-0f4e-4cc8-8b2b-90d1743565ac/image-studio-f917d536-0f4e-4cc8-8b2b-90d1743565ac-1.png",
+    "cost": 97
   },
   {
     "id": "look-5",
     "src": "https://images.unsplash.com/photo-1539533018447-63fcce2678e3?auto=format&fit=crop&w=700&h=930&q=72",
     "ratio": "3:4",
     "prompt": "Winter lookbook image 5, Korean model, layered neutral outfit, Seoul street or studio, photorealistic fashion editorial, Korean model, Seoul setting, no text, no logo, no watermark",
-    "alt": "룩북 사진 5"
+    "alt": "룩북 사진 5",
+    "out": "/templates/p-fashion/img/look-5.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/dbb32346-f29c-4590-bbed-2067f6f15043/image-studio-dbb32346-f29c-4590-bbed-2067f6f15043-1.png",
+    "cost": 97
   },
   {
     "id": "look-6",
     "src": "https://images.unsplash.com/photo-1647719518553-2a8091862f3f?auto=format&fit=crop&w=700&h=930&q=72",
     "ratio": "3:4",
     "prompt": "Winter lookbook image 6, Korean model, layered neutral outfit, Seoul street or studio, photorealistic fashion editorial, Korean model, Seoul setting, no text, no logo, no watermark",
-    "alt": "룩북 사진 6"
+    "alt": "룩북 사진 6",
+    "out": "/templates/p-fashion/img/look-6.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/05054912-69b3-4c83-bfa1-ba11d22a2424/image-studio-05054912-69b3-4c83-bfa1-ba11d22a2424-1.png",
+    "cost": 97
   }
 ]

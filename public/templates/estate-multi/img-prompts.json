@@ -5,7 +5,10 @@
     "ratio": "16:10",
     "prompt": "Sunny Korean residential neighborhood with apartment buildings, trees and a small park, street level view, Korean setting, Korean people where people appear, no text, no letters, no logos, no signage, photorealistic photo, natural light, 35mm",
     "alt": "나란히 선 아파트 동",
-    "page": "index"
+    "page": "index",
+    "out": "/templates/estate-multi/img/hero.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/f07dd7cc-5218-4ae4-a5f6-2f1d79a301e0/image-studio-f07dd7cc-5218-4ae4-a5f6-2f1d79a301e0-1.png",
+    "cost": 97
   },
   {
     "id": "list1",
@@ -13,7 +16,10 @@
     "ratio": "3:2",
     "prompt": "Korean apartment complex beside a river on a clear day, wide view, Korean setting, Korean people where people appear, no text, no letters, no logos, no signage, photorealistic photo, natural light, 35mm",
     "alt": "강변 아파트 단지",
-    "page": "index"
+    "page": "index",
+    "out": "/templates/estate-multi/img/list1.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/8c7ecaae-1a7c-4521-bcf2-3179c76e9e0f/image-studio-8c7ecaae-1a7c-4521-bcf2-3179c76e9e0f-1.png",
+    "cost": 97
   },
   {
     "id": "list2",
@@ -21,7 +27,10 @@
     "ratio": "3:2",
     "prompt": "Newly built red brick low-rise villa building in a Korean residential neighborhood, blue sky, Korean setting, Korean people where people appear, no text, no letters, no logos, no signage, photorealistic photo, natural light, 35mm",
     "alt": "벽돌 마감 건물 외관",
-    "page": "index"
+    "page": "index",
+    "out": "/templates/estate-multi/img/list2.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/3b627dc2-e54d-4598-bfdf-3a5da335bc73/image-studio-3b627dc2-e54d-4598-bfdf-3a5da335bc73-1.png",
+    "cost": 97
   },
   {
     "id": "list3",
@@ -29,7 +38,10 @@
     "ratio": "3:2",
     "prompt": "Clean bright small studio apartment room in Korea with a bed and window light, minimal furniture, Korean setting, Korean people where people appear, no text, no letters, no logos, no signage, photorealistic photo, natural light, 35mm",
     "alt": "빛이 들어오는 방",
-    "page": "index"
+    "page": "index",
+    "out": "/templates/estate-multi/img/list3.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/e792904e-329a-4f41-becc-466c5c0e81a5/image-studio-e792904e-329a-4f41-becc-466c5c0e81a5-1.png",
+    "cost": 97
   },
   {
     "id": "list4",
@@ -37,7 +49,10 @@
     "ratio": "3:2",
     "prompt": "High-rise Korean apartment complex at sunset seen from a park, Korean setting, Korean people where people appear, no text, no letters, no logos, no signage, photorealistic photo, natural light, 35mm",
     "alt": "고층 아파트 단지 전경",
-    "page": "listings/"
+    "page": "listings/",
+    "out": "/templates/estate-multi/img/list4.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/4ec57740-b59f-4101-b7e9-6a40b5875f56/image-studio-4ec57740-b59f-4101-b7e9-6a40b5875f56-1.png",
+    "cost": 97
   },
   {
     "id": "list5",
@@ -45,7 +60,10 @@
     "ratio": "3:2",
     "prompt": "Empty ground-floor retail shop with large glass storefront on a Korean neighborhood street, Korean setting, Korean people where people appear, no text, no letters, no logos, no signage, photorealistic photo, natural light, 35mm",
     "alt": "유리 진열창 1층 상가",
-    "page": "listings/"
+    "page": "listings/",
+    "out": "/templates/estate-multi/img/list5.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/2b76445b-c342-48a6-9434-26989a33475d/image-studio-2b76445b-c342-48a6-9434-26989a33475d-1.png",
+    "cost": 97
   },
   {
     "id": "list6",
@@ -53,7 +71,10 @@
     "ratio": "3:2",
     "prompt": "Empty bright office space with high ceiling and windows in a Korean building, Korean setting, Korean people where people appear, no text, no letters, no logos, no signage, photorealistic photo, natural light, 35mm",
     "alt": "천장이 높은 업무 공간",
-    "page": "listings/"
+    "page": "listings/",
+    "out": "/templates/estate-multi/img/list6.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/3720c1a0-2162-45da-823a-407183bb8efa/image-studio-3720c1a0-2162-45da-823a-407183bb8efa-1.png",
+    "cost": 97
   },
   {
     "id": "area-school",
@@ -61,7 +82,10 @@
     "ratio": "3:2",
     "prompt": "Korean elementary school children walking to school on a safe tree-lined sidewalk, seen from behind, morning, Korean setting, Korean people where people appear, no text, no letters, no logos, no signage, photorealistic photo, natural light, 35mm",
     "alt": "햇빛이 드는 창가",
-    "page": "area/"
+    "page": "area/",
+    "out": "/templates/estate-multi/img/area-school.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/451169fb-8596-4fca-9d3e-1ba7c51f4d00/image-studio-451169fb-8596-4fca-9d3e-1ba7c51f4d00-1.png",
+    "cost": 97
   },
   {
     "id": "area-transit",
@@ -69,7 +93,10 @@
     "ratio": "3:2",
     "prompt": "Korean subway station entrance near apartment buildings, commuters walking, daytime, Korean setting, Korean people where people appear, no text, no letters, no logos, no signage, photorealistic photo, natural light, 35mm",
     "alt": "창밖으로 보이는 도시",
-    "page": "area/"
+    "page": "area/",
+    "out": "/templates/estate-multi/img/area-transit.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/daad6f48-fb4c-4b76-909d-ca9014ce5bb7/image-studio-daad6f48-fb4c-4b76-909d-ca9014ce5bb7-1.png",
+    "cost": 97
   },
   {
     "id": "area-market",
@@ -77,7 +104,10 @@
     "ratio": "3:2",
     "prompt": "Lively Korean neighborhood traditional market street with produce stalls, people shopping, no readable signs, Korean setting, Korean people where people appear, no text, no letters, no logos, no signage, photorealistic photo, natural light, 35mm",
     "alt": "골목의 작은 상가",
-    "page": "area/"
+    "page": "area/",
+    "out": "/templates/estate-multi/img/area-market.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/beff2027-5689-40db-af61-f8ba8ac68f6e/image-studio-beff2027-5689-40db-af61-f8ba8ac68f6e-1.png",
+    "cost": 97
   },
   {
     "id": "area-park",
@@ -85,6 +115,9 @@
     "ratio": "3:2",
     "prompt": "Riverside park walking path next to Korean apartment complex with people jogging and cycling, evening light, Korean setting, Korean people where people appear, no text, no letters, no logos, no signage, photorealistic photo, natural light, 35mm",
     "alt": "강변 풍경",
-    "page": "area/"
+    "page": "area/",
+    "out": "/templates/estate-multi/img/area-park.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/473235c4-e478-469e-aee7-93c4f2d7480c/image-studio-473235c4-e478-469e-aee7-93c4f2d7480c-1.png",
+    "cost": 97
   }
 ]

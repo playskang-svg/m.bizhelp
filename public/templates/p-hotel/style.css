@@ -186,7 +186,7 @@ dialog.bk::backdrop{background:rgba(15,24,21,.55)}
 .loc dl div{display:grid;grid-template-columns:90px 1fr;padding:14px 0;border-bottom:1px solid var(--line);font-size:15px}
 .loc dt{color:var(--brass)}
 .loc dd{margin:0;color:var(--sub)}
-.map{margin-top:24px;aspect-ratio:16/9;background:linear-gradient(rgba(31,58,51,.45),rgba(31,58,51,.45)),url("https://images.unsplash.com/photo-1568084680786-a84f91d1153c?auto=format&fit=crop&w=1000&q=55") center/cover;display:grid;place-items:center;color:#fff;font-size:14px}
+.map{margin-top:24px;aspect-ratio:16/9;background:linear-gradient(rgba(31,58,51,.45),rgba(31,58,51,.45)),url("/templates/p-hotel/img/map-bg.webp") center/cover;display:grid;place-items:center;color:#fff;font-size:14px}
 @media(max-width:900px){.two{grid-template-columns:1fr}}
 .ft{background:var(--green-d);color:#a9b3ae;padding:64px 0 110px;font-size:13.5px}
 .ft .wrap{display:grid;grid-template-columns:1fr 1fr 2fr;gap:30px}

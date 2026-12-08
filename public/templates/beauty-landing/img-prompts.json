@@ -1,37 +1,52 @@
 [
- {
-  "id": "hero",
-  "src": "https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=1400&q=72&auto=format&fit=crop",
-  "ratio": "3:4",
-  "prompt": "Korean esthetician in a cream uniform gently applying a hydrating mask to a relaxed Korean woman in her 30s lying on a treatment bed, calm private skincare room in Seoul, warm beige tones, photorealistic, natural soft light, no text, no logos, no watermark",
-  "alt": "관리사가 고객 얼굴에 팩을 바르는 피부관리 장면"
- },
- {
-  "id": "svc-hydra",
-  "src": "https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?w=900&q=70&auto=format&fit=crop",
-  "ratio": "4:3",
-  "prompt": "close-up of a Korean woman with a soothing white sheet mask resting on a treatment bed, towel wrapped hair, minimal beige skincare studio, photorealistic, natural soft light, no text, no logos, no watermark",
-  "alt": "얼굴에 진정 팩을 올린 고객"
- },
- {
-  "id": "svc-pore",
-  "src": "https://images.unsplash.com/photo-1512290923902-8a9f81dc236c?w=900&q=70&auto=format&fit=crop",
-  "ratio": "4:3",
-  "prompt": "Korean esthetician in gloves cleansing the face of a client with a soft steam device nearby, gentle pore care, clean treatment room, photorealistic, natural soft light, no text, no logos, no watermark",
-  "alt": "관리사가 얼굴 피부를 정돈하는 모습"
- },
- {
-  "id": "svc-wax",
-  "src": "https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=900&q=70&auto=format&fit=crop",
-  "ratio": "4:3",
-  "prompt": "neatly folded white towels, wax warmer and soothing lotion bottles on a wooden shelf in a tidy Korean waxing room, soft pink accents, photorealistic, natural soft light, no text, no logos, no watermark",
-  "alt": "깨끗한 수건과 관리 제품이 놓인 관리실"
- },
- {
-  "id": "room",
-  "src": "https://images.unsplash.com/photo-1600334129128-685c5582fd35?w=1100&q=70&auto=format&fit=crop",
-  "ratio": "16:10",
-  "prompt": "quiet private one-person treatment room in a Korean skin care salon, single bed with linen, dim warm lamp, plants, minimal interior, photorealistic, natural soft light, no text, no logos, no watermark",
-  "alt": "조용한 1인 관리실에서 진행되는 관리"
- }
+  {
+    "id": "hero",
+    "src": "https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=1400&q=72&auto=format&fit=crop",
+    "ratio": "3:4",
+    "prompt": "Korean esthetician in a cream uniform gently applying a hydrating mask to a relaxed Korean woman in her 30s lying on a treatment bed, calm private skincare room in Seoul, warm beige tones, photorealistic, natural soft light, no text, no logos, no watermark",
+    "alt": "관리사가 고객 얼굴에 팩을 바르는 피부관리 장면",
+    "out": "/templates/beauty-landing/img/hero.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/35263ba3-715d-422e-8252-9576654c5395/image-studio-35263ba3-715d-422e-8252-9576654c5395-1.png",
+    "cost": 97
+  },
+  {
+    "id": "svc-hydra",
+    "src": "https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?w=900&q=70&auto=format&fit=crop",
+    "ratio": "4:3",
+    "prompt": "close-up of a Korean woman with a soothing white sheet mask resting on a treatment bed, towel wrapped hair, minimal beige skincare studio, photorealistic, natural soft light, no text, no logos, no watermark",
+    "alt": "얼굴에 진정 팩을 올린 고객",
+    "out": "/templates/beauty-landing/img/svc-hydra.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/8f989150-ff83-414d-9127-07b6b83057e9/image-studio-8f989150-ff83-414d-9127-07b6b83057e9-1.png",
+    "cost": 97
+  },
+  {
+    "id": "svc-pore",
+    "src": "https://images.unsplash.com/photo-1512290923902-8a9f81dc236c?w=900&q=70&auto=format&fit=crop",
+    "ratio": "4:3",
+    "prompt": "Korean esthetician in gloves cleansing the face of a client with a soft steam device nearby, gentle pore care, clean treatment room, photorealistic, natural soft light, no text, no logos, no watermark",
+    "alt": "관리사가 얼굴 피부를 정돈하는 모습",
+    "out": "/templates/beauty-landing/img/svc-pore.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/e1a2f048-ff14-4818-9424-b1b500e00cbb/image-studio-e1a2f048-ff14-4818-9424-b1b500e00cbb-1.png",
+    "cost": 97
+  },
+  {
+    "id": "svc-wax",
+    "src": "https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=900&q=70&auto=format&fit=crop",
+    "ratio": "4:3",
+    "prompt": "neatly folded white towels, wax warmer and soothing lotion bottles on a wooden shelf in a tidy Korean waxing room, soft pink accents, photorealistic, natural soft light, no text, no logos, no watermark",
+    "alt": "깨끗한 수건과 관리 제품이 놓인 관리실",
+    "out": "/templates/beauty-landing/img/svc-wax.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/3e51bf3f-e0c5-40df-8390-c442e37cca12/image-studio-3e51bf3f-e0c5-40df-8390-c442e37cca12-1.png",
+    "cost": 97
+  },
+  {
+    "id": "room",
+    "src": "https://images.unsplash.com/photo-1600334129128-685c5582fd35?w=1100&q=70&auto=format&fit=crop",
+    "ratio": "16:10",
+    "prompt": "quiet private one-person treatment room in a Korean skin care salon, single bed with linen, dim warm lamp, plants, minimal interior, photorealistic, natural soft light, no text, no logos, no watermark",
+    "alt": "조용한 1인 관리실에서 진행되는 관리",
+    "out": "/templates/beauty-landing/img/room.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/f43140bf-fb4a-4bae-9527-2489ba65417d/image-studio-f43140bf-fb4a-4bae-9527-2489ba65417d-1.png",
+    "cost": 97
+  }
 ]

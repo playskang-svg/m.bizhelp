@@ -183,7 +183,7 @@ fieldset{border:0;margin:0;padding:0}
 .visit dl div{display:grid;grid-template-columns:90px 1fr;padding:14px 0;border-bottom:1px solid var(--line);font-size:15px}
 .visit dt{color:var(--amber)}
 .visit dd{margin:0;color:var(--sub)}
-.mapbox{margin-top:24px;height:220px;background:linear-gradient(rgba(18,11,13,.6),rgba(18,11,13,.6)),url("https://images.unsplash.com/photo-1517457373958-b7bdd4587205?auto=format&fit=crop&w=900&q=50") center/cover;display:grid;place-items:center;color:var(--sub);font-size:13.5px;border:1px solid var(--line)}
+.mapbox{margin-top:24px;height:220px;background:linear-gradient(rgba(18,11,13,.6),rgba(18,11,13,.6)),url("/templates/p-bar/img/map-bg.webp") center/cover;display:grid;place-items:center;color:var(--sub);font-size:13.5px;border:1px solid var(--line)}
 @media(max-width:860px){.two{grid-template-columns:1fr}}
 .ft{border-top:1px solid var(--line);padding:56px 0 110px;color:var(--mute);font-size:13.5px}
 .ft .wrap{display:grid;grid-template-columns:1fr 2fr;gap:30px}
@@ -214,8 +214,8 @@ fieldset{border:0;margin:0;padding:0}
 
 <main id="main">
 <section class="hero" id="top" aria-label="첫 화면">
- <img class="hp" src="https://images.unsplash.com/photo-1572116469696-31de0f17cc34?auto=format&fit=crop&w=1920&q=65" alt="" aria-hidden="true">
- <video id="heroVideo" data-slot="hero-video" autoplay muted loop playsinline preload="metadata" poster="https://images.unsplash.com/photo-1572116469696-31de0f17cc34?auto=format&fit=crop&w=1920&q=65" aria-hidden="true">
+ <img class="hp" src="/templates/p-bar/img/hero.webp" alt="" aria-hidden="true">
+ <video id="heroVideo" data-slot="hero-video" autoplay muted loop playsinline preload="metadata" poster="/templates/p-bar/img/hero.webp" aria-hidden="true">
   <source src="https://videos.pexels.com/video-files/7608912/7608912-hd_1280_720_25fps.mp4" type="video/mp4">
  </video>
  <div class="hero-in">
@@ -235,8 +235,8 @@ fieldset{border:0;margin:0;padding:0}
 <section class="sec" id="about">
  <div class="wrap intro">
   <div class="intro-imgs reveal">
-   <img class="a" data-slot="about-1" src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=900&q=70" alt="따뜻한 조명이 켜진 바 내부" loading="lazy">
-   <img class="b" data-slot="about-2" src="https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=700&q=70" alt="레드 와인 잔을 맞대는 손님들" loading="lazy">
+   <img class="a" data-slot="about-1" src="/templates/p-bar/img/about-1.webp" alt="따뜻한 조명이 켜진 바 내부" loading="lazy">
+   <img class="b" data-slot="about-2" src="/templates/p-bar/img/about-2.webp" alt="레드 와인 잔을 맞대는 손님들" loading="lazy">
   </div>
   <div class="reveal">
    <span class="en">About</span>
@@ -256,19 +256,19 @@ fieldset{border:0;margin:0;padding:0}
  <div class="hz-stick">
   <div class="hz-head"><div><span class="en">Space</span><h2 class="h2">밤이 깊어지는 순서</h2></div><span class="hz-count" id="hzCount">01 / 06</span></div>
   <div class="hz-track" id="hzTrack">
-   <figure class="hz-item"><img data-slot="hz-1" src="https://images.unsplash.com/photo-1543007630-9710e4a00a20?auto=format&fit=crop&w=700&q=65" alt="병이 가득한 백바와 펜던트 조명" loading="lazy"><figcaption><b>바 카운터</b><span>18:00</span></figcaption></figure>
-   <figure class="hz-item"><img data-slot="hz-2" src="https://images.unsplash.com/photo-1470337458703-46ad1756a187?auto=format&fit=crop&w=700&q=65" alt="잔에 칵테일을 따르는 모습" loading="lazy"><figcaption><b>첫 잔</b><span>19:00</span></figcaption></figure>
-   <figure class="hz-item"><img data-slot="hz-3" src="https://images.unsplash.com/photo-1506377247377-2a5b3b417ebb?auto=format&fit=crop&w=700&q=65" alt="창가에 놓인 와인 한 잔" loading="lazy"><figcaption><b>창가 자리</b><span>20:00</span></figcaption></figure>
-   <figure class="hz-item"><img data-slot="hz-4" src="https://images.unsplash.com/photo-1566417713940-fe7c737a9ef2?auto=format&fit=crop&w=700&q=65" alt="보랏빛 조명 아래 칵테일" loading="lazy"><figcaption><b>시그니처 칵테일</b><span>21:00</span></figcaption></figure>
-   <figure class="hz-item"><img data-slot="hz-5" src="https://images.unsplash.com/photo-1575444758702-4a6b9222336e?auto=format&fit=crop&w=700&q=65" alt="붉은 조명 아래 바에 앉은 손님들" loading="lazy"><figcaption><b>재즈 나이트</b><span>22:00</span></figcaption></figure>
-   <figure class="hz-item"><img data-slot="hz-6" src="https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=700&q=65" alt="어두운 바에 놓인 위스키 칵테일" loading="lazy"><figcaption><b>마지막 한 잔</b><span>01:30</span></figcaption></figure>
+   <figure class="hz-item"><img data-slot="hz-1" src="/templates/p-bar/img/hz-1.webp" alt="병이 가득한 백바와 펜던트 조명" loading="lazy"><figcaption><b>바 카운터</b><span>18:00</span></figcaption></figure>
+   <figure class="hz-item"><img data-slot="hz-2" src="/templates/p-bar/img/hz-2.webp" alt="잔에 칵테일을 따르는 모습" loading="lazy"><figcaption><b>첫 잔</b><span>19:00</span></figcaption></figure>
+   <figure class="hz-item"><img data-slot="hz-3" src="/templates/p-bar/img/hz-3.webp" alt="창가에 놓인 와인 한 잔" loading="lazy"><figcaption><b>창가 자리</b><span>20:00</span></figcaption></figure>
+   <figure class="hz-item"><img data-slot="hz-4" src="/templates/p-bar/img/hz-4.webp" alt="보랏빛 조명 아래 칵테일" loading="lazy"><figcaption><b>시그니처 칵테일</b><span>21:00</span></figcaption></figure>
+   <figure class="hz-item"><img data-slot="hz-5" src="/templates/p-bar/img/hz-5.webp" alt="붉은 조명 아래 바에 앉은 손님들" loading="lazy"><figcaption><b>재즈 나이트</b><span>22:00</span></figcaption></figure>
+   <figure class="hz-item"><img data-slot="hz-6" src="/templates/p-bar/img/hz-6.webp" alt="어두운 바에 놓인 위스키 칵테일" loading="lazy"><figcaption><b>마지막 한 잔</b><span>01:30</span></figcaption></figure>
   </div>
  </div>
 </section>
 
 <section class="scrub" aria-label="소믈리에의 한 잔">
  <div class="scrub-stick">
-  <img class="poster" data-slot="scrub-poster" src="https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=1600&q=60" alt="" aria-hidden="true">
+  <img class="poster" data-slot="scrub-poster" src="/templates/p-bar/img/scrub-poster.webp" alt="" aria-hidden="true">
   <video data-slot="scrub-video" muted playsinline preload="auto" aria-hidden="true"><source src="https://videos.pexels.com/video-files/5498730/5498730-hd_1280_720_25fps.mp4" type="video/mp4"></video>
   <div class="scrub-steps">
    <div class="step" data-step><span class="en">Listen</span><h3>오늘 기분을<br>먼저 묻습니다</h3><p>가볍게, 진하게, 낯설게. 원하는 느낌만 말해 주세요.</p></div>
@@ -342,7 +342,7 @@ fieldset{border:0;margin:0;padding:0}
 <section class="sec" id="reserve">
  <div class="wrap">
   <div class="rsv reveal">
-   <div class="rsv-img"><img data-slot="reserve" src="https://images.unsplash.com/photo-1572116469696-31de0f17cc34?auto=format&fit=crop&w=900&q=65" alt="조명이 비치는 바 카운터 자리" loading="lazy"></div>
+   <div class="rsv-img"><img data-slot="reserve" src="/templates/p-bar/img/reserve.webp" alt="조명이 비치는 바 카운터 자리" loading="lazy"></div>
    <form class="rsv-f" data-demo novalidate>
     <span class="en">Reservation</span>
     <h2 class="h2" style="font-size:34px;margin-bottom:24px">예약 · 대관 문의</h2>

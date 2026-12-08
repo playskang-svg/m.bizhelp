@@ -4,27 +4,39 @@
     "src": "https://images.unsplash.com/photo-1586528116022-aeda1613c63d?auto=format&fit=crop&w=1600&h=1000&q=75",
     "ratio": "16:9",
     "prompt": "Wide view of a modern Korean logistics warehouse with tall shelving and workers in safety vests moving goods, cool blue morning light, no text, no letters, no logos, no signage, photorealistic photo, natural light",
-    "alt": "물류 창고 통로를 오가는 작업자들"
+    "alt": "물류 창고 통로를 오가는 작업자들",
+    "out": "/templates/biz-quote-landing/img/hero.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/f484daf1-b722-4a96-8430-cb871bb69988/image-studio-f484daf1-b722-4a96-8430-cb871bb69988-1.png",
+    "cost": 97
   },
   {
     "id": "why-cost",
     "src": "https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&w=900&h=560&q=75",
     "ratio": "16:10",
     "prompt": "Two Korean business people reviewing documents and a quotation sheet at a meeting table in a bright office, no text, no letters, no logos, no signage, photorealistic photo, natural light",
-    "alt": "도면과 자료를 함께 검토하는 상담 장면"
+    "alt": "도면과 자료를 함께 검토하는 상담 장면",
+    "out": "/templates/biz-quote-landing/img/why-cost.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/e55cc902-63ce-48c7-a2e4-b7e164203041/image-studio-e55cc902-63ce-48c7-a2e4-b7e164203041-1.png",
+    "cost": 97
   },
   {
     "id": "why-speed",
     "src": "https://images.unsplash.com/photo-1740914994657-f1cdffdc418e?auto=format&fit=crop&w=900&h=560&q=75",
     "ratio": "16:10",
     "prompt": "Yellow forklift moving pallets in a large clean Korean warehouse, motion feel, no text, no letters, no logos, no signage, photorealistic photo, natural light",
-    "alt": "대형 물류 창고의 노란 지게차"
+    "alt": "대형 물류 창고의 노란 지게차",
+    "out": "/templates/biz-quote-landing/img/why-speed.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/af7a12c1-95eb-4627-b6e6-fc1ddba27387/image-studio-af7a12c1-95eb-4627-b6e6-fc1ddba27387-1.png",
+    "cost": 97
   },
   {
     "id": "why-care",
     "src": "https://images.unsplash.com/photo-1778074762022-c33cc42f79ae?auto=format&fit=crop&w=900&h=560&q=75",
     "ratio": "16:10",
     "prompt": "Two Korean workers in safety vests checking a tablet together on a work site, no text, no letters, no logos, no signage, photorealistic photo, natural light",
-    "alt": "두 작업자가 태블릿으로 도면을 확인하는 모습"
+    "alt": "두 작업자가 태블릿으로 도면을 확인하는 모습",
+    "out": "/templates/biz-quote-landing/img/why-care.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/964fdd26-c66e-44ef-aed6-700586876360/image-studio-964fdd26-c66e-44ef-aed6-700586876360-1.png",
+    "cost": 97
   }
 ]

@@ -180,7 +180,7 @@ fieldset{border:0;padding:0;margin:0}
 .faq details p{color:var(--sub);padding:0 0 24px;font-size:15.5px}
 /* location */
 .loc{display:grid;grid-template-columns:1.3fr 1fr;gap:0;border:1px solid var(--line)}
-.map{position:relative;min-height:380px;background:var(--bg3) url("https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1400&q=60") center/cover}
+.map{position:relative;min-height:380px;background:var(--bg3) url("/templates/p-dining/img/map-bg.webp") center/cover}
 .map::after{content:"";position:absolute;inset:0;background:rgba(15,14,12,.6)}
 .map span{position:absolute;z-index:2;inset:auto 24px 24px;font-size:13.5px;color:var(--sub)}
 .map i{position:absolute;z-index:2;left:50%;top:46%;width:18px;height:18px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 10px rgba(200,165,106,.25),0 0 0 24px rgba(200,165,106,.1)}
@@ -221,8 +221,8 @@ fieldset{border:0;padding:0;margin:0}
 <main id="main">
 <section class="hero" id="top" aria-label="첫 화면">
  <div class="hero-media">
-  <video id="heroVideo" data-slot="hero-video" autoplay muted loop playsinline preload="metadata" poster="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1920&q=70" aria-hidden="true">
-   <source src="https://videos.pexels.com/video-files/7008581/7008581-hd_1280_720_25fps.mp4" type="video/mp4">
+  <video id="heroVideo" data-slot="hero-video" autoplay muted loop playsinline preload="metadata" poster="/templates/p-dining/img/hero.webp" aria-hidden="true">
+   <source src="/templates/p-dining/vid/hero.mp4" type="video/mp4">
   </video>
  </div>
  <div class="hero-in">
@@ -240,7 +240,7 @@ fieldset{border:0;padding:0;margin:0}
 <section class="sec" id="story">
  <div class="wrap philo">
   <figure class="philo-img reveal" style="margin:0">
-   <img data-slot="story" src="https://images.unsplash.com/photo-1612179343574-31b219a3915c?auto=format&fit=crop&w=1100&q=70" alt="푸른 도자기 접시에 정갈하게 담긴 한식 요리" loading="lazy" width="880" height="1100">
+   <img data-slot="story" src="/templates/p-dining/img/story.webp" alt="푸른 도자기 접시에 정갈하게 담긴 한식 요리" loading="lazy" width="880" height="1100">
    <figcaption>이번 계절의 첫 접시</figcaption>
   </figure>
   <div class="reveal">
@@ -258,9 +258,9 @@ fieldset{border:0;padding:0;margin:0}
 
 <section class="scrub" id="scrub" aria-label="한 접시가 완성되는 과정">
  <div class="scrub-stick">
-  <img class="poster" data-slot="scrub-poster" src="https://images.unsplash.com/photo-1600565193348-f74bd3c7ccdf?auto=format&fit=crop&w=1600&q=60" alt="" aria-hidden="true">
+  <img class="poster" data-slot="scrub-poster" src="/templates/p-dining/img/scrub-poster.webp" alt="" aria-hidden="true">
   <video id="scrubVideo" data-slot="scrub-video" muted playsinline preload="auto" aria-hidden="true">
-   <source src="https://videos.pexels.com/video-files/19905887/19905887-hd_1280_720_24fps.mp4" type="video/mp4">
+   <source src="/templates/p-dining/vid/scrub.mp4" type="video/mp4">
   </video>
   <div class="scrub-steps">
    <div class="step" data-step><small>I. 재료</small><h3>새벽 다섯 시,<br>산지에서 온 상자</h3><p>통영의 생선, 평창의 산채, 여주의 쌀. 오늘 받은 것만 씁니다.</p></div>
@@ -304,7 +304,7 @@ fieldset{border:0;padding:0;margin:0}
     </div>
    </div>
    <aside class="c-card reveal" aria-label="코스 가격">
-    <img data-slot="course" src="https://images.unsplash.com/photo-1708388065153-8b8b29c700c3?auto=format&fit=crop&w=800&q=70" alt="얇게 썬 소고기와 쌈 채소가 놓인 상" loading="lazy" width="600" height="600">
+    <img data-slot="course" src="/templates/p-dining/img/course.webp" alt="얇게 썬 소고기와 쌈 채소가 놓인 상" loading="lazy" width="600" height="600">
     <div class="price"><span>저녁 코스</span><b>[180,000]원</b></div>
     <div class="price"><span>점심 코스</span><b>[95,000]원</b></div>
     <div class="price"><span>전통주 페어링</span><b>[60,000]원</b></div>
@@ -322,7 +322,7 @@ fieldset{border:0;padding:0;margin:0}
 
 <section class="sec" id="chef" style="padding-bottom:0">
  <div class="chef">
-  <div class="chef-img"><img data-slot="chef" src="https://images.unsplash.com/photo-1600565193348-f74bd3c7ccdf?auto=format&fit=crop&w=1200&q=70" alt="불 앞에서 요리하는 셰프" loading="lazy"></div>
+  <div class="chef-img"><img data-slot="chef" src="/templates/p-dining/img/chef.webp" alt="불 앞에서 요리하는 셰프" loading="lazy"></div>
   <div class="chef-txt reveal">
    <span class="eyebrow">Head chef</span>
    <h2 class="h2">[홍길동] 셰프</h2>
@@ -341,11 +341,11 @@ fieldset{border:0;padding:0;margin:0}
  <div class="wrap">
   <div class="reveal" style="margin-bottom:46px"><span class="eyebrow">Space</span><h2 class="h2">열여덟 석의 공간</h2></div>
   <div class="gal">
-   <figure class="g1"><img data-slot="gal-1" src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1000&q=65" alt="은은한 조명 아래 테이블이 놓인 다이닝 홀" loading="lazy"></figure>
-   <figure class="g2"><img data-slot="gal-2" src="https://images.unsplash.com/photo-1661366394743-fe30fe478ef7?auto=format&fit=crop&w=800&q=65" alt="여러 가지 한식 요리와 반찬이 차려진 상" loading="lazy"></figure>
-   <figure class="g3"><img data-slot="gal-3" src="https://images.unsplash.com/photo-1560100927-c32f29063ade?auto=format&fit=crop&w=600&q=65" alt="그릇에 담긴 여러 가지 나물 반찬" loading="lazy"></figure>
-   <figure class="g4"><img data-slot="gal-4" src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=800&q=65" alt="와인잔과 요리가 놓인 저녁 테이블" loading="lazy"></figure>
-   <figure class="g5"><img data-slot="gal-5" src="https://images.unsplash.com/photo-1498654896293-37aacf113fd9?auto=format&fit=crop&w=600&q=65" alt="나물과 달걀을 올린 비빔밥" loading="lazy"></figure>
+   <figure class="g1"><img data-slot="gal-1" src="/templates/p-dining/img/gal-1.webp" alt="은은한 조명 아래 테이블이 놓인 다이닝 홀" loading="lazy"></figure>
+   <figure class="g2"><img data-slot="gal-2" src="/templates/p-dining/img/gal-2.webp" alt="여러 가지 한식 요리와 반찬이 차려진 상" loading="lazy"></figure>
+   <figure class="g3"><img data-slot="gal-3" src="/templates/p-dining/img/gal-3.webp" alt="그릇에 담긴 여러 가지 나물 반찬" loading="lazy"></figure>
+   <figure class="g4"><img data-slot="gal-4" src="/templates/p-dining/img/gal-4.webp" alt="와인잔과 요리가 놓인 저녁 테이블" loading="lazy"></figure>
+   <figure class="g5"><img data-slot="gal-5" src="/templates/p-dining/img/gal-5.webp" alt="나물과 달걀을 올린 비빔밥" loading="lazy"></figure>
   </div>
  </div>
 </section>

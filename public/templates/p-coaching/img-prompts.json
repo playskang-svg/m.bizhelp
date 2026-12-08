@@ -4,7 +4,10 @@
     "src": "https://images.pexels.com/videos/4017223/pictures/preview-0.jpg",
     "ratio": "16:9",
     "prompt": "A Korean office worker woman in her early 30s studying an online data analysis course on a laptop at a tidy home desk at night, warm desk lamp, notebook with handwritten notes, city lights bokeh through window, cinematic shallow depth of field. Realistic photo, Korean setting, Korean people, natural light, no text, no letters, no logos, no watermark.",
-    "alt": "퇴근 후 집에서 노트북으로 온라인 강의를 듣는 직장인"
+    "alt": "퇴근 후 집에서 노트북으로 온라인 강의를 듣는 직장인",
+    "out": "/templates/p-coaching/img/hero.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/e9f9eff5-e565-4a83-a424-45e7b3aa1a23/image-studio-e9f9eff5-e565-4a83-a424-45e7b3aa1a23-1.png",
+    "cost": 98
   },
   {
     "id": "hero-video",
@@ -18,7 +21,10 @@
     "src": "https://images.pexels.com/videos/5940171/pictures/preview-0.jpg",
     "ratio": "16:9",
     "prompt": "A Korean data coach explaining a dashboard chart on a large monitor to two adult learners in a modern study lounge, evening, moody cinematic lighting, faces partly turned away. Realistic photo, Korean setting, Korean people, natural light, no text, no letters, no logos, no watermark.",
-    "alt": "모니터의 차트를 가리키며 설명하는 코치"
+    "alt": "모니터의 차트를 가리키며 설명하는 코치",
+    "out": "/templates/p-coaching/img/roadmap.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/2920a5b7-1036-4942-b550-340eb0ba545d/image-studio-2920a5b7-1036-4942-b550-340eb0ba545d-1.png",
+    "cost": 97
   },
   {
     "id": "roadmap-video",
@@ -32,13 +38,19 @@
     "src": "https://images.unsplash.com/photo-1561933622-75ce65fabf85",
     "ratio": "3:2",
     "prompt": "Close-up of a Korean commuter holding a smartphone watching a lecture video with earbuds on a subway seat, hands and phone in focus, soft background. Realistic photo, Korean setting, Korean people, natural light, no text, no letters, no logos, no watermark.",
-    "alt": "휴대폰으로 강의를 보는 수강생"
+    "alt": "휴대폰으로 강의를 보는 수강생",
+    "out": "/templates/p-coaching/img/bento-mobile.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/91606b7d-27b6-4f17-9db2-c96acf03464d/image-studio-91606b7d-27b6-4f17-9db2-c96acf03464d-1.png",
+    "cost": 97
   },
   {
     "id": "coach",
     "src": "https://images.unsplash.com/photo-1555570624-8f1a389fe8d7",
     "ratio": "4:5",
     "prompt": "Portrait of a friendly Korean male data analyst coach in his late 30s, smart casual, seated at a wooden table with a laptop, bright modern studio, looking slightly off camera. Realistic photo, Korean setting, Korean people, natural light, no text, no letters, no logos, no watermark.",
-    "alt": "테이블에 앉아 있는 대표 코치"
+    "alt": "테이블에 앉아 있는 대표 코치",
+    "out": "/templates/p-coaching/img/coach.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/afa584f7-9f83-4a6e-a219-f0bfe3fe82cb/image-studio-afa584f7-9f83-4a6e-a219-f0bfe3fe82cb-1.png",
+    "cost": 98
   }
 ]

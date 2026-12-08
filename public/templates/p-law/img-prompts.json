@@ -4,7 +4,10 @@
     "src": "https://images.unsplash.com/photo-1505664194779-8beaceb93744?auto=format&fit=crop&w=1600&h=1000&q=72",
     "ratio": "16:9",
     "prompt": "Cinematic wide shot of a calm, high-end Seoul law office at dusk, floor-to-ceiling windows over the Seocho district skyline, dark walnut bookshelves with legal volumes, warm desk lamp, muted charcoal and brass palette, shallow depth of field, photorealistic, natural light, Korean setting, Korean people, no text, no logo, no watermark",
-    "alt": "서초동 야경이 보이는 법률사무소 서재"
+    "alt": "서초동 야경이 보이는 법률사무소 서재",
+    "out": "/templates/p-law/img/hero.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/b0b23851-c18b-4d14-9e18-67cf07899835/image-studio-b0b23851-c18b-4d14-9e18-67cf07899835-1.png",
+    "cost": 98
   },
   {
     "id": "hero-video",
@@ -18,7 +21,10 @@
     "src": "https://images.unsplash.com/photo-1508107536691-b1449928187d?auto=format&fit=crop&w=1600&h=1000&q=72",
     "ratio": "16:9",
     "prompt": "Elegant corridor of a Korean law firm with tall shelves of case files and law books, soft side light, monochrome warm tones, photorealistic, natural light, Korean setting, Korean people, no text, no logo, no watermark",
-    "alt": "법률 서적이 가득한 사무소 복도"
+    "alt": "법률 서적이 가득한 사무소 복도",
+    "out": "/templates/p-law/img/scrub.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/fb91a95b-50f5-4694-8cf8-66307e54b20e/image-studio-fb91a95b-50f5-4694-8cf8-66307e54b20e-1.png",
+    "cost": 97
   },
   {
     "id": "scrub-video",
@@ -32,55 +38,79 @@
     "src": "https://images.unsplash.com/photo-1431540015161-0bf868a2d407?auto=format&fit=crop&w=1000&h=1250&q=72",
     "ratio": "4:5",
     "prompt": "Quiet private consultation room in a Seoul law office, round wooden table, two chairs, window with soft daylight, linen curtains, photorealistic, natural light, Korean setting, Korean people, no text, no logo, no watermark",
-    "alt": "창가에 원목 테이블과 의자가 놓인 상담실"
+    "alt": "창가에 원목 테이블과 의자가 놓인 상담실",
+    "out": "/templates/p-law/img/room.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/21981fa4-b620-4bc7-b89c-07c769fc3e23/image-studio-21981fa4-b620-4bc7-b89c-07c769fc3e23-1.png",
+    "cost": 97
   },
   {
     "id": "person-1",
     "src": "https://images.unsplash.com/photo-1543132220-4bf3de6e10ae?auto=format&fit=crop&w=900&h=1200&q=72",
     "ratio": "3:4",
     "prompt": "Portrait of a Korean male attorney in his late 40s, dark navy suit, confident calm expression, standing in front of a bookshelf, editorial lighting, photorealistic, natural light, Korean setting, Korean people, no text, no logo, no watermark",
-    "alt": "대표변호사 프로필"
+    "alt": "대표변호사 프로필",
+    "out": "/templates/p-law/img/person-1.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/ff9aa627-40c6-44df-bcd8-ef1d25e74c2c/image-studio-ff9aa627-40c6-44df-bcd8-ef1d25e74c2c-1.png",
+    "cost": 97
   },
   {
     "id": "person-2",
     "src": "https://images.unsplash.com/photo-1736939666660-d4c776e0532c?auto=format&fit=crop&w=900&h=1200&q=72",
     "ratio": "3:4",
     "prompt": "Portrait of a Korean female attorney in her 30s holding a document folder, charcoal suit, warm gentle expression, office background softly blurred, photorealistic, natural light, Korean setting, Korean people, no text, no logo, no watermark",
-    "alt": "변호사 프로필"
+    "alt": "변호사 프로필",
+    "out": "/templates/p-law/img/person-2.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/b359d11d-2591-4958-9699-5b0fdfe1561e/image-studio-b359d11d-2591-4958-9699-5b0fdfe1561e-1.png",
+    "cost": 97
   },
   {
     "id": "person-3",
     "src": "https://images.unsplash.com/photo-1665224752136-4dbe2dfc8195?auto=format&fit=crop&w=900&h=1200&q=72",
     "ratio": "3:4",
     "prompt": "Portrait of a Korean male attorney in his 30s with arms crossed, grey suit, modern office with glass wall behind, photorealistic, natural light, Korean setting, Korean people, no text, no logo, no watermark",
-    "alt": "변호사 프로필"
+    "alt": "변호사 프로필",
+    "out": "/templates/p-law/img/person-3.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/e002bfbb-18fe-4e14-b9ff-3c9dcba9430c/image-studio-e002bfbb-18fe-4e14-b9ff-3c9dcba9430c-1.png",
+    "cost": 97
   },
   {
     "id": "area-corp",
     "src": "https://images.unsplash.com/photo-1575282343536-469af953c6e7?auto=format&fit=crop&w=1400&h=610&q=72",
     "ratio": "16:9",
     "prompt": "Close-up of hands reviewing a contract with a fountain pen on a dark wooden desk, Korean office, photorealistic, natural light, Korean setting, Korean people, no text, no logo, no watermark",
-    "alt": "계약서를 검토하는 손"
+    "alt": "계약서를 검토하는 손",
+    "out": "/templates/p-law/img/area-corp.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/ccf6ae9b-acb7-4e5e-a898-22ea1dc8cd0b/image-studio-ccf6ae9b-acb7-4e5e-a898-22ea1dc8cd0b-1.png",
+    "cost": 97
   },
   {
     "id": "area-estate",
     "src": "https://images.unsplash.com/photo-1619771699034-fec6b1aabde3?auto=format&fit=crop&w=1400&h=610&q=72",
     "ratio": "16:9",
     "prompt": "Desk with building blueprints, property registry documents and a brass desk lamp, Seoul apartments visible through the window, photorealistic, natural light, Korean setting, Korean people, no text, no logo, no watermark",
-    "alt": "부동산 서류와 도면이 놓인 책상"
+    "alt": "부동산 서류와 도면이 놓인 책상",
+    "out": "/templates/p-law/img/area-estate.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/89c89dde-646d-4987-aad2-341bb7e92bd5/image-studio-89c89dde-646d-4987-aad2-341bb7e92bd5-1.png",
+    "cost": 97
   },
   {
     "id": "area-labor",
     "src": "https://images.unsplash.com/photo-1738566061846-610d6620720d?auto=format&fit=crop&w=1400&h=610&q=72",
     "ratio": "16:9",
     "prompt": "Korean lawyer explaining documents to a client across a meeting table, respectful atmosphere, photorealistic, natural light, Korean setting, Korean people, no text, no logo, no watermark",
-    "alt": "의뢰인에게 설명하는 변호사"
+    "alt": "의뢰인에게 설명하는 변호사",
+    "out": "/templates/p-law/img/area-labor.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/e2c93043-2eb1-4589-bfef-2acf9bd81c3a/image-studio-e2c93043-2eb1-4589-bfef-2acf9bd81c3a-1.png",
+    "cost": 97
   },
   {
     "id": "area-civil",
     "src": "https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=1400&h=610&q=72",
     "ratio": "16:9",
     "prompt": "Stack of Korean law books and case binders with reading glasses, warm library light, photorealistic, natural light, Korean setting, Korean people, no text, no logo, no watermark",
-    "alt": "법률 서적과 안경"
+    "alt": "법률 서적과 안경",
+    "out": "/templates/p-law/img/area-civil.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/cb4b97e7-ba64-44a8-a352-87cf5d7dcfee/image-studio-cb4b97e7-ba64-44a8-a352-87cf5d7dcfee-1.png",
+    "cost": 97
   }
 ]

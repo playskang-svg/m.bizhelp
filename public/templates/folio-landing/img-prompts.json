@@ -4,41 +4,59 @@
     "src": "https://images.unsplash.com/photo-1612179343574-31b219a3915c?auto=format&fit=crop&w=640&h=800&q=72",
     "ratio": "4:5",
     "prompt": "Top-down product photo of a Korean lunch box set on a ceramic plate with soft shadows, minimal styling, no text, no letters, no logos, no signage, photorealistic photo, natural light",
-    "alt": "도자기 접시에 담긴 요리"
+    "alt": "도자기 접시에 담긴 요리",
+    "out": "/templates/folio-landing/img/w1.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/430cb097-8262-4f80-95eb-17f10f854a20/image-studio-430cb097-8262-4f80-95eb-17f10f854a20-1.png",
+    "cost": 97
   },
   {
     "id": "w2",
     "src": "https://images.unsplash.com/photo-1633381521050-26bb467d9d5a?auto=format&fit=crop&w=640&h=800&q=72",
     "ratio": "4:5",
     "prompt": "Korean female model in a blazer posing in a minimal photo studio with soft light, no text, no letters, no logos, no signage, photorealistic photo, natural light",
-    "alt": "스튜디오에서 촬영한 모델"
+    "alt": "스튜디오에서 촬영한 모델",
+    "out": "/templates/folio-landing/img/w2.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/31f0e22d-c71d-4dfd-9cbe-fc4b8c662f87/image-studio-31f0e22d-c71d-4dfd-9cbe-fc4b8c662f87-1.png",
+    "cost": 97
   },
   {
     "id": "w3",
     "src": "https://images.unsplash.com/photo-1592106163564-ff2e75907459?auto=format&fit=crop&w=640&h=800&q=72",
     "ratio": "4:5",
     "prompt": "Cozy Korean neighborhood cafe interior with wooden counter, warm light, no visible signage text, no text, no letters, no logos, no signage, photorealistic photo, natural light",
-    "alt": "카페 내부"
+    "alt": "카페 내부",
+    "out": "/templates/folio-landing/img/w3.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/b1bc8f17-7fe0-4545-b976-8d27313a4691/image-studio-b1bc8f17-7fe0-4545-b976-8d27313a4691-1.png",
+    "cost": 97
   },
   {
     "id": "w4",
     "src": "https://images.unsplash.com/photo-1687298703924-0d11be697d8b?auto=format&fit=crop&w=640&h=800&q=72",
     "ratio": "4:5",
     "prompt": "Korean woman looking over her shoulder toward the camera in soft daylight, cinematic still frame, no text, no letters, no logos, no signage, photorealistic photo, natural light",
-    "alt": "어깨 너머로 카메라를 보는 여성"
+    "alt": "어깨 너머로 카메라를 보는 여성",
+    "out": "/templates/folio-landing/img/w4.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/8120efdf-a38b-410c-9f9e-1bf72975c755/image-studio-8120efdf-a38b-410c-9f9e-1bf72975c755-1.png",
+    "cost": 97
   },
   {
     "id": "w5",
     "src": "https://images.unsplash.com/photo-1738566061688-47e66a008254?auto=format&fit=crop&w=640&h=800&q=72",
     "ratio": "4:5",
     "prompt": "Designer desk with a monitor showing a colorful abstract layout without readable text, Korean office, no text, no letters, no logos, no signage, photorealistic photo, natural light",
-    "alt": "모니터로 작업을 확인하는 모습"
+    "alt": "모니터로 작업을 확인하는 모습",
+    "out": "/templates/folio-landing/img/w5.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/58de4a5f-3ac3-4c0d-b516-fac03f65b9eb/image-studio-58de4a5f-3ac3-4c0d-b516-fac03f65b9eb-1.png",
+    "cost": 97
   },
   {
     "id": "w6",
     "src": "https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=640&h=800&q=72",
     "ratio": "4:5",
     "prompt": "Bright open Korean startup office with large windows and plants, empty desks, no text, no letters, no logos, no signage, photorealistic photo, natural light",
-    "alt": "창이 넓은 사무실"
+    "alt": "창이 넓은 사무실",
+    "out": "/templates/folio-landing/img/w6.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/43286c67-6b2f-410d-8198-24e1f72aec9e/image-studio-43286c67-6b2f-410d-8198-24e1f72aec9e-1.png",
+    "cost": 97
   }
 ]

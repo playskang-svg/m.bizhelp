@@ -1,30 +1,42 @@
 [
- {
-  "id": "lv-basic",
-  "src": "https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=900&q=70&auto=format&fit=crop",
-  "ratio": "16:9",
-  "prompt": "hands of a Korean middle school student solving math problems in a notebook with a pencil on a desk, workbook open, afternoon study, photorealistic, natural soft light, no text, no logos, no watermark",
-  "alt": "연습장에 수학 문제를 푸는 학생의 손"
- },
- {
-  "id": "lv-school",
-  "src": "https://images.unsplash.com/photo-1509062522246-3755977927d7?w=900&q=70&auto=format&fit=crop",
-  "ratio": "16:9",
-  "prompt": "small math academy classroom in Korea, teacher at a whiteboard with equations blurred, students seen from behind, bright fluorescent light, photorealistic, natural soft light, no text, no logos, no watermark",
-  "alt": "선생님 설명을 듣는 학생들이 있는 교실"
- },
- {
-  "id": "lv-adv",
-  "src": "https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?w=900&q=70&auto=format&fit=crop",
-  "ratio": "16:9",
-  "prompt": "quiet self-study room in a Korean academy with individual desks and bookshelves, warm desk lamps, evening, photorealistic, natural soft light, no text, no logos, no watermark",
-  "alt": "책장이 늘어선 조용한 자습 공간"
- },
- {
-  "id": "seminar",
-  "src": "https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=1100&q=70&auto=format&fit=crop",
-  "ratio": "4:3",
-  "prompt": "Korean parents and teenagers seated in rows at an academy admissions information session, presenter at the front near a screen, faces mostly from behind, photorealistic, natural soft light, no text, no logos, no watermark",
-  "alt": "설명회장에서 발표를 듣는 학부모와 학생들"
- }
+  {
+    "id": "lv-basic",
+    "src": "https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=900&q=70&auto=format&fit=crop",
+    "ratio": "16:9",
+    "prompt": "hands of a Korean middle school student solving math problems in a notebook with a pencil on a desk, workbook open, afternoon study, photorealistic, natural soft light, no text, no logos, no watermark",
+    "alt": "연습장에 수학 문제를 푸는 학생의 손",
+    "out": "/templates/edu-landing/img/lv-basic.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/63bfb411-564f-438d-8904-77fecba2dd69/image-studio-63bfb411-564f-438d-8904-77fecba2dd69-1.png",
+    "cost": 97
+  },
+  {
+    "id": "lv-school",
+    "src": "https://images.unsplash.com/photo-1509062522246-3755977927d7?w=900&q=70&auto=format&fit=crop",
+    "ratio": "16:9",
+    "prompt": "small math academy classroom in Korea, teacher at a whiteboard with equations blurred, students seen from behind, bright fluorescent light, photorealistic, natural soft light, no text, no logos, no watermark",
+    "alt": "선생님 설명을 듣는 학생들이 있는 교실",
+    "out": "/templates/edu-landing/img/lv-school.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/0c83cc83-db82-42f8-89b1-2872e47af036/image-studio-0c83cc83-db82-42f8-89b1-2872e47af036-1.png",
+    "cost": 97
+  },
+  {
+    "id": "lv-adv",
+    "src": "https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?w=900&q=70&auto=format&fit=crop",
+    "ratio": "16:9",
+    "prompt": "quiet self-study room in a Korean academy with individual desks and bookshelves, warm desk lamps, evening, photorealistic, natural soft light, no text, no logos, no watermark",
+    "alt": "책장이 늘어선 조용한 자습 공간",
+    "out": "/templates/edu-landing/img/lv-adv.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/c7e31ec2-ff21-4787-91a2-3669b2a6f8bb/image-studio-c7e31ec2-ff21-4787-91a2-3669b2a6f8bb-1.png",
+    "cost": 97
+  },
+  {
+    "id": "seminar",
+    "src": "https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=1100&q=70&auto=format&fit=crop",
+    "ratio": "4:3",
+    "prompt": "Korean parents and teenagers seated in rows at an academy admissions information session, presenter at the front near a screen, faces mostly from behind, photorealistic, natural soft light, no text, no logos, no watermark",
+    "alt": "설명회장에서 발표를 듣는 학부모와 학생들",
+    "out": "/templates/edu-landing/img/seminar.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/1070f0b8-10de-4563-a36a-b3b48dda4923/image-studio-1070f0b8-10de-4563-a36a-b3b48dda4923-1.png",
+    "cost": 97
+  }
 ]

@@ -4,7 +4,10 @@
     "src": "https://assets.mixkit.co/videos/48561/48561-thumb-720-0.jpg",
     "ratio": "16:9",
     "prompt": "wide shot of a Korean woman in sage activewear doing a slow controlled stretch on a wooden reformer, morning sunlight through tall windows. Setting: a minimal pilates studio in Bundang with sage green and sand beige tones, wooden reformers, large windows. photorealistic, shot in South Korea, Korean people, natural skin texture, soft natural light, shallow depth of field, editorial commercial photography, no text, no letters, no logos, no watermark.",
-    "alt": "리포머에서 스트레칭하는 모습"
+    "alt": "리포머에서 스트레칭하는 모습",
+    "out": "/templates/p-pilates/img/hero.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/d226f81a-02d1-413c-872c-6d063c4aacee/image-studio-d226f81a-02d1-413c-872c-6d063c4aacee-1.png",
+    "cost": 98
   },
   {
     "id": "hero-video",
@@ -18,7 +21,10 @@
     "src": "https://assets.mixkit.co/videos/48550/48550-thumb-720-0.jpg",
     "ratio": "16:9",
     "prompt": "Korean instructor guiding a student's posture on a reformer, hands lightly on her shoulder, calm studio. Setting: a minimal pilates studio in Bundang with sage green and sand beige tones, wooden reformers, large windows. photorealistic, shot in South Korea, Korean people, natural skin texture, soft natural light, shallow depth of field, editorial commercial photography, no text, no letters, no logos, no watermark.",
-    "alt": "강사가 자세를 잡아 주는 수업"
+    "alt": "강사가 자세를 잡아 주는 수업",
+    "out": "/templates/p-pilates/img/process.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/7e0d01e5-ec06-4b19-996a-9e158052db9c/image-studio-7e0d01e5-ec06-4b19-996a-9e158052db9c-1.png",
+    "cost": 98
   },
   {
     "id": "process-video",
@@ -32,55 +38,79 @@
     "src": "https://assets.mixkit.co/videos/48556/48556-thumb-720-0.jpg",
     "ratio": "3:4",
     "prompt": "one-on-one reformer session, Korean female instructor and student, bright minimal studio. Setting: a minimal pilates studio in Bundang with sage green and sand beige tones, wooden reformers, large windows. photorealistic, shot in South Korea, Korean people, natural skin texture, soft natural light, shallow depth of field, editorial commercial photography, no text, no letters, no logos, no watermark.",
-    "alt": "1:1 기구 수업"
+    "alt": "1:1 기구 수업",
+    "out": "/templates/p-pilates/img/img-01.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/feaf55f4-1846-4919-9e57-100da0f3bd8f/image-studio-feaf55f4-1846-4919-9e57-100da0f3bd8f-1.png",
+    "cost": 98
   },
   {
     "id": "img-02",
     "src": "https://assets.mixkit.co/videos/48548/48548-thumb-720-0.jpg",
     "ratio": "3:4",
     "prompt": "small group of Korean women on several reformers in a row, synchronized movement. Setting: a minimal pilates studio in Bundang with sage green and sand beige tones, wooden reformers, large windows. photorealistic, shot in South Korea, Korean people, natural skin texture, soft natural light, shallow depth of field, editorial commercial photography, no text, no letters, no logos, no watermark.",
-    "alt": "그룹 기구 수업"
+    "alt": "그룹 기구 수업",
+    "out": "/templates/p-pilates/img/img-02.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/5c5d4449-3f97-4317-bf32-55202fe9ceb6/image-studio-5c5d4449-3f97-4317-bf32-55202fe9ceb6-1.png",
+    "cost": 98
   },
   {
     "id": "img-03",
     "src": "https://assets.mixkit.co/videos/45764/45764-thumb-720-0.jpg",
     "ratio": "3:4",
     "prompt": "mat pilates with a pilates ring and small ball, Korean woman on a beige mat. Setting: a minimal pilates studio in Bundang with sage green and sand beige tones, wooden reformers, large windows. photorealistic, shot in South Korea, Korean people, natural skin texture, soft natural light, shallow depth of field, editorial commercial photography, no text, no letters, no logos, no watermark.",
-    "alt": "소도구 수업"
+    "alt": "소도구 수업",
+    "out": "/templates/p-pilates/img/img-03.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/16f0b85f-5494-4564-b922-370667cea123/image-studio-16f0b85f-5494-4564-b922-370667cea123-1.png",
+    "cost": 98
   },
   {
     "id": "img-04",
     "src": "https://assets.mixkit.co/videos/48566/48566-thumb-720-0.jpg",
     "ratio": "3:4",
     "prompt": "instructor assisting a Korean man with gentle rehab exercise on a cadillac. Setting: a minimal pilates studio in Bundang with sage green and sand beige tones, wooden reformers, large windows. photorealistic, shot in South Korea, Korean people, natural skin texture, soft natural light, shallow depth of field, editorial commercial photography, no text, no letters, no logos, no watermark.",
-    "alt": "재활 연계 수업"
+    "alt": "재활 연계 수업",
+    "out": "/templates/p-pilates/img/img-04.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/50c60b12-3921-4d9b-830b-f2d477917010/image-studio-50c60b12-3921-4d9b-830b-f2d477917010-1.png",
+    "cost": 98
   },
   {
     "id": "img-05",
     "src": "https://assets.mixkit.co/videos/48565/48565-thumb-720-0.jpg",
     "ratio": "1:1",
     "prompt": "portrait of a Korean female pilates instructor in her 30s, sage outfit, arms crossed, warm smile. Setting: a minimal pilates studio in Bundang with sage green and sand beige tones, wooden reformers, large windows. photorealistic, shot in South Korea, Korean people, natural skin texture, soft natural light, shallow depth of field, editorial commercial photography, no text, no letters, no logos, no watermark.",
-    "alt": "대표 강사 이온"
+    "alt": "대표 강사 이온",
+    "out": "/templates/p-pilates/img/img-05.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/f5c6aec8-781e-47aa-9d93-035d0d1abb98/image-studio-f5c6aec8-781e-47aa-9d93-035d0d1abb98-1.png",
+    "cost": 119
   },
   {
     "id": "img-06",
     "src": "https://assets.mixkit.co/videos/48559/48559-thumb-720-0.jpg",
     "ratio": "1:1",
     "prompt": "portrait of a Korean female instructor demonstrating a spine stretch. Setting: a minimal pilates studio in Bundang with sage green and sand beige tones, wooden reformers, large windows. photorealistic, shot in South Korea, Korean people, natural skin texture, soft natural light, shallow depth of field, editorial commercial photography, no text, no letters, no logos, no watermark.",
-    "alt": "강사 문결"
+    "alt": "강사 문결",
+    "out": "/templates/p-pilates/img/img-06.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/9f7bb481-9cad-4a09-bdc7-56d377a93af0/image-studio-9f7bb481-9cad-4a09-bdc7-56d377a93af0-1.png",
+    "cost": 119
   },
   {
     "id": "img-07",
     "src": "https://assets.mixkit.co/videos/48562/48562-thumb-720-0.jpg",
     "ratio": "1:1",
     "prompt": "portrait of a young Korean female instructor beside a reformer, friendly expression. Setting: a minimal pilates studio in Bundang with sage green and sand beige tones, wooden reformers, large windows. photorealistic, shot in South Korea, Korean people, natural skin texture, soft natural light, shallow depth of field, editorial commercial photography, no text, no letters, no logos, no watermark.",
-    "alt": "강사 하나"
+    "alt": "강사 하나",
+    "out": "/templates/p-pilates/img/img-07.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/7450ed0f-d064-408f-9d67-e29fdeaf84c0/image-studio-7450ed0f-d064-408f-9d67-e29fdeaf84c0-1.png",
+    "cost": 119
   },
   {
     "id": "img-08",
     "src": "https://assets.mixkit.co/videos/48550/48550-thumb-720-0.jpg",
     "ratio": "3:4",
     "prompt": "Korean woman doing a reformer footwork exercise, soft side light, calm mood. Setting: a minimal pilates studio in Bundang with sage green and sand beige tones, wooden reformers, large windows. photorealistic, shot in South Korea, Korean people, natural skin texture, soft natural light, shallow depth of field, editorial commercial photography, no text, no letters, no logos, no watermark.",
-    "alt": "리포머 체험 수업"
+    "alt": "리포머 체험 수업",
+    "out": "/templates/p-pilates/img/img-08.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/51127730-4889-42da-bbd1-ee6cedcaed0b/image-studio-51127730-4889-42da-bbd1-ee6cedcaed0b-1.png",
+    "cost": 98
   }
 ]
