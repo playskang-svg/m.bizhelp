@@ -1,4 +1,4 @@
-// 홈 '업종별 대표 화면'(#showcase)을 유료 템플릿(P번호) 템플릿으로 채운다.
+// 홈 '업종별 대표 화면'(#showcase)을 유료(P번호) 템플릿으로 채운다.
 //   node scripts/home-showcase.mjs [png 폴더]   (png 폴더가 있으면 <slug>-d.png 로 -d2x.webp 도 만든다)
 import fs from 'node:fs';
 import path from 'node:path';
@@ -30,7 +30,7 @@ let h = fs.readFileSync(P, 'utf8').replace(/\r\n/g, '\n');
 const s0 = h.indexOf('<section class="sec showcase" id="showcase"');
 const s1 = h.indexOf('</section>', s0);
 let sec = h.slice(s0, s1);
-sec = sec.replace(/<p class="eyebrow rv"><b>01<\/b>(<span class="ln" aria-hidden="true"><\/span>)[^<]*<\/p>/, `<p class="eyebrow rv"><b>01</b>$1유료 템플릿 ${pro.length}종</p>`)
+sec = sec.replace(/<p class="eyebrow rv"><b>01<\/b>(<span class="ln" aria-hidden="true"><\/span>)[^<]*<\/p>/, `<p class="eyebrow rv"><b>01</b>$1유료 ${pro.length}종</p>`)
   .replace(/<h2 id="h-show" class="rv">[\s\S]*?<\/h2>/, '<h2 id="h-show" class="rv">살아 숨 쉬는 듯한 홈페이지,<br>업종마다 준비했어요</h2>')
   .replace(/(<p class="lead rv">)[\s\S]*?(<\/p>)/, '$1천천히 내려 보세요. 업종마다 다른 유료 템플릿이 차례로 펼쳐져요.$2')
   .replace(/<em id="stage-name">[^<]*<\/em>/, `<em id="stage-name">${CH[0].name}</em>`);
@@ -44,7 +44,7 @@ CH.forEach((c, i) => {
           <h3>${c.name}</h3>
           <p class="ch-text">${c.text}</p>
           <ul class="ch-names">${list.map((t) => `<li>${esc(t.code)} ${esc(t.title)}</li>`).join('')}</ul>
-          <button type="button" class="ch-go" data-go="pro">유료 템플릿 ${pro.length}종 보기<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+          <button type="button" class="ch-go" data-go="pro">유료 ${pro.length}종 보기<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button>
         </li>`;
   sec = sec.replace(new RegExp(`<li class="chapter[^"]*" data-i="${i}"[\\s\\S]*?</li>\\n(?=\\s*(<li class="chapter|</ol>))`), li + '\n');
 });
