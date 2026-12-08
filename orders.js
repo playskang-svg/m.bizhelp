@@ -423,7 +423,7 @@ function orderPage(env, url, templates, request) {
 <p class="lead">결제하기를 누르면 입금 안내와 함께 제작 의뢰서가 바로 열려요. 착수금(제작비의 절반) 입금이 확인되면 제작을 시작하고, 나머지 절반은 오픈 전에 내시면 돼요.</p>
 <form id="f" novalidate>
 <div class="card"><label>상품</label><div class="opts">${opts}</div>
-${tpl ? `<p class="note">고른 템플릿: <b>${esc(tpl.code || "")} ${esc(tpl.title)}</b> (${esc(tpl.name)})${isProTpl ? " · 유료 템플릿(영상 포함)은 결제가 확인되면 신청서에서 바로 고를 수 있어요" : ""} · <a href="/templates/${esc(tpl.slug)}/" target="_blank" rel="noopener">미리보기</a></p>` : '<p class="note">템플릿은 의뢰서에서 고르셔도 돼요. <a href="/#templates">템플릿 보기</a></p>'}
+${tpl ? `<p class="note">고른 템플릿: <b>${esc(tpl.code || "")} ${esc(tpl.title)}</b> (${esc(tpl.name)})${isProTpl ? " · 유료 템플릿은 결제가 확인되면 신청서에서 바로 고를 수 있어요" : ""} · <a href="/templates/${esc(tpl.slug)}/" target="_blank" rel="noopener">미리보기</a></p>` : '<p class="note">템플릿은 의뢰서에서 고르셔도 돼요. <a href="/#templates">템플릿 보기</a></p>'}
 <input type="hidden" name="tpl" value="${esc(tpl ? tpl.slug : '')}"></div>
 <div class="card">
 <div class="f"><label for="name">이름 또는 상호</label><input type="text" id="name" name="name" autocomplete="organization" required></div>
