@@ -1,0 +1,58 @@
+[
+  {
+    "id": "hero",
+    "src": "https://images.unsplash.com/photo-1586528116022-aeda1613c63d?auto=format&fit=crop&w=1600&h=900&q=72",
+    "ratio": "16:9",
+    "prompt": "Korean workers in safety vests walking through a large bright logistics warehouse aisle, wide shot, no text, no letters, no logos, no signage, photorealistic photo, natural light",
+    "alt": "물류 창고 통로를 오가는 작업자들",
+    "page": "index"
+  },
+  {
+    "id": "manager",
+    "src": "https://images.unsplash.com/photo-1680992046626-418f7e910589?auto=format&fit=crop&w=900&h=675&q=72",
+    "ratio": "4:3",
+    "prompt": "Korean site manager in a vest checking a tablet in a logistics center, coordinating staff, no text, no letters, no logos, no signage, photorealistic photo, natural light",
+    "alt": "물류센터에서 태블릿을 확인하는 관리자",
+    "page": "index"
+  },
+  {
+    "id": "f-dispatch",
+    "src": "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=800&h=500&q=72",
+    "ratio": "16:10",
+    "prompt": "Korean office staff working together in a bright meeting room, professional atmosphere, no text, no letters, no logos, no signage, photorealistic photo, natural light",
+    "alt": "회의실에서 대화하는 직원들",
+    "page": "service"
+  },
+  {
+    "id": "f-contract",
+    "src": "https://images.unsplash.com/photo-1589793463357-5fb813435467?auto=format&fit=crop&w=800&h=500&q=72",
+    "ratio": "16:10",
+    "prompt": "Korean factory workers on an assembly line packing products, organized and clean, no text, no letters, no logos, no signage, photorealistic photo, natural light",
+    "alt": "조립 라인에서 작업하는 사람들",
+    "page": "service"
+  },
+  {
+    "id": "f-facility",
+    "src": "https://images.unsplash.com/photo-1718152421680-d1580e843cc9?auto=format&fit=crop&w=800&h=500&q=72",
+    "ratio": "16:10",
+    "prompt": "Korean cleaning staff in a yellow vest operating a floor cleaning machine in a building lobby, no text, no letters, no logos, no signage, photorealistic photo, natural light",
+    "alt": "바닥 청소 장비를 다루는 작업자",
+    "page": "service"
+  },
+  {
+    "id": "job-team",
+    "src": "https://images.unsplash.com/photo-1760161306014-e2dcc13cbdf8?auto=format&fit=crop&w=900&h=560&q=72",
+    "ratio": "16:10",
+    "prompt": "Back view of two Korean workers in safety helmets and vests at an industrial site, no text, no letters, no logos, no signage, photorealistic photo, natural light",
+    "alt": "안전모를 쓴 작업자 두 명의 뒷모습",
+    "page": "job"
+  },
+  {
+    "id": "office",
+    "src": "https://images.unsplash.com/photo-1497215842964-222b430dc094?auto=format&fit=crop&w=900&h=560&q=72",
+    "ratio": "16:10",
+    "prompt": "Modern Korean HR company office with a meeting room and counseling desk, bright and tidy, no text, no letters, no logos, no signage, photorealistic photo, natural light",
+    "alt": "회의실이 있는 사무실",
+    "page": "contact"
+  }
+]

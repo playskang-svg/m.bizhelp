@@ -1,0 +1,44 @@
+[
+  {
+    "id": "w1",
+    "src": "https://images.unsplash.com/photo-1612179343574-31b219a3915c?auto=format&fit=crop&w=640&h=800&q=72",
+    "ratio": "4:5",
+    "prompt": "Top-down product photo of a Korean lunch box set on a ceramic plate with soft shadows, minimal styling, no text, no letters, no logos, no signage, photorealistic photo, natural light",
+    "alt": "도자기 접시에 담긴 요리"
+  },
+  {
+    "id": "w2",
+    "src": "https://images.unsplash.com/photo-1633381521050-26bb467d9d5a?auto=format&fit=crop&w=640&h=800&q=72",
+    "ratio": "4:5",
+    "prompt": "Korean female model in a blazer posing in a minimal photo studio with soft light, no text, no letters, no logos, no signage, photorealistic photo, natural light",
+    "alt": "스튜디오에서 촬영한 모델"
+  },
+  {
+    "id": "w3",
+    "src": "https://images.unsplash.com/photo-1592106163564-ff2e75907459?auto=format&fit=crop&w=640&h=800&q=72",
+    "ratio": "4:5",
+    "prompt": "Cozy Korean neighborhood cafe interior with wooden counter, warm light, no visible signage text, no text, no letters, no logos, no signage, photorealistic photo, natural light",
+    "alt": "카페 내부"
+  },
+  {
+    "id": "w4",
+    "src": "https://images.unsplash.com/photo-1687298703924-0d11be697d8b?auto=format&fit=crop&w=640&h=800&q=72",
+    "ratio": "4:5",
+    "prompt": "Korean woman looking over her shoulder toward the camera in soft daylight, cinematic still frame, no text, no letters, no logos, no signage, photorealistic photo, natural light",
+    "alt": "어깨 너머로 카메라를 보는 여성"
+  },
+  {
+    "id": "w5",
+    "src": "https://images.unsplash.com/photo-1738566061688-47e66a008254?auto=format&fit=crop&w=640&h=800&q=72",
+    "ratio": "4:5",
+    "prompt": "Designer desk with a monitor showing a colorful abstract layout without readable text, Korean office, no text, no letters, no logos, no signage, photorealistic photo, natural light",
+    "alt": "모니터로 작업을 확인하는 모습"
+  },
+  {
+    "id": "w6",
+    "src": "https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=640&h=800&q=72",
+    "ratio": "4:5",
+    "prompt": "Bright open Korean startup office with large windows and plants, empty desks, no text, no letters, no logos, no signage, photorealistic photo, natural light",
+    "alt": "창이 넓은 사무실"
+  }
+]

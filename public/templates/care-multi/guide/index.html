@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,follow">
+<title>이용 절차 | 온정 재가복지센터 · 비즈헬프 템플릿</title>
+<meta name="description" content="장기요양 등급 신청 절차와 비용 안내">
+<meta name="theme-color" content="#2f6b4f">
+<meta property="og:type" content="website">
+<meta property="og:title" content="재가복지·방문요양센터 (여러 페이지) 홈페이지 템플릿 · 비즈헬프">
+<meta property="og:description" content="장기요양 등급 신청 절차와 비용 안내">
+<meta property="og:url" content="https://m.bizhelp.kr/templates/care-multi/guide/">
+<meta property="og:image" content="https://m.bizhelp.kr/img/shots/care-multi-og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@700;800&display=swap">
+<style>
+*,*::before,*::after{box-sizing:border-box}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-size:var(--fs,16px);line-height:1.7;word-break:keep-all;overflow-wrap:anywhere;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit;color:inherit}
+.wrap{width:min(100% - 40px,1160px);margin:0 auto}
+.skip{position:absolute;left:-9999px}.skip:focus{left:12px;top:12px;z-index:99;background:#fff;padding:8px 12px;border-radius:8px}
+.hd{position:sticky;top:0;z-index:40;background:var(--hdbg);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hd .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:68px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;letter-spacing:-.02em}
+.logo small{display:block;font-size:11px;font-weight:500;color:var(--muted);letter-spacing:0}
+.gnb{display:flex;gap:4px;align-items:center}
+.gnb a{padding:8px 14px;border-radius:999px;font-weight:600;font-size:15px;color:var(--ink2)}
+.gnb a:hover{background:var(--alt)}
+.gnb a[aria-current=page]{background:var(--acc-soft);color:var(--acc-ink)}
+.gnb a.cta{background:var(--acc);color:var(--on-acc);margin-left:6px}
+.gnb a.cta[aria-current=page]{background:var(--acc-ink);color:#fff}
+.mt{display:none;width:44px;height:44px;border:1px solid var(--line);border-radius:12px;background:transparent;align-items:center;justify-content:center;cursor:pointer}
+.mt span{display:block;width:18px;height:2px;background:currentColor;box-shadow:0 6px 0 currentColor,0 -6px 0 currentColor}
+@media (max-width:860px){.mt{display:flex}.gnb{position:absolute;left:0;right:0;top:68px;flex-direction:column;align-items:stretch;padding:12px 20px 20px;background:var(--bg);border-bottom:1px solid var(--line);display:none}.gnb.open{display:flex}.gnb a{padding:12px 14px}.gnb a.cta{margin:6px 0 0;text-align:center}}
+.sec{padding:88px 0}.sec.alt{background:var(--alt)}
+.eye{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.08em;color:var(--acc-ink);margin:0 0 10px}
+h1,h2,h3{line-height:1.3;letter-spacing:-.02em;margin:0}
+h2{font-size:clamp(26px,3.6vw,38px);margin-bottom:14px}
+.lead{color:var(--muted);font-size:1.06em;margin:0 0 36px;max-width:640px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 24px;border-radius:var(--r-btn,999px);font-weight:700;border:1.5px solid transparent;cursor:pointer}
+.btn.pri{background:var(--acc);color:var(--on-acc)}.btn.line{border-color:currentColor}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:6px;background:var(--acc-soft);color:var(--acc-ink)}
+.ex{font-size:11px;font-weight:700;color:#b45309;background:#fef3c7;border-radius:5px;padding:1px 6px;vertical-align:2px;margin-left:4px}
+.grid{display:grid;gap:20px}.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+@media (max-width:860px){.g3,.g4{grid-template-columns:repeat(2,1fr)}}@media (max-width:560px){.g2,.g3,.g4{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r,18px);padding:26px}
+.ph{border-radius:var(--r,18px);overflow:hidden;background:var(--alt)}.ph img{width:100%;height:100%;object-fit:cover}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{padding:14px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{color:var(--muted);font-weight:600;font-size:13px}
+.form{display:grid;gap:14px}.form label{display:grid;gap:6px;font-weight:600;font-size:14px}
+.form input,.form select,.form textarea{width:100%;min-height:48px;padding:10px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:#111}
+.form textarea{min-height:110px;resize:vertical}.form .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media (max-width:520px){.form .row{grid-template-columns:1fr}}
+.form .agree{display:flex;gap:8px;align-items:flex-start;font-weight:500;font-size:13px;color:var(--muted)}.form .agree input{width:18px;min-height:18px;margin-top:3px}
+.note{display:none;padding:14px 16px;border-radius:12px;background:var(--acc-soft);color:var(--acc-ink);font-weight:600;font-size:14px}.note.on{display:block}
+.faq details{border-bottom:1px solid var(--line);padding:18px 0}.faq summary{font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px}.faq summary::after{content:'+';font-weight:400;font-size:22px;line-height:1}.faq details[open] summary::after{content:'−'}.faq p{margin:10px 0 0;color:var(--muted)}
+.ft{background:var(--ftbg);color:var(--ftink);padding:56px 0 110px;font-size:14px}.ft .wrap{display:grid;gap:18px}.ft b{color:#fff}.ft p{margin:0;opacity:.85}.ft nav{display:flex;flex-wrap:wrap;gap:6px 18px}.ft nav a{opacity:.9}
+.sub-hero{padding:64px 0 40px;background:var(--alt);border-bottom:1px solid var(--line)}.sub-hero h1{font-size:clamp(30px,4.4vw,46px)}.sub-hero p{color:var(--muted);margin:12px 0 0}
+.crumb{font-size:13px;color:var(--muted);margin-bottom:10px}
+.subnav{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}.subnav a{padding:7px 14px;border:1px solid var(--line);border-radius:999px;font-size:14px;background:var(--bg)}
+.next{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:28px;border-radius:var(--r,18px);background:var(--acc-soft);color:var(--acc-ink);font-weight:700;margin-top:8px}
+.sticky-cta{position:fixed;left:12px;right:12px;bottom:12px;z-index:45;display:none;gap:8px}
+.sticky-cta a{flex:1;min-height:52px;display:flex;align-items:center;justify-content:center;border-radius:14px;font-weight:800;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+@media (max-width:760px){.sticky-cta{display:flex;transform:translateY(140%);transition:transform .3s}.sticky-cta.on{transform:none}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+:root{--fs:18px;--bg:#fbf8f1;--alt:#f1ebdd;--card:#fff;--ink:#1f2a22;--ink2:#2f3b33;--muted:#5b655d;--line:#e2dac8;--acc:#2f6b4f;--acc-ink:#24543d;--acc-soft:#e1eee5;--on-acc:#fff;--hdbg:rgba(251,248,241,.94);--ftbg:#1f2a22;--ftink:#c9d2c9;--r:20px}
+h1,h2,h3,.logo{font-family:"Nanum Myeongjo",serif;font-weight:800}
+.logo .mk{width:40px;height:40px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font-size:18px}
+.gnb a{font-size:17px}
+.call{display:inline-flex;align-items:center;gap:8px;background:#d9622b;color:#fff;font-weight:800;border-radius:12px;padding:10px 16px}
+.hero .ph{aspect-ratio:21/8;border-radius:0}
+.hero .box{position:relative;margin-top:-120px;background:#fff;border-radius:26px;padding:44px;box-shadow:0 24px 60px rgba(40,50,30,.12);display:grid;grid-template-columns:1.4fr 1fr;gap:36px;align-items:center}
+.hero h1{font-size:clamp(32px,4.6vw,52px)}.hero p{color:var(--muted);margin:16px 0 0}
+.hero .acts{display:grid;gap:10px}.hero .acts .btn{min-height:60px;font-size:19px}
+.svc{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}.svc .ph{aspect-ratio:4/3;border-radius:16px;margin-bottom:16px}.svc h3{font-size:24px}
+.big-steps{display:grid;gap:14px;counter-reset:s;padding:0;margin:0}.big-steps li{list-style:none;display:grid;grid-template-columns:64px 1fr;gap:18px;align-items:start;background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px}
+.big-steps li::before{counter-increment:s;content:counter(s);width:56px;height:56px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font-size:24px;font-weight:800;font-family:"Nanum Myeongjo",serif}
+.big-steps b{font-size:20px}.big-steps p{margin:4px 0 0;color:var(--muted)}
+.grade{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}.grade div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;text-align:center}.grade b{display:block;font-size:22px;color:var(--acc-ink)}
+@media (max-width:860px){.hero .ph{aspect-ratio:4/3}.hero .box{margin-top:-60px;grid-template-columns:1fr;padding:28px}.svc{grid-template-columns:1fr}.grade{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">본문 바로가기</a>
+<header class="hd"><div class="wrap">
+<a class="logo" href="../"><span class="mk" aria-hidden="true">온</span><span>온정 재가복지센터<small>방문요양 · 방문목욕 · 방문간호</small></span></a>
+<button class="mt" type="button" aria-controls="gnb" aria-expanded="false" aria-label="메뉴 열기"><span></span></button>
+<nav class="gnb" id="gnb" aria-label="주 메뉴"><a href="../">홈</a><a href="../service/">서비스 안내</a><a href="../guide/" aria-current="page">이용 절차</a><a href="../contact/" class="cta">상담 신청</a></nav>
+</div></header>
+<main id="main">
+
+<section class="sub-hero"><div class="wrap"><p class="crumb">홈 / 이용 절차</p><h1>장기요양 등급 신청부터 이용까지</h1><p>처음이시면 이 순서대로 보시면 됩니다. 서류 준비는 저희가 같이 도와 드려요.</p></div></section>
+<section class="sec"><div class="wrap"><ol class="big-steps">
+<li><div><b>공단에 장기요양 인정 신청</b><p>본인이나 가족이 국민건강보험공단 지사, 전화, 누리집으로 신청해요.</p></div></li>
+<li><div><b>공단 직원 방문 조사</b><p>집으로 찾아와 어르신의 생활 모습을 확인해요. 저희가 미리 준비할 점을 알려 드려요.</p></div></li>
+<li><div><b>의사소견서 제출</b><p>안내받은 기간 안에 병원에서 발급받아 내면 됩니다.</p></div></li>
+<li><div><b>등급 판정 결과 받기</b><p>보통 신청 후 [30]일 안팎에 결과가 나와요.</p></div></li>
+<li><div><b>센터와 계약하고 서비스 시작</b><p>등급과 급여 한도에 맞춰 요일과 시간을 정해요.</p></div></li>
+</ol></div></section>
+<section class="sec alt"><div class="wrap"><h2>장기요양 등급</h2><p class="lead">등급은 공단이 판정해요. 센터는 결과에 맞춰 이용 계획을 안내합니다.</p>
+<div class="grade"><div><b>1등급</b>전적인 도움 필요</div><div><b>2등급</b>상당 부분 도움</div><div><b>3등급</b>부분적 도움</div><div><b>4등급</b>일정 부분 도움</div><div><b>5등급</b>치매 진단 어르신</div><div><b>인지지원</b>치매 진단 어르신</div></div></div></section>
+<section class="sec"><div class="wrap"><h2>비용은 어떻게 정해지나요?</h2>
+<table><tbody><tr><th>급여 비용</th><td>국민건강보험공단 고시 기준으로 정해져요.</td></tr><tr><th>본인부담금</th><td>공단 고시 비율을 따르며, 감경 대상 여부는 공단 결정에 따라요.</td></tr><tr><th>비급여</th><td>급여 외 항목이 있으면 계약 전에 서면으로 먼저 안내해요.</td></tr></tbody></table>
+<div class="faq" style="margin-top:30px"><details><summary>등급이 없어도 상담할 수 있나요?</summary><p>네. 등급 신청 전이라도 상담하실 수 있고, 신청 서류 준비를 함께 도와 드려요.</p></details>
+<details><summary>요양보호사를 바꿀 수 있나요?</summary><p>어르신과 맞지 않으면 말씀해 주세요. 사유를 듣고 다시 배정해요.</p></details>
+<details><summary>주말에도 오나요?</summary><p>계약 때 정한 요일에 따라요. 주말 가능 여부는 상담 때 알려 드려요.</p></details></div>
+<a class="next" href="../contact/"><span>상담 신청하러 가기</span><span aria-hidden="true">→</span></a></div></section>
+</main>
+<footer class="ft"><div class="wrap">
+<b style="font-size:18px">온정 재가복지센터</b>
+<nav aria-label="바닥 메뉴"><a href="../">홈</a><a href="../service/">서비스 안내</a><a href="../guide/">이용 절차</a><a href="../contact/">상담 신청</a></nav>
+<p>[주소] · 상담 평일 09:00~18:00 · 전화 [전화번호]</p>
+<p>온정 재가복지센터 · 대표 [대표자] · 장기요양기관 지정번호 [00000000000] · 사업자등록번호 [000-00-00000]</p>
+<p>장기요양 급여 비용과 본인부담금은 국민건강보험공단 고시 기준을 따릅니다.</p>
+</div></footer>
+
+<script>
+(()=>{const b=document.querySelector('.mt'),g=document.getElementById('gnb');if(b&&g)b.addEventListener('click',()=>{const o=g.classList.toggle('open');b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'메뉴 닫기':'메뉴 열기')});
+document.querySelectorAll('form[data-demo]').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();const n=f.querySelector('.note');if(n){n.classList.add('on');n.focus&&n.setAttribute('tabindex','-1');n.focus();}}));
+document.querySelectorAll('[data-tabs]').forEach(w=>{const bs=w.querySelectorAll('[role=tab]');bs.forEach(t=>t.addEventListener('click',()=>{bs.forEach(x=>{const on=x===t;x.setAttribute('aria-selected',on);const p=document.getElementById(x.getAttribute('aria-controls'));if(p)p.hidden=!on;});}));});
+document.querySelectorAll('[data-filter]').forEach(w=>{const bs=w.querySelectorAll('button[data-f]'),items=document.querySelectorAll(w.dataset.filter),cnt=w.querySelector('.cnt');bs.forEach(t=>t.addEventListener('click',()=>{const f=t.dataset.f;let n=0;bs.forEach(x=>x.setAttribute('aria-pressed',x===t));items.forEach(i=>{const s=f==='all'||i.dataset.k.split(' ').includes(f);i.hidden=!s;if(s)n++;});if(cnt)cnt.textContent=n;}));});
+if(location.hash){const h=document.getElementById(location.hash.slice(1));if(h&&h.getAttribute('role')==='tab')h.click();}
+const sc=document.querySelector('.sticky-cta'),tg=document.querySelector('[data-sticky-after]');if(sc&&tg&&'IntersectionObserver'in window){let past=false;new IntersectionObserver(es=>{es.forEach(e=>{past=e.boundingClientRect.top<0;sc.classList.toggle('on',!e.isIntersecting&&past);});}).observe(tg);}
+})();
+</script>
+<script src="/assets/preview-bar.js" data-slug="care-multi" data-name="재가복지·방문요양센터 (여러 페이지)" defer></script>
+</body>
+</html>

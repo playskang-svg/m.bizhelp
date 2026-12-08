@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,follow">
+<title>사업 분야 | 한마음HR · 비즈헬프 템플릿</title>
+<meta name="description" content="인력파견, 업무 도급, 시설관리 분야 안내">
+<meta name="theme-color" content="#0e1a2e">
+<meta property="og:type" content="website">
+<meta property="og:title" content="인력파견·도급 회사 (여러 페이지) 홈페이지 템플릿 · 비즈헬프">
+<meta property="og:description" content="인력파견, 업무 도급, 시설관리 분야 안내">
+<meta property="og:url" content="https://m.bizhelp.kr/templates/staff-multi/service/">
+<meta property="og:image" content="https://m.bizhelp.kr/img/shots/staff-multi-og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@500;700&display=swap">
+<style>
+*,*::before,*::after{box-sizing:border-box}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-size:var(--fs,16px);line-height:1.7;word-break:keep-all;overflow-wrap:anywhere;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit;color:inherit}
+.wrap{width:min(100% - 40px,1160px);margin:0 auto}
+.skip{position:absolute;left:-9999px}.skip:focus{left:12px;top:12px;z-index:99;background:#fff;padding:8px 12px;border-radius:8px}
+.hd{position:sticky;top:0;z-index:40;background:var(--hdbg);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hd .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:68px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;letter-spacing:-.02em}
+.logo small{display:block;font-size:11px;font-weight:500;color:var(--muted);letter-spacing:0}
+.gnb{display:flex;gap:4px;align-items:center}
+.gnb a{padding:8px 14px;border-radius:999px;font-weight:600;font-size:15px;color:var(--ink2)}
+.gnb a:hover{background:var(--alt)}
+.gnb a[aria-current=page]{background:var(--acc-soft);color:var(--acc-ink)}
+.gnb a.cta{background:var(--acc);color:var(--on-acc);margin-left:6px}
+.gnb a.cta[aria-current=page]{background:var(--acc-ink);color:#fff}
+.mt{display:none;width:44px;height:44px;border:1px solid var(--line);border-radius:12px;background:transparent;align-items:center;justify-content:center;cursor:pointer}
+.mt span{display:block;width:18px;height:2px;background:currentColor;box-shadow:0 6px 0 currentColor,0 -6px 0 currentColor}
+@media (max-width:860px){.mt{display:flex}.gnb{position:absolute;left:0;right:0;top:68px;flex-direction:column;align-items:stretch;padding:12px 20px 20px;background:var(--bg);border-bottom:1px solid var(--line);display:none}.gnb.open{display:flex}.gnb a{padding:12px 14px}.gnb a.cta{margin:6px 0 0;text-align:center}}
+.sec{padding:88px 0}.sec.alt{background:var(--alt)}
+.eye{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.08em;color:var(--acc-ink);margin:0 0 10px}
+h1,h2,h3{line-height:1.3;letter-spacing:-.02em;margin:0}
+h2{font-size:clamp(26px,3.6vw,38px);margin-bottom:14px}
+.lead{color:var(--muted);font-size:1.06em;margin:0 0 36px;max-width:640px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 24px;border-radius:var(--r-btn,999px);font-weight:700;border:1.5px solid transparent;cursor:pointer}
+.btn.pri{background:var(--acc);color:var(--on-acc)}.btn.line{border-color:currentColor}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:6px;background:var(--acc-soft);color:var(--acc-ink)}
+.ex{font-size:11px;font-weight:700;color:#b45309;background:#fef3c7;border-radius:5px;padding:1px 6px;vertical-align:2px;margin-left:4px}
+.grid{display:grid;gap:20px}.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+@media (max-width:860px){.g3,.g4{grid-template-columns:repeat(2,1fr)}}@media (max-width:560px){.g2,.g3,.g4{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r,18px);padding:26px}
+.ph{border-radius:var(--r,18px);overflow:hidden;background:var(--alt)}.ph img{width:100%;height:100%;object-fit:cover}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{padding:14px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{color:var(--muted);font-weight:600;font-size:13px}
+.form{display:grid;gap:14px}.form label{display:grid;gap:6px;font-weight:600;font-size:14px}
+.form input,.form select,.form textarea{width:100%;min-height:48px;padding:10px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:#111}
+.form textarea{min-height:110px;resize:vertical}.form .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media (max-width:520px){.form .row{grid-template-columns:1fr}}
+.form .agree{display:flex;gap:8px;align-items:flex-start;font-weight:500;font-size:13px;color:var(--muted)}.form .agree input{width:18px;min-height:18px;margin-top:3px}
+.note{display:none;padding:14px 16px;border-radius:12px;background:var(--acc-soft);color:var(--acc-ink);font-weight:600;font-size:14px}.note.on{display:block}
+.faq details{border-bottom:1px solid var(--line);padding:18px 0}.faq summary{font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px}.faq summary::after{content:'+';font-weight:400;font-size:22px;line-height:1}.faq details[open] summary::after{content:'−'}.faq p{margin:10px 0 0;color:var(--muted)}
+.ft{background:var(--ftbg);color:var(--ftink);padding:56px 0 110px;font-size:14px}.ft .wrap{display:grid;gap:18px}.ft b{color:#fff}.ft p{margin:0;opacity:.85}.ft nav{display:flex;flex-wrap:wrap;gap:6px 18px}.ft nav a{opacity:.9}
+.sub-hero{padding:64px 0 40px;background:var(--alt);border-bottom:1px solid var(--line)}.sub-hero h1{font-size:clamp(30px,4.4vw,46px)}.sub-hero p{color:var(--muted);margin:12px 0 0}
+.crumb{font-size:13px;color:var(--muted);margin-bottom:10px}
+.subnav{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}.subnav a{padding:7px 14px;border:1px solid var(--line);border-radius:999px;font-size:14px;background:var(--bg)}
+.next{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:28px;border-radius:var(--r,18px);background:var(--acc-soft);color:var(--acc-ink);font-weight:700;margin-top:8px}
+.sticky-cta{position:fixed;left:12px;right:12px;bottom:12px;z-index:45;display:none;gap:8px}
+.sticky-cta a{flex:1;min-height:52px;display:flex;align-items:center;justify-content:center;border-radius:14px;font-weight:800;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+@media (max-width:760px){.sticky-cta{display:flex;transform:translateY(140%);transition:transform .3s}.sticky-cta.on{transform:none}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+:root{--bg:#ffffff;--alt:#f2f5f9;--card:#fff;--ink:#101828;--ink2:#273449;--muted:#5a6577;--line:#dfe5ee;--acc:#f0662a;--acc-ink:#c2461a;--acc-soft:#fde9df;--on-acc:#fff;--hdbg:rgba(255,255,255,.94);--ftbg:#0e1a2e;--ftink:#aebad0;--r:10px;--r-btn:8px}
+h1,h2,h3,.logo{font-family:"IBM Plex Sans KR",sans-serif;font-weight:700}
+.logo .mk{width:38px;height:38px;border-radius:8px;background:#0e1a2e;color:var(--acc);display:grid;place-items:center;font-size:14px;font-weight:800}
+.hero{background:#0e1a2e;color:#fff;position:relative;overflow:hidden}
+.hero .bg{position:absolute;inset:0;opacity:.35}.hero .bg img{width:100%;height:100%;object-fit:cover}
+.hero .wrap{position:relative;padding:96px 0 0}
+.hero h1{font-size:clamp(34px,5.2vw,58px);max-width:760px}.hero h1 span{color:var(--acc)}
+.hero p{color:#cfd8e6;font-size:17px;max-width:600px;margin:18px 0 30px}
+.hero .btn.line{color:#fff}
+.kpi{display:grid;grid-template-columns:repeat(4,1fr);margin-top:72px;border-top:1px solid rgba(255,255,255,.18)}
+.kpi div{padding:26px 22px;border-right:1px solid rgba(255,255,255,.12)}.kpi div:last-child{border:0}.kpi b{display:block;font-size:32px;color:#fff;font-family:"IBM Plex Sans KR"}.kpi span{color:#aebad0;font-size:14px}
+.fld{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.fld div{padding:30px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}.fld div:nth-child(3n){border-right:0}
+.fld .num{font-size:13px;font-weight:700;color:var(--acc-ink)}.fld h3{font-size:21px;margin:8px 0}.fld p{color:var(--muted);margin:0;font-size:15px}
+.jobs{display:grid;gap:12px}.job{display:grid;grid-template-columns:auto 1fr auto;gap:18px;align-items:center;padding:20px 22px;border:1px solid var(--line);border-radius:var(--r);background:#fff}
+.job .tp{font-size:12px;font-weight:700;padding:4px 10px;border-radius:6px;background:var(--alt)}.job h3{font-size:18px}.job p{margin:2px 0 0;color:var(--muted);font-size:14px}.job .pay{font-weight:700;white-space:nowrap}
+.fbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:18px}.fbar button{min-height:40px;padding:0 16px;border:1.5px solid var(--line);border-radius:8px;background:#fff;font-weight:600;cursor:pointer}.fbar button[aria-pressed=true]{background:#0e1a2e;color:#fff;border-color:#0e1a2e}
+.tabs{display:flex;gap:0;border-bottom:2px solid var(--line);margin-bottom:24px}.tabs button{min-height:50px;padding:0 22px;border:0;background:none;font-weight:700;color:var(--muted);cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px}.tabs button[aria-selected=true]{color:var(--ink);border-color:var(--acc)}
+@media (max-width:860px){.kpi{grid-template-columns:1fr 1fr}.kpi div:nth-child(2){border-right:0}.fld{grid-template-columns:1fr}.fld div{border-right:0}.job{grid-template-columns:1fr}.hero .wrap{padding-top:64px}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">본문 바로가기</a>
+<header class="hd"><div class="wrap">
+<a class="logo" href="../"><span class="mk" aria-hidden="true">HR</span><span>한마음HR<small>인력파견 · 도급 · 시설관리</small></span></a>
+<button class="mt" type="button" aria-controls="gnb" aria-expanded="false" aria-label="메뉴 열기"><span></span></button>
+<nav class="gnb" id="gnb" aria-label="주 메뉴"><a href="../">홈</a><a href="../service/" aria-current="page">사업 분야</a><a href="../job/">채용 공고</a><a href="../contact/" class="cta">인력 요청·구직</a></nav>
+</div></header>
+<main id="main">
+
+<section class="sub-hero"><div class="wrap"><p class="crumb">홈 / 사업 분야</p><h1>사업 분야</h1><p>현장과 업무 성격에 맞는 방식을 추천해 드려요.</p></div></section>
+<section class="sec"><div class="wrap grid g3">
+<div class="card"><div class="ph" style="aspect-ratio:16/10;margin-bottom:16px"><img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=800&h=500&q=72" alt="회의실에서 대화하는 직원들" width="800" height="500" data-slot="f-dispatch" loading="lazy" decoding="async"></div><h3 style="font-size:22px">근로자 파견</h3><ul style="padding-left:18px;color:var(--muted);margin:10px 0 0"><li>사무 보조·데이터 입력</li><li>물류 지원·상하차 보조</li><li>계약 기간과 업무 범위 명시</li></ul></div>
+<div class="card"><div class="ph" style="aspect-ratio:16/10;margin-bottom:16px"><img src="https://images.unsplash.com/photo-1589793463357-5fb813435467?auto=format&fit=crop&w=800&h=500&q=72" alt="조립 라인에서 작업하는 사람들" width="800" height="500" data-slot="f-contract" loading="lazy" decoding="async"></div><h3 style="font-size:22px">업무 도급</h3><ul style="padding-left:18px;color:var(--muted);margin:10px 0 0"><li>포장·검수·조립 라인 운영</li><li>저희 관리자가 작업 지시</li><li>생산량 기준 계약 가능</li></ul></div>
+<div class="card"><div class="ph" style="aspect-ratio:16/10;margin-bottom:16px"><img src="https://images.unsplash.com/photo-1718152421680-d1580e843cc9?auto=format&fit=crop&w=800&h=500&q=72" alt="바닥 청소 장비를 다루는 작업자" width="800" height="500" data-slot="f-facility" loading="lazy" decoding="async"></div><h3 style="font-size:22px">시설관리</h3><ul style="padding-left:18px;color:var(--muted);margin:10px 0 0"><li>건물 미화·경비</li><li>시설 점검·교대 근무 운영</li><li>주간·야간 교대표 관리</li></ul></div>
+</div></section>
+<section class="sec alt"><div class="wrap"><h2>진행 순서</h2><div class="grid g4" style="margin-top:24px">
+<div class="card"><span class="tag">1</span><h3 style="margin-top:10px">요청 접수</h3><p style="color:var(--muted)">인원, 기간, 업무를 알려 주세요.</p></div>
+<div class="card"><span class="tag">2</span><h3 style="margin-top:10px">현장 방문</h3><p style="color:var(--muted)">작업 환경과 안전 요소를 확인해요.</p></div>
+<div class="card"><span class="tag">3</span><h3 style="margin-top:10px">계약·모집</h3><p style="color:var(--muted)">계약 방식을 정하고 인원을 모아요.</p></div>
+<div class="card"><span class="tag">4</span><h3 style="margin-top:10px">투입·관리</h3><p style="color:var(--muted)">매니저가 근태와 결원을 챙겨요.</p></div>
+</div><div class="faq" style="margin-top:36px"><details><summary>몇 명부터 요청할 수 있나요?</summary><p>1명부터 가능해요. 다만 도급은 업무 단위가 있어야 해서 상담 후 정해요.</p></details>
+<details><summary>파견 기간은 얼마나 되나요?</summary><p>파견법에서 정한 기간 안에서 계약합니다. 자세한 기준은 계약 전에 안내해요.</p></details></div>
+<a class="next" href="../contact/"><span>기업 인력 요청하기</span><span aria-hidden="true">→</span></a></div></section>
+</main>
+<footer class="ft"><div class="wrap">
+<b style="font-size:18px">한마음HR</b>
+<nav aria-label="바닥 메뉴"><a href="../">홈</a><a href="../service/">사업 분야</a><a href="../job/">채용 공고</a><a href="../contact/">인력 요청·구직</a></nav>
+<p>[주소] · 평일 08:30~18:00 · 대표전화 [전화번호]</p>
+<p>(주)한마음HR · 대표 [대표자] · 사업자등록번호 [000-00-00000]</p>
+<p>근로자파견사업 허가번호 [제0000-0000호] · 유료직업소개사업 등록번호 [제0000-0000호]</p>
+<p>파견 가능 업무는 파견법에서 정한 업무에 한합니다.</p>
+</div></footer>
+
+<script>
+(()=>{const b=document.querySelector('.mt'),g=document.getElementById('gnb');if(b&&g)b.addEventListener('click',()=>{const o=g.classList.toggle('open');b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'메뉴 닫기':'메뉴 열기')});
+document.querySelectorAll('form[data-demo]').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();const n=f.querySelector('.note');if(n){n.classList.add('on');n.focus&&n.setAttribute('tabindex','-1');n.focus();}}));
+document.querySelectorAll('[data-tabs]').forEach(w=>{const bs=w.querySelectorAll('[role=tab]');bs.forEach(t=>t.addEventListener('click',()=>{bs.forEach(x=>{const on=x===t;x.setAttribute('aria-selected',on);const p=document.getElementById(x.getAttribute('aria-controls'));if(p)p.hidden=!on;});}));});
+document.querySelectorAll('[data-filter]').forEach(w=>{const bs=w.querySelectorAll('button[data-f]'),items=document.querySelectorAll(w.dataset.filter),cnt=w.querySelector('.cnt');bs.forEach(t=>t.addEventListener('click',()=>{const f=t.dataset.f;let n=0;bs.forEach(x=>x.setAttribute('aria-pressed',x===t));items.forEach(i=>{const s=f==='all'||i.dataset.k.split(' ').includes(f);i.hidden=!s;if(s)n++;});if(cnt)cnt.textContent=n;}));});
+if(location.hash){const h=document.getElementById(location.hash.slice(1));if(h&&h.getAttribute('role')==='tab')h.click();}
+const sc=document.querySelector('.sticky-cta'),tg=document.querySelector('[data-sticky-after]');if(sc&&tg&&'IntersectionObserver'in window){let past=false;new IntersectionObserver(es=>{es.forEach(e=>{past=e.boundingClientRect.top<0;sc.classList.toggle('on',!e.isIntersecting&&past);});}).observe(tg);}
+})();
+</script>
+<script src="/assets/preview-bar.js" data-slug="staff-multi" data-name="인력파견·도급 회사 (여러 페이지)" defer></script>
+</body>
+</html>

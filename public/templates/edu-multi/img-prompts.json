@@ -1,0 +1,58 @@
+[
+  {
+    "id": "hero",
+    "src": "https://images.unsplash.com/photo-1514369118554-e20d93546b30?auto=format&fit=crop&w=1000&h=625&q=72",
+    "ratio": "16:10",
+    "prompt": "Korean middle school students studying math together at desks in a bright small academy classroom, teacher helping, no text, no letters, no logos, no signage, photorealistic photo, natural light",
+    "alt": "학원 교실에서 공부하는 학생들",
+    "page": "index"
+  },
+  {
+    "id": "study",
+    "src": "https://images.unsplash.com/photo-1753892208868-a26e9966e770?auto=format&fit=crop&w=900&h=675&q=72",
+    "ratio": "4:3",
+    "prompt": "Korean teacher sitting beside an elementary student reviewing a workbook at a desk in a warm classroom, no text, no letters, no logos, no signage, photorealistic photo, natural light",
+    "alt": "선생님이 학생 옆에서 문제를 봐 주는 모습",
+    "page": "index"
+  },
+  {
+    "id": "t1",
+    "src": "https://images.unsplash.com/photo-1589206946274-929e4da3996b?auto=format&fit=crop&w=600&h=600&q=72",
+    "ratio": "1:1",
+    "prompt": "Korean male teacher in his 40s explaining a math problem at a whiteboard in a small classroom, no text, no letters, no logos, no signage, photorealistic photo, natural light",
+    "alt": "[이름] 원장 사진",
+    "page": "teacher"
+  },
+  {
+    "id": "t2",
+    "src": "https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=600&h=600&q=72",
+    "ratio": "1:1",
+    "prompt": "Korean female English teacher in her 30s smiling in front of a classroom with students, no text, no letters, no logos, no signage, photorealistic photo, natural light",
+    "alt": "[이름] 선생님 사진",
+    "page": "teacher"
+  },
+  {
+    "id": "t3",
+    "src": "https://images.unsplash.com/photo-1771765767087-ce71e4a7916a?auto=format&fit=crop&w=600&h=600&q=72",
+    "ratio": "1:1",
+    "prompt": "Korean female teacher talking kindly with an elementary student at a low table, face partly turned away, no text, no letters, no logos, no signage, photorealistic photo, natural light",
+    "alt": "[이름] 선생님 사진",
+    "page": "teacher"
+  },
+  {
+    "id": "report",
+    "src": "https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=900&h=675&q=72",
+    "ratio": "4:3",
+    "prompt": "Close-up of a Korean student hand solving math problems in a notebook with a pencil on a desk, no text, no letters, no logos, no signage, photorealistic photo, natural light",
+    "alt": "연습장에 문제를 푸는 학생의 손",
+    "page": "teacher"
+  },
+  {
+    "id": "counsel",
+    "src": "https://images.unsplash.com/photo-1431540015161-0bf868a2d407?auto=format&fit=crop&w=900&h=560&q=72",
+    "ratio": "16:10",
+    "prompt": "Bright academy counseling room with a wooden table and chairs by a window in Korea, no text, no letters, no logos, no signage, photorealistic photo, natural light",
+    "alt": "창가 상담실",
+    "page": "consult"
+  }
+]

@@ -1,0 +1,16 @@
+[
+  {
+    "id": "hero",
+    "src": "https://images.unsplash.com/photo-1743906487902-a9ce042ecc5c?auto=format&fit=crop&w=1200&h=1100&q=72",
+    "ratio": "12:11",
+    "prompt": "Korean riverside high-rise apartment complex at golden hour seen from across the Han river, calm and premium, no text, no letters, no logos, no signage, photorealistic photo, natural light",
+    "alt": "강변 아파트 단지"
+  },
+  {
+    "id": "living",
+    "src": "https://images.unsplash.com/photo-1677568554453-ae5baf28da6c?auto=format&fit=crop&w=900&h=675&q=72",
+    "ratio": "4:3",
+    "prompt": "Bright clean Korean apartment living room with large windows and sunlight, staged for sale, no text, no letters, no logos, no signage, photorealistic photo, natural light",
+    "alt": "햇빛이 드는 아파트 거실"
+  }
+]

@@ -54,56 +54,80 @@
     "src": "https://images.unsplash.com/photo-1773227060944-dc7b00b09ae2?auto=format&fit=crop&w=700&h=525&q=70",
     "ratio": "4:3",
     "prompt": "Korean seniors sitting in a circle singing together and playing small hand drums and tambourines, a Korean music instructor clapping, joyful expressions, warm Korean day care interior, realistic photo, no text",
-    "alt": "어르신들이 둘러앉아 함께 노래하며 활동하는 모습"
+    "alt": "어르신들이 둘러앉아 함께 노래하며 활동하는 모습",
+    "out": "/templates/care-daycare/img/prog-music.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/51ef881b-d896-4a91-9c95-6807fa603cd6/image-studio-51ef881b-d896-4a91-9c95-6807fa603cd6-1.png",
+    "cost": 97
   },
   {
     "id": "prog-art",
     "src": "https://images.unsplash.com/photo-1790470743840-11dfd4fba6ef?auto=format&fit=crop&w=700&h=525&q=70",
     "ratio": "4:3",
     "prompt": "Korean elderly man and woman painting small wooden boxes and planting herbs in small pots at a craft table, Korean day care center art class, soft daylight, realistic photo, no text",
-    "alt": "노란 물감으로 나무 상자를 칠하는 어르신들"
+    "alt": "노란 물감으로 나무 상자를 칠하는 어르신들",
+    "out": "/templates/care-daycare/img/prog-art.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/07feb15d-c687-4b2c-989c-9ea6f2a6487d/image-studio-07feb15d-c687-4b2c-989c-9ea6f2a6487d-1.png",
+    "cost": 97
   },
   {
     "id": "meal",
     "src": "https://images.unsplash.com/photo-1763470260582-894ae15f43bb?auto=format&fit=crop&w=900&h=450&q=70",
     "ratio": "2:1",
     "prompt": "Overhead photo of a healthy Korean lunch tray for seniors: multigrain rice, doenjang soup with tofu, braised mackerel, seasoned spinach, kimchi, served on a light wooden table, soft natural light, realistic food photography, no text",
-    "alt": "두부와 김이 들어간 된장국 한 그릇"
+    "alt": "두부와 김이 들어간 된장국 한 그릇",
+    "out": "/templates/care-daycare/img/meal.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/c3430bd4-5ab8-4958-87a1-b3c122f60643/image-studio-c3430bd4-5ab8-4958-87a1-b3c122f60643-1.png",
+    "cost": 97
   },
   {
     "id": "gallery-lounge",
     "src": "https://images.unsplash.com/photo-1772160106706-db0586ccf607?auto=format&fit=crop&w=900&h=860&q=70",
     "ratio": "1:1",
     "prompt": "Two Korean grandmothers laughing and chatting on a comfortable sofa in a bright, barrier-free lounge of a Korean day care center, cream walls, wooden floor with handrails, plants, realistic photo, no text, no wall writing",
-    "alt": "소파에 앉아 웃으며 이야기를 나누는 두 어르신"
+    "alt": "소파에 앉아 웃으며 이야기를 나누는 두 어르신",
+    "out": "/templates/care-daycare/img/gallery-lounge.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/847b92d9-f0e2-49a2-82c9-c78835186445/image-studio-847b92d9-f0e2-49a2-82c9-c78835186445-1.png",
+    "cost": 119
   },
   {
     "id": "gallery-garden",
     "src": "https://images.unsplash.com/photo-1761839257513-a921710a4291?auto=format&fit=crop&w=600&h=420&q=70",
     "ratio": "4:3",
     "prompt": "Korean seniors with a caregiver admiring pink flowers in a small garden beside a Korean day care center building in Cheonan, sunny spring day, realistic photo, no text",
-    "alt": "정원에서 분홍 꽃을 바라보는 어르신들"
+    "alt": "정원에서 분홍 꽃을 바라보는 어르신들",
+    "out": "/templates/care-daycare/img/gallery-garden.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/a2dbf64a-4cbd-495c-818f-cdf4ae115415/image-studio-a2dbf64a-4cbd-495c-818f-cdf4ae115415-1.png",
+    "cost": 97
   },
   {
     "id": "gallery-dining",
     "src": "https://images.unsplash.com/photo-1666819691716-827f78d892f3?auto=format&fit=crop&w=600&h=420&q=70",
     "ratio": "4:3",
     "prompt": "Clean bright dining room of a Korean adult day care center, round tables set with Korean meal trays, Korean seniors eating together, warm lighting, realistic photo, no text, no menus",
-    "alt": "여러 반찬이 담긴 식판"
+    "alt": "여러 반찬이 담긴 식판",
+    "out": "/templates/care-daycare/img/gallery-dining.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/65f530ad-f848-4e85-9731-1a180fc68caf/image-studio-65f530ad-f848-4e85-9731-1a180fc68caf-1.png",
+    "cost": 97
   },
   {
     "id": "gallery-walk",
     "src": "https://images.unsplash.com/photo-1543333995-a78aea2eee50?auto=format&fit=crop&w=600&h=420&q=70",
     "ratio": "4:3",
     "prompt": "Korean caregiver pushing a Korean elderly woman in a wheelchair along a park path with autumn trees in Cheonan, golden afternoon light, realistic photo, no text",
-    "alt": "휠체어를 탄 어르신과 함께 산책하는 보호자"
+    "alt": "휠체어를 탄 어르신과 함께 산책하는 보호자",
+    "out": "/templates/care-daycare/img/gallery-walk.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/e34355c3-5fa2-4dc2-91bf-453d060c6887/image-studio-e34355c3-5fa2-4dc2-91bf-453d060c6887-1.png",
+    "cost": 97
   },
   {
     "id": "gallery-garden-day",
     "src": "https://images.unsplash.com/photo-1700553856089-1ea9261143a7?auto=format&fit=crop&w=600&h=420&q=70",
     "ratio": "4:3",
     "prompt": "Smiling Korean grandmother wearing a sun hat holding a small potted plant she planted during a gardening activity at a Korean day care center, natural daylight, realistic photo, no text",
-    "alt": "화분을 들고 환하게 웃는 할머니"
+    "alt": "화분을 들고 환하게 웃는 할머니",
+    "out": "/templates/care-daycare/img/gallery-garden-day.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/1b577ef4-56d0-4055-8f6a-b69df5f657a1/image-studio-1b577ef4-56d0-4055-8f6a-b69df5f657a1-1.png",
+    "cost": 97
   },
   {
     "id": "van",

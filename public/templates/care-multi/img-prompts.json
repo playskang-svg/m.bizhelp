@@ -1,0 +1,66 @@
+[
+  {
+    "id": "hero",
+    "src": "https://images.unsplash.com/photo-1543333995-a78aea2eee50?auto=format&fit=crop&w=1600&h=610&q=72",
+    "ratio": "21:8",
+    "prompt": "Korean caregiver walking beside an elderly Korean man in a wheelchair along a quiet tree-lined neighborhood path in warm afternoon light, no text, no letters, no logos, no signage, photorealistic photo, natural light",
+    "alt": "요양보호사와 함께 산책하는 어르신",
+    "page": "index"
+  },
+  {
+    "id": "svc-care",
+    "src": "https://images.unsplash.com/photo-1762955911431-4c44c7c3f408?auto=format&fit=crop&w=800&h=600&q=72",
+    "ratio": "4:3",
+    "prompt": "Korean caregiver helping an elderly Korean woman with a hobby activity at a home dining table, no text, no letters, no logos, no signage, photorealistic photo, natural light",
+    "alt": "어르신과 함께 활동하는 요양보호사",
+    "page": "index"
+  },
+  {
+    "id": "svc-bath",
+    "src": "https://images.unsplash.com/photo-1775049728396-d641f91f6c62?auto=format&fit=crop&w=800&h=600&q=72",
+    "ratio": "4:3",
+    "prompt": "Gentle close-up of an elderly Korean person hands resting on a soft towel, clean bright bathroom setting, dignified, no text, no letters, no logos, no signage, photorealistic photo, natural light",
+    "alt": "수건 위에 포개진 어르신의 손",
+    "page": "index"
+  },
+  {
+    "id": "svc-nurse",
+    "src": "https://images.unsplash.com/photo-1761692980299-2a09a152e6a5?auto=format&fit=crop&w=800&h=600&q=72",
+    "ratio": "4:3",
+    "prompt": "Korean visiting nurse checking an elderly Korean woman blood pressure at home on a sofa, no text, no letters, no logos, no signage, photorealistic photo, natural light",
+    "alt": "어르신의 손을 맞잡은 모습",
+    "page": "index"
+  },
+  {
+    "id": "care-1",
+    "src": "https://images.unsplash.com/photo-1772160106706-db0586ccf607?auto=format&fit=crop&w=900&h=675&q=72",
+    "ratio": "4:3",
+    "prompt": "Korean caregiver and elderly Korean woman chatting and laughing on a sofa at home, no text, no letters, no logos, no signage, photorealistic photo, natural light",
+    "alt": "소파에서 이야기를 나누는 어르신과 요양보호사",
+    "page": "service"
+  },
+  {
+    "id": "bath-1",
+    "src": "https://images.unsplash.com/photo-1762955913084-96ea3f986468?auto=format&fit=crop&w=900&h=675&q=72",
+    "ratio": "4:3",
+    "prompt": "Two Korean caregivers preparing towels and a bath chair in a clean home bathroom, no people undressed, no text, no letters, no logos, no signage, photorealistic photo, natural light",
+    "alt": "어르신 활동을 돕는 요양보호사",
+    "page": "service"
+  },
+  {
+    "id": "nurse-1",
+    "src": "https://images.unsplash.com/photo-1778174903051-0b15d54bb451?auto=format&fit=crop&w=900&h=675&q=72",
+    "ratio": "4:3",
+    "prompt": "Smiling elderly Korean woman at home being greeted by a Korean visiting nurse carrying a care bag, no text, no letters, no logos, no signage, photorealistic photo, natural light",
+    "alt": "환하게 웃는 어르신",
+    "page": "service"
+  },
+  {
+    "id": "office",
+    "src": "https://images.unsplash.com/photo-1764173039543-f9f197744e1b?auto=format&fit=crop&w=900&h=560&q=72",
+    "ratio": "16:10",
+    "prompt": "Warm Korean community care office counseling corner with sofa and tea table, family members talking with a social worker, no text, no letters, no logos, no signage, photorealistic photo, natural light",
+    "alt": "소파에 둘러앉아 이야기하는 어르신들",
+    "page": "contact"
+  }
+]
