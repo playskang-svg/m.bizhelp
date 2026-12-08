@@ -233,7 +233,7 @@ export function freeMail(row, link) {
     '· 문구나 사진을 바꾸고 싶으시면 이 메일에 답장으로 알려 주세요.',
     '· 이 주소는 문자, 명함, SNS 프로필에 그대로 넣어 쓰시면 돼요.',
     '· 자기 도메인 연결, 여러 페이지, 예약·견적 폼이 필요해지시면 그때 편하게 말씀해 주세요.',
-    '', '비즈헬프 홈페이지 강석호', `010-5516-0301 · ${OPS_MAIL} · m.bizhelp.kr`,
+    '', '비즈헬프 홈페이지 강석호', `${OPS_MAIL} · m.bizhelp.kr`,
     '', '신청하신 적이 없다면 이 메일에 답장해 주세요. 페이지를 바로 내려 드려요.',
   ].join('\n');
   const body = `<div style="font:16px/1.7 -apple-system,'Malgun Gothic',sans-serif;color:#18191b;max-width:520px;margin:0 auto;padding:24px 16px">
@@ -246,7 +246,7 @@ export function freeMail(row, link) {
 <li>이 주소는 문자, 명함, SNS 프로필에 그대로 넣어 쓰시면 돼요.</li>
 <li>자기 도메인 연결, 여러 페이지, 예약·견적 폼이 필요해지시면 그때 편하게 말씀해 주세요.</li></ul>
 <p style="margin:0 0 4px"><b>비즈헬프 홈페이지 강석호</b></p>
-<p style="margin:0 0 24px;font-size:14px;color:#5f646d">010-5516-0301 · ${OPS_MAIL} · <a href="https://m.bizhelp.kr" style="color:#5f646d">m.bizhelp.kr</a></p>
+<p style="margin:0 0 24px;font-size:14px;color:#5f646d">${OPS_MAIL} · <a href="https://m.bizhelp.kr" style="color:#5f646d">m.bizhelp.kr</a></p>
 <p style="margin:0;font-size:13px;color:#8a8f98">신청하신 적이 없다면 이 메일에 답장해 주세요. 페이지를 바로 내려 드려요.</p></div>`;
   return { subject, text, html: body };
 }

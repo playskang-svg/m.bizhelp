@@ -8,7 +8,7 @@
     var v = el.value.trim();
     if (el.type === 'checkbox') return !el.checked;
     if (el.name === 'phone') return !(PHONE.test(v) && v.replace(/\D/g, '').length >= 9);
-    if (el.name === 'email') return !!v && !MAIL.test(v);
+    if (el.name === 'email') return !MAIL.test(v);
     return v.length < (+el.dataset.min || 1);
   }
   function check(el) {
@@ -25,7 +25,7 @@
     var message = ['[' + f.dataset.tag + ']'].concat(lines, f.message.value.trim()).join('\n').slice(0, 1000);
     btn.disabled = true;
     btn.textContent = '보내는 중이에요…';
-    fetch('/api/lead', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ name: f.name.value, phone: f.phone.value, email: f.email.value, message: message, page: 'm.bizhelp.kr' + location.pathname, website: f.website.value }) })
+    fetch('/api/lead', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ name: f.name.value, email: f.email.value, message: message, page: 'm.bizhelp.kr' + location.pathname, website: f.website.value }) })
       .then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { if (!r.ok || d.error) throw new Error(d.error || '접수하지 못했어요.'); }); })
       .then(function () { f.hidden = true; var d = document.getElementById('done'); d.hidden = false; d.focus(); })
       .catch(function (err) { msg.textContent = (err instanceof TypeError ? '인터넷 연결이 잠시 끊겼어요.' : err.message) + ' 잠시 뒤 다시 보내시거나 playskang@gmail.com으로 메일 주세요.'; })

@@ -6,6 +6,7 @@ import { orderRoutes } from './orders.js';
 import { withRef } from './partners.js';
 import { freeRoutes } from './free.js';
 import { prdRoutes } from './prd.js';
+import { seoCheckRoutes } from './seo-check.js';
 export { FreeMailer } from './free.js'; // Durable Object(wrangler.jsonc FREE_MAILER)
 
 const MAX_BODY_BYTES = 12_000;
@@ -56,12 +57,10 @@ async function lead(request, env, url) {
   let body;
   try { body = JSON.parse(raw); } catch { return json({ error: '요청 형식을 확인해 주세요.' }, 400); }
   if (body?.website) return json({ ok: true }); // 봇용 숨김 칸
-  const phone = clip(body?.phone, 30);
-  if (!/^[0-9+\-\s()]{9,20}$/.test(phone) || phone.replace(/\D/g, '').length < 9) {
-    return json({ error: '연락처를 정확히 적어 주세요.' }, 400);
-  }
+  // 연락은 이메일로만 받는다(2026-12-08). 옛 화면에서 전화번호가 오면 그대로 남기되 필수는 아니다.
   const email = clip(body?.email, 100);
-  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return json({ error: '이메일 형식을 확인해 주세요.' }, 400);
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return json({ error: '답장 받을 이메일을 정확히 적어 주세요.' }, 400);
+  const phone = clip(body?.phone, 30);
   const ip = request.headers.get('cf-connecting-ip') || 'unknown';
   if (env.LEAD_RATE_LIMITER) {
     const { success } = await env.LEAD_RATE_LIMITER.limit({ key: `lead:${ip}` });
@@ -127,6 +126,8 @@ async function route(request, env, ctx, url) {
     if (url.pathname === '/api/lead') {
       return request.method === 'POST' ? lead(request, env, url) : json({ error: '허용되지 않은 요청이에요.' }, 405);
     }
+    const seo = await seoCheckRoutes(request, env, url, ctx, readSmallBody); // 검색 진단(/api/seo-check)
+    if (seo) return seo;
     const prd = await prdRoutes(request, env, url, ctx, readSmallBody); // 홈페이지 PRD 마법사(/free, /api/prd, /prd/<token>, /h/<슬러그>)
     if (prd) return prd;
     const free = await freeRoutes(request, env, url, ctx, readSmallBody); // 무료 원페이지(/free, /api/free, /p/<슬러그>)
