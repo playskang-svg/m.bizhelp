@@ -60,6 +60,7 @@
     '광고는 멈춰도, <br class="br-d"><em>홈페이지는</em> 계속 일해요',
     '검색하면 나오는 회사, <br class="br-d">시작은 <em>무료로</em>',
     '사진 몇 장이면 <br class="br-d">우리 회사 <em>홈페이지 완성</em>',
+    '한 번 잘 세팅한 홈페이지가 <br class="br-d"><em>좋은 고객을</em> 꾸준히 데려옵니다',
   ];
   if (h1 && !reduce) {
     const wrapWords = (html) => {
