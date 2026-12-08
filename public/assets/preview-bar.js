@@ -1,5 +1,6 @@
 // 템플릿 미리보기 하단 띠: <script src="/assets/preview-bar.js" data-slug="corp-tech" data-name="IT·AI 솔루션 기업" defer></script>
 (() => {
+  if (/[?&]embed=1/.test(location.search)) return; // 홈 쇼케이스 실화면 안에서는 띠 없이
   const me = document.currentScript;
   const slug = me?.dataset.slug || '';
   const name = me?.dataset.name || '템플릿';

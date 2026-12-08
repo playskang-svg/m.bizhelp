@@ -13,7 +13,14 @@ const KIND = { one: '한 페이지', multi: '여러 페이지', shop: '쇼핑몰
 const CAT_ORDER = ['기업형', '쇼핑몰', '병원·뷰티', '교육', '음식·숙박', '전문직·서비스', '사회복지·돌봄', '인력·용역', '포트폴리오'];
 const free = list.filter((t) => t.tier !== 'pro'), pro = list.filter((t) => t.tier === 'pro');
 // 메인은 유료 고급형을 먼저 보여 준다(유료 전부 → 무료), 각 묶음 안에서는 업종 순서
-const sorted = [...list].sort((a, b) => ((b.tier === 'pro') - (a.tier === 'pro')) || (CAT_ORDER.indexOf(a.cat) - CAT_ORDER.indexOf(b.cat)));
+const base = [...list].sort((a, b) => ((b.tier === 'pro') - (a.tier === 'pro')) || (CAT_ORDER.indexOf(a.cat) - CAT_ORDER.indexOf(b.cat)));
+// 어두운 화면이 몰려 보이지 않게 각 묶음(유료·무료) 안에서 밝은 것·어두운 것을 번갈아 둔다(썸네일 평균 밝기 140 기준)
+import { createRequire } from 'node:module';
+const sharp = createRequire('C:/Window_DEV/github/bizhelp/package.json')('sharp');
+const lum = {};
+for (const t of list) { const f = path.join(ROOT, 'public', 'img', 'shots', `${t.slug}-d.webp`); if (!fs.existsSync(f)) { lum[t.slug] = 128; continue; } const st = await sharp(f).stats(); lum[t.slug] = st.channels.slice(0, 3).reduce((a, c, i) => a + c.mean * [0.299, 0.587, 0.114][i], 0); }
+const mix = (arr) => { const L = arr.filter((t) => lum[t.slug] >= 140), D = arr.filter((t) => lum[t.slug] < 140), o = []; while (L.length || D.length) { if (L.length) o.push(L.shift()); if (D.length) o.push(D.shift()); } return o; };
+const sorted = [...mix(base.filter((t) => t.tier === 'pro')), ...mix(base.filter((t) => t.tier !== 'pro'))];
 const missing = [];
 const card = (t) => {
   for (const s of ['d', 'm']) if (!fs.existsSync(path.join(ROOT, 'public', 'img', 'shots', `${t.slug}-${s}.webp`))) missing.push(`${t.slug}-${s}`);

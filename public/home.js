@@ -292,7 +292,50 @@
     $('#stage-num').textContent = String(i + 1).padStart(2, '0');
     $('#stage-name').textContent = chapters[i].dataset.name;
     $('#stage-prog').style.transform = `scaleX(${(i + 1) / chapters.length})`;
+    queueLive();
   };
+  // 실화면: 지금 장의 템플릿을 노트북·휴대폰 안에 실제로 띄워(영상·연출이 그대로 움직임) 천천히 내려 보여 준다.
+  // 쇼케이스가 화면에 들어온 뒤에만, 지금 장 하나만 불러온다. 좁은 화면은 휴대폰만. 움직임 줄이기면 사진 그대로.
+  const LIVE = [[$('.laptop-glass'), 1280, 800, matchMedia('(min-width: 640px)')], [$('.phone-glass'), 390, 845, null]];
+  let liveOn = false, liveT = 0;
+  const mountLive = () => {
+    if (reduce || !liveOn) return;
+    const slug = chapterSlug(cur);
+    LIVE.forEach(([box, w, hgt, mq]) => {
+      if (!box || (mq && !mq.matches)) return;
+      let fr = box.querySelector('iframe.live');
+      if (fr && fr.dataset.slug === slug) return;
+      if (fr) { fr.classList.remove('is-on'); const old = fr; setTimeout(() => old.remove(), 600); }
+      fr = document.createElement('iframe');
+      fr.className = 'live'; fr.dataset.slug = slug; fr.tabIndex = -1; fr.title = '';
+      fr.setAttribute('aria-hidden', 'true'); fr.setAttribute('scrolling', 'no');
+      fr.style.width = `${w}px`; fr.style.height = `${hgt}px`;
+      const fit = () => { fr.style.transform = `scale(${box.clientWidth / w})`; };
+      fit(); if ('ResizeObserver' in window) new ResizeObserver(fit).observe(box);
+      fr.addEventListener('load', () => {
+        setTimeout(() => fr.classList.add('is-on'), 250);
+        // 첫 화면을 3초 보여 준 뒤 천천히 내려가며 섹션 연출을 보여 주고, 끝나면 맨 위로 돌아간다
+        let y = 0, t0 = 0;
+        const step = (ts) => {
+          if (!fr.isConnected) return;
+          const win = fr.contentWindow; if (!win) return;
+          if (!t0) t0 = ts;
+          if (ts - t0 > 3000) {
+            const max = Math.min(2600, (win.document.documentElement.scrollHeight || 0) - hgt);
+            y += 1.1; if (y > max) { y = 0; t0 = ts; }
+            win.scrollTo(0, y);
+          }
+          requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+      }, { once: true });
+      fr.src = `/templates/${slug}/?embed=1`;
+      box.appendChild(fr);
+    });
+  };
+  const queueLive = () => { clearTimeout(liveT); liveT = setTimeout(mountLive, 350); };
+  if ('IntersectionObserver' in window) new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting) && !liveOn) { liveOn = true; queueLive(); } }, { rootMargin: '200px 0px' }).observe(stage);
+
   // '기업형 5종 보기': 갤러리를 그 업종으로 걸러 두고, 대표 템플릿부터 미리보기로 넘겨 본다
   $$('.ch-go').forEach((b, i) => b.addEventListener('click', () => {
     filter(b.dataset.go, false);
