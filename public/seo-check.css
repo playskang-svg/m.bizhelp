@@ -76,3 +76,26 @@
 
 /* 데스크톱 hero는 grid(home.css 1024px~): 버튼 줄 아래 한 줄을 차지 */
 @media (min-width: 1024px) { .sc-bar { grid-row: 6; grid-column: 1 / -1; align-self: start; width: 100%; margin-top: 26px; } }
+
+/* 구글 공식 측정값(PageSpeed Insights) */
+.sc-g { margin: 18px 0 4px; padding: 16px 16px 14px; border: 1px solid #e3e6eb; border-radius: 14px; background: #fbfcfd; }
+.sc-g:empty { display: none; }
+.sc-g .sc-h3 { margin-top: 0; }
+.sc-g-scores { margin: 10px 0 12px; gap: 12px; }
+.sc-g-scores .sc-ring { width: 72px; height: 72px; }
+.sc-g-scores .sc-ring b { font-size: 21px; }
+.sc-g-scores .sc-ring span { font-size: 11px; }
+.sc-g-wait { display: flex; align-items: center; gap: 10px; margin: 8px 0 2px; font-size: 14px; color: #474d56; }
+.sc-spin { width: 18px; height: 18px; flex: none; border-radius: 50%; border: 3px solid #e3e6eb; border-top-color: var(--accent, #ff5a1f); animation: sc-spin .8s linear infinite; }
+@keyframes sc-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .sc-spin { animation: none; } }
+.sc-lab { list-style: none; margin: 0 0 10px; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 6px; }
+.sc-lab li { display: flex; justify-content: space-between; gap: 8px; padding: 8px 10px; border-radius: 10px; background: #fff; border: 1px solid #eceef2; font-size: 13px; color: #474d56; border-left: 4px solid #c9ced6; }
+.sc-lab li b { color: #14161a; white-space: nowrap; }
+.sc-lab li.good { border-left-color: #16a34a; } .sc-lab li.mid { border-left-color: #d97706; } .sc-lab li.bad { border-left-color: #dc2626; }
+.sc-g-sub { margin: 12px 0 6px; font-size: 13px; font-weight: 800; color: #14161a; }
+.sc-g-issues { margin: 0; padding-left: 0; list-style: none; display: grid; gap: 5px; font-size: 13.5px; color: #2b2f36; }
+.sc-g-issues small { display: inline-block; min-width: 34px; margin-right: 6px; padding: 1px 6px; border-radius: 6px; background: #eef0f3; font-size: 11px; font-weight: 800; color: #5a606a; text-align: center; }
+.sc-g-issues em { font-style: normal; color: #6b717b; font-size: 12.5px; }
+.sc-g .sc-fine a { color: #14161a; font-weight: 700; }
+.sc-link { border: 0; background: none; padding: 0; color: var(--accent, #ff5a1f); font: inherit; font-weight: 800; text-decoration: underline; cursor: pointer; }

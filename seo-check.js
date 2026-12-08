@@ -254,7 +254,60 @@ export async function diagnose(target) {
   };
 }
 
+// 구글 공식 측정값: PageSpeed Insights API v5(모바일, Lighthouse + 실제 사용자 CrUX). 비밀값 PSI_KEY(Google Cloud 프로젝트 bizhelp-login,
+// 키 이름 'm.bizhelp seo-check PageSpeed', PageSpeed Insights API만 허용). 한 번에 15~40초 걸려 화면은 자체 진단을 먼저 보여 주고 뒤에 채운다. 1시간 캐시.
+const PSI_AUDITS = ['largest-contentful-paint', 'first-contentful-paint', 'total-blocking-time', 'cumulative-layout-shift', 'speed-index'];
+async function psi(target, env) {
+  const q = new URLSearchParams({ url: target.toString(), strategy: 'mobile', locale: 'ko' });
+  ['performance', 'seo', 'accessibility', 'best-practices'].forEach((c) => q.append('category', c));
+  if (env.PSI_KEY) q.set('key', env.PSI_KEY);
+  const ctl = new AbortController();
+  const t = setTimeout(() => ctl.abort(), 70_000);
+  let res, d;
+  try {
+    res = await fetch(`https://www.googleapis.com/pagespeedonline/v5/runPagespeed?${q}`, { signal: ctl.signal });
+    d = await res.json();
+  } catch (e) {
+    return { error: e?.name === 'AbortError' ? '구글 측정이 너무 오래 걸려 멈추었어요.' : '구글 측정 서버에 연결하지 못했어요.' };
+  } finally { clearTimeout(t); }
+  if (!res.ok || !d?.lighthouseResult) {
+    const msg = d?.error?.message || '';
+    return { error: /FAILED_DOCUMENT_REQUEST|ERRORED_DOCUMENT_REQUEST|NO_FCP|unable to process/i.test(msg) ? '구글이 이 페이지를 열지 못했어요(보안 확인 화면·차단 가능성).' : res.status === 429 ? '구글 측정 한도에 걸렸어요. 잠시 뒤 다시 해 주세요.' : '구글 측정값을 받지 못했어요.' };
+  }
+  const lh = d.lighthouseResult;
+  const cats = {};
+  for (const [k, v] of Object.entries(lh.categories || {})) cats[k] = v.score == null ? null : Math.round(v.score * 100);
+  const lab = {};
+  for (const id of PSI_AUDITS) { const a = lh.audits?.[id]; if (a) lab[id] = { title: a.title, value: a.displayValue || '', score: a.score }; }
+  // 점수를 깎는 항목(속도 개선 기회 + SEO 실패) 상위 5개
+  const refs = (cat) => (lh.categories?.[cat]?.auditRefs || []).map((r) => r.id);
+  const issues = [];
+  for (const cat of ['seo', 'performance']) {
+    for (const id of refs(cat)) {
+      const a = lh.audits?.[id];
+      if (!a || a.score == null || a.score >= 0.9 || a.scoreDisplayMode === 'informative' || a.scoreDisplayMode === 'notApplicable' || a.scoreDisplayMode === 'manual' || PSI_AUDITS.includes(id)) continue;
+      const save = a.details?.overallSavingsMs ? ` (약 ${(a.details.overallSavingsMs / 1000).toFixed(1)}초 단축 가능)` : '';
+      issues.push({ cat, title: a.title, value: (a.displayValue || '') + save, score: a.score });
+    }
+  }
+  // 수치(절감 시간·용량)가 있는 항목을 앞에, SEO 실패는 항상 앞에
+  issues.sort((a, b) => (a.cat === 'seo' ? 0 : 1) - (b.cat === 'seo' ? 0 : 1) || (a.value ? 0 : 1) - (b.value ? 0 : 1) || a.score - b.score);
+  const fieldSrc = d.loadingExperience?.metrics ? d.loadingExperience : d.originLoadingExperience?.metrics ? d.originLoadingExperience : null;
+  const F = fieldSrc?.metrics || {};
+  const fm = (k) => F[k] ? { p75: F[k].percentile, cat: F[k].category } : null;
+  const field = fieldSrc ? {
+    scope: fieldSrc === d.loadingExperience && d.loadingExperience.id === d.id ? 'page' : 'origin',
+    overall: fieldSrc.overall_category || null,
+    lcp: fm('LARGEST_CONTENTFUL_PAINT_MS'), inp: fm('INTERACTION_TO_NEXT_PAINT'), cls: fm('CUMULATIVE_LAYOUT_SHIFT_SCORE'),
+  } : null;
+  return {
+    url: lh.finalDisplayedUrl || lh.finalUrl || target.toString(), strategy: 'mobile', cats, lab, issues: issues.slice(0, 6), field,
+    fetchedAt: lh.fetchTime, report: `https://pagespeed.web.dev/analysis?url=${encodeURIComponent(target.toString())}&form_factor=mobile`,
+  };
+}
+
 export async function seoCheckRoutes(request, env, url, ctx, readSmallBody) {
+  if (url.pathname === '/api/seo-check/psi') return psiRoute(request, env, url, ctx, readSmallBody);
   if (url.pathname !== '/api/seo-check') return null;
   if (request.method !== 'POST') return json({ error: '허용되지 않은 요청이에요.' }, 405);
   if (!env.DEV && request.headers.get('origin') !== url.origin) return json({ error: '허용되지 않은 요청이에요.' }, 403);
@@ -275,5 +328,27 @@ export async function seoCheckRoutes(request, env, url, ctx, readSmallBody) {
   const out = await diagnose(target);
   if (out.error) return json(out, 422);
   ctx?.waitUntil?.(cache.put(key, new Response(JSON.stringify(out), { headers: { 'content-type': 'application/json', 'cache-control': 'public, max-age=600' } })));
+  return json(out);
+}
+
+async function psiRoute(request, env, url, ctx, readSmallBody) {
+  if (request.method !== 'POST') return json({ error: '허용되지 않은 요청이에요.' }, 405);
+  if (!env.DEV && request.headers.get('origin') !== url.origin) return json({ error: '허용되지 않은 요청이에요.' }, 403);
+  let body;
+  try { body = JSON.parse((await readSmallBody(request, 2000)) || '{}'); } catch { return json({ error: '요청 형식을 확인해 주세요.' }, 400); }
+  const target = normalizeUrl(body?.url);
+  if (!target) return json({ error: '주소를 확인해 주세요.' }, 400);
+  const cache = caches.default;
+  const key = new Request(`https://m.bizhelp.kr/__psi-cache/${encodeURIComponent(target.toString())}`);
+  const hit = await cache.match(key);
+  if (hit) return json(await hit.json());
+  const ip = request.headers.get('cf-connecting-ip') || 'unknown';
+  if (env.LEAD_RATE_LIMITER) {
+    const { success } = await env.LEAD_RATE_LIMITER.limit({ key: `psi:${ip}` });
+    if (!success) return json({ error: '구글 측정은 1분에 5번까지예요.' }, 429);
+  }
+  const out = await psi(target, env);
+  if (out.error) return json(out, 502);
+  ctx?.waitUntil?.(cache.put(key, new Response(JSON.stringify(out), { headers: { 'content-type': 'application/json', 'cache-control': 'public, max-age=3600' } })));
   return json(out);
 }
