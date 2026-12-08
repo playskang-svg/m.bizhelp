@@ -252,15 +252,15 @@ export function freeMail(row, link) {
 }
 
 // 반환 true면 끝(보냈거나 더 시도해도 소용없음), false면 다시 시도
-export async function sendFreeMail(env, slug, origin = 'https://m.bizhelp.kr') {
+export async function sendFreeMail(env, slug, origin = 'https://m.bizhelp.kr', prefix = 'p') {
   const row = await env.LEADS.prepare('SELECT * FROM free_pages WHERE slug = ?').bind(slug).first();
   if (!row || row.status !== 'live' || row.mailed_at) return true;
   if (!env.FORM_URL || !env.FORM_SECRET) {
-    await env.LEADS.prepare('UPDATE free_pages SET mail_error = ? WHERE id = ?').bind(`메일 발송 없음 · 주소 ${origin}/p/${slug}`, row.id).run();
+    await env.LEADS.prepare('UPDATE free_pages SET mail_error = ? WHERE id = ?').bind(`메일 발송 없음 · 주소 ${origin}/${prefix}/${slug}`, row.id).run();
     return true;
   }
   try {
-    const m = freeMail(row, `${origin}/p/${row.slug}`);
+    const m = freeMail(row, `${origin}/${prefix}/${row.slug}`);
     const r = await fetch(env.FORM_URL, {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
@@ -280,14 +280,14 @@ export async function sendFreeMail(env, slug, origin = 'https://m.bizhelp.kr') {
 export class FreeMailer {
   constructor(state, env) { this.state = state; this.env = env; }
   async fetch(request) {
-    const { slug, at, origin } = await request.json();
-    await this.state.storage.put({ slug, origin, tries: 0 });
+    const { slug, at, origin, prefix = 'p' } = await request.json();
+    await this.state.storage.put({ slug, origin, prefix, tries: 0 });
     await this.state.storage.setAlarm(at);
     return new Response('ok');
   }
   async alarm() {
-    const { slug, origin, tries = 0 } = await this.state.storage.get(['slug', 'origin', 'tries']).then((m) => Object.fromEntries(m));
-    if (await sendFreeMail(this.env, slug, origin)) return;
+    const { slug, origin, prefix = 'p', tries = 0 } = await this.state.storage.get(['slug', 'origin', 'prefix', 'tries']).then((m) => Object.fromEntries(m));
+    if (await sendFreeMail(this.env, slug, origin, prefix)) return;
     if (tries + 1 < 4) {
       await this.state.storage.put('tries', tries + 1);
       await this.state.storage.setAlarm(Date.now() + 5 * 60_000);
@@ -295,9 +295,9 @@ export class FreeMailer {
   }
 }
 
-async function scheduleMail(env, slug, at, origin) {
+export async function scheduleMail(env, slug, at, origin, prefix = 'p') {
   if (!env.FREE_MAILER) return;
-  await env.FREE_MAILER.get(env.FREE_MAILER.idFromName(slug)).fetch('https://free-mailer/', { method: 'POST', body: JSON.stringify({ slug, at, origin }) });
+  await env.FREE_MAILER.get(env.FREE_MAILER.idFromName(slug)).fetch('https://free-mailer/', { method: 'POST', body: JSON.stringify({ slug, at, origin, prefix }) });
 }
 
 /* ---------- 신청 ---------- */
@@ -353,10 +353,10 @@ async function create(request, env, url, ctx, readBody) {
 const notePage = (title, msg, status) => html(`<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>${esc(title)}</title>${status === 200 ? '<meta http-equiv="refresh" content="60">' : ''}
 <style>body{margin:0;display:grid;place-items:center;min-height:100vh;padding:24px;font:17px/1.7 system-ui,'Malgun Gothic',sans-serif;background:#f7f7f8;color:#18191b;text-align:center}h1{font-size:22px;margin:0 0 8px}p{margin:0;color:#5f646d}</style></head><body><div><h1>${esc(title)}</h1><p>${esc(msg)}</p></div></body></html>`, status);
 
-async function servePage(env, url, slug, tail) {
+export async function servePage(env, url, slug, tail, prefix = 'p') {
   const demo = DEMOS[slug];
   if (demo) {
-    if (!tail) return html(renderPage(demo.row, url.origin), 200, { 'cache-control': 'public, max-age=300', 'x-frame-options': 'SAMEORIGIN' });
+    if (!tail) return html(renderPage(demo.row, url.origin, prefix), 200, { 'cache-control': 'public, max-age=300', 'x-frame-options': 'SAMEORIGIN' });
     return demo.imgs[tail] ? env.ASSETS.fetch(new URL(demo.imgs[tail], url.origin)) : new Response('not found', { status: 404 });
   }
   const row = await env.LEADS.prepare('SELECT * FROM free_pages WHERE slug = ?').bind(slug).first();
@@ -367,12 +367,12 @@ async function servePage(env, url, slug, tail) {
     if (!b64) return new Response('not found', { status: 404 });
     return new Response(Uint8Array.from(atob(b64), (c) => c.charCodeAt(0)), { headers: { 'content-type': 'image/jpeg', 'cache-control': 'public, max-age=3600', 'x-content-type-options': 'nosniff', ...(row.plan === 'demo' && { 'x-robots-tag': 'noindex' }) } });
   }
-  return html(renderPage(row, url.origin), 200, { 'cache-control': 'public, max-age=60', 'x-frame-options': 'SAMEORIGIN' });
+  return html(renderPage(row, url.origin, prefix), 200, { 'cache-control': 'public, max-age=60', 'x-frame-options': 'SAMEORIGIN' });
 }
 
 export async function freeRoutes(request, env, url, ctx, readBody) {
   const p = url.pathname;
-  if (p === '/free' || p === '/free/') return formPage(delayMin(env), socialProviders(env));
+  if (p === '/free/quick' || p === '/free/quick/') return formPage(delayMin(env), socialProviders(env)); // 예전 1장 빠른 생성 화면. /free는 PRD 마법사(prd.js)
   if (p.startsWith('/auth/')) { const a = await authRoutes(request, env, url); if (a) return a; }
   if (p === '/api/free/logout') return request.method === 'POST' ? logout(request, url) : json({ error: '허용되지 않은 요청이에요.' }, 405);
   if (p === '/api/free/signup') return request.method === 'POST' ? signup(request, env, url, ctx, readBody) : json({ error: '허용되지 않은 요청이에요.' }, 405);

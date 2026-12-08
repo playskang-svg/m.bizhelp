@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>홈페이지 신청서 작성 · 무료로 시작 | 비즈헬프 웹솔루션</title>
+<meta name="description" content="업종을 고르면 메뉴와 문구가 추천돼요. 사진과 사업자 정보만 채우면 홈페이지 제작 신청서(PRD)가 완성되고, 무료 주소 m.bizhelp.kr/h/상호로 시작할 수 있어요.">
+<link rel="canonical" href="https://m.bizhelp.kr/free">
+<meta property="og:type" content="website"><meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="홈페이지 신청서 작성 · 무료로 시작 | 비즈헬프">
+<meta property="og:description" content="업종만 고르면 메뉴·문구 추천, 사진 올리고 신청하기까지 10분.">
+<meta property="og:url" content="https://m.bizhelp.kr/free">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/free-wizard/wizard.css?v=1">
+</head>
+<body>
+<header class="bar">
+  <a class="home" href="/" id="go-home" aria-label="비즈헬프 홈으로">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z"/></svg><b>비즈헬프</b><span>홈</span>
+  </a>
+  <div class="prog" aria-live="polite">
+    <div class="prog-t"><b id="p-step">1/12</b> <span id="p-name">업종</span><em id="p-pct">PRD 완성도 0%</em></div>
+    <div class="prog-b"><i id="p-bar"></i></div>
+  </div>
+  <div class="who">
+    <button type="button" class="join" id="btn-join">회원가입 / 로그인</button>
+    <div class="me" id="me" hidden>
+      <button type="button" id="btn-me" aria-haspopup="true" aria-expanded="false"><span id="me-name"></span>님 · 내 신청</button>
+      <div class="me-m" id="me-m" hidden>
+        <button type="button" data-close>이어 쓰기</button>
+        <button type="button" id="btn-logout">로그아웃</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="intro" id="intro">
+    <h1>홈페이지 신청서, 고르고 채우면 끝나요</h1>
+    <p>업종을 고르면 메뉴와 문구가 추천돼요. 사진이 없으면 AI 예시 이미지로 요청할 수 있어요. 다 쓰면 제작 신청서(PRD)가 바로 완성돼요.</p>
+    <ul class="intro-l"><li>10~15분</li><li>무료 주소 m.bizhelp.kr/h/상호</li><li>가입 없이도 신청 가능</li></ul>
+  </section>
+  <form id="wz" novalidate autocomplete="on">
+    <div id="step"></div>
+    <div class="hp" aria-hidden="true"><label for="website">웹사이트</label><input id="website" type="text" tabindex="-1" autocomplete="off"></div>
+  </form>
+</main>
+
+<nav class="foot" aria-label="단계 이동">
+  <button type="button" class="ghost" id="prev">이전</button>
+  <button type="button" class="skip" id="skip">건너뛰기</button>
+  <button type="button" class="next" id="next">다음</button>
+</nav>
+
+<dialog id="dlg-join" class="dlg">
+  <form method="dialog" class="dlg-in">
+    <h2>회원가입 / 로그인</h2>
+    <p class="note">가입하면 쓰던 내용이 계정에 저장되고, 이메일·연락처가 신청서에 자동으로 들어가요.</p>
+    <div class="soc" id="soc"></div>
+    <p class="note" id="soc-none" hidden>간편가입을 준비 중이에요. 가입 없이 바로 신청하셔도 돼요.</p>
+    <button value="cancel" class="ghost wide">닫기</button>
+  </form>
+</dialog>
+
+<dialog id="dlg-consent" class="dlg">
+  <form class="dlg-in" id="consent" novalidate>
+    <h2><span id="c-prov"></span>로 가입</h2>
+    <div class="f"><label for="c-name">이름 또는 업체명 *</label><input id="c-name" maxlength="50" autocomplete="name"></div>
+    <div class="f"><label for="c-email">이메일 *</label><input id="c-email" type="email" maxlength="100" autocomplete="email"></div>
+    <label class="agree"><input type="checkbox" id="c-terms"><span><b>[필수]</b> <a href="/terms" target="_blank">이용약관</a>과 <a href="/privacy" target="_blank">개인정보 수집·이용</a>에 동의해요.</span></label>
+    <label class="agree"><input type="checkbox" id="c-mkt"><span><b>[선택]</b> 새 기능·혜택 안내(광고성 정보)를 받을게요.</span></label>
+    <p class="err" id="c-err" role="alert"></p>
+    <div class="row2"><button type="button" class="ghost" id="c-cancel">취소</button><button type="submit">가입 완료</button></div>
+  </form>
+</dialog>
+
+<dialog id="dlg-home" class="dlg">
+  <form method="dialog" class="dlg-in">
+    <h2>홈으로 갈까요?</h2>
+    <p>작성한 내용은 이 기기에 임시 저장돼요. 다시 들어오면 이어서 쓸 수 있어요.</p>
+    <div class="row2"><button value="cancel" class="ghost">계속 쓰기</button><button value="go">홈으로</button></div>
+  </form>
+</dialog>
+
+<script src="/free-wizard/data.js?v=1"></script>
+<script src="/free-wizard/wizard.js?v=1"></script>
+</body>
+</html>
