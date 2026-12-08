@@ -66,7 +66,7 @@ export async function addCommission(env, o, stage = 'deposit') {
   if (!o.ref_code) return;
   const p = await env.LEADS.prepare('SELECT id, rate, name, code, payout_ready FROM partners WHERE code = ?').bind(o.ref_code).first();
   if (!p) return;
-  const price = planOf(o.plan)?.price || o.amount * 2; // 시안 주문은 전액 결제라 price = amount
+  const price = o.plan === 'sian_pro' ? o.amount * 2 : (planOf(o.plan)?.price || o.amount * 2); // sian/sian_dom은 전액 결제(price = amount), sian_pro는 옵션에 따라 총액이 달라 착수금×2
   const base = stage === 'deposit' ? o.amount : price - o.amount;
   const amount = Math.floor((base * p.rate) / 100);
   const due = stage === 'deposit' ? "datetime('now')" : `datetime('now', '+${FINAL_DAYS} days')`;

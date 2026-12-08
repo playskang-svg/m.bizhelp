@@ -36,6 +36,17 @@ export const PLAN_FORMS = {
     ]],
     ['그 밖에', SIAN_TAIL],
   ] },
+  sian_pro: { title: '시안 고급 수정·제작', sections: [
+    ['기본 정보', BASIC('회사명')],
+    ['시안 수정', SIAN_FIX],
+    ['더 넣을 것', [
+      ['pages', '추가할 페이지·게시판', 'textarea', false, '예: 시공 사례 게시판, 공지사항, 채용 페이지'],
+      ['members', '회원 기능이 필요한 곳', 'textarea', false, '예: 거래처만 보는 자료실, 회원 문의 내역'],
+      ['domain', '연결할 도메인', 'text', false, '내 도메인 연결을 고르셨으면 적어 주세요. 예: dongyoungtls.com'],
+      ['registrar', '도메인 구입처·담당자', 'text', false, '예: 가비아, 후이즈 / 관리하는 분 연락처'],
+    ]],
+    ['그 밖에', SIAN_TAIL],
+  ] },
   one: { title: '원페이지형 · 소개 한 장', sections: [
     ['기본 정보', BASIC('이름 또는 상호')],
     ['소개', [
@@ -182,7 +193,7 @@ export function buildBrief(o, data) {
 /* ---------- 의뢰서 작성 화면 ---------- */
 function depositCard(o) {
   if (o.status === 'paid' || o.method !== 'bank') return '';
-  return `<div class="card pay"><b>${String(o.plan || '').startsWith('sian') ? '결제 금액 입금 안내' : '착수금 입금 안내'}</b><p class="hint" style="margin:2px 0 8px">입금 확인 전이어도 의뢰서를 먼저 보내 주세요. 입금이 확인되면 바로 제작을 시작해요.</p>
+  return `<div class="card pay"><b>${o.plan === 'sian' || o.plan === 'sian_dom' ? '결제 금액 입금 안내' : '착수금 입금 안내'}</b><p class="hint" style="margin:2px 0 8px">입금 확인 전이어도 의뢰서를 먼저 보내 주세요. 입금이 확인되면 바로 제작을 시작해요.</p>
 <div class="row"><span>계좌</span><b>${BANK.name} ${BANK.number}<button type="button" class="copy" data-c="${BANK.number.replace(/-/g, '')}">복사</button></b></div>
 <div class="row"><span>예금주</span><b>${BANK.holder}</b></div>
 <div class="row"><span>입금액</span><b>${won(o.amount)}원</b></div>
