@@ -4,14 +4,16 @@
 //   POST /api/prd/file            사진(JPEG)·첨부 한 개씩 올리기 → { id }
 //   GET  /api/prd/file/<id>       올린 파일 보기(아이디가 곧 열쇠)
 //   GET/PUT /api/prd/draft        회원의 작성 중 내용(다른 기기에서 이어 쓰기)
-//   POST /api/prd                 신청하기 → prd_requests, leads, 메일, (무료형+무료 주소면) 페이지 자동 생성
+//   POST /api/prd                 신청하기 → prd_requests, leads, 메일(페이지는 자동 생성하지 않고 PRD대로 제작해 /h/<slug>/ 로 배포)
+//   /admin/prd                    관리자 목록·PRD 복사·ZIP(prd-admin.js)
 //   GET  /prd/<token>             PRD 문서 보기·인쇄(PDF 저장)
-//   GET  /h/<slug>                무료형으로 만들어진 페이지(free_pages, /p/와 같은 페이지)
+//   GET  /h/<slug>/               PRD로 만든 사이트(public/h/<slug>/, sites.json) → 없으면 예전 무료형 페이지(free_pages)
 // 테이블 sql/prd.sql. 운영 D1에 먼저 실행한다.
 import templates from './templates.json';
 import { esc, json, html } from './orders.js';
-import { CATS, MAX_LINKS, normUrl } from './free-data.js';
-import { toSlug, romanize, SLUG_RE, DEMOS, memberOf, delayMin, scheduleMail, servePage } from './free.js';
+import { toSlug, romanize, SLUG_RE, DEMOS, memberOf, servePage } from './free.js';
+import sites from './sites.json';
+import { prdAdmin } from './prd-admin.js';
 import { socialProviders, pendingOf, PROVIDERS } from './auth.js';
 
 const OPS_MAIL = 'playskang@gmail.com';
@@ -41,12 +43,18 @@ async function readJson(request, readBody, max) {
 }
 
 /* ---------- 설정 ---------- */
+// 결제한 적 있는 회원(주문 결제완료)은 유료 템플릿을 바로 고를 수 있다
+async function paidMember(env, m) {
+  const r = await env.LEADS.prepare("SELECT 1 FROM orders WHERE status = 'paid' AND (email = ? OR phone = ?) LIMIT 1").bind(m.email || '-', m.phone || '-').first().catch(() => null);
+  return !!r;
+}
 async function config(request, env) {
   const m = env.LEADS ? await memberOf(request, env).catch(() => null) : null;
   const p = m ? null : await pendingOf(request, env).catch(() => null);
   return json({
     providers: socialProviders(env).map((k) => ({ key: k, label: PROVIDERS[k].label })),
-    templates: templates.map(({ slug, cat, name, title }) => ({ slug, cat, name, title })),
+    templates: templates.map(({ slug, cat, name, title, tier, kind }) => ({ slug, cat, name, title, tier: tier || 'free', kind: kind || 'one' })),
+    paid: m ? await paidMember(env, m) : false,
     member: m ? { name: m.name, phone: m.phone, email: m.email } : null,
     pending: p ? { provider: p.p, label: PROVIDERS[p.p]?.label || p.p, name: p.name, email: p.email, phone: p.phone || '', fixed: !!(p.email && p.v) } : null,
     domainFee: DOMAIN_FEE,
@@ -92,7 +100,7 @@ export function brandSlug(name) {
 
 export async function slugFree(env, slug) {
   if (!SLUG_RE.test(slug)) return SLUG_ERR;
-  if (DEMOS[slug] || RESERVED.has(slug)) return SLUG_DUP;
+  if (DEMOS[slug] || RESERVED.has(slug) || sites[slug]) return SLUG_DUP;
   if (!env.LEADS) return '';
   const a = await env.LEADS.prepare('SELECT 1 FROM free_pages WHERE slug = ?').bind(slug).first().catch(() => null);
   const b = a ? null : await env.LEADS.prepare("SELECT 1 FROM prd_requests WHERE slug = ? AND domain_type = 'free' AND status != 'canceled'").bind(slug).first().catch(() => null);
@@ -210,6 +218,8 @@ export function parsePrd(body) {
   }
   const mode = ['free', 'pro', 'sian'].includes(d.mode) ? d.mode : '';
   if (!mode) return { error: '진행 방식을 골라 주세요.', step: 12 };
+  const tpl = templates.find((t) => t.slug === d.design?.template);
+  const needPaid = tpl?.tier === 'pro' && mode !== 'pro'; // 결제 회원이 아니면 submit 에서 막는다
   const prd = Array.isArray(body?.prd) ? body.prd.slice(0, 30).map((s) => ({
     h: clip(s?.h, 60),
     rows: (Array.isArray(s?.rows) ? s.rows.slice(0, 80) : []).map((r) => [clip(r?.[0], 60), cleanVal(r?.[1])]),
@@ -217,7 +227,7 @@ export function parsePrd(body) {
   const fileIds = [...new Set((JSON.stringify(d).match(/"[a-z0-9]{20}"/g) || []).map((s) => s.slice(1, -1)))].slice(0, 80);
   return {
     data: {
-      d, prd, bizName, email, phone, slug, domain, domainType, mode, fileIds,
+      needPaid, tplName: tpl?.name || '', d, prd, bizName, email, phone, slug, domain, domainType, mode, fileIds,
       name: clip(a.name, 50), note: clip(a.note, 2000), cat: `${clip(d.cat?.label, 30)}${d.sub?.label ? ' / ' + clip(d.sub.label, 30) : ''}`,
       extra: domainType === 'free' ? 0 : DOMAIN_FEE, provider: clip(a.provider, 12) || 'guest',
     },
@@ -252,6 +262,7 @@ async function submit(request, env, url, ctx, readBody) {
     if (e) return json({ error: e, step: 10, field: 'slug' }, 409);
   }
   const member = await memberOf(request, env).catch(() => null);
+  if (v.needPaid && !(member && await paidMember(env, member))) return json({ error: `${v.tplName}은 유료 템플릿이에요. 유료형으로 진행하거나 무료 템플릿을 골라 주세요.`, step: 6 }, 400);
   const token = rnd(24);
   await env.LEADS.prepare(`INSERT INTO prd_requests (token, member_id, provider, name, phone, email, biz_name, cat, mode, domain_type, slug, domain, extra_cost, data, note)
     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`)
@@ -264,46 +275,12 @@ async function submit(request, env, url, ctx, readBody) {
   if (member) ctx.waitUntil(env.LEADS.prepare('DELETE FROM prd_drafts WHERE member_id = ?').bind(member.id).run().catch(() => {}));
   if (member && !member.phone) ctx.waitUntil(env.LEADS.prepare("UPDATE free_members SET phone = ?, updated_at = datetime('now') WHERE id = ? AND phone = ''").bind(v.phone, member.id).run().catch(() => {}));
 
-  // 무료형 + 무료 주소: 소개 페이지 1장을 바로 만든다(나머지는 PRD대로 제작 담당이 이어 간다)
-  let page = '';
-  if (v.mode === 'free' && v.domainType === 'free') {
-    page = await makeFreePage(env, v, url).catch((e) => { console.error('prd free page', String(e?.message || e)); return ''; });
-    if (page) {
-      await env.LEADS.prepare('UPDATE prd_requests SET page_slug = ? WHERE id = ?').bind(page, row.id).run();
-      if (member) ctx.waitUntil(env.LEADS.prepare('UPDATE free_pages SET member_id = ? WHERE slug = ?').bind(member.id, page).run().catch(() => {}));
-    }
-  }
   const view = `${url.origin}/prd/${token}`;
   const costs = [v.mode === 'pro' ? '유료형 상담 후 확정' : v.mode === 'sian' ? '시안 먼저(무료)' : '무료형 0원', v.extra ? `도메인 연결 ${v.extra.toLocaleString('ko-KR')}원` : ''].filter(Boolean).join(' + ');
   ctx.waitUntil(env.LEADS.prepare('INSERT INTO leads (name, phone, email, message, page) VALUES (?, ?, ?, ?, ?)')
     .bind(v.name || v.bizName, v.phone, v.email, `홈페이지 PRD 신청 · ${v.bizName}(${v.cat}) · ${costs} · ${v.domainType === 'free' ? `m.bizhelp.kr/h/${v.slug}` : v.domain || '도메인 구매 상담'} · ${view}${v.note ? ` · 메모: ${v.note.slice(0, 300)}` : ''}`, `${url.origin}/free`).run().catch(() => {}));
-  ctx.waitUntil(sendPrdMails(env, { ...v, view, costs, page, origin: url.origin, id: row.id }).catch(() => {}));
-  return json({ ok: true, token, view: `/prd/${token}`, page: page ? `/h/${page}` : '', delayMin: page ? delayMin(env) : 0 });
-}
-
-// PRD 답 → free_pages 한 줄. 사진은 올린 파일(prd_files)에서 옮긴다
-const FREE_CAT = (k) => (Object.hasOwn(CATS, k) ? k : 'etc');
-async function makeFreePage(env, v, url) {
-  const d = v.d, db = env.LEADS;
-  const pick = async (id) => (id ? (await db.prepare("SELECT data FROM prd_files WHERE id = ? AND kind = 'img'").bind(id).first())?.data || null : null);
-  const menus = (d.menus || []).filter((m) => m.on);
-  const content = d.content || {};
-  const photos = menus.flatMap((m) => content[m.key]?.photos || []);
-  const intro = menus.find((m) => /소개|인사/.test(m.label));
-  const about = clip(content[intro?.key]?.text, 400) || clip(d.basic?.about, 400);
-  const svc = menus.map((m) => content[m.key]).find((c) => Array.isArray(c?.items) && c.items.some((i) => i?.name));
-  const pts = svc ? JSON.stringify(svc.items.filter((i) => i?.name).slice(0, 3).map((i) => [clip(i.name, 20), clip(i.desc || i.price, 80)])) : '';
-  const links = (d.basic?.links || []).map(normUrl).filter(Boolean).slice(0, MAX_LINKS);
-  const b = d.biz || {};
-  const biz = [b.name && `상호 ${b.name}`, b.ceo && `대표 ${b.ceo}`, b.bizno && `사업자등록번호 ${b.bizno}`, b.mailorder && `통신판매업 ${b.mailorder}`].filter(Boolean).join(' · ');
-  const mins = delayMin(env);
-  const [i1, i2, i4] = await Promise.all([pick(photos[0]), pick(photos[1]), pick(d.design?.logo)]);
-  await db.prepare("INSERT INTO free_pages (slug, publish_at, name, tagline, cat, about, phone, email, addr, links, img1, img2, img4, title2, color, biz, pts) VALUES (?, datetime('now', ?), ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)")
-    .bind(v.slug, `+${mins} minutes`, v.bizName, clip(d.basic?.tagline, 60) || `${v.bizName} 소개`, FREE_CAT(d.freeCat), about, clip(d.contact?.phone, 30) || v.phone, v.email,
-      b.showAddr === false ? '' : clip(b.addr || d.basic?.addr, 100), JSON.stringify(links), i1, i2, i4, i2 ? clip(menus[1]?.label, 40) : '',
-      /^#[0-9a-f]{6}$/i.test(d.design?.color || '') ? d.design.color.toLowerCase() : '', clip(biz, 120), pts).run();
-  await scheduleMail(env, v.slug, Date.now() + mins * 60_000, url.origin, 'h').catch(() => {});
-  return v.slug;
+  ctx.waitUntil(sendPrdMails(env, { ...v, view, costs, origin: url.origin, id: row.id }).catch(() => {}));
+  return json({ ok: true, token, view: `/prd/${token}` });
 }
 
 /* ---------- 메일 ---------- */
@@ -317,7 +294,7 @@ async function sendPrdMails(env, o) {
   const btn = (href, label) => `<p style="margin:0 0 8px"><a href="${esc(href)}" style="display:inline-block;background:#d23f0a;color:#fff;text-decoration:none;font-weight:700;padding:14px 26px;border-radius:10px">${esc(label)}</a></p>`;
   const wrap = (s) => `<div style="font:16px/1.7 -apple-system,'Malgun Gothic',sans-serif;color:#18191b;max-width:560px;margin:0 auto;padding:24px 16px">${s}</div>`;
   const addr = o.domainType === 'free' ? `m.bizhelp.kr/h/${o.slug}` : o.domain || '도메인 구매 상담';
-  const next = o.page ? `소개 페이지 1장은 ${o.origin}/h/${o.page} 주소로 먼저 열려요. 나머지는 담당자가 신청서대로 이어서 만들어요.`
+  const next = o.mode === 'free' ? '담당자가 신청서대로 홈페이지를 만들어, 완성되면 주소를 이 메일로 보내 드려요.'
     : o.mode === 'sian' ? '담당자가 첫 화면 시안을 만들어 이 메일로 보내 드려요.' : '담당자가 1영업일 안에 연락드려요.';
   let err = '';
   try {
@@ -327,8 +304,8 @@ async function sendPrdMails(env, o) {
   } catch (e) { err = `고객: ${e.message}`; }
   try {
     await mail(env, OPS_MAIL, `[PRD 신청] ${o.bizName} · ${o.cat} · ${o.costs}`,
-      [`상호: ${o.bizName}`, `업종: ${o.cat}`, `신청자: ${o.name || '-'} · ${o.phone} · ${o.email}`, `가입: ${o.provider}`, `진행: ${o.costs}`, `주소: ${addr}`, o.page ? `자동 생성: ${o.origin}/h/${o.page}` : '', `신청서: ${o.view}`, '', `개발자에게 전할 말:\n${o.note || '(없음)'}`].filter((x) => x !== '').join('\n'),
-      wrap(`<p style="margin:0 0 8px"><b>${esc(o.bizName)}</b> · ${esc(o.cat)}</p><p style="margin:0 0 8px">${esc(o.name || '-')} · ${esc(o.phone)} · ${esc(o.email)} (${esc(o.provider)})</p><p style="margin:0 0 8px">${esc(o.costs)} · ${esc(addr)}</p>${o.page ? `<p style="margin:0 0 8px">자동 생성: ${esc(o.origin)}/h/${esc(o.page)}</p>` : ''}<p style="margin:0 0 16px;white-space:pre-wrap;background:#f4f5f7;padding:12px;border-radius:8px">${esc(o.note || '(개발자 메모 없음)')}</p>${btn(o.view, 'PRD 열기')}`));
+      [`상호: ${o.bizName}`, `업종: ${o.cat}`, `신청자: ${o.name || '-'} · ${o.phone} · ${o.email}`, `가입: ${o.provider}`, `진행: ${o.costs}`, `주소: ${addr}`, `관리: ${o.origin}/admin/prd (PRD 복사·ZIP)`, `신청서: ${o.view}`, '', `개발자에게 전할 말:\n${o.note || '(없음)'}`].filter((x) => x !== '').join('\n'),
+      wrap(`<p style="margin:0 0 8px"><b>${esc(o.bizName)}</b> · ${esc(o.cat)}</p><p style="margin:0 0 8px">${esc(o.name || '-')} · ${esc(o.phone)} · ${esc(o.email)} (${esc(o.provider)})</p><p style="margin:0 0 8px">${esc(o.costs)} · ${esc(addr)}</p><p style="margin:0 0 8px"><a href="${esc(o.origin)}/admin/prd">관리자에서 PRD 복사·ZIP 받기</a></p><p style="margin:0 0 16px;white-space:pre-wrap;background:#f4f5f7;padding:12px;border-radius:8px">${esc(o.note || '(개발자 메모 없음)')}</p>${btn(o.view, 'PRD 열기')}`));
   } catch (e) { err += ` 운영: ${e.message}`; }
   await env.LEADS.prepare(`UPDATE prd_requests SET ${err ? 'mail_error = ?' : "mailed_at = datetime('now'), mail_error = ?"} WHERE id = ?`).bind(err || null, o.id).run().catch(() => {});
 }
@@ -374,6 +351,14 @@ async function prdView(env, token) {
 /* ---------- 라우팅 ---------- */
 export async function prdRoutes(request, env, url, ctx, readBody) {
   const p = url.pathname;
+  const adm = await prdAdmin(request, env, url, mail);
+  if (adm) return adm;
+  // PRD로 만들어 배포한 사이트(public/h/<slug>/). 여러 페이지·이미지도 같은 폴더에서
+  let hs = p.match(/^\/h\/([a-z0-9-]{4,30})(\/.*)?$/);
+  if (hs && sites[hs[1]] && (request.method === 'GET' || request.method === 'HEAD')) {
+    if (!hs[2]) return Response.redirect(new URL(`/h/${hs[1]}/${url.search}`, url), 301);
+    return env.ASSETS.fetch(new Request(new URL(p, url), request));
+  }
   if (p === '/free' || p === '/free/') {
     if (request.method !== 'GET' && request.method !== 'HEAD') return null;
     const res = await env.ASSETS.fetch(new Request(new URL('/free-wizard/', url), request));

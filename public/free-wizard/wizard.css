@@ -257,3 +257,5 @@ button.wide{width:100%;margin-top:12px}
 @media (prefers-reduced-motion:reduce){.g-svg *{animation:none !important}}
 .foot button{white-space:nowrap}
 @media (max-width:420px){.foot .ghost,.foot .skip{padding-left:12px;padding-right:12px}}
+
+.tp.locked img{filter:grayscale(.55) brightness(.8)}.tp.locked{cursor:not-allowed}.tpl-lock{position:absolute;top:6px;left:6px;background:#18191b;color:#ffd24d;font-size:11px;font-weight:700;border-radius:6px;padding:2px 7px}.tpw.pro .tp{border-color:#e8c45a}.tpk{display:block;font-style:normal;font-size:11px;color:var(--muted);margin-top:2px}.tpl-h{margin:18px 0 6px;font-size:15px}.tpl-h small{font-weight:400;color:var(--muted);font-size:12px}
