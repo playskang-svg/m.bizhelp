@@ -5,6 +5,7 @@ import sians from './sians.json';
 import { orderRoutes } from './orders.js';
 import { withRef } from './partners.js';
 import { freeRoutes } from './free.js';
+import { prdRoutes } from './prd.js';
 export { FreeMailer } from './free.js'; // Durable Object(wrangler.jsonc FREE_MAILER)
 
 const MAX_BODY_BYTES = 12_000;
@@ -126,6 +127,8 @@ async function route(request, env, ctx, url) {
     if (url.pathname === '/api/lead') {
       return request.method === 'POST' ? lead(request, env, url) : json({ error: '허용되지 않은 요청이에요.' }, 405);
     }
+    const prd = await prdRoutes(request, env, url, ctx, readSmallBody); // 홈페이지 PRD 마법사(/free, /api/prd, /prd/<token>, /h/<슬러그>)
+    if (prd) return prd;
     const free = await freeRoutes(request, env, url, ctx, readSmallBody); // 무료 원페이지(/free, /api/free, /p/<슬러그>)
     if (free) return free;
     const sian = await sianRoute(request, env, url);
