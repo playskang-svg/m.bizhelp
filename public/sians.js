@@ -13,7 +13,7 @@
     dlg.querySelector('.sd-name').textContent = li.querySelector('h3').textContent;
     dlg.querySelector('.sd-ind').textContent = li.querySelector('.sian-ind').textContent;
     body.replaceChildren(li.querySelector('template.sian-more').content.cloneNode(true));
-    dlg.querySelector('.sd-order').href = `/order?plan=sian&sian=${encodeURIComponent(slug)}`;
+    dlg.querySelector('.sd-order').href = `/sian/${encodeURIComponent(slug)}/?req=1`;
     back = b;
     dlg.showModal();
   });
