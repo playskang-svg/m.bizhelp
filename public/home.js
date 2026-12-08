@@ -567,7 +567,7 @@
     } catch (err) {
       // fetch 자체가 실패하면(TypeError) 브라우저의 영어 문구 대신 한국어로 알린다
       const why = err instanceof TypeError ? '인터넷 연결이 잠시 끊겼어요.' : err.message;
-      msg.textContent = `${why} 잠시 뒤 다시 보내시거나 cosmos0302@kakao.com으로 메일 주세요.`;
+      msg.textContent = `${why} 잠시 뒤 다시 보내시거나 playskang@gmail.com으로 메일 주세요.`;
       msg.classList.add('is-err');
     } finally {
       btn.disabled = false;

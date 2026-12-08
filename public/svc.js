@@ -28,7 +28,7 @@
     fetch('/api/lead', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ name: f.name.value, phone: f.phone.value, email: f.email.value, message: message, page: 'm.bizhelp.kr' + location.pathname, website: f.website.value }) })
       .then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { if (!r.ok || d.error) throw new Error(d.error || '접수하지 못했어요.'); }); })
       .then(function () { f.hidden = true; var d = document.getElementById('done'); d.hidden = false; d.focus(); })
-      .catch(function (err) { msg.textContent = (err instanceof TypeError ? '인터넷 연결이 잠시 끊겼어요.' : err.message) + ' 잠시 뒤 다시 보내시거나 cosmos0302@kakao.com으로 메일 주세요.'; })
+      .catch(function (err) { msg.textContent = (err instanceof TypeError ? '인터넷 연결이 잠시 끊겼어요.' : err.message) + ' 잠시 뒤 다시 보내시거나 playskang@gmail.com으로 메일 주세요.'; })
       .finally(function () { btn.disabled = false; btn.textContent = '상담 신청 보내기'; });
   });
 })();

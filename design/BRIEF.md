@@ -32,7 +32,7 @@
 7. 진행 과정 6단계(상담 → 자료 → 초안 7일 → 수정 2회 → 오픈·검색 등록 → 유지관리).
 8. 자주 묻는 질문 10개(현재 문구).
 9. 상담 신청 폼: 필드 name, phone, email, plan(select: 아직 모름/원페이지형/템플릿형/기업형/쇼핑몰형), tpl(select: 템플릿 25종, value=slug), message, website(숨김 봇 칸), agree(필수 체크). 제출은 `POST /api/lead` JSON `{name, phone, email, message, page, website}` — message는 `[상품] …\n[템플릿] …\n본문`. 응답 `{ok:true}` / `{error}`. `?plan=`·`?tpl=` 주소값으로 폼 자동 선택. 지금 `public/site.js`의 로직을 그대로 옮겨 써도 된다.
-10. 바닥: 운영 애드블스 · 대표 박서희 · 사업자등록번호 479-93-02093 · cosmos0302@kakao.com · 개인정보 처리 안내(/privacy) · "템플릿 화면의 업체명·주소·사진은 미리보기용 예시".
+10. 바닥: 운영 애드블스 · 대표 박서희 · 사업자등록번호 479-93-02093 · playskang@gmail.com · 개인정보 처리 안내(/privacy) · "템플릿 화면의 업체명·주소·사진은 미리보기용 예시".
 11. `<head>`: 현재 title·description·canonical·OG(`/img/og-home.png`)·JSON-LD 유지.
 
 ## 쓸 수 있는 사진·영상 (`public/img/brand/`)

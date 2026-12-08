@@ -10,7 +10,7 @@
 //       body: String(body.text || ''),
 //       htmlBody: String(body.html || ''),
 //       name: body.name || '비즈헬프',
-//       replyTo: body.replyTo || 'adblesbiz@gmail.com',
+//       replyTo: body.replyTo || 'playskang@gmail.com',
 //     });
 //     return out({ ok: true });
 //   }

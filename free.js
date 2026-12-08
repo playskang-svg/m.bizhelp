@@ -11,7 +11,7 @@ export { CATS, renderPage }; // 시험(scripts/free.test.mjs)이 한 곳에서 �
 const MAX_BODY = 1_900_000; // 글자 + 이미지 4장(각 base64 42만자 이하)
 const MAX_IMG = 420_000;
 const ALPHABET = 'abcdefghjkmnpqrstuvwxyz23456789';
-const OPS_MAIL = 'adblesbiz@gmail.com';
+const OPS_MAIL = 'playskang@gmail.com';
 const clip = (v, n) => (typeof v === 'string' ? v.trim().slice(0, n) : '');
 export const delayMin = (env) => { const n = Number(env.FREE_DELAY_MIN ?? 10); return Number.isFinite(n) && n >= 0 ? n : 10; };
 

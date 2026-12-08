@@ -14,7 +14,7 @@ import { CATS, MAX_LINKS, normUrl } from './free-data.js';
 import { toSlug, romanize, SLUG_RE, DEMOS, memberOf, delayMin, scheduleMail, servePage } from './free.js';
 import { socialProviders, pendingOf, PROVIDERS } from './auth.js';
 
-const OPS_MAIL = 'adblesbiz@gmail.com';
+const OPS_MAIL = 'playskang@gmail.com';
 const ALPHABET = 'abcdefghjkmnpqrstuvwxyz23456789';
 const rnd = (n) => [...crypto.getRandomValues(new Uint8Array(n))].map((b) => ALPHABET[b % ALPHABET.length]).join('');
 const clip = (v, n) => (typeof v === 'string' ? v.trim().slice(0, n) : '');

@@ -101,7 +101,7 @@
       msg.textContent = '접수됐어요. 평일 기준 하루 안에 연락드릴게요.';
       msg.classList.add('ok');
     } catch (err) {
-      msg.textContent = `${err.message} 잠시 뒤 다시 보내시거나 cosmos0302@kakao.com으로 메일 주세요.`;
+      msg.textContent = `${err.message} 잠시 뒤 다시 보내시거나 playskang@gmail.com으로 메일 주세요.`;
       msg.classList.add('err');
     } finally {
       btn.disabled = false;
