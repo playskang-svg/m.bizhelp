@@ -25,8 +25,8 @@ const whenReady = (fr, cb) => { let done = false; const go = () => { if (!done) 
   $$('img[loading="lazy"]').forEach(markImg);
 
   // 히어로 영상: 모든 화면에서 재생을 시도하고, 실제로 재생될 때만 사진 위로 서서히 올린다. 움직임 줄이기·데이터 절약·재생 거부(iOS 저전력)면 사진만.
-  const hero = $('.hero');
-  const video = $('.hero-video');
+  const hero = $('#top');
+  const video = $('#top video');
   const tryPlay = () => { const p = video.play(); if (p && p.catch) p.catch(() => {}); };
   if (video) {
     if (reduce || (navigator.connection && navigator.connection.saveData)) { video.removeAttribute('autoplay'); video.preload = 'none'; video.pause(); }
@@ -39,7 +39,7 @@ const whenReady = (fr, cb) => { let done = false; const go = () => { if (!done) 
 
   // 히어로 앞쪽 물체(휴대폰·칩)는 마우스 위치를 따라 살짝 기울어진다 (8° 이하)
   const heroFloat = $('#hero-float');
-  if (fine.matches && !reduce) {
+  if (heroFloat && fine.matches && !reduce) {
     hero.addEventListener('pointermove', (e) => {
       heroFloat.style.setProperty('--rx', `${((0.5 - e.clientY / innerHeight) * 6).toFixed(2)}deg`);
       heroFloat.style.setProperty('--ry', `${((e.clientX / innerWidth - 0.5) * 8).toFixed(2)}deg`);
@@ -99,7 +99,7 @@ const whenReady = (fr, cb) => { let done = false; const go = () => { if (!done) 
   }
   // 움직이는 화면(띠 슬라이드·히어로 영상·빛 영상) 멈추기/다시 재생
   const motionBtn = $('#motion-btn');
-  motionBtn.addEventListener('click', () => {
+  if (motionBtn) motionBtn.addEventListener('click', () => {
     const still = root.classList.toggle('is-still');
     motionBtn.setAttribute('aria-pressed', still);
     motionBtn.setAttribute('aria-label', still ? '움직이는 화면 다시 재생' : '움직이는 화면 멈추기');
@@ -141,7 +141,7 @@ const whenReady = (fr, cb) => { let done = false; const go = () => { if (!done) 
   });
 
   // 업종 고르기 + 키워드 찾기 + 휴대폰에서는 처음 8개만 보여 주고 'N종 모두 보기'
-  const FOLD = 8;
+  const FOLD = matchMedia('(min-width: 760px)').matches ? 12 : 6;
   const grid = $('#tpl-grid');
   const chips = $$('.chip');
   const cards = $$('.card');
@@ -701,15 +701,15 @@ const whenReady = (fr, cb) => { let done = false; const go = () => { if (!done) 
     if (reduce) return;
     // 깊이감 (모든 화면). 읽기(getBoundingClientRect)를 먼저 모으고 쓰기는 뒤에 몰아서 레이아웃을 다시 계산하지 않게 한다
     const cr = chaptersEl.getBoundingClientRect();
-    const br = band.getBoundingClientRect();
-    const tr = ctImg.getBoundingClientRect();
+    const br = band ? band.getBoundingClientRect() : { top: 0, bottom: 0, height: 0 };
+    const tr = ctImg ? ctImg.getBoundingClientRect() : { top: 0, bottom: 0, height: 0 };
     const tilts = [...tiltVis].map((el) => [el, el.getBoundingClientRect()]);
     // 히어로: 사진은 천천히(0.35), 빛은 조금(0.18), 앞쪽 물체와 숫자 카드는 반대로 빠르게 지나간다
     if (y < hero.offsetHeight) {
       hero.style.setProperty('--py', px(y * 0.35));
       hero.style.setProperty('--my', px(y * 0.18));
       hero.style.setProperty('--fy', px(-y * 0.12));
-      statsEl.style.setProperty('--sy', px(-y * 0.06));
+      if (statsEl) statsEl.style.setProperty('--sy', px(-y * 0.06));
     }
     const cp = clamp((vh - cr.top) / (vh + cr.height), 0, 1) - 0.5;
     laptop.style.setProperty('--ly', px(cp * -20));
