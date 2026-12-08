@@ -132,34 +132,40 @@ function go(url, path, cookies = []) {
   for (const c of cookies) res.headers.append('set-cookie', c);
   return res;
 }
-const back = (url, why, cookies) => go(url, `/free?login=${why}#su`, cookies);
+const back = (url, why, cookies, nx) => go(url, nx ? `${nx}&login=${why}` : `/free?login=${why}#su`, cookies);
+// 시안 결제 화면(/order?plan=sian...)에서 로그인하면 끝나고 그 화면으로 돌아온다(2026-12-08). 다른 주소는 받지 않는다
+const NEXT_COOKIE = 'nx';
+const safeNext = (v) => { try { v = decodeURIComponent(v || ''); } catch { return ''; } return /^\/order\?[\w=&%.-]{1,200}$/.test(v) ? v : ''; };
+const nextCookie = (p, v, age) => `${NEXT_COOKIE}=${v}; Path=/auth; Max-Age=${age}; HttpOnly; Secure; SameSite=${p === 'apple' ? 'None' : 'Lax'}`;
 
 export async function authRoutes(request, env, url) {
   const m = url.pathname.match(/^\/auth\/(kakao|naver|google|apple)\/(start|callback)$/);
   if (!m) return null;
   const [, p, step] = m;
-  if (!env.LEADS || !socialProviders(env).includes(p)) return back(url, 'off');
+  const nx = step === 'start' ? safeNext(url.searchParams.get('next')) : safeNext(cookieOf(request, NEXT_COOKIE));
+  if (!env.LEADS || !socialProviders(env).includes(p)) return back(url, 'off', [], nx);
   const redirect = `${url.origin}/auth/${p}/callback`;
   if (step === 'start') {
     const state = rnd(24);
-    return go(url, authUrl(p, env, redirect, state), [stateCookie(p, `${p}.${state}`, 600)]);
+    return go(url, authUrl(p, env, redirect, state), [stateCookie(p, `${p}.${state}`, 600), nextCookie(p, nx ? encodeURIComponent(nx) : '', nx ? 900 : 0)]);
   }
   const clear = stateCookie(p, '', 0);
+  const clearNx = nextCookie(p, '', 0);
   let q = url.searchParams;
   if (request.method === 'POST') { // 애플 form_post
     q = new URLSearchParams();
     try { for (const [k, v] of await request.formData()) if (typeof v === 'string') q.set(k, v); } catch {}
   }
-  if (q.get('error') || !q.get('code')) return back(url, 'cancel', [clear]);
+  if (q.get('error') || !q.get('code')) return back(url, 'cancel', [clear, clearNx], nx);
   const state = q.get('state') || '';
-  if (!state || cookieOf(request, STATE_COOKIE) !== `${p}.${state}`) return back(url, 'retry', [clear]);
+  if (!state || cookieOf(request, STATE_COOKIE) !== `${p}.${state}`) return back(url, 'retry', [clear, clearNx], nx);
   let prof;
   try {
     prof = normProfile(await fetchProfile(p, env, q, redirect));
     need(prof.sub, `${p}: 회원 고유값 없음`);
   } catch (e) {
     console.error('social login', p, String(e?.message || e).slice(0, 300));
-    return back(url, 'fail', [clear]);
+    return back(url, 'fail', [clear, clearNx], nx);
   }
   const db = env.LEADS;
   let member = await db.prepare('SELECT m.token FROM free_identities i JOIN free_members m ON m.id = i.member_id WHERE i.provider = ? AND i.sub = ?').bind(p, prof.sub).first();
@@ -170,9 +176,9 @@ export async function authRoutes(request, env, url) {
       member = row;
     }
   }
-  if (member) return go(url, '/free?login=ok#f', [clear, CLEAR_PENDING, memberCookie(member.token)]);
+  if (member) return go(url, nx || '/free?login=ok#f', [clear, clearNx, CLEAR_PENDING, memberCookie(member.token)]);
   const op = await seal(env, { p, sub: prof.sub, email: prof.email, v: prof.verified, name: prof.name, phone: prof.phone, exp: Date.now() + PENDING_MS });
-  return go(url, '/free?join=1#su', [clear, `${PENDING_COOKIE}=${op}; Path=/; Max-Age=${PENDING_MS / 1000}; HttpOnly; Secure; SameSite=Lax`]);
+  return go(url, nx || '/free?join=1#su', [clear, clearNx, `${PENDING_COOKIE}=${op}; Path=/; Max-Age=${PENDING_MS / 1000}; HttpOnly; Secure; SameSite=Lax`]);
 }
 
 // 동의 화면 입력 검사. pend는 pendingOf 결과

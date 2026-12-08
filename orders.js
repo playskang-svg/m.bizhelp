@@ -4,6 +4,8 @@ import { popbillReady, recentDeposits } from './popbill.js';
 import { briefRoutes } from './brief.js';
 import { partnerRoutes, refFor, addCommission } from './partners.js';
 import sians from './sians.json';
+import { MEMBER_COOKIE, cookieOf, pendingOf, socialProviders, PROVIDERS } from './auth.js';
+import { SOC } from './free-ui.js';
 
 // 결제 금액은 제작비의 절반(착수금). 나머지 절반은 오픈 전에 따로 받는다(FAQ).
 export const PLANS = {
@@ -239,10 +241,44 @@ button:disabled{opacity:.6}.err{color:#c02a12;font-size:14px;min-height:1em;marg
 <footer>운영 애드블스 · 대표 박서희 · 사업자등록번호 479-93-02093<br><a href="/terms">이용약관</a> · <a href="/privacy">개인정보처리방침</a></footer></main><script>${script}</script></body></html>`);
 
 // 시안 '계속 보기' → 이 화면. 위: 지금 홈페이지 vs 새 홈페이지(구글 측정) + 차별점, 아래: 무료 / 내 도메인 5만원 / 고급 제작 29만원부터 중 하나 고르기.
-function sianOrderPage(env, url) {
+// 2026-12-08: 로그인하고 신청. 로그인 전에는 간편로그인 버튼만, 로그인 뒤에 무료(기본 페이지)와 유료(로그인·게시판 같은 확장 기능, 도메인 연결)의 차이와 선택이 나온다.
+// 간편로그인 키가 하나도 없으면 예전처럼 로그인 없이 신청을 받는다.
+async function sianOrderPage(env, url, request) {
   const s = sians.find((x) => x.slug === (url.searchParams.get('sian') || '').replace(/[^a-z0-9-]/gi, '') && x.status === 'preview');
   if (!s) return shell('시안 없음', '<h1>시안을 찾지 못했어요</h1><p class="lead">이미 열렸거나 내려간 시안이에요. <a href="/#sians">다른 시안 보기</a></p>');
-  const pick0 = { sian_dom: 'dom', sian_pro: 'pro' }[url.searchParams.get('plan')] || 'pro';
+  const pk = url.searchParams.get('pick');
+  const pick0 = ['free', 'dom', 'pro'].includes(pk) ? pk : ({ sian_dom: 'dom', sian_pro: 'pro' }[url.searchParams.get('plan')] || 'free');
+  const social = request ? socialProviders(env) : [];
+  const tok = request ? cookieOf(request, MEMBER_COOKIE) : '';
+  const mem = /^[a-z0-9]{24}$/.test(tok) && env.LEADS ? await env.LEADS.prepare('SELECT name, email FROM free_members WHERE token = ?').bind(tok).first().catch(() => null) : null;
+  const pend = !mem && social.length ? await pendingOf(request, env).catch(() => null) : null;
+  const lock = social.length > 0 && !mem;
+  const next = `/order?plan=sian&sian=${s.slug}&pick=${pick0}`;
+  const why = { cancel: '로그인을 취소하셨어요. 다시 눌러 주세요.', retry: '시간이 지나 다시 로그인해 주세요.', fail: '로그인 중 문제가 생겼어요. 다른 방법으로 해 보세요.', off: '이 로그인 방법은 지금 쓸 수 없어요.' }[url.searchParams.get('login')] || '';
+  const loginBox = !lock ? '' : pend ? `
+<div class="card lg"><h2>${esc(PROVIDERS[pend.p]?.label || '간편')} 로그인 완료</h2><p class="lg-p">약관 동의만 하시면 바로 신청 화면이 열려요.</p>
+<form id="cs" novalidate>
+<div class="f"><label for="cs-name">회사명 또는 이름</label><input type="text" id="cs-name" value="${esc(pend.name || s.name)}" autocomplete="organization" required></div>
+<div class="f"><label for="cs-email">이메일</label><input type="email" id="cs-email" value="${esc(pend.email || '')}" autocomplete="email" required${pend.email && pend.v ? ' readonly' : ''}></div>
+<label class="agree"><input type="checkbox" id="cs-terms"><span>[필수] <a href="/terms" target="_blank">이용약관</a>과 <a href="/privacy" target="_blank">개인정보 수집·이용</a>에 동의해요.</span></label>
+<label class="agree"><input type="checkbox" id="cs-mk"><span>[선택] 새 기능·혜택 안내(광고성 정보)를 받을게요.</span></label>
+<button id="cs-go">동의하고 계속</button><p class="err" id="cs-err" role="alert"></p></form></div>
+<script>(()=>{const f=document.getElementById('cs'),e=document.getElementById('cs-err'),b=document.getElementById('cs-go');f.addEventListener('submit',async(ev)=>{ev.preventDefault();e.textContent='';if(!document.getElementById('cs-terms').checked){e.textContent='필수 약관에 동의해 주세요.';return}b.disabled=true;b.textContent='처리 중...';try{const r=await fetch('/api/free/signup',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({social:true,name:document.getElementById('cs-name').value,email:document.getElementById('cs-email').value,terms:true,marketing:document.getElementById('cs-mk').checked})});const j=await r.json().catch(()=>({}));if(!r.ok||j.error)throw new Error(j.error||'잠시 뒤 다시 시도해 주세요.');location.replace(${JSON.stringify(next)})}catch(x){e.textContent=x.message;b.disabled=false;b.textContent='동의하고 계속'}})})();</script>` : `
+<div class="card lg"><h2>로그인하고 신청하기</h2>
+<p class="lg-p">기본 페이지는 <b>무료</b>예요. 로그인하시면 무료로 바로 신청하거나, 회원가입·로그인·게시판 같은 <b>확장 기능</b>을 골라 유료로 맡기실 수 있어요.</p>
+<div class="soc">${social.map((p) => `<a class="sb ${p}" href="/auth/${p}/start?next=${encodeURIComponent(next)}" rel="nofollow">${SOC[p]?.[1] || ''}<span>${SOC[p]?.[0] || p}</span></a>`).join('')}</div>
+<p class="note" style="text-align:center">버튼 하나로 가입돼요. 이미 가입하셨다면 바로 로그인돼요.</p>${why ? `<p class="err">${why}</p>` : ''}</div>`;
+  const cmp = `<div class="card"><p class="who">${mem ? `✓ <b>${esc(mem.name)}</b> (${esc(mem.email)})로 로그인됐어요` : '무료와 유료, 이렇게 달라요'}</p>
+<table class="cmp"><thead><tr><th></th><th>무료<small>기본 페이지</small></th><th class="pd">유료<small>확장</small></th></tr></thead><tbody>
+<tr><td>지금 보신 새 홈페이지</td><td>✓</td><td class="pd">✓</td></tr>
+<tr><td>보안 접속(SSL)·서버</td><td>✓ 0원</td><td class="pd">✓ 10년 무료</td></tr>
+<tr><td>주소</td><td class="ad">m.bizhelp.kr/<br>${esc(s.slug)}</td><td class="pd">회사 도메인 연결</td></tr>
+<tr><td>회원가입·로그인 기능</td><td class="no">-</td><td class="pd">✓</td></tr>
+<tr><td>게시판·페이지 추가</td><td class="no">-</td><td class="pd">✓</td></tr>
+<tr><td>회사 사진·영상 채우기, 문구 맞춤</td><td class="no">-</td><td class="pd">✓</td></tr>
+<tr><td>검색·AI 노출(SEO·AEO·GEO)</td><td>기본</td><td class="pd">맞춤 설정</td></tr>
+<tr class="pr"><td>비용</td><td><b>0원</b></td><td class="pd"><b>5만원부터</b></td></tr>
+</tbody></table></div>`;
   const card = payappReady(env);
   const c = s.compare || {};
   const rows = c.rows || [];
@@ -291,6 +327,15 @@ function sianOrderPage(env, url) {
 .pk p{margin:4px 0 0 26px;font-size:13.5px;color:var(--sub)}.pk .badge{white-space:nowrap;font-size:11px;font-weight:700;color:#fff;background:var(--accent);border-radius:999px;padding:2px 8px;margin-left:6px}
 .opt input[type=number]{width:64px;margin-left:10px;font:inherit;padding:6px;border:1px solid var(--line);border-radius:8px;text-align:center}
 .sub{font-size:14px;font-weight:700;margin:14px 0 8px}
+.lg h2{margin:0 0 6px;font-size:21px}.lg-p{margin:0 0 14px;font-size:14.5px;color:var(--sub)}.lg-p b{color:var(--ink)}
+.soc{display:grid;gap:10px;margin:0 0 10px}
+.sb{display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 16px;border:1px solid transparent;border-radius:12px;font-size:16px;font-weight:700;text-decoration:none}.sb svg{flex:none;width:20px;height:20px}
+.sb.kakao{background:#fee500;color:rgba(0,0,0,.85)}.sb.naver{background:#03c75a;color:#fff}.sb.naver svg{width:16px;height:16px}.sb.google{background:#fff;color:#1f1f1f;border-color:#747775}.sb.apple{background:#000;color:#fff}
+#cs button{width:100%;margin-top:12px}
+.who{margin:0 0 10px;font-size:14px;color:var(--sub)}.who b{color:var(--ink)}
+.cmp{width:100%;border-collapse:collapse;font-size:13.5px;table-layout:fixed}.cmp th:first-child{width:38%}.cmp td{word-break:keep-all;overflow-wrap:anywhere}.cmp .ad{font-size:12px;word-break:break-all}.cmp th,.cmp td{padding:9px 6px;border-bottom:1px solid var(--line);text-align:center;vertical-align:middle}
+.cmp td:first-child,.cmp th:first-child{text-align:left;color:var(--sub)}.cmp th{font-size:15px}.cmp th small{display:block;font-size:11.5px;font-weight:600;color:var(--sub)}
+.cmp .pd{background:rgba(255,74,31,.06)}.cmp th.pd{color:var(--accent)}.cmp .no{color:#b8bcc3}.cmp tr.pr td{border-bottom:0;font-size:15px}.cmp tr.pr .pd b{color:var(--accent)}
 </style>
 <div class="hero" style="--ph:url('/img/sian/${esc(s.slug)}/hero.webp')"><p class="k"><i></i>${esc(s.name)} 전용으로 지어 둔 홈페이지</p>
 <h1>손님은 전화하기 전에<br><span>홈페이지부터</span> 열어 봅니다</h1>
@@ -303,18 +348,19 @@ function sianOrderPage(env, url) {
 <li><b>문의로 이어지는 구성</b>견적 폼과 원터치 전화로 새 손님이 들어오고 광고비는 줄어요</li>
 </ul>
 <div class="anchor"><span>보통 기업형 홈페이지 <s>100만원 이상</s></span><b>기본 무료부터</b></div></div>
-<form id="f" novalidate>
+${loginBox}${lock ? '' : cmp}
+<form id="f" novalidate${lock ? ' hidden' : ''}>
 <div class="card"><label>어떻게 쓰실래요?</label><div class="pick">
 <label class="pk"><span class="t"><input type="radio" name="pick" value="free"${pick0 === 'free' ? ' checked' : ''}>지금 이대로 무료로 쓰기<em>0원</em></span><p>m.bizhelp.kr/${esc(s.slug)} 주소로 열어 두어요. 서버·SSL 비용 없음</p></label>
 <label class="pk"><span class="t"><input type="radio" name="pick" value="dom"${pick0 === 'dom' ? ' checked' : ''}>회사 주소(도메인)에 연결<em>50,000원</em></span><p>작업비 1회로 끝. 이후 서버·SSL 10년 무료, 만료 경고를 다시 볼 일이 없어요</p></label>
-<label class="pk"><span class="t"><input type="radio" name="pick" value="pro"${pick0 === 'pro' ? ' checked' : ''}>고급 수정·제작<span class="badge">추천</span><em>290,000원부터</em></span><p>손님을 데려오는 홈페이지로: 사진·문구 맞춤 수정, 페이지·게시판·회원 기능 확장, 검색·AI 노출 설정까지</p></label>
+<label class="pk"><span class="t"><input type="radio" name="pick" value="pro"${pick0 === 'pro' ? ' checked' : ''}>확장 기능·고급 제작<span class="badge">추천</span><em>290,000원부터</em></span><p>회원가입·로그인, 게시판·페이지 추가, 회사 사진·영상 채우기와 문구 맞춤, 검색·AI 노출 설정까지</p></label>
 </div>
 <div id="pro"><p class="sub">제작 상품</p><div class="opts">${bases}</div><p class="sub">추가 옵션</p><div class="opts">${adds}</div></div>
 <input type="hidden" name="tpl" value="sian-${esc(s.slug)}"></div>
 <div class="card">
 <div class="f"><label for="name">회사명 또는 이름</label><input type="text" id="name" name="name" autocomplete="organization" value="${esc(s.name)}" required></div>
 <div class="f paid"><label for="phone">연락처</label><input type="tel" id="phone" name="phone" autocomplete="tel" inputmode="tel" placeholder="010-0000-0000"></div>
-<div class="f" style="margin:0"><label for="email">이메일</label><input type="email" id="email" name="email" autocomplete="email" required><p class="note">진행 안내를 이 메일로 보내 드려요.</p></div>
+<div class="f" style="margin:0"><label for="email">이메일</label><input type="email" id="email" name="email" autocomplete="email" value="${esc(mem?.email || '')}" required><p class="note">진행 안내를 이 메일로 보내 드려요.</p></div>
 </div>
 <div class="card paid"><label>결제 방법</label><div class="opts">
 ${card ? '<label class="opt"><input type="radio" name="method" value="card" checked>카드 결제<small>결제하면 바로 확인</small></label>' : ''}
@@ -361,8 +407,8 @@ try{const r=await fetch('/api/order',{method:'POST',headers:{'content-type':'app
 if(!r.ok)throw new Error(j.error||'잠시 뒤 다시 시도해 주세요.');
 location.href=j.payurl||('/request/'+j.token)}catch(x){err.textContent=x.message;go.disabled=false;go.textContent='결제하기'}});`;
 
-function orderPage(env, url, templates) {
-  if (SIAN_PLANS[url.searchParams.get('plan')]) return sianOrderPage(env, url);
+function orderPage(env, url, templates, request) {
+  if (SIAN_PLANS[url.searchParams.get('plan')]) return sianOrderPage(env, url, request);
   const plan = PLANS[url.searchParams.get('plan')] ? url.searchParams.get('plan') : 'tpl';
   const tplSlug = (url.searchParams.get('tpl') || '').replace(/[^a-z0-9-]/gi, '');
   const tpl = templates.find((t) => t.slug === tplSlug);
@@ -466,7 +512,7 @@ export async function orderRoutes(request, env, url, templates, ctx) {
   if (br) return br;
   const pr = await partnerRoutes(request, env, url, templates, ctx);
   if (pr) return pr;
-  if (p === '/order' || p === '/order/') return orderPage(env, url, templates);
+  if (p === '/order' || p === '/order/') return orderPage(env, url, templates, request);
   if (p === '/api/order' && request.method === 'POST') return createOrder(request, env, url);
   if (p === '/api/pay/feedback' && request.method === 'POST') return payappFeedback(request, env);
   let m = p.match(/^\/api\/order\/([0-9a-f-]{36})$/);

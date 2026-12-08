@@ -1,6 +1,6 @@
 // 업체별 시안 하단 띠 + 미리보기 가림막: <script src="/assets/sian-bar.js" data-sian-bar data-slug="dongyoung" data-name="㈜동영티엘에스" defer></script>
 // 결제 후 m.bizhelp.kr/<슬러그>/ 로 열리면 워커(HTMLRewriter)가 이 스크립트 태그를 지운다.
-// 2026-12-08: 첫 화면과 다음 구역까지만 또렷하게 보여 주고 점점 흐려지게 한 뒤 '계속 보기' → 결제 화면(/order?plan=sian&sian=<슬러그>).
+// 2026-12-08: '무료로 신청하기' → 결제 화면(로그인 → 무료/유료 비교·선택). 첫 화면과 다음 구역까지만 또렷하게 보여 주고 점점 흐려지게 한 뒤 '계속 보기' → 결제 화면(/order?plan=sian&sian=<슬러그>).
 // 결제 화면에서 ① 무료로 계속 이용 ② 내 도메인 연결 5만원(SSL 10년 무료) ③ 고급 수정·제작 29만원부터(+옵션) 중에 고른다.
 // 비교 수치(지금 홈페이지 vs 시안, 구글 PageSpeed 모바일)는 /sian/compare.json. ?full=1 이면 가림막 없이 전체를 본다(내부 확인용).
 (() => {
@@ -36,8 +36,8 @@
         <li><b>휴대폰에서 빠른 화면</b>손님 대부분이 보는 모바일을 먼저 맞췄어요</li>
         <li><b>문의로 이어지는 화면</b>견적 폼과 원터치 전화가 첫 화면부터 보여요</li>
       </ul>
-      <a class="sb-go" href="${order}">계속 보기</a>
-      <p class="sb-fine">기본 무료 · 내 도메인 연결 5만원(SSL 10년 무료) · 고급 제작 29만원부터</p>
+      <a class="sb-go" href="${order}&pick=free">무료로 신청하기</a>
+      <p class="sb-fine">기본 페이지는 무료 · 회원가입·로그인, 게시판 같은 확장 기능은 유료<br>로그인하면 무료와 유료를 비교해 고를 수 있어요</p>
     </div>`;
 
   const css = document.createElement('style');
