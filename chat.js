@@ -418,7 +418,7 @@ export async function chatRoutes(request, env, url) {
     return res;
   }
   if (p === '/admin/chat' || p.startsWith('/admin/chat/')) {
-    if (!(await isAdmin(request, env))) return new Response(null, { status: 302, headers: { location: '/admin' } });
+    if (!(await isAdmin(request, env))) return new Response(null, { status: 302, headers: { location: `/admin?next=${encodeURIComponent(p + url.search)}` } });
     if (p === '/admin/chat/kakao') return kakaoStart(env, url);
     if (p.startsWith('/admin/chat/api/')) return adminApi(request, env, url, p.slice('/admin/chat/api/'.length));
     if (p === '/admin/chat/log') return adminPage(env, url, request, '/chat/log');

@@ -333,10 +333,13 @@ async function admin(request, env, url) {
   const authed = (request.headers.get('cookie') || '').split(/;\s*/).includes(`mba=${tk}`);
   if (url.pathname === '/admin/login' && request.method === 'POST') {
     const f = await request.formData();
-    if (f.get('password') !== env.ADMIN_PASSWORD) return html('<p>비밀번호가 맞지 않아요. <a href="/admin">다시</a></p>', 401);
-    return new Response(null, { status: 303, headers: { location: '/admin', 'set-cookie': `mba=${tk}; Path=/admin; HttpOnly; Secure; SameSite=Strict; Max-Age=2592000` } });
+    const next = String(f.get('next') || '');
+    const dest = /^\/admin(\/[\w\-/]*)?(\?[\w=&%-]*)?$/.test(next) ? next : '/admin'; // 메일 '답하러 가기' 링크로 왔으면 로그인 뒤 그 화면으로
+    if (f.get('password') !== env.ADMIN_PASSWORD) return html(`<p>비밀번호가 맞지 않아요. <a href="/admin?next=${encodeURIComponent(dest)}">다시</a></p>`, 401);
+    // SameSite=Lax: 메일 앱에서 링크를 눌러 열어도 로그인이 유지된다(POST는 origin 검사로 막음)
+    return new Response(null, { status: 303, headers: { location: dest, 'set-cookie': `mba=${tk}; Path=/admin; HttpOnly; Secure; SameSite=Lax; Max-Age=2592000` } });
   }
-  if (!authed) return shell('관리', '<form method="post" action="/admin/login" class="card"><label for="pw">관리 비밀번호</label><input type="password" id="pw" name="password" autocomplete="current-password" style="width:100%;font:inherit;padding:12px;border:1px solid #e4e6ea;border-radius:10px"><br><br><button>들어가기</button></form>');
+  if (!authed) return shell('관리', `<form method="post" action="/admin/login" class="card"><input type="hidden" name="next" value="${esc(url.searchParams.get('next') || '')}"><label for="pw">관리 비밀번호</label><input type="password" id="pw" name="password" autocomplete="current-password" style="width:100%;font:inherit;padding:12px;border:1px solid #e4e6ea;border-radius:10px"><br><br><button>들어가기</button></form>`);
   if (request.method === 'POST') {
     if (request.headers.get('origin') !== url.origin) return html('forbidden', 403);
     const f = await request.formData();
@@ -356,7 +359,7 @@ async function admin(request, env, url) {
   const rows = results.map((o) => `<tr><td>${o.id}</td><td>${esc(o.created_at)}</td><td>${esc(o.name)}<br><small>${esc(o.phone)} · ${esc(o.email)}</small></td><td>${esc(o.plan_name)}<br><small>${esc(o.tpl || '')}</small></td><td>${won(o.amount)}</td><td>${o.method === 'bank' ? `계좌 ${esc(o.depositor)}` : '카드'}</td><td><b>${{ pending: '대기', paid: '결제완료', canceled: '취소' }[o.status] || esc(o.status)}</b><br><small>${esc(o.paid_at || '')}</small></td><td><small>${briefCell(o)}</small></td><td>${o.status === 'pending' ? `<form method="post" action="/admin/paid" onsubmit="return confirm('${o.id}번 입금을 확인했나요?')"><input type="hidden" name="id" value="${o.id}"><button style="font-size:13px;padding:6px 10px">입금 확인</button></form>` : o.status === 'paid' ? `<form method="post" action="/admin/invite"><input type="hidden" name="id" value="${o.id}"><button style="font-size:13px;padding:6px 10px;background:#fff;color:#18191b;border:1px solid #ccc">의뢰서 재발송</button></form>${o.final_paid_at ? `<br><small>잔금 ${esc(o.final_paid_at)}</small>` : `<form method="post" action="/admin/final" style="margin-top:6px" onsubmit="return confirm('${o.id}번 잔금 입금을 확인했나요?')"><input type="hidden" name="id" value="${o.id}"><button style="font-size:13px;padding:6px 10px">잔금 확인</button></form>`}` : ''}</td></tr>`).join('');
   return html(`<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>주문 관리</title>
 <style>body{font:14px/1.5 system-ui,'Malgun Gothic',sans-serif;margin:0;padding:20px;background:#f7f7f8;color:#18191b}table{width:100%;border-collapse:collapse;background:#fff}th,td{padding:8px 10px;border-bottom:1px solid #eee;text-align:left;vertical-align:top}th{background:#18191b;color:#fff;white-space:nowrap}small{color:#666}.wrap{overflow-x:auto}button{background:#18191b;color:#fff;border:0;border-radius:8px;cursor:pointer}</style></head>
-<body><p style="float:right"><a href="/admin/partners">파트너 관리 →</a></p><h1 style="font-size:20px">주문 관리 · ${results.length}건</h1><p>${popbillReady(env) ? `주문 후 ${BANK_WATCH_DAYS}일 동안 고객의 입금 대기 화면이나 이 관리 화면이 열릴 때, 최대 1분에 한 번 입금을 조회해요.` : '팝빌 운영 연결과 자동 확인 활성화가 완료되지 않아 현재 수동으로 입금을 확인해요.'} 자동 확인이 안 되면 통장을 보고 "입금 확인"을 눌러 주세요.</p>
+<body><p style="float:right"><a href="/admin/chat" style="font-weight:700">상담 답하기 →</a> · <a href="/admin/chat/log">상담 기록</a> · <a href="/admin/partners">파트너 관리 →</a></p><h1 style="font-size:20px">주문 관리 · ${results.length}건</h1><p>${popbillReady(env) ? `주문 후 ${BANK_WATCH_DAYS}일 동안 고객의 입금 대기 화면이나 이 관리 화면이 열릴 때, 최대 1분에 한 번 입금을 조회해요.` : '팝빌 운영 연결과 자동 확인 활성화가 완료되지 않아 현재 수동으로 입금을 확인해요.'} 자동 확인이 안 되면 통장을 보고 "입금 확인"을 눌러 주세요.</p>
 <div class="wrap"><table><thead><tr><th>번호</th><th>주문 시각(UTC)</th><th>고객</th><th>상품</th><th>금액</th><th>방법</th><th>상태</th><th>의뢰서</th><th></th></tr></thead><tbody>${rows || '<tr><td colspan="9">주문이 없어요.</td></tr>'}</tbody></table></div></body></html>`, 200, { 'x-frame-options': 'DENY' });
 }
 
