@@ -4,7 +4,10 @@
     "src": "https://assets.mixkit.co/videos/15806/15806-thumb-720-0.jpg",
     "ratio": "16:9",
     "prompt": "close-up of a Korean nail artist painting soft pink gel polish on a client's nails, pastel background, bright airy light. Setting: a bright pastel nail and eyelash studio in Haeundae, Busan, pink and lavender tones, clean white desks. photorealistic, shot in South Korea, Korean people, natural skin texture, soft natural light, shallow depth of field, editorial commercial photography, no text, no letters, no logos, no watermark.",
-    "alt": "파스텔 젤네일을 바르는 손"
+    "alt": "파스텔 젤네일을 바르는 손",
+    "out": "/templates/p-nail/img/hero.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/88e601e7-2f77-4445-903c-e0a93eceebff/image-studio-88e601e7-2f77-4445-903c-e0a93eceebff-1.png",
+    "cost": 98
   },
   {
     "id": "hero-video",
@@ -18,7 +21,10 @@
     "src": "https://assets.mixkit.co/videos/13088/13088-thumb-720-0.jpg",
     "ratio": "3:4",
     "prompt": "macro of a nail technician doing cuticle care with a small pusher, then curing gel under a small LED lamp. Setting: a bright pastel nail and eyelash studio in Haeundae, Busan, pink and lavender tones, clean white desks. photorealistic, shot in South Korea, Korean people, natural skin texture, soft natural light, shallow depth of field, editorial commercial photography, no text, no letters, no logos, no watermark.",
-    "alt": "큐티클 케어와 젤 경화"
+    "alt": "큐티클 케어와 젤 경화",
+    "out": "/templates/p-nail/img/process.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/8483272a-307f-4cb0-a7ea-706488a78ece/image-studio-8483272a-307f-4cb0-a7ea-706488a78ece-1.png",
+    "cost": 98
   },
   {
     "id": "process-video",
@@ -32,21 +38,30 @@
     "src": "https://assets.mixkit.co/videos/13088/13088-thumb-720-0.jpg",
     "ratio": "1:1",
     "prompt": "elegant hand with glossy red gel nails and a small gold art detail, resting on pink fabric. Setting: a bright pastel nail and eyelash studio in Haeundae, Busan, pink and lavender tones, clean white desks. photorealistic, shot in South Korea, Korean people, natural skin texture, soft natural light, shallow depth of field, editorial commercial photography, no text, no letters, no logos, no watermark.",
-    "alt": "빨간 젤네일 아트를 한 손"
+    "alt": "빨간 젤네일 아트를 한 손",
+    "out": "/templates/p-nail/img/img-01.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/0c8123d9-2269-43b5-8e6a-2b271a60bcde/image-studio-0c8123d9-2269-43b5-8e6a-2b271a60bcde-1.png",
+    "cost": 119
   },
   {
     "id": "img-02",
     "src": "https://assets.mixkit.co/videos/15804/15804-thumb-720-0.jpg",
     "ratio": "3:4",
     "prompt": "hand with milky pink french gel nails holding a ceramic cup. Setting: a bright pastel nail and eyelash studio in Haeundae, Busan, pink and lavender tones, clean white desks. photorealistic, shot in South Korea, Korean people, natural skin texture, soft natural light, shallow depth of field, editorial commercial photography, no text, no letters, no logos, no watermark.",
-    "alt": "네일 디자인 예시 1"
+    "alt": "네일 디자인 예시 1",
+    "out": "/templates/p-nail/img/img-02.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/51c29897-f679-4688-9742-71403aa4c3a7/image-studio-51c29897-f679-4688-9742-71403aa4c3a7-1.png",
+    "cost": 98
   },
   {
     "id": "img-03",
     "src": "https://assets.mixkit.co/videos/7167/7167-thumb-720-0.jpg",
     "ratio": "3:4",
     "prompt": "hand with lavender gradient gel nails and tiny pearl decorations. Setting: a bright pastel nail and eyelash studio in Haeundae, Busan, pink and lavender tones, clean white desks. photorealistic, shot in South Korea, Korean people, natural skin texture, soft natural light, shallow depth of field, editorial commercial photography, no text, no letters, no logos, no watermark.",
-    "alt": "네일 디자인 예시 2"
+    "alt": "네일 디자인 예시 2",
+    "out": "/templates/p-nail/img/img-03.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/65fbac15-895f-41c6-9229-597cf6173fea/image-studio-65fbac15-895f-41c6-9229-597cf6173fea-1.png",
+    "cost": 98
   },
   {
     "id": "img-04",
