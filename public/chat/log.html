@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>상담 기록 | 비즈헬프</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+*{box-sizing:border-box}html,body{margin:0}
+body{font-family:Pretendard Variable,Pretendard,-apple-system,'Malgun Gothic',sans-serif;font-size:15px;color:#18191b;background:#f5f6f8}
+header{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 16px;background:#18191b;color:#fff;position:sticky;top:0;z-index:2}
+header h1{font-size:17px;margin:0;flex:1}
+header a{color:#fff;font-size:13.5px;background:rgba(255,255,255,.1);border-radius:8px;padding:7px 11px;text-decoration:none}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end;padding:14px 16px;background:#fff;border-bottom:1px solid #e4e6ea}
+.bar label{display:flex;flex-direction:column;gap:3px;font-size:12.5px;color:#6b7280;font-weight:600}
+.bar input,.bar select{font:inherit;font-size:14.5px;border:1px solid #dfe2e6;border-radius:9px;padding:7px 10px;height:38px;background:#fff;color:#18191b}
+.bar input[type=search]{width:220px}
+.bar button,.bar a.btn{font:inherit;font-size:14px;font-weight:700;height:38px;padding:0 14px;border-radius:9px;border:1px solid #dfe2e6;background:#fff;cursor:pointer;text-decoration:none;color:#18191b;display:inline-flex;align-items:center}
+.bar button.go{background:#18191b;color:#fff;border-color:#18191b}
+.sum{padding:10px 16px;color:#4b5563;font-size:14px}
+main{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:14px;padding:0 16px 24px;align-items:start}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid #e4e6ea;border-radius:12px;overflow:hidden;font-size:14px}
+th,td{padding:9px 10px;border-bottom:1px solid #f0f1f3;text-align:left;vertical-align:top}
+th{background:#fafafa;font-size:12.5px;color:#6b7280;font-weight:700;white-space:nowrap}
+tbody tr{cursor:pointer}tbody tr:hover{background:#fafafa}tbody tr.on{background:#fff4ef}
+td.q{max-width:280px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#374151}
+td small{display:block;color:#9ca3af;font-size:12px}
+.tag{font-size:11px;font-weight:700;border-radius:5px;padding:1px 6px;white-space:nowrap;font-style:normal}.tag.s-m{background:#fff1ea;color:#b2360b}.tag.s-on{background:#e7f1fd;color:#0757b0}.tag.ai{background:#f0f1f3;color:#6b7280}.tag.human{background:#e8f8ee;color:#15803d}
+.pg{display:flex;gap:8px;justify-content:center;padding:12px}.pg button{font:inherit;border:1px solid #dfe2e6;background:#fff;border-radius:8px;padding:6px 12px;cursor:pointer}.pg button:disabled{opacity:.4}
+#tr{background:#fff;border:1px solid #e4e6ea;border-radius:12px;position:sticky;top:64px;max-height:calc(100vh - 80px);display:flex;flex-direction:column}
+#tr .h{padding:12px 14px;border-bottom:1px solid #eceef1}
+#tr .h b{font-size:16px}#tr .h div{font-size:13px;color:#6b7280;margin-top:2px}
+#tr .acts{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}#tr .acts a,#tr .acts button{font:inherit;font-size:13px;border:1px solid #dfe2e6;background:#fff;border-radius:8px;padding:5px 10px;cursor:pointer;text-decoration:none;color:#18191b}
+#tr .acts .del{color:#c62828;border-color:#f3c7c7}
+#tr .ms{overflow-y:auto;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.m{display:flex}.m>div{max-width:82%;padding:8px 12px;border-radius:13px;background:#fff;border:1px solid #e7e9ed;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere;font-size:14.5px}
+.m.user{justify-content:flex-end}.m.user>div{background:#fff4ef;border-color:#f6d5c6}
+.m.bot>div{background:#f5f6f8}
+.m.admin>div{background:#ecfdf3;border-color:#bbf0cf}
+.m.sys{justify-content:center}.m.sys>div{background:none;border:0;color:#6b7280;font-size:13px}
+.m small{display:block;font-size:11px;color:#9ca3af;margin-top:3px}
+.empty{color:#9ca3af;text-align:center;padding:30px}
+@media (max-width:900px){main{grid-template-columns:1fr}#tr{position:static;max-height:none}td.q{max-width:150px}.hide-s{display:none}}
+</style>
+</head>
+<body>
+<header><h1>상담 기록</h1><a href="/admin/chat">실시간 상담</a><a href="/admin">주문 관리</a></header>
+<form class="bar" id="f">
+  <label>사이트<select name="site"><option value="">전체</option><option value="m">m.bizhelp.kr</option><option value="on">on.bizhelp.kr</option></select></label>
+  <label>연결<select name="mode"><option value="">전체</option><option value="ai">AI만</option><option value="human">담당자 연결</option></select></label>
+  <label>시작일<input type="date" name="from"></label>
+  <label>종료일<input type="date" name="to"></label>
+  <label>검색<input type="search" name="q" placeholder="이메일·번호·이름·대화 내용"></label>
+  <button class="go">찾기</button>
+  <a class="btn" id="csv" href="/admin/chat/api/log.csv">CSV 내려받기</a>
+</form>
+<p class="sum" id="sum"></p>
+<main>
+  <div><table><thead><tr><th>시작</th><th>사이트</th><th>손님</th><th class="hide-s">연결</th><th>첫 질문</th><th class="hide-s">글</th></tr></thead><tbody id="rows"><tr><td colspan="6" class="empty">불러오는 중…</td></tr></tbody></table>
+  <div class="pg"><button type="button" id="prev">이전</button><button type="button" id="next">다음</button></div></div>
+  <section id="tr"><p class="empty">왼쪽에서 상담을 고르면 전체 대화가 보여요.</p></section>
+</main>
+<script>
+(() => {
+  const $ = (s) => document.querySelector(s);
+  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+  const phone = (p) => { p = String(p || ''); return p.length === 11 ? `${p.slice(0, 3)}-${p.slice(3, 7)}-${p.slice(7)}` : p.length === 10 ? `${p.slice(0, 3)}-${p.slice(3, 6)}-${p.slice(6)}` : p; };
+  const who = (t) => [t.email, phone(t.phone)].filter(Boolean).join(' / ');
+  const time = (s) => s ? new Date(s.replace(' ', 'T') + 'Z').toLocaleString('ko-KR', { year: '2-digit', month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' }) : '';
+  const WHO = { user: '손님', bot: 'AI', admin: '담당자', sys: '안내' };
+  let page = 0, cur = null;
+  const qs = () => { const p = new URLSearchParams(new FormData($('#f'))); for (const [k, v] of [...p]) if (!v) p.delete(k); return p; };
+
+  async function list() {
+    const p = qs(); $('#csv').href = `/admin/chat/api/log.csv?${p}`;
+    p.set('page', page);
+    const j = await (await fetch(`/admin/chat/api/log?${p}`)).json();
+    $('#sum').textContent = `상담 ${j.total}건 · ${j.total ? `${page * 50 + 1}~${Math.min(j.total, page * 50 + 50)}번째` : ''} · 1년 지난 기록은 자동으로 지워져요.`;
+    $('#prev').disabled = page === 0; $('#next').disabled = (page + 1) * 50 >= j.total;
+    $('#rows').innerHTML = j.threads.length ? j.threads.map((t) => `<tr data-id="${t.id}" class="${t.id === cur ? 'on' : ''}"><td>${time(t.created_at)}</td><td><i class="tag s-${t.site}">${t.site === 'on' ? 'on' : 'm'}</i></td><td>${esc(t.name || '')}<small>${esc(who(t))}</small></td><td class="hide-s"><i class="tag ${t.mode}">${t.mode === 'human' ? '담당자' : 'AI'}</i></td><td class="q">${esc(t.first_q || '(질문 없음)')}</td><td class="hide-s">${t.msg_count}</td></tr>`).join('') : '<tr><td colspan="6" class="empty">조건에 맞는 상담이 없어요.</td></tr>';
+  }
+  async function show(id) {
+    cur = id;
+    document.querySelectorAll('#rows tr').forEach((r) => r.classList.toggle('on', r.dataset.id === id));
+    const j = await (await fetch(`/admin/chat/api/t/${id}?peek=1`)).json();
+    if (!j.ok) { $('#tr').innerHTML = '<p class="empty">대화를 찾을 수 없어요.</p>'; return; }
+    const t = j.thread;
+    $('#tr').innerHTML = `<div class="h"><b>${esc(t.name || who(t))}</b> <i class="tag s-${t.site}">${t.site === 'on' ? 'on.bizhelp.kr' : 'm.bizhelp.kr'}</i> <i class="tag ${t.mode}">${t.mode === 'human' ? '담당자 연결' : 'AI만'}</i>
+      <div>${esc(who(t))} · ${esc((t.origin || '') + (t.page || ''))}<br>${time(t.created_at)} 시작 · 마지막 ${time(t.updated_at)}</div>
+      <div class="acts"><a href="/admin/chat?t=${t.id}">실시간 화면에서 답하기</a><button type="button" id="copy">대화 복사</button><button type="button" class="del" id="del">이 상담 삭제</button></div></div>
+      <div class="ms">${j.msgs.length ? j.msgs.map((m) => `<div class="m ${m.who}"><div>${esc(m.text)}<small>${WHO[m.who] || m.who} · ${time(m.at)}</small></div></div>`).join('') : '<p class="empty">아직 주고받은 글이 없어요(연락처만 남김).</p>'}</div>`;
+    $('#copy').onclick = () => navigator.clipboard.writeText([`${t.name || ''} ${who(t)} (${t.site === 'on' ? 'on.bizhelp.kr' : 'm.bizhelp.kr'})`, ...j.msgs.map((m) => `[${time(m.at)}] ${WHO[m.who] || m.who}: ${m.text}`)].join('\n')).then(() => alert('복사했어요.'));
+    $('#del').onclick = async () => {
+      if (!confirm('이 상담 기록을 완전히 지울까요? 되돌릴 수 없어요.')) return;
+      const r = await (await fetch(`/admin/chat/api/t/${t.id}/delete`, { method: 'POST' })).json();
+      if (r.ok) { cur = null; $('#tr').innerHTML = '<p class="empty">지웠어요.</p>'; list(); }
+    };
+  }
+  $('#f').onsubmit = (e) => { e.preventDefault(); page = 0; list(); };
+  $('#prev').onclick = () => { page = Math.max(0, page - 1); list(); };
+  $('#next').onclick = () => { page++; list(); };
+  $('#rows').addEventListener('click', (e) => { const r = e.target.closest('tr[data-id]'); if (r) show(r.dataset.id); });
+  list();
+})();
+</script>
+</body>
+</html>

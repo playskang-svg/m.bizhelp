@@ -6,6 +6,7 @@ import { orderRoutes } from './orders.js';
 import { withRef } from './partners.js';
 import { freeRoutes } from './free.js';
 import { prdRoutes } from './prd.js';
+import { chatRoutes } from './chat.js';
 import { seoCheckRoutes } from './seo-check.js';
 export { FreeMailer } from './free.js'; // Durable Object(wrangler.jsonc FREE_MAILER)
 
@@ -126,6 +127,8 @@ async function route(request, env, ctx, url) {
     if (url.pathname === '/api/lead') {
       return request.method === 'POST' ? lead(request, env, url) : json({ error: '허용되지 않은 요청이에요.' }, 405);
     }
+    const chat = await chatRoutes(request, env, url); // 상담 채팅(/api/chat/*, /admin/chat)
+    if (chat) return chat;
     const seo = await seoCheckRoutes(request, env, url, ctx, readSmallBody); // 검색 진단(/api/seo-check)
     if (seo) return seo;
     const prd = await prdRoutes(request, env, url, ctx, readSmallBody); // 홈페이지 PRD 마법사(/free, /api/prd, /prd/<token>, /h/<슬러그>)
