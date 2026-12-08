@@ -1,5 +1,6 @@
-// 홈 상단 검색 진단(SEO·AEO·GEO). /api/seo-check 결과를 창으로 보여 주고, '수정 신청하기'에서
-// 고치면 달라지는 점·요금·서비스를 고른 뒤 /api/lead(이메일만)로 접수한다. ?check=<주소> 로 열면 바로 진단한다.
+// 홈 상단 검색 진단. 화면에는 구글 공식 측정값(PageSpeed Insights)만 보여 준다(2026-12-08 사용자 지시).
+// /api/seo-check 는 주소 확인·서비스 추천에만 쓰고 자체 점수는 보여 주지 않는다. '수정 신청하기'에서
+// 요금·서비스를 고른 뒤 /api/lead(이메일만)로 접수한다. ?check=<주소> 로 열면 바로 진단한다.
 (function () {
   'use strict';
   var form = document.getElementById('seo-check');
@@ -105,28 +106,16 @@
   }
 
   function showResult() {
-    var s = R.scores;
-    var todo = R.checks.filter(function (c) { return c.st !== 'pass'; }).sort(function (a, b) { return (a.st === 'fail' ? 0 : 1) - (b.st === 'fail' ? 0 : 1) || b.w - a.w; });
-    var ok = R.checks.filter(function (c) { return c.st === 'pass'; });
     var rec = recommend();
-    var h = '<div class="sc-head"><p class="sc-eyebrow">검색 진단 결과</p><h2 id="sc-title">' + esc(R.host) + '</h2>' +
-      (R.title ? '<p class="sc-sub">' + esc(R.title) + '</p>' : '') + '</div>' +
-      '<div class="sc-scores">' + ring(s.total, '종합', true) + ring(s.seo, 'SEO') + ring(s.aeo, 'AEO') + ring(s.geo, 'GEO') + '</div>' +
-      '<ul class="sc-legend">' + ['seo', 'aeo', 'geo'].map(function (k) { return '<li><b>' + CAT[k] + '</b> ' + CAT_HELP[k] + '</li>'; }).join('') + '</ul>';
-    if (R.platform) h += '<p class="sc-flag">' + esc(R.platform) + ' 주소예요. 이런 플랫폼은 제목·구조화 데이터·사이트맵을 직접 고칠 수 없어서, 내 주소의 홈페이지를 따로 두는 쪽이 빨라요.</p>';
-    h += '<h3 class="sc-h3">고쳐야 할 것 <em>' + todo.length + '개</em></h3>';
-    h += todo.length ? '<ol class="sc-list">' + todo.map(function (c) {
-      return '<li class="' + c.st + '"><span class="sc-st">' + (c.st === 'fail' ? '고침 필요' : '보완') + '</span><div><b>' + esc(c.label) + '</b> <small>' + CAT[c.cat].replace(/\(.*/, '') + '</small>' +
-        '<p class="sc-now">지금: ' + esc(c.now) + '</p><p class="sc-fix">이렇게 고쳐요: ' + esc(c.fix) + '</p></div></li>';
-    }).join('') + '</ol>' : '<p class="sc-good">자동으로 볼 수 있는 항목은 모두 통과했어요. 다음은 글 내용과 검색어 전략이에요.</p>';
+    var h = '<div class="sc-head"><p class="sc-eyebrow">구글 공식 측정 결과</p><h2 id="sc-title">' + esc(R.host) + '</h2>' +
+      (R.title ? '<p class="sc-sub">' + esc(R.title) + '</p>' : '') + '</div>';
     h += '<section class="sc-g" id="sc-g" aria-live="polite"></section>';
-    h += '<details class="sc-pass"><summary>통과한 항목 ' + ok.length + '개</summary><ul>' + ok.map(function (c) { return '<li>' + esc(c.label) + ' · ' + esc(c.now) + '</li>'; }).join('') + '</ul></details>';
     // 수정 신청(지금 사이트 고치기) / 새로 만들기(m.bizhelp.kr 홈페이지 제작으로 이동). 플랫폼 주소면 새로 만들기를 앞에.
     var fixBtn = '<button type="button" class="btn ' + (rec === 'rebuild' ? 'btn-line-dark' : 'btn-primary') + '" data-sc="apply" data-pkg="' + (rec === 'rebuild' ? 'plus' : rec) + '">수정 신청 <span aria-hidden="true">→</span></button>';
     var newBtn = '<a class="btn ' + (rec === 'rebuild' ? 'btn-primary' : 'btn-line-dark') + '" href="https://m.bizhelp.kr/?utm_source=seo_check&amp;utm_medium=result&amp;utm_campaign=rebuild" data-sc-new>새로 만들기 <span aria-hidden="true">→</span></a>';
     h += '<div class="sc-cta">' + (rec === 'rebuild' ? newBtn + fixBtn : fixBtn + newBtn) +
       '<button type="button" class="sc-link sc-again" data-sc="again">다른 주소 진단</button></div>' +
-      '<p class="sc-fine">공개된 첫 화면 1장과 robots.txt·사이트맵·llms.txt를 자동으로 읽은 참고 점수예요. 검색 순위나 AI 인용을 보장하지 않아요. ' + new Date(R.checkedAt).toLocaleString('ko-KR') + ' 기준</p>';
+      '<p class="sc-fine">구글 PageSpeed Insights 공식 측정값만 보여 드려요. 검색 순위나 AI 인용을 보장하지 않아요.</p>';
     body.innerHTML = h;
     open();
     loadPsi();
@@ -136,8 +125,8 @@
     var rec = recommend();
     pkgId = pkgId || rec;
     var p = PKGS.filter(function (x) { return x.id === pkgId; })[0];
-    var fixes = R.checks.filter(function (c) { return c.st !== 'pass' && p.covers.indexOf(c.pkg) >= 0; });
-    var after = p.covers.length ? projected(pkgId) : null;
+    var fixes = P && P.issues ? P.issues.slice(0, 5) : [];
+    var after = p.covers.length ? true : null;
     var h = '<div class="sc-head"><p class="sc-eyebrow">수정 신청 · ' + esc(R.host) + '</p><h2 id="sc-title">이렇게 개선돼요</h2></div>';
     h += '<div class="sc-pkgs" role="radiogroup" aria-label="서비스 고르기">' + PKGS.map(function (x) {
       return '<label class="sc-pkg' + (x.id === pkgId ? ' on' : '') + '"><input type="radio" name="sc-pkg" value="' + x.id + '"' + (x.id === pkgId ? ' checked' : '') + '>' +
@@ -146,14 +135,13 @@
         '<span class="sc-desc">' + x.desc + '</span><ul>' + x.inc.map(function (i) { return '<li>' + i + '</li>'; }).join('') + '</ul></label>';
     }).join('') + '</div>';
     if (after) {
-      h += '<div class="sc-ba"><div><span>지금</span>' + ring(R.scores.total, '종합') + '</div><i aria-hidden="true">→</i><div><span>작업 후(예상 최대)</span>' + ring(after.total, '종합') + '</div>' +
-        '<p>SEO ' + R.scores.seo + '→' + after.seo + ' · AEO ' + R.scores.aeo + '→' + after.aeo + ' · GEO ' + R.scores.geo + '→' + after.geo + '</p></div>';
-      h += fixes.length ? '<ol class="sc-list sc-fixes">' + fixes.map(function (c) {
-        return '<li class="pass"><span class="sc-st">고침</span><div><b>' + esc(c.label) + '</b><p class="sc-fix">' + esc(c.fix) + '</p><p class="sc-gain">좋아지는 점: ' + esc(c.gain) + '</p></div></li>';
-      }).join('') + '</ol>' : '<p class="sc-good">이 서비스로 고칠 항목은 이미 통과했어요. 다른 서비스를 골라 보세요.</p>';
-      h += '<p class="sc-fine">예상 점수는 이 진단기 기준이에요. 작업 범위는 사이트 관리 방식(관리자 접속 가능 여부)을 보고 메일로 확정해 드려요. 고칠 수 없는 구조면 비용을 받지 않아요.</p>';
+      if (P) h += '<div class="sc-scores sc-g-scores">' + GCAT.map(function (c) { var n = P.cats[c[0]]; return n == null ? '' : ring(n, c[1]); }).join('') + '</div>';
+      h += fixes.length ? '<h3 class="sc-h3">구글이 짚은 개선점</h3><ol class="sc-list sc-fixes">' + fixes.map(function (x) {
+        return '<li class="pass"><span class="sc-st">' + (x.cat === 'seo' ? 'SEO' : '속도') + '</span><div><b>' + esc(x.title) + '</b>' + (x.value ? '<p class="sc-fix">' + esc(x.value) + '</p>' : '') + '</div></li>';
+      }).join('') + '</ol>' : '<p class="sc-good">' + (P ? '구글이 짚은 큰 개선점은 없어요.' : '구글 측정값이 아직 없어요. 진단 결과로 돌아가 측정이 끝난 뒤 다시 열어 보세요.') + '</p>';
+      h += '<p class="sc-fine">점수는 구글 PageSpeed Insights 모바일 측정값이에요. 작업 범위는 사이트 관리 방식(관리자 접속 가능 여부)을 보고 메일로 확정해 드려요. 고칠 수 없는 구조면 비용을 받지 않아요.</p>';
     } else {
-      h += '<p class="sc-good">새 페이지는 위 진단 항목(제목·설명·사이트맵·구조화 데이터·FAQ·AI 로봇 허용)을 기본으로 갖춰요. 무료 페이지는 바로 만들 수 있어요.</p>' +
+      h += '<p class="sc-good">새 페이지는 제목·설명·사이트맵·구조화 데이터·FAQ·AI 로봇 허용을 기본으로 갖춰요. 무료 페이지는 바로 만들 수 있어요.</p>' +
         '<div class="sc-cta"><a class="btn btn-primary" href="/free">무료 페이지 만들기 <span aria-hidden="true">→</span></a><a class="btn btn-line-dark" href="#price" data-sc-close>요금표 보기</a></div>' +
         '<p class="sc-fine">유료형(원페이지형 이상)으로 옮기고 싶으면 아래로 신청해 주세요. 지금 주소의 글·사진을 보고 메일로 견적을 드려요.</p>';
     }
@@ -178,13 +166,11 @@
     if (!f.name.value.trim()) { err.textContent = '상호나 성함을 적어 주세요.'; return f.name.focus(); }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(f.email.value.trim())) { err.textContent = '답장 받을 이메일을 정확히 적어 주세요.'; return f.email.focus(); }
     if (!f.agree.checked) { err.textContent = '동의에 체크해 주세요.'; return f.agree.focus(); }
-    var s = R.scores;
     var msg = ['[검색 진단 수정 신청] ' + p.name + (p.price ? ' ' + won(p.price) : ''),
       '[주소] ' + R.url,
-      '[점수] 종합 ' + s.total + ' · SEO ' + s.seo + ' · AEO ' + s.aeo + ' · GEO ' + s.geo + (after ? ' → 예상 ' + after.total : ''),
       (P ? '[구글 모바일] 성능 ' + P.cats.performance + ' · SEO ' + P.cats.seo + ' · 접근성 ' + P.cats.accessibility + (P.lab['largest-contentful-paint'] ? ' · LCP ' + P.lab['largest-contentful-paint'].value : '') : '[구글 모바일] 측정 전'),
       '[관리] ' + f.admin.value,
-      '[고칠 항목] ' + (fixes.length ? fixes.map(function (c) { return c.label; }).join(', ') : R.checks.filter(function (c) { return c.st !== 'pass'; }).map(function (c) { return c.label; }).join(', ')),
+      '[구글 개선점] ' + (fixes.length ? fixes.map(function (x) { return x.title; }).join(', ') : '없음'),
       f.memo.value.trim()].join('\n').slice(0, 1000);
     b.disabled = true; b.textContent = '보내는 중이에요…';
     fetch('/api/lead', { method: 'POST', headers: { 'content-type': 'application/json' },
@@ -211,7 +197,7 @@
   function run(url) {
     note.textContent = '';
     btn.disabled = true; btn.classList.add('is-busy');
-    var t0 = Date.now(), steps = ['페이지 읽는 중…', 'robots.txt·사이트맵 확인 중…', 'AI 노출 조건 보는 중…'], i = 0;
+    var t0 = Date.now(), steps = ['주소 확인 중…', '페이지 여는 중…', '구글 측정 준비 중…'], i = 0;
     note.textContent = steps[0];
     var tick = setInterval(function () { i = Math.min(i + 1, steps.length - 1); note.textContent = steps[i]; }, 2200);
     fetch('/api/seo-check', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ url: url }) })
