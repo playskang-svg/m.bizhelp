@@ -1,0 +1,86 @@
+[
+  {
+    "id": "hero",
+    "src": "https://images.pexels.com/photos/7521202/pexels-photo-7521202.jpeg",
+    "ratio": "16:9",
+    "prompt": "Close-up of hands of a Korean piano teacher and a student playing a grand piano together with open sheet music, warm dim atelier lighting, film grain, elegant dark mood. Realistic photo, Korean setting, Korean people, natural light, no text, no letters, no logos, no watermark.",
+    "alt": "악보를 보며 피아노를 치는 손"
+  },
+  {
+    "id": "hero-video",
+    "type": "video",
+    "src": "https://videos.pexels.com/video-files/14247786/14247786-hd_1280_720_30fps.mp4",
+    "from": "hero",
+    "prompt": "5-second slow lateral slide along the piano keys following the playing hands, shallow depth of field, warm flicker of light."
+  },
+  {
+    "id": "course-music",
+    "src": "https://images.pexels.com/photos/10222178/pexels-photo-10222178.jpeg",
+    "ratio": "4:5",
+    "prompt": "Upright piano with sheet music in a sunlit private practice room of a Korean music academy, wooden floor, calm afternoon light, no people. Realistic photo, Korean setting, Korean people, natural light, no text, no letters, no logos, no watermark.",
+    "alt": "햇빛이 드는 피아노 건반과 악보"
+  },
+  {
+    "id": "course-art",
+    "src": "https://images.pexels.com/photos/29589096/pexels-photo-29589096.jpeg",
+    "ratio": "4:5",
+    "prompt": "Corner of a bright art studio in a Korean art academy with easels, canvases, brushes and paint jars on a wooden table, north window light. Realistic photo, Korean setting, Korean people, natural light, no text, no letters, no logos, no watermark.",
+    "alt": "붓과 물감, 그림이 놓인 화실"
+  },
+  {
+    "id": "process",
+    "src": "https://images.pexels.com/photos/12042181/pexels-photo-12042181.jpeg",
+    "ratio": "16:9",
+    "prompt": "Close-up of a student hand painting with a brush on a canvas, oil paint texture, warm studio light, painterly colors, face not shown. Realistic photo, Korean setting, Korean people, natural light, no text, no letters, no logos, no watermark.",
+    "alt": "캔버스에 붓으로 그림을 그리는 손"
+  },
+  {
+    "id": "process-video",
+    "type": "video",
+    "src": "https://videos.pexels.com/video-files/5008743/5008743-hd_1280_720_25fps.mp4",
+    "from": "process",
+    "prompt": "5-second macro shot, brush moves across the canvas leaving a stroke of color, camera slowly pulls back revealing more of the painting."
+  },
+  {
+    "id": "gallery-1",
+    "src": "https://images.pexels.com/photos/10855784/pexels-photo-10855784.jpeg",
+    "ratio": "3:2",
+    "prompt": "Piano keys in warm low light inside a private practice room, close-up, moody. Realistic photo, Korean setting, Korean people, natural light, no text, no letters, no logos, no watermark.",
+    "alt": "따뜻한 조명 아래 피아노 건반"
+  },
+  {
+    "id": "gallery-2",
+    "src": "",
+    "ratio": "3:4",
+    "prompt": "A framed student watercolor painting of a Korean city street hanging on a white gallery wall with a small label, exhibition lighting. Realistic photo, Korean setting, Korean people, natural light, no text, no letters, no logos, no watermark.",
+    "alt": "수강생 작품"
+  },
+  {
+    "id": "gallery-3",
+    "src": "https://images.pexels.com/photos/12042181/pexels-photo-12042181.jpeg",
+    "ratio": "3:4",
+    "prompt": "Artist palette with paint tubes and brushes on a paint-stained wooden table, top-down. Realistic photo, Korean setting, Korean people, natural light, no text, no letters, no logos, no watermark.",
+    "alt": "물감 튜브와 붓이 놓인 팔레트"
+  },
+  {
+    "id": "gallery-4",
+    "src": "https://images.pexels.com/photos/10254567/pexels-photo-10254567.jpeg",
+    "ratio": "3:2",
+    "prompt": "Grand piano on a small recital hall stage with spotlight, empty audience chairs, Korean community hall. Realistic photo, Korean setting, Korean people, natural light, no text, no letters, no logos, no watermark.",
+    "alt": "연주홀 피아노"
+  },
+  {
+    "id": "gallery-5",
+    "src": "https://images.pexels.com/photos/29214861/pexels-photo-29214861.jpeg",
+    "ratio": "3:2",
+    "prompt": "Vibrant acrylic paints and brushes on a palette in an art class, close-up. Realistic photo, Korean setting, Korean people, natural light, no text, no letters, no logos, no watermark.",
+    "alt": "아크릴 물감과 붓이 있는 팔레트"
+  },
+  {
+    "id": "gallery-6",
+    "src": "",
+    "ratio": "4:3",
+    "prompt": "Children in formal clothes bowing on a small stage after a piano recital seen from the back of the audience, warm stage light, faces not identifiable. Realistic photo, Korean setting, Korean people, natural light, no text, no letters, no logos, no watermark.",
+    "alt": "정기 연주회 무대"
+  }
+]

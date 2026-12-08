@@ -1,0 +1,72 @@
+[
+  {
+    "id": "hero",
+    "src": "https://assets.mixkit.co/videos/52150/52150-thumb-720-0.jpg",
+    "ratio": "16:9",
+    "prompt": "serene private treatment room with candlelight, a Korean woman resting under ivory towels, deep green walls and soft steam. Setting: a luxurious private spa in Gangnam with deep green walls, ivory linen, warm gold lighting and natural wood. photorealistic, shot in South Korea, Korean people, natural skin texture, soft natural light, shallow depth of field, editorial commercial photography, no text, no letters, no logos, no watermark.",
+    "alt": "촛불이 켜진 스파 관리실"
+  },
+  {
+    "id": "hero-video",
+    "type": "video",
+    "src": "https://assets.mixkit.co/videos/52150/52150-720.mp4",
+    "from": "hero",
+    "prompt": "5-second shot: very slow push-in through soft steam toward the treatment bed, candle flames flickering. Smooth stabilized camera, realistic motion, seamless loop feel, no text."
+  },
+  {
+    "id": "process",
+    "src": "https://assets.mixkit.co/videos/51180/51180-thumb-720-0.jpg",
+    "ratio": "3:4",
+    "prompt": "Korean esthetician's hands gently massaging a client's face with cream, top-down soft light. Setting: a luxurious private spa in Gangnam with deep green walls, ivory linen, warm gold lighting and natural wood. photorealistic, shot in South Korea, Korean people, natural skin texture, soft natural light, shallow depth of field, editorial commercial photography, no text, no letters, no logos, no watermark.",
+    "alt": "얼굴 관리를 받는 모습"
+  },
+  {
+    "id": "process-video",
+    "type": "video",
+    "src": "https://assets.mixkit.co/videos/51180/51180-720.mp4",
+    "from": "process",
+    "prompt": "5-second shot: slow top-down drift following the hands across the cheek. Smooth continuous motion suitable for scroll scrubbing, no cuts, no text."
+  },
+  {
+    "id": "img-01",
+    "src": "https://assets.mixkit.co/videos/51169/51169-thumb-720-0.jpg",
+    "ratio": "3:4",
+    "prompt": "Korean woman wrapped in an ivory towel relaxing in a lounge chair with herbal tea. Setting: a luxurious private spa in Gangnam with deep green walls, ivory linen, warm gold lighting and natural wood. photorealistic, shot in South Korea, Korean people, natural skin texture, soft natural light, shallow depth of field, editorial commercial photography, no text, no letters, no logos, no watermark.",
+    "alt": "수건을 두르고 쉬는 모습"
+  },
+  {
+    "id": "img-02",
+    "src": "https://assets.mixkit.co/videos/51180/51180-thumb-720-0.jpg",
+    "ratio": "3:4",
+    "prompt": "close-up of hands applying serum from a glass dropper onto fingertips, gold light. Setting: a luxurious private spa in Gangnam with deep green walls, ivory linen, warm gold lighting and natural wood. photorealistic, shot in South Korea, Korean people, natural skin texture, soft natural light, shallow depth of field, editorial commercial photography, no text, no letters, no logos, no watermark.",
+    "alt": "스킨케어 제품을 바르는 모습"
+  },
+  {
+    "id": "img-03",
+    "src": "https://assets.mixkit.co/videos/52150/52150-thumb-720-0.jpg",
+    "ratio": "4:3",
+    "prompt": "Korean woman receiving a soothing hydration facial with a cool mask, esthetician beside her. Setting: a luxurious private spa in Gangnam with deep green walls, ivory linen, warm gold lighting and natural wood. photorealistic, shot in South Korea, Korean people, natural skin texture, soft natural light, shallow depth of field, editorial commercial photography, no text, no letters, no logos, no watermark.",
+    "alt": "수분 진정 관리"
+  },
+  {
+    "id": "img-04",
+    "src": "https://assets.mixkit.co/videos/52148/52148-thumb-720-0.jpg",
+    "ratio": "4:3",
+    "prompt": "esthetician performing a lifting facial massage along the jawline. Setting: a luxurious private spa in Gangnam with deep green walls, ivory linen, warm gold lighting and natural wood. photorealistic, shot in South Korea, Korean people, natural skin texture, soft natural light, shallow depth of field, editorial commercial photography, no text, no letters, no logos, no watermark.",
+    "alt": "리프팅 관리"
+  },
+  {
+    "id": "img-05",
+    "src": "https://assets.mixkit.co/videos/52165/52165-thumb-720-0.jpg",
+    "ratio": "4:3",
+    "prompt": "back and shoulder massage with warm oil in a private room. Setting: a luxurious private spa in Gangnam with deep green walls, ivory linen, warm gold lighting and natural wood. photorealistic, shot in South Korea, Korean people, natural skin texture, soft natural light, shallow depth of field, editorial commercial photography, no text, no letters, no logos, no watermark.",
+    "alt": "등·바디 관리"
+  },
+  {
+    "id": "img-06",
+    "src": "https://assets.mixkit.co/videos/52146/52146-thumb-720-0.jpg",
+    "ratio": "3:4",
+    "prompt": "Korean woman lying on a treatment bed during a facial, calm expression, warm light. Setting: a luxurious private spa in Gangnam with deep green walls, ivory linen, warm gold lighting and natural wood. photorealistic, shot in South Korea, Korean people, natural skin texture, soft natural light, shallow depth of field, editorial commercial photography, no text, no letters, no logos, no watermark.",
+    "alt": "관리실에서 얼굴 관리를 받는 모습"
+  }
+]

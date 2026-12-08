@@ -1,0 +1,37 @@
+[
+ {
+  "id": "hero",
+  "src": "https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=1400&q=72&auto=format&fit=crop",
+  "ratio": "3:4",
+  "prompt": "Korean esthetician in a cream uniform gently applying a hydrating mask to a relaxed Korean woman in her 30s lying on a treatment bed, calm private skincare room in Seoul, warm beige tones, photorealistic, natural soft light, no text, no logos, no watermark",
+  "alt": "관리사가 고객 얼굴에 팩을 바르는 피부관리 장면"
+ },
+ {
+  "id": "svc-hydra",
+  "src": "https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?w=900&q=70&auto=format&fit=crop",
+  "ratio": "4:3",
+  "prompt": "close-up of a Korean woman with a soothing white sheet mask resting on a treatment bed, towel wrapped hair, minimal beige skincare studio, photorealistic, natural soft light, no text, no logos, no watermark",
+  "alt": "얼굴에 진정 팩을 올린 고객"
+ },
+ {
+  "id": "svc-pore",
+  "src": "https://images.unsplash.com/photo-1512290923902-8a9f81dc236c?w=900&q=70&auto=format&fit=crop",
+  "ratio": "4:3",
+  "prompt": "Korean esthetician in gloves cleansing the face of a client with a soft steam device nearby, gentle pore care, clean treatment room, photorealistic, natural soft light, no text, no logos, no watermark",
+  "alt": "관리사가 얼굴 피부를 정돈하는 모습"
+ },
+ {
+  "id": "svc-wax",
+  "src": "https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=900&q=70&auto=format&fit=crop",
+  "ratio": "4:3",
+  "prompt": "neatly folded white towels, wax warmer and soothing lotion bottles on a wooden shelf in a tidy Korean waxing room, soft pink accents, photorealistic, natural soft light, no text, no logos, no watermark",
+  "alt": "깨끗한 수건과 관리 제품이 놓인 관리실"
+ },
+ {
+  "id": "room",
+  "src": "https://images.unsplash.com/photo-1600334129128-685c5582fd35?w=1100&q=70&auto=format&fit=crop",
+  "ratio": "16:10",
+  "prompt": "quiet private one-person treatment room in a Korean skin care salon, single bed with linen, dim warm lamp, plants, minimal interior, photorealistic, natural soft light, no text, no logos, no watermark",
+  "alt": "조용한 1인 관리실에서 진행되는 관리"
+ }
+]

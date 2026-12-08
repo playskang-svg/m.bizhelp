@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,follow">
+<title>한로지스 | 물류·3PL 프리미엄 홈페이지 템플릿 · 비즈헬프</title>
+<meta name="description" content="물류센터 영상 히어로, 스크롤로 따라가는 입고부터 배송까지의 흐름, 서비스, 센터 현황, 운임 견적 문의를 담은 물류·3PL 프리미엄 홈페이지">
+<meta name="theme-color" content="#0b1220">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://videos.pexels.com" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&display=swap">
+<style>
+:root{--bg:#0b1220;--bg2:#111a2e;--card:#16213a;--line:rgba(255,255,255,.1);--text:#eef2f8;--muted:#9aa6bd;--y:#ffc629;--blue:#3d7bff;
+--sans:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;--disp:"Barlow Condensed","Pretendard Variable",sans-serif;--wrap:1280px}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.65;word-break:keep-all;overflow-wrap:anywhere;overflow-x:clip}
+img,video{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--y);outline-offset:3px}
+.wrap{width:min(100% - 32px,var(--wrap));margin-inline:auto}
+.skip{position:absolute;left:-9999px}.skip:focus{left:16px;top:16px;z-index:99;background:#fff;color:#000;padding:8px 12px}
+h1,h2,h3{margin:0;line-height:1.15;letter-spacing:-.03em}
+section{padding:110px 0}
+.lbl{font-family:var(--disp);font-size:16px;letter-spacing:.18em;color:var(--y);text-transform:uppercase;font-weight:600}
+.h2{font-size:clamp(32px,4.6vw,60px);margin:12px 0 22px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:15px 26px;font-weight:800;border-radius:6px;transition:.2s}
+.btn-y{background:var(--y);color:#0b1220}.btn-y:hover{background:#fff}
+.btn-ln{border:1.5px solid rgba(255,255,255,.4)}.btn-ln:hover{border-color:var(--y);color:var(--y)}
+
+.hd{position:fixed;inset:0 0 auto;z-index:50;transition:background .3s}
+.hd.solid{background:rgba(11,18,32,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hd .wrap{display:flex;align-items:center;justify-content:space-between;height:72px}
+.logo{font-family:var(--disp);font-weight:800;font-size:28px;letter-spacing:.02em}
+.logo b{color:var(--y)}
+.nav{display:flex;gap:30px;font-weight:600;color:#cfd6e3}
+.nav a:hover{color:var(--y)}
+.hd .btn{padding:10px 18px;font-size:14px}
+@media(max-width:900px){.nav{display:none}}
+
+.hero{position:relative;min-height:100svh;display:grid;align-content:center;overflow:hidden;padding:120px 0 80px}
+.hero-media{position:absolute;inset:0;z-index:-1}
+.hero-media img,.hero-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero-media::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(11,18,32,.92) 0%,rgba(11,18,32,.6) 50%,rgba(11,18,32,.3) 100%)}
+.hero h1{font-size:clamp(42px,7vw,96px);max-width:14ch}
+.hero h1 b{color:var(--y)}
+.hero p{font-size:clamp(17px,1.5vw,20px);color:#d0d7e4;max-width:560px;margin:26px 0 34px}
+.hero .row{display:flex;gap:12px;flex-wrap:wrap}
+.track{margin-top:56px;display:flex;flex-wrap:wrap;gap:0;background:rgba(11,18,32,.65);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:12px;max-width:760px}
+.track label{flex:1 1 220px;padding:16px 18px;font-size:13px;color:var(--muted);display:grid;gap:4px}
+.track input{background:none;border:0;border-bottom:1px solid var(--line);padding:6px 0;color:#fff}
+.track button{flex:0 0 auto;margin:10px;border:0;cursor:pointer}
+
+.ticker{background:var(--y);color:#0b1220;overflow:hidden;padding:14px 0}
+.ticker div{display:flex;gap:48px;width:max-content;animation:tk 30s linear infinite;font-family:var(--disp);font-weight:800;font-size:24px;letter-spacing:.04em;white-space:nowrap}
+@keyframes tk{to{transform:translateX(-50%)}}
+
+.nums{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.num{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:28px}
+.num b{font-family:var(--disp);font-size:clamp(46px,5vw,72px);line-height:1;display:block}
+.num b small{font-size:.45em;color:var(--y);margin-left:4px}
+.num span{color:var(--muted);font-size:14px}
+@media(max-width:860px){.nums{grid-template-columns:1fr 1fr}}
+
+/* 스크롤 흐름 */
+.scrub{padding:0;background:#000}
+.scrub-stick{position:relative}
+.scrub video,.scrub-poster{width:100%;height:100%;object-fit:cover}
+.scrub-cover{position:absolute;inset:0;background:linear-gradient(0deg,rgba(11,18,32,.95),rgba(11,18,32,.2) 55%)}
+.scrub-body{position:absolute;inset:auto 0 7vh}
+.route{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin-bottom:34px;position:relative}
+.route::before{content:"";position:absolute;left:0;right:0;top:9px;height:2px;background:rgba(255,255,255,.2)}
+.route::after{content:"";position:absolute;left:0;top:9px;height:2px;width:calc(var(--p,0)*100%);background:var(--y)}
+.route span{position:relative;padding-top:30px;font-family:var(--disp);font-size:18px;letter-spacing:.08em;color:var(--muted)}
+.route span::before{content:"";position:absolute;left:0;top:2px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:2px solid rgba(255,255,255,.4)}
+.route span.on{color:var(--y)}
+.route span.on::before{background:var(--y);border-color:var(--y)}
+.phases{position:relative;min-height:170px;max-width:640px}
+.phase h3{font-size:clamp(28px,3.6vw,48px);margin-bottom:12px}
+.phase p{color:#cfd6e3;font-size:18px;margin:0}
+html.js .scrub.live{height:500vh}
+html.js .scrub.live .scrub-stick{position:sticky;top:0;height:100svh;overflow:hidden}
+html.js .scrub.live .scrub-poster{display:none}
+html.js .scrub.live .phase{position:absolute;inset:auto 0 0;opacity:0;transform:translateY(20px);transition:.5s}
+html.js .scrub.live .phase.on{opacity:1;transform:none}
+.scrub:not(.live) video,.scrub:not(.live) .scrub-cover,.scrub:not(.live) .route{display:none}
+.scrub:not(.live) .scrub-poster{height:52vh}
+.scrub:not(.live) .scrub-body{position:static;padding:56px 0;background:var(--bg)}
+.scrub:not(.live) .phases{display:grid;gap:30px}
+@media(max-width:640px){.route span{font-size:13px}}
+
+/* 서비스 탭 */
+.svc{display:grid;grid-template-columns:320px 1fr;gap:40px}
+.tabs{display:grid;gap:6px;align-content:start}
+.tabs button{text-align:left;background:none;border:1px solid var(--line);border-radius:10px;padding:18px 20px;font-weight:700;cursor:pointer;color:var(--muted);display:flex;justify-content:space-between}
+.tabs button[aria-selected=true]{background:var(--y);color:#0b1220;border-color:var(--y)}
+.panel{display:grid;grid-template-columns:1.1fr 1fr;gap:28px;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.panel[hidden]{display:none}
+.panel img{width:100%;height:100%;object-fit:cover;min-height:340px}
+.panel div{padding:34px 34px 34px 0}
+.panel h3{font-size:30px;margin-bottom:12px}
+.panel p{color:var(--muted)}
+.panel ul{padding:0;list-style:none;display:grid;gap:8px;margin:18px 0 0}
+.panel li::before{content:"■";color:var(--y);font-size:10px;margin-right:10px;vertical-align:middle}
+@media(max-width:960px){.svc{grid-template-columns:1fr}.tabs{grid-auto-flow:column;grid-auto-columns:max-content;overflow-x:auto}.panel{grid-template-columns:1fr}.panel div{padding:0 24px 28px}.panel img{min-height:220px;aspect-ratio:16/9}}
+
+/* 센터 가로 스크롤 */
+.hs{display:grid;grid-auto-flow:column;grid-auto-columns:min(82%,380px);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:14px}
+.hub{scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.hub img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.hub div{padding:22px}
+.hub h3{font-size:21px}
+.hub p{color:var(--muted);margin:6px 0 0;font-size:15px}
+.hub dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:14px 0 0;font-size:14px}
+.hub dt{color:var(--muted)}
+.hub dd{margin:0;font-weight:700}
+
+.clients{display:grid;grid-template-columns:repeat(6,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-top:28px}
+.clients span{background:var(--bg);padding:26px 10px;text-align:center;font-family:var(--disp);font-size:20px;color:var(--muted);letter-spacing:.06em}
+@media(max-width:760px){.clients{grid-template-columns:repeat(3,1fr)}}
+
+.quote{background:var(--bg2)}
+.q-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:56px}
+@media(max-width:900px){.q-grid{grid-template-columns:1fr}}
+details{border-bottom:1px solid var(--line);padding:18px 0}
+summary{cursor:pointer;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::after{content:"+";color:var(--y)}
+details[open] summary::after{content:"−"}
+details p{color:var(--muted);margin:10px 0 0}
+.form{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:32px;display:grid;gap:14px}
+.form label{display:grid;gap:6px;font-size:14px;color:var(--muted)}
+.form input,.form select,.form textarea{background:#0b1220;border:1px solid rgba(255,255,255,.16);border-radius:8px;padding:13px}
+.form textarea{min-height:100px}
+.form .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg label{display:flex;align-items:center;gap:6px;border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:8px 14px;color:var(--text);cursor:pointer}
+.form-msg{color:var(--y);font-weight:700}
+.loc{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.loc img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:14px}
+@media(max-width:860px){.loc{grid-template-columns:1fr}}
+footer{border-top:1px solid var(--line);color:var(--muted);padding:48px 0 120px;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}.hero-media video{display:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">본문 바로가기</a>
+<header class="hd" id="hd"><div class="wrap">
+  <a class="logo" href="#top">HAN<b>LOGIS</b></a>
+  <nav class="nav" aria-label="주요 메뉴"><a href="#flow">물류 흐름</a><a href="#service">서비스</a><a href="#hubs">센터</a><a href="#quote">운임 견적</a></nav>
+  <a class="btn btn-y" href="#quote">견적 받기</a>
+</div></header>
+
+<main id="main">
+<section class="hero" id="top">
+  <div class="hero-media">
+    <img src="/img/logi/hero.webp" alt="" width="1600" height="900">
+    <video data-hero autoplay muted loop playsinline preload="metadata" poster="/img/logi/hero.webp" aria-hidden="true"><source src="https://videos.pexels.com/video-files/32312093/13780544_1280_720_30fps.mp4" type="video/mp4"></video>
+  </div>
+  <div class="wrap">
+    <p class="lbl">3PL · 풀필먼트 · 간선 운송</p>
+    <h1>보관부터 배송까지,<br><b>한 번에</b> 맡기세요</h1>
+    <p>한로지스는 상품 입고, 보관, 포장, 출고, 간선 운송을 한 회사에서 처리합니다. 화주사는 판매에만 집중하시면 돼요.</p>
+    <div class="row"><a class="btn btn-y" href="#quote">운임 견적 받기</a><a class="btn btn-ln" href="#flow">물류 흐름 보기</a></div>
+    <form class="track" data-demo aria-label="화물 조회(예시)">
+      <label>운송장 번호<input name="no" placeholder="예: HL2026120800001" inputmode="numeric"></label>
+      <button class="btn btn-y" type="submit">화물 조회</button>
+      <p class="form-msg" hidden style="padding:0 18px 14px;margin:0;flex-basis:100%"></p>
+    </form>
+  </div>
+</section>
+
+<div class="ticker" aria-hidden="true"><div><span>WAREHOUSING</span><span>★</span><span>FULFILLMENT</span><span>★</span><span>LINEHAUL</span><span>★</span><span>CROSS-DOCK</span><span>★</span><span>WAREHOUSING</span><span>★</span><span>FULFILLMENT</span><span>★</span><span>LINEHAUL</span><span>★</span><span>CROSS-DOCK</span><span>★</span></div></div>
+
+<section>
+  <div class="wrap">
+    <p class="lbl">By the numbers</p><h2 class="h2">숫자로 보는 한로지스</h2>
+    <div class="nums">
+      <div class="num reveal"><b><span data-count="42000">0</span><small>㎡</small></b><span>운영 센터 면적(예시)</span></div>
+      <div class="num reveal"><b><span data-count="180">0</span><small>대</small></b><span>운송 차량(예시)</span></div>
+      <div class="num reveal"><b><span data-count="35">0</span><small>천 건</small></b><span>하루 출고 처리(예시)</span></div>
+      <div class="num reveal"><b>99.8<small>%</small></b><span>출고 정확도 목표(예시)</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="scrub" id="flow" data-scrub aria-label="물류 흐름">
+  <div class="scrub-stick">
+    <img class="scrub-poster" src="/img/logi/warehouse.webp" alt="랙 사이에서 바코드를 찍는 센터 직원" width="1600" height="900" loading="lazy">
+    <video muted playsinline preload="none" data-src="https://videos.pexels.com/video-files/32243654/13751475_1280_720_25fps.mp4" aria-hidden="true"></video>
+    <div class="scrub-cover"></div>
+    <div class="scrub-body"><div class="wrap">
+      <div class="route" aria-hidden="true"><span>입고</span><span>보관</span><span>포장</span><span>출고</span><span>배송</span></div>
+      <div class="phases">
+        <div class="phase" data-step><h3>입고 검수</h3><p>도착한 상품의 수량과 상태를 확인하고 바코드로 등록해요. 이상이 있으면 사진과 함께 바로 알려 드려요.</p></div>
+        <div class="phase" data-step><h3>위치 지정 보관</h3><p>상품마다 랙 위치를 지정해 보관하고, 재고는 화주 전용 화면에서 실시간으로 볼 수 있어요.</p></div>
+        <div class="phase" data-step><h3>주문별 포장</h3><p>쇼핑몰 주문이 들어오면 자동으로 작업 지시가 나가고, 상품에 맞는 완충재로 포장해요.</p></div>
+        <div class="phase" data-step><h3>당일 출고</h3><p>오후 [N]시까지 들어온 주문은 그날 출고해요. 출고 마감 시간은 협의할 수 있어요.</p></div>
+        <div class="phase" data-step><h3>간선·택배 배송</h3><p>대량 화물은 자체 차량으로, 소량 주문은 제휴 택배로 보내고 배송 상태를 함께 추적해요.</p></div>
+      </div>
+    </div></div>
+  </div>
+</section>
+
+<section id="service">
+  <div class="wrap">
+    <p class="lbl">Services</p><h2 class="h2">필요한 만큼만 맡기세요</h2>
+    <div class="svc">
+      <div class="tabs" role="tablist" aria-label="서비스">
+        <button role="tab" aria-selected="true" aria-controls="p1" id="t1">풀필먼트 <span>→</span></button>
+        <button role="tab" aria-selected="false" aria-controls="p2" id="t2" tabindex="-1">보관·창고 <span>→</span></button>
+        <button role="tab" aria-selected="false" aria-controls="p3" id="t3" tabindex="-1">간선 운송 <span>→</span></button>
+        <button role="tab" aria-selected="false" aria-controls="p4" id="t4" tabindex="-1">정밀 장비 운송 <span>→</span></button>
+      </div>
+      <div>
+        <div class="panel" role="tabpanel" id="p1" aria-labelledby="t1"><img src="/img/logi/warehouse.webp" alt="랙 사이에서 바코드를 찍는 센터 직원" loading="lazy" width="800" height="600"><div><h3>풀필먼트</h3><p>온라인 쇼핑몰 주문을 받아 포장하고 보내는 일까지 대신합니다.</p><ul><li>주요 쇼핑몰 주문 연동</li><li>합포장, 사은품 동봉</li><li>반품 입고와 재판매 검수</li></ul></div></div>
+        <div class="panel" role="tabpanel" id="p2" aria-labelledby="t2" hidden><img src="/img/logi/loading.webp" alt="지게차가 화물차에 팔레트를 싣는 모습" loading="lazy" width="800" height="600"><div><h3>보관·창고</h3><p>팔레트 단위 보관부터 상온, 저온 보관까지 기간과 양에 맞춰 계약해요.</p><ul><li>팔레트·랙·평치 보관</li><li>재고 실사 월 1회</li><li>화주 전용 재고 화면</li></ul></div></div>
+        <div class="panel" role="tabpanel" id="p3" aria-labelledby="t3" hidden><img src="/img/logi/hero.webp" alt="물류센터 앞에 줄지어 선 윙바디 화물차" loading="lazy" width="800" height="600"><div><h3>간선 운송</h3><p>1톤부터 25톤까지 차량을 배차하고, 정기 노선과 단건 운송을 모두 받아요.</p><ul><li>전국 정기 노선</li><li>차량 위치 실시간 확인</li><li>배차 확정 문자 안내</li></ul></div></div>
+        <div class="panel" role="tabpanel" id="p4" aria-labelledby="t4" hidden><img src="/img/logi/precision.webp" alt="정전기 방지 필름으로 감싼 장비를 리프트 차량에서 내리는 모습" loading="lazy" width="800" height="600"><div><h3>정밀 장비 운송</h3><p>반도체·의료 장비처럼 충격과 기울기에 민감한 화물을 무진동 차량으로 옮겨요.</p><ul><li>무진동 리프트 차량</li><li>충격·기울기 기록계 부착</li><li>현장 반입 인력 지원</li></ul></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="hubs" style="background:var(--bg2)">
+  <div class="wrap">
+    <p class="lbl">Network</p><h2 class="h2">운영 센터</h2>
+    <div class="hs" tabindex="0" aria-label="운영 센터 목록, 옆으로 넘겨 보세요">
+      <article class="hub"><img src="/img/logi/warehouse.webp" alt="센터 내부 랙" width="760" height="570" loading="lazy"><div><h3>[지역] 1센터</h3><p>풀필먼트 전용 · 상온</p><dl><dt>면적</dt><dd>[N]㎡</dd><dt>도크</dt><dd>[N]개</dd></dl></div></article>
+      <article class="hub"><img src="/img/logi/loading.webp" alt="상차 중인 화물차" width="760" height="570" loading="lazy"><div><h3>[지역] 2센터</h3><p>팔레트 보관 · 크로스도킹</p><dl><dt>면적</dt><dd>[N]㎡</dd><dt>도크</dt><dd>[N]개</dd></dl></div></article>
+      <article class="hub"><img src="/img/logi/control.webp" alt="관제실에서 차량 위치를 보는 직원" width="760" height="570" loading="lazy"><div><h3>통합 관제실</h3><p>차량 위치와 출고 현황 관제</p><dl><dt>운영</dt><dd>24시간</dd><dt>인원</dt><dd>[N]명</dd></dl></div></article>
+      <article class="hub"><img src="/img/logi/precision.webp" alt="장비 하역 모습" width="760" height="570" loading="lazy"><div><h3>[지역] 장비 거점</h3><p>정밀 장비 보관 · 무진동 차량</p><dl><dt>차량</dt><dd>[N]대</dd><dt>항온</dt><dd>지원</dd></dl></div></article>
+    </div>
+    <p style="color:var(--muted);font-size:14px;margin-top:40px">거래처 (예시)</p>
+    <div class="clients" aria-label="거래처 예시"><span>MIRAE</span><span>DONGA</span><span>SEOWON</span><span>KORAMALL</span><span>BLUEFIT</span><span>HANA BIO</span></div>
+  </div>
+</section>
+
+<section class="quote" id="quote">
+  <div class="wrap q-grid">
+    <div>
+      <p class="lbl">Quote</p><h2 class="h2">월 물량만 알려 주시면<br>운임을 계산해 드려요</h2>
+      <p style="color:var(--muted)">영업일 기준 하루 안에 담당자가 견적서를 보내 드려요.</p>
+      <div style="margin-top:28px">
+        <details><summary>최소 물량이 있나요?</summary><p>풀필먼트는 월 [N]건부터, 보관은 팔레트 [N]개부터 받아요. 그보다 적어도 상담은 가능해요.</p></details>
+        <details><summary>쇼핑몰 연동은 어떻게 하나요?</summary><p>주요 쇼핑몰과 통합 관리 솔루션은 계정 연결만 하면 주문이 자동으로 들어와요.</p></details>
+        <details><summary>파손이 생기면요?</summary><p>적재물 배상 보험에 가입되어 있고, 보상 기준은 계약서에 명시해요.</p></details>
+        <details><summary>센터 견학이 가능한가요?</summary><p>계약 전 견학을 예약해 주시면 운영 현장을 직접 보여 드려요.</p></details>
+      </div>
+    </div>
+    <form class="form reveal" data-demo>
+      <div class="row"><label>회사명<input name="company" required autocomplete="organization"></label><label>담당자<input name="name" required autocomplete="name"></label></div>
+      <div class="row"><label>연락처<input type="tel" name="tel" required autocomplete="tel"></label><label>이메일<input type="email" name="email" autocomplete="email"></label></div>
+      <div><p style="margin:0 0 8px;font-size:14px;color:var(--muted)">필요한 서비스</p><div class="seg"><label><input type="checkbox" name="s" value="풀필먼트">풀필먼트</label><label><input type="checkbox" name="s" value="보관">보관</label><label><input type="checkbox" name="s" value="간선">간선 운송</label><label><input type="checkbox" name="s" value="장비">장비 운송</label></div></div>
+      <div class="row"><label>월 출고량<select name="vol"><option>1천 건 미만</option><option>1천~1만 건</option><option>1만 건 이상</option></select></label><label>상품 종류<input name="item" placeholder="예: 의류, 화장품"></label></div>
+      <label>요청 사항<textarea name="msg"></textarea></label>
+      <button class="btn btn-y" type="submit">견적 요청하기</button>
+      <p class="form-msg" hidden></p>
+    </form>
+  </div>
+</section>
+
+<section>
+  <div class="wrap loc">
+    <img src="/img/logi/hero.webp" alt="본사 물류센터 전경" width="1000" height="625" loading="lazy">
+    <div><p class="lbl">Location</p><h2 class="h2">본사·1센터</h2><p>[본사 주소]<br>[IC 이름]에서 [N]km · 대형 화물차 진출입 가능</p><p style="color:var(--muted)">센터 운영 24시간 · 사무실 평일 09:00 ~ 18:00</p></div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><div><b style="color:#fff">주식회사 한로지스</b><br>대표 [이름] · 사업자등록번호 [000-00-00000] · 화물자동차 운송사업 허가 [번호]<br>[주소] · [이메일]</div><div>© HANLOGIS</div></div></footer>
+
+<script>
+(function(){
+  document.documentElement.classList.add('js');
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,hd=document.getElementById('hd');
+  addEventListener('scroll',function(){hd.classList.toggle('solid',scrollY>40)},{passive:true});
+  document.querySelectorAll('video[data-hero]').forEach(function(v){if(reduce){v.pause();return}var p=v.play();if(p&&p.catch)p.catch(function(){})});
+  document.querySelectorAll('[data-scrub]').forEach(function(s){
+    if(reduce||!('IntersectionObserver' in window))return;
+    var v=s.querySelector('video'),steps=[].slice.call(s.querySelectorAll('[data-step]')),dots=s.querySelectorAll('.route span'),target=0,cur=0,ready=false,vis=false;
+    s.classList.add('live');
+    v.addEventListener('loadedmetadata',function(){ready=true;v.pause()});
+    new IntersectionObserver(function(es){es.forEach(function(e){vis=e.isIntersecting;if(vis&&!v.src){v.src=v.dataset.src;v.preload='auto';v.load()}})},{rootMargin:'800px 0px'}).observe(s);
+    function onScroll(){var r=s.getBoundingClientRect(),p=Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)));s.style.setProperty('--p',p.toFixed(3));var i=Math.min(steps.length-1,Math.floor(p*steps.length));steps.forEach(function(st,k){st.classList.toggle('on',k===i)});dots.forEach(function(d,k){d.classList.toggle('on',k<=i)});target=p}
+    function tick(){if(vis&&ready&&v.duration){cur+=(target-cur)*.15;var t=cur*(v.duration-.1);if(Math.abs(v.currentTime-t)>.04){try{v.currentTime=t}catch(e){}}}requestAnimationFrame(tick)}
+    addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();requestAnimationFrame(tick);
+  });
+  var tabs=[].slice.call(document.querySelectorAll('[role=tab]'));
+  function sel(t){tabs.forEach(function(x){var on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on})}
+  tabs.forEach(function(t,i){t.addEventListener('click',function(){sel(t)});t.addEventListener('keydown',function(e){var n=e.key==='ArrowDown'||e.key==='ArrowRight'?1:e.key==='ArrowUp'||e.key==='ArrowLeft'?-1:0;if(n){e.preventDefault();var x=tabs[(i+n+tabs.length)%tabs.length];sel(x);x.focus()}})});
+  function count(el){var to=+el.dataset.count;if(reduce){el.textContent=to.toLocaleString();return}var t0;function f(ts){t0=t0||ts;var p=Math.min((ts-t0)/1500,1);el.textContent=Math.round(to*(1-Math.pow(1-p,3))).toLocaleString();if(p<1)requestAnimationFrame(f)}requestAnimationFrame(f)}
+  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;if(e.target.dataset.count)count(e.target);else e.target.classList.add('in');io.unobserve(e.target)})},{threshold:.15});document.querySelectorAll('.reveal,[data-count]').forEach(function(el){io.observe(el)})}else document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('in')});
+  document.querySelectorAll('form[data-demo]').forEach(function(f){f.addEventListener('submit',function(e){e.preventDefault();var m=f.querySelector('.form-msg');m.textContent='미리보기 화면이라 실제로 접수·조회되지 않아요.';m.hidden=false})});
+})();
+</script>
+<script src="/assets/preview-bar.js" data-slug="p-logi" data-name="물류·3PL (프리미엄)" defer></script>
+</body>
+</html>

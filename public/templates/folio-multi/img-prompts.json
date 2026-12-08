@@ -1,0 +1,82 @@
+[
+  {
+    "id": "hero",
+    "src": "https://images.unsplash.com/photo-1620315118895-4f3ed831d14d?auto=format&fit=crop&w=1600&h=900&q=75",
+    "ratio": "16:9",
+    "prompt": "Korean bride and groom under a flower arch at an outdoor wedding, candid moment, soft golden light, Korean setting, Korean people where people appear, no text, no letters, no logos, no signage, photorealistic photo, natural light, 35mm",
+    "alt": "꽃 장식 아치 앞 신랑 신부",
+    "page": "index"
+  },
+  {
+    "id": "a2",
+    "src": "https://images.unsplash.com/photo-1687298703924-0d11be697d8b?auto=format&fit=crop&w=800&h=1066&q=75",
+    "ratio": "3:4",
+    "prompt": "Studio profile portrait of a Korean woman in her 30s looking over her shoulder, clean light background, Korean setting, Korean people where people appear, no text, no letters, no logos, no signage, photorealistic photo, natural light, 35mm",
+    "alt": "어깨 너머로 카메라를 보는 여성",
+    "page": "index"
+  },
+  {
+    "id": "a3",
+    "src": "https://images.unsplash.com/photo-1636725518015-9450c7b61055?auto=format&fit=crop&w=800&h=600&q=75",
+    "ratio": "4:3",
+    "prompt": "Korean couple sitting on the floor in front of white curtains laughing, pre-wedding photo, natural light, Korean setting, Korean people where people appear, no text, no letters, no logos, no signage, photorealistic photo, natural light, 35mm",
+    "alt": "바닥에 앉아 웃는 커플",
+    "page": "index"
+  },
+  {
+    "id": "a4",
+    "src": "https://images.unsplash.com/photo-1592106163564-ff2e75907459?auto=format&fit=crop&w=800&h=600&q=75",
+    "ratio": "4:3",
+    "prompt": "Brand photo of a small Korean cafe interior with coffee cups on a wooden counter, styled product shot, Korean setting, Korean people where people appear, no text, no letters, no logos, no signage, photorealistic photo, natural light, 35mm",
+    "alt": "카페 내부",
+    "page": "index"
+  },
+  {
+    "id": "a5",
+    "src": "https://images.unsplash.com/photo-1618806338489-4ede060592f3?auto=format&fit=crop&w=800&h=1066&q=75",
+    "ratio": "3:4",
+    "prompt": "Two Korean models in black and white outfits facing each other, fashion profile shoot, studio, Korean setting, Korean people where people appear, no text, no letters, no logos, no signage, photorealistic photo, natural light, 35mm",
+    "alt": "마주 보는 두 사람",
+    "page": "index"
+  },
+  {
+    "id": "a6",
+    "src": "https://images.unsplash.com/photo-1613715650665-dbe06b22af57?auto=format&fit=crop&w=800&h=600&q=75",
+    "ratio": "4:3",
+    "prompt": "Korean couple laughing on a beach at sunset, pre-wedding snapshot, wind in hair, Korean setting, Korean people where people appear, no text, no letters, no logos, no signage, photorealistic photo, natural light, 35mm",
+    "alt": "바닷가 커플",
+    "page": "index"
+  },
+  {
+    "id": "a7",
+    "src": "https://images.unsplash.com/photo-1612179343574-31b219a3915c?auto=format&fit=crop&w=800&h=800&q=75",
+    "ratio": "1:1",
+    "prompt": "Styled food photography of Korean dish on a blue ceramic plate for a restaurant brand, top light, Korean setting, Korean people where people appear, no text, no letters, no logos, no signage, photorealistic photo, natural light, 35mm",
+    "alt": "도자기 접시 요리",
+    "page": "index"
+  },
+  {
+    "id": "a1",
+    "src": "https://images.unsplash.com/photo-1620315118895-4f3ed831d14d?auto=format&fit=crop&w=800&h=1066&q=75",
+    "ratio": "3:4",
+    "prompt": "Korean bride and groom under a flower arch at an outdoor wedding, candid moment, soft golden light, Korean setting, Korean people where people appear, no text, no letters, no logos, no signage, photorealistic photo, natural light, 35mm",
+    "alt": "꽃 장식 아치 앞 신랑 신부",
+    "page": "works/"
+  },
+  {
+    "id": "a8",
+    "src": "https://images.unsplash.com/photo-1579227638706-d1e85cb8960f?auto=format&fit=crop&w=800&h=600&q=75",
+    "ratio": "4:3",
+    "prompt": "Korean bride and groom walking through a green forest meadow holding balloons, wide shot, Korean setting, Korean people where people appear, no text, no letters, no logos, no signage, photorealistic photo, natural light, 35mm",
+    "alt": "숲속을 걷는 신랑 신부",
+    "page": "works/"
+  },
+  {
+    "id": "me",
+    "src": "https://images.unsplash.com/photo-1695757002354-8bca71d087c7?auto=format&fit=crop&w=800&h=1000&q=75",
+    "ratio": "4:5",
+    "prompt": "Portrait of a Korean female photographer in her 30s holding a film camera, smiling, natural window light, minimal studio, Korean setting, Korean people where people appear, no text, no letters, no logos, no signage, photorealistic photo, natural light, 35mm",
+    "alt": "미소 짓는 작가",
+    "page": "about/"
+  }
+]

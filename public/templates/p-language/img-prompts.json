@@ -1,0 +1,65 @@
+[
+  {
+    "id": "hero",
+    "src": "https://images.unsplash.com/photo-1728455635901-bb16530faf40",
+    "ratio": "16:9",
+    "prompt": "A small group of Korean adult learners chatting around a round table in a modern language academy lounge with a foreign teacher, laughing, notebooks and coffee cups, green plants, evening light. Realistic photo, Korean setting, Korean people, natural light, no text, no letters, no logos, no watermark.",
+    "alt": "소그룹으로 회화 수업을 하는 수강생들"
+  },
+  {
+    "id": "hero-video",
+    "type": "video",
+    "src": "https://videos.pexels.com/video-files/8199398/8199398-hd_1280_720_25fps.mp4",
+    "from": "hero",
+    "prompt": "5-second slow orbit around the table as learners talk and gesture, natural handheld feel, soft focus background."
+  },
+  {
+    "id": "program-business",
+    "src": "https://images.unsplash.com/photo-1561933622-75ce65fabf85",
+    "ratio": "3:2",
+    "prompt": "Korean office worker in business casual practicing an English presentation in a glass meeting room, laptop open, evening city view. Realistic photo, Korean setting, Korean people, natural light, no text, no letters, no logos, no watermark.",
+    "alt": "비즈니스 회화를 연습하는 직장인"
+  },
+  {
+    "id": "howitworks",
+    "src": "",
+    "ratio": "16:9",
+    "prompt": "Two Korean students studying together at a library table with textbooks and laptop, discussing, warm library lights, bookshelves behind. Realistic photo, Korean setting, Korean people, natural light, no text, no letters, no logos, no watermark.",
+    "alt": "함께 공부하는 학생들"
+  },
+  {
+    "id": "howitworks-video",
+    "type": "video",
+    "src": "https://videos.pexels.com/video-files/6550431/6550431-hd_1280_720_25fps.mp4",
+    "from": "howitworks",
+    "prompt": "5-second slow forward dolly between bookshelves toward the students table, steady and cinematic."
+  },
+  {
+    "id": "teacher-1",
+    "src": "",
+    "ratio": "4:3",
+    "prompt": "Friendly native English teacher (Western) in a bright Korean language academy classroom, standing by a whiteboard with no writing, smiling. Realistic photo, Korean setting, Korean people, natural light, no text, no letters, no logos, no watermark.",
+    "alt": "영어 원어민 강사"
+  },
+  {
+    "id": "teacher-2",
+    "src": "",
+    "ratio": "4:3",
+    "prompt": "Korean female English teacher in her 30s with tablet in a modern classroom, welcoming smile. Realistic photo, Korean setting, Korean people, natural light, no text, no letters, no logos, no watermark.",
+    "alt": "영어 강사"
+  },
+  {
+    "id": "teacher-3",
+    "src": "",
+    "ratio": "4:3",
+    "prompt": "Korean male Japanese language teacher in a cozy classroom with Japanese books on shelf, no readable text. Realistic photo, Korean setting, Korean people, natural light, no text, no letters, no logos, no watermark.",
+    "alt": "일본어 강사"
+  },
+  {
+    "id": "teacher-4",
+    "src": "",
+    "ratio": "4:3",
+    "prompt": "Korean female Chinese language teacher in a classroom with red accent decor, warm light. Realistic photo, Korean setting, Korean people, natural light, no text, no letters, no logos, no watermark.",
+    "alt": "중국어 강사"
+  }
+]

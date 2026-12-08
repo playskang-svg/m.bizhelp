@@ -1,0 +1,182 @@
+[
+  {
+    "id": "hero",
+    "src": "https://images.unsplash.com/photo-1727142864275-b91dcd5dd118?auto=format&fit=crop&w=900&h=1125&q=75",
+    "ratio": "4:5",
+    "prompt": "Two Korean elementary school kids walking hand in hand away from the camera on a sidewalk after school, colorful backpacks, seen from behind, Korean setting, Korean people, no text, no letters, no logos, photorealistic photo, natural soft light, 35mm, shallow depth of field, children shown from behind or hands only, no identifiable children faces",
+    "alt": "책가방을 메고 손잡고 걸어가는 두 아이의 뒷모습",
+    "out": "/templates/care-kids/img/hero.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/af5198c2-aed9-4abb-b8d1-cca75c0936d7/image-studio-af5198c2-aed9-4abb-b8d1-cca75c0936d7-1.png",
+    "cost": 98
+  },
+  {
+    "id": "hero-sub",
+    "src": "https://images.unsplash.com/photo-1613950190144-4f2a84c75e8c?auto=format&fit=crop&w=500&h=500&q=72",
+    "ratio": "1:1",
+    "prompt": "Child hands gluing colorful paper pieces onto a rainbow collage on a classroom table, close-up, Korean setting, Korean people, no text, no letters, no logos, photorealistic photo, natural soft light, 35mm, shallow depth of field, children shown from behind or hands only, no identifiable children faces",
+    "alt": "무지개 그림에 색종이 조각을 붙이는 아이 손",
+    "out": "/templates/care-kids/img/hero-sub.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/c0de764e-b03b-44a2-8c90-6b34156a85ce/image-studio-c0de764e-b03b-44a2-8c90-6b34156a85ce-1.png",
+    "cost": 119
+  },
+  {
+    "id": "about",
+    "src": "https://images.unsplash.com/photo-1746343365909-c6b3ce17c462?auto=format&fit=crop&w=1100&h=620&q=72",
+    "ratio": "16:9",
+    "prompt": "Empty bright Korean community children center classroom with low tables, cheerful wall mural and book shelves, afternoon sun, Korean setting, Korean people, no text, no letters, no logos, photorealistic photo, natural soft light, 35mm, shallow depth of field, children shown from behind or hands only, no identifiable children faces",
+    "alt": "벽에 알록달록한 그림이 그려진 밝은 교실",
+    "out": "/templates/care-kids/img/about.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/f21f26f4-f1b0-4826-8e82-cad807ee221f/image-studio-f21f26f4-f1b0-4826-8e82-cad807ee221f-1.png",
+    "cost": 98
+  },
+  {
+    "id": "day-study",
+    "src": "https://images.unsplash.com/photo-1753892208868-a26e9966e770?auto=format&fit=crop&w=900&h=506&q=72",
+    "ratio": "16:9",
+    "prompt": "Korean female teacher sitting beside an elementary school student helping with homework at a desk, child seen from behind, Korean setting, Korean people, no text, no letters, no logos, photorealistic photo, natural soft light, 35mm, shallow depth of field, children shown from behind or hands only, no identifiable children faces",
+    "alt": "선생님이 아이 옆에서 숙제를 봐 주는 모습",
+    "out": "/templates/care-kids/img/day-study.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/dcca4086-ad85-4edd-a588-21d0445e02ec/image-studio-dcca4086-ad85-4edd-a588-21d0445e02ec-1.png",
+    "cost": 98
+  },
+  {
+    "id": "day-meal",
+    "src": "https://images.unsplash.com/photo-1656414270935-1dbf52b3bbca?auto=format&fit=crop&w=500&h=375&q=72",
+    "ratio": "4:3",
+    "prompt": "Korean school-style stainless steel meal tray with rice, soup, kimchi and side dishes on a table, top-down view, Korean setting, Korean people, no text, no letters, no logos, photorealistic photo, natural soft light, 35mm, shallow depth of field, children shown from behind or hands only, no identifiable children faces",
+    "alt": "칸칸이 반찬이 담긴 식판",
+    "out": "/templates/care-kids/img/day-meal.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/96398a6b-636b-4e08-9d5a-f992cd8b5eb7/image-studio-96398a6b-636b-4e08-9d5a-f992cd8b5eb7-1.png",
+    "cost": 98
+  },
+  {
+    "id": "day-art",
+    "src": "https://images.unsplash.com/photo-1740986188924-848b381977e6?auto=format&fit=crop&w=500&h=375&q=72",
+    "ratio": "4:3",
+    "prompt": "Child hands drawing with crayons on paper at a table, close-up, colorful crayons scattered, Korean setting, Korean people, no text, no letters, no logos, photorealistic photo, natural soft light, 35mm, shallow depth of field, children shown from behind or hands only, no identifiable children faces",
+    "alt": "크레용으로 그림을 그리는 아이 손",
+    "out": "/templates/care-kids/img/day-art.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/90a4e579-7773-42ff-ac56-e03d6a76c797/image-studio-90a4e579-7773-42ff-ac56-e03d6a76c797-1.png",
+    "cost": 98
+  },
+  {
+    "id": "prog-study",
+    "src": "https://images.unsplash.com/photo-1589206946274-929e4da3996b?auto=format&fit=crop&w=720&h=480&q=72",
+    "ratio": "3:2",
+    "prompt": "Korean teacher pointing at a colorful workbook while a group of elementary students listen, children seen from behind, Korean setting, Korean people, no text, no letters, no logos, photorealistic photo, natural soft light, 35mm, shallow depth of field, children shown from behind or hands only, no identifiable children faces",
+    "alt": "선생님이 워크북을 가리키며 설명하는 교실",
+    "out": "/templates/care-kids/img/prog-study.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/d40a0a74-9868-4e6c-af2b-772911a156ce/image-studio-d40a0a74-9868-4e6c-af2b-772911a156ce-1.png",
+    "cost": 98
+  },
+  {
+    "id": "prog-reading",
+    "src": "https://images.unsplash.com/photo-1767356326735-2da0a10cf1f0?auto=format&fit=crop&w=720&h=480&q=72",
+    "ratio": "3:2",
+    "prompt": "Korean child reading a picture book in front of a bookshelf in a cozy reading corner, face hidden behind the book, Korean setting, Korean people, no text, no letters, no logos, photorealistic photo, natural soft light, 35mm, shallow depth of field, children shown from behind or hands only, no identifiable children faces",
+    "alt": "책장 앞에서 그림책을 읽는 아이",
+    "out": "/templates/care-kids/img/prog-reading.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/ab0832f9-ddef-4e50-a874-5148029ac1af/image-studio-ab0832f9-ddef-4e50-a874-5148029ac1af-1.png",
+    "cost": 98
+  },
+  {
+    "id": "prog-craft",
+    "src": "https://images.unsplash.com/photo-1714646793449-6967987cfcae?auto=format&fit=crop&w=720&h=480&q=72",
+    "ratio": "3:2",
+    "prompt": "Korean children making recycled-material crafts together at a table, hands and paper cups in focus, faces out of frame, Korean setting, Korean people, no text, no letters, no logos, photorealistic photo, natural soft light, 35mm, shallow depth of field, children shown from behind or hands only, no identifiable children faces",
+    "alt": "탁자에서 함께 만들기를 하는 아이들",
+    "out": "/templates/care-kids/img/prog-craft.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/5eafecef-dbc3-4f8d-aa7b-7766e75375e9/image-studio-5eafecef-dbc3-4f8d-aa7b-7766e75375e9-1.png",
+    "cost": 98
+  },
+  {
+    "id": "prog-coding",
+    "src": "https://images.unsplash.com/photo-1644880292233-a9ebc7ca0a6b?auto=format&fit=crop&w=720&h=480&q=72",
+    "ratio": "3:2",
+    "prompt": "Children hands arranging colorful sticky notes and coding cards on a table during a board game activity, Korean setting, Korean people, no text, no letters, no logos, photorealistic photo, natural soft light, 35mm, shallow depth of field, children shown from behind or hands only, no identifiable children faces",
+    "alt": "색색의 메모지를 붙이며 활동하는 아이들",
+    "out": "/templates/care-kids/img/prog-coding.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/dbabbe4b-1f8a-4e87-9ae5-8323b98fb9ae/image-studio-dbabbe4b-1f8a-4e87-9ae5-8323b98fb9ae-1.png",
+    "cost": 98
+  },
+  {
+    "id": "prog-mind",
+    "src": "https://images.unsplash.com/photo-1771765767087-ce71e4a7916a?auto=format&fit=crop&w=720&h=480&q=72",
+    "ratio": "3:2",
+    "prompt": "Korean teacher and a child sitting on floor cushions talking with emotion cards, child seen from behind, Korean setting, Korean people, no text, no letters, no logos, photorealistic photo, natural soft light, 35mm, shallow depth of field, children shown from behind or hands only, no identifiable children faces",
+    "alt": "감정 카드를 보며 선생님과 이야기하는 아이",
+    "out": "/templates/care-kids/img/prog-mind.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/fe19fb49-f7ba-481e-bb4c-bfe4b27f2f88/image-studio-fe19fb49-f7ba-481e-bb4c-bfe4b27f2f88-1.png",
+    "cost": 98
+  },
+  {
+    "id": "prog-outing",
+    "src": "https://images.unsplash.com/photo-1607211851821-8be3cd6146f0?auto=format&fit=crop&w=720&h=480&q=72",
+    "ratio": "3:2",
+    "prompt": "Korean elementary kids on a field trip looking at exhibits in a bright science museum, seen from behind, teacher leading the group, Korean setting, Korean people, no text, no letters, no logos, photorealistic photo, natural soft light, 35mm, shallow depth of field, children shown from behind or hands only, no identifiable children faces",
+    "alt": "과학관 전시를 둘러보는 아이들 뒷모습",
+    "out": "/templates/care-kids/img/prog-outing.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/87b8c346-1f20-4175-b567-026a317bb300/image-studio-87b8c346-1f20-4175-b567-026a317bb300-1.png",
+    "cost": 98
+  },
+  {
+    "id": "gal-1",
+    "src": "https://images.unsplash.com/photo-1755956232538-15c77f5baa09?auto=format&fit=crop&w=600&h=780&q=70",
+    "ratio": "3:4",
+    "prompt": "Child hand drawing a portrait sketch with a pencil on white paper, close-up, Korean setting, Korean people, no text, no letters, no logos, photorealistic photo, natural soft light, 35mm, shallow depth of field, children shown from behind or hands only, no identifiable children faces",
+    "alt": "연필로 종이에 그림을 그리는 손",
+    "out": "/templates/care-kids/img/gal-1.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/6b3e5abe-c6b1-4169-bac8-63d8b89ec520/image-studio-6b3e5abe-c6b1-4169-bac8-63d8b89ec520-1.png",
+    "cost": 98
+  },
+  {
+    "id": "gal-2",
+    "src": "https://images.unsplash.com/photo-1762475833776-fd57865db4d5?auto=format&fit=crop&w=600&h=450&q=70",
+    "ratio": "4:3",
+    "prompt": "Two Korean kids sitting on library steps reading books, seen from the side with faces turned to pages, Korean setting, Korean people, no text, no letters, no logos, photorealistic photo, natural soft light, 35mm, shallow depth of field, children shown from behind or hands only, no identifiable children faces",
+    "alt": "계단에 앉아 책을 읽는 아이들",
+    "out": "/templates/care-kids/img/gal-2.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/c357d636-f5c3-45bf-adfe-289806b06e40/image-studio-c357d636-f5c3-45bf-adfe-289806b06e40-1.png",
+    "cost": 98
+  },
+  {
+    "id": "gal-3",
+    "src": "https://images.unsplash.com/photo-1613950190144-4f2a84c75e8c?auto=format&fit=crop&w=600&h=600&q=70",
+    "ratio": "1:1",
+    "prompt": "Rainbow paper collage made by children on a table, close-up of small hands, Korean setting, Korean people, no text, no letters, no logos, photorealistic photo, natural soft light, 35mm, shallow depth of field, children shown from behind or hands only, no identifiable children faces",
+    "alt": "색종이 조각으로 무지개를 꾸미는 손",
+    "out": "/templates/care-kids/img/gal-3.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/61cfeb11-0107-49dc-9113-ff94df0a5c1a/image-studio-61cfeb11-0107-49dc-9113-ff94df0a5c1a-1.png",
+    "cost": 119
+  },
+  {
+    "id": "gal-4",
+    "src": "https://images.unsplash.com/photo-1607211851821-8be3cd6146f0?auto=format&fit=crop&w=600&h=750&q=70",
+    "ratio": "4:5",
+    "prompt": "Child hands with colorful paint handprints on white paper, Korean setting, Korean people, no text, no letters, no logos, photorealistic photo, natural soft light, 35mm, shallow depth of field, children shown from behind or hands only, no identifiable children faces",
+    "alt": "물감 묻은 손바닥",
+    "out": "/templates/care-kids/img/gal-4.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/32247d37-0ea1-4f20-b51e-cd55bab644b0/image-studio-32247d37-0ea1-4f20-b51e-cd55bab644b0-1.png",
+    "cost": 97
+  },
+  {
+    "id": "gal-5",
+    "src": "https://images.unsplash.com/photo-1644880292233-a9ebc7ca0a6b?auto=format&fit=crop&w=600&h=450&q=70",
+    "ratio": "4:3",
+    "prompt": "Group of children hands placing sticky notes on a table during a game, top-down, Korean setting, Korean people, no text, no letters, no logos, photorealistic photo, natural soft light, 35mm, shallow depth of field, children shown from behind or hands only, no identifiable children faces",
+    "alt": "메모지를 붙이며 놀이하는 아이들",
+    "out": "/templates/care-kids/img/gal-5.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/98d1a4fd-a64d-46f3-96d5-bc11cec23897/image-studio-98d1a4fd-a64d-46f3-96d5-bc11cec23897-1.png",
+    "cost": 98
+  },
+  {
+    "id": "gal-6",
+    "src": "https://images.unsplash.com/photo-1727142864275-b91dcd5dd118?auto=format&fit=crop&w=600&h=450&q=70",
+    "ratio": "4:3",
+    "prompt": "Korean kids walking on a park path in autumn, seen from behind holding hands, Korean setting, Korean people, no text, no letters, no logos, photorealistic photo, natural soft light, 35mm, shallow depth of field, children shown from behind or hands only, no identifiable children faces",
+    "alt": "손잡고 걸어가는 아이들 뒷모습",
+    "out": "/templates/care-kids/img/gal-6.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/fb371bee-2e7b-4abc-9946-c91fd0ec0372/image-studio-fb371bee-2e7b-4abc-9946-c91fd0ec0372-1.png",
+    "cost": 98
+  }
+]

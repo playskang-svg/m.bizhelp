@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,follow">
+<title>온결 필라테스 | 필라테스 스튜디오 프리미엄 홈페이지 템플릿 · 비즈헬프</title>
+<meta name="description" content="스튜디오 영상 첫 화면, 스크롤에 맞춰 수업 흐름을 보여 주는 시퀀스, 시간표·강사·수강권·체험 신청을 담은 필라테스 홈페이지">
+<meta name="theme-color" content="#efe9df">
+<meta property="og:type" content="website">
+<meta property="og:title" content="필라테스 스튜디오 프리미엄 홈페이지 템플릿 · 비즈헬프">
+<meta property="og:description" content="스튜디오 영상 첫 화면, 스크롤에 맞춰 수업 흐름을 보여 주는 시퀀스, 시간표·강사·수강권·체험 신청을 담은 필라테스 홈페이지">
+<meta property="og:url" content="https://m.bizhelp.kr/templates/p-pilates/">
+<meta property="og:image" content="https://m.bizhelp.kr/img/shots/p-pilates-og.jpg">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://assets.mixkit.co">
+<link rel="preload" as="image" href="https://assets.mixkit.co/videos/48561/48561-thumb-720-0.jpg">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;font-family:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-size:16px;line-height:1.7;word-break:keep-all;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased}
+img,video{max-width:100%;display:block}
+a{color:inherit}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:12px;top:-60px;z-index:100;background:#000;color:#fff;padding:10px 14px;border-radius:8px}.skip:focus{top:12px}
+:focus-visible{outline:2px solid var(--ac);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}.rv.in{opacity:1;transform:none}
+.hero-v{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.seq{position:relative;height:420vh}
+.seq-st{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.seq-v{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.seq [data-step]{transition:opacity .5s ease,transform .5s ease}
+.seq-bar{position:absolute;left:0;bottom:0;height:3px;background:var(--ac);width:0;z-index:3}
+.note{font-size:12px;opacity:.7}
+.ex-tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.04em;padding:2px 8px;border-radius:999px;border:1px solid currentColor;opacity:.7;margin-left:6px;vertical-align:middle}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv{opacity:1;transform:none;transition:none}.seq{height:auto}.seq-st{position:relative;height:auto;min-height:100vh}.seq [data-step]{opacity:1!important;transform:none!important}}
+:root{--ac:#6f8466;--ink:#2a2a26;--mu:#76736a;--sd:#efe9df;--sg:#dfe5d6}
+body{background:#faf8f4;color:var(--ink)}
+.hd{position:fixed;inset:0 0 auto;z-index:50;transition:background .3s}.hd.solid{background:rgba(250,248,244,.92);backdrop-filter:blur(10px);border-bottom:1px solid #e9e3d8}
+.hd-in{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:72px}
+.logo{grid-column:2;text-decoration:none;font-weight:300;font-size:22px;letter-spacing:.35em}
+.nav{grid-column:1;grid-row:1;display:flex;gap:24px}.nav a{text-decoration:none;font-size:14px}.hd-r{grid-column:3;justify-self:end}
+.cta{background:var(--ac);color:#fff;text-decoration:none;padding:10px 18px;border-radius:999px;font-size:14px;font-weight:600}
+.burger{display:none;background:none;border:1px solid #cfc8bb;border-radius:999px;padding:6px 12px;font:inherit;font-size:13px}
+.hero{position:relative;height:100vh;height:100svh;min-height:600px;overflow:hidden;display:grid;place-items:center;text-align:center;color:#fff}
+.hero::after{content:"";position:absolute;inset:0;background:rgba(42,42,38,.38)}
+.hero-c{position:relative;z-index:2;padding:0 20px}
+.hero small{letter-spacing:.4em;font-size:12px}
+.hero h1{font-weight:300;font-size:clamp(36px,6.2vw,84px);line-height:1.15;letter-spacing:-.02em;margin:18px 0 22px}
+.hero h1 b{font-weight:700}
+.hero p{max-width:520px;margin:0 auto 32px;opacity:.92}
+.btn{display:inline-block;background:#fff;color:var(--ink);text-decoration:none;padding:15px 30px;border-radius:999px;font-weight:600}
+.scroll-cue{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);z-index:2;font-size:12px;letter-spacing:.3em;opacity:.8}
+.sec{padding:130px 0}.lab{font-size:12px;letter-spacing:.35em;color:var(--ac);margin:0 0 16px;text-align:center}
+.h2{font-weight:300;font-size:clamp(28px,3.8vw,48px);letter-spacing:-.02em;line-height:1.3;margin:0 0 18px;text-align:center}.h2 b{font-weight:700}
+.lead{max-width:640px;margin:0 auto;text-align:center;color:var(--mu)}
+.vals{display:grid;grid-template-columns:repeat(3,1fr);gap:60px;margin-top:70px;text-align:center}.vals b{display:block;font-size:44px;font-weight:200;color:var(--ac)}.vals p{margin:4px 0 0;color:var(--mu)}
+.seq-st::after{content:"";position:absolute;inset:0;background:rgba(30,30,26,.45)}
+.seq-c{position:absolute;inset:0;z-index:2;display:grid;place-items:center;text-align:center;color:#fff;padding:0 20px}
+.seq-box{position:relative;width:min(640px,100%);height:340px}
+.seq [data-step]{position:absolute;inset:0;opacity:0;transform:scale(.96)}.seq [data-step].on{opacity:1;transform:none}
+.seq .n{font-size:clamp(90px,14vw,180px);font-weight:100;line-height:1;display:block;opacity:.9}
+.seq h3{font-size:clamp(24px,3vw,36px);font-weight:600;margin:6px 0 10px}.seq p{opacity:.9;margin:0}
+.seq-bar{background:#fff}
+.cls{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:60px}
+.cl{background:#fff;border-radius:6px;overflow:hidden}.cl img{aspect-ratio:4/5;object-fit:cover}.cl div{padding:20px}.cl h3{margin:0 0 6px;font-size:18px}.cl p{margin:0;color:var(--mu);font-size:14px}
+.tt-wrap{overflow-x:auto;margin-top:50px;background:#fff;border-radius:6px}
+table{width:100%;border-collapse:collapse;min-width:720px;font-size:14px}th,td{padding:14px 10px;text-align:center;border-bottom:1px solid #eee8dd}th{font-weight:600;background:var(--sd)}td:first-child{font-weight:600;color:var(--mu)}
+.tag{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:600}.t1{background:var(--sg);color:#3f5338}.t2{background:#f2e4d2;color:#7a5428}.t3{background:#e5e1f0;color:#4c4470}
+.ins{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:60px}.in img{aspect-ratio:1;object-fit:cover;border-radius:50% 50% 6px 6px}.in h3{margin:18px 0 2px;font-size:20px}.in p{margin:0;color:var(--mu);font-size:14px}
+.pass{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:60px}.ps{background:#fff;border:1px solid #e9e3d8;border-radius:6px;padding:34px;text-align:center}.ps.hl{background:var(--ac);color:#fff;border-color:var(--ac)}
+.ps h3{margin:0 0 6px;font-weight:600}.ps .pr{font-size:34px;font-weight:300;margin:16px 0 4px}.ps p{margin:0;font-size:14px;opacity:.8}
+.trial{display:grid;grid-template-columns:1fr 1fr;min-height:560px;background:var(--sg);border-radius:6px;overflow:hidden}.trial img{width:100%;height:100%;object-fit:cover}.trial>div{padding:60px}
+form label{display:block;font-size:13px;font-weight:600;margin-bottom:6px}form input,form select{width:100%;font:inherit;padding:13px 14px;border:1px solid #cfd6c5;border-radius:4px;background:#fff;margin-bottom:12px}
+form button{width:100%;padding:16px;border:0;border-radius:999px;background:var(--ink);color:#fff;font:inherit;font-weight:600;cursor:pointer}.fmsg{font-size:14px;margin:12px 0 0}
+.faq{max-width:760px;margin:50px auto 0}.faq details{border-top:1px solid #e3ddd1;padding:22px 4px}.faq summary{cursor:pointer;font-weight:600}.faq p{color:var(--mu);margin:10px 0 0}
+.loc{display:grid;grid-template-columns:1fr 1.3fr;gap:40px;margin-top:50px}.loc dt{font-size:12px;letter-spacing:.2em;color:var(--ac);margin-top:16px}.loc dd{margin:4px 0 0}.map{background:var(--sd);border-radius:6px;min-height:300px;display:grid;place-items:center;color:var(--mu)}
+.ft{background:var(--ink);color:#bdb8ad;padding:50px 0 60px;font-size:13px}.ft-in{display:flex;justify-content:space-between;flex-wrap:wrap;gap:20px}.ft-logo{color:#fff;letter-spacing:.3em;font-weight:300}.ft p{margin:4px 0}
+@media(max-width:900px){.hd-in{grid-template-columns:auto 1fr auto}.logo{grid-column:1;font-size:18px}.nav{display:none;position:absolute;top:72px;left:0;right:0;flex-direction:column;background:#faf8f4;padding:20px;gap:14px}.nav.open{display:flex}.burger{display:block;grid-column:2;justify-self:end;margin-right:8px}
+.vals,.cls,.ins,.pass,.trial,.loc{grid-template-columns:1fr}.cls{grid-template-columns:1fr 1fr}.vals{gap:30px}.trial>div{padding:32px 22px}.trial img{max-height:300px}.sec{padding:90px 0}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="hd" data-hd><div class="wrap hd-in">
+<nav class="nav" id="nav" data-nav aria-label="주요 메뉴"><a href="#about">스튜디오</a><a href="#class">수업</a><a href="#time">시간표</a><a href="#pass">수강권</a></nav>
+<a class="logo" href="#top">ONGYEOL</a><div class="hd-r"><button class="burger" type="button" data-nav-toggle aria-expanded="false" aria-controls="nav">메뉴</button><a class="cta" href="#trial">체험 신청</a></div></div></header>
+<main id="main">
+<section class="hero" id="top" aria-label="온결 필라테스 소개">
+<video data-slot="hero-video" class="hero-v" data-hero autoplay muted loop playsinline preload="metadata" poster="https://assets.mixkit.co/videos/48561/48561-thumb-720-0.jpg" aria-hidden="true"><source src="https://assets.mixkit.co/videos/48561/48561-720.mp4" type="video/mp4"></video>
+<div class="hero-c"><small>PILATES STUDIO · BUNDANG</small><h1>몸의 결을 <b>바로 세우는</b><br>50분</h1><p>정원 6명 소그룹과 1:1 기구 수업. 처음이어도 호흡부터 천천히 배워요.</p><a class="btn" href="#trial">1회 체험 신청</a></div>
+<span class="scroll-cue" aria-hidden="true">SCROLL</span></section>
+
+<section class="sec" id="about"><div class="wrap"><p class="lab rv">STUDIO</p><h2 class="h2 rv">빠르게보다 <b>바르게</b></h2>
+<p class="lead rv">온결은 자세 평가로 시작해요. 지금 몸이 어디에 힘을 쓰고 있는지 확인하고, 내 몸에 맞는 수업을 추천해 드려요.</p>
+<div class="vals rv"><div><b>6명</b><p>그룹 수업 정원</p></div><div><b>50분</b><p>한 수업 시간</p></div><div><b>1:1</b><p>첫 자세 평가</p></div></div></div></section>
+
+<section class="seq" id="flow" aria-label="수업 흐름">
+<div class="seq-st"><video data-slot="process-video" class="seq-v" muted playsinline preload="auto" poster="https://assets.mixkit.co/videos/48550/48550-thumb-720-0.jpg" aria-hidden="true"><source src="https://assets.mixkit.co/videos/48550/48550-720.mp4" type="video/mp4"></video>
+<div class="seq-c"><div class="seq-box">
+<div data-step><span class="n">01</span><h3>호흡</h3><p>갈비뼈를 넓히는 호흡으로 몸을 깨워요.</p></div>
+<div data-step><span class="n">02</span><h3>정렬</h3><p>골반과 척추 위치를 맞추고 힘이 새는 곳을 찾아요.</p></div>
+<div data-step><span class="n">03</span><h3>코어</h3><p>기구의 저항으로 깊은 근육을 천천히 써요.</p></div>
+<div data-step><span class="n">04</span><h3>균형</h3><p>마지막 10분은 스트레칭과 마무리 호흡이에요.</p></div>
+</div></div><div class="seq-bar"></div></div></section>
+
+<section class="sec" id="class"><div class="wrap"><p class="lab rv">CLASS</p><h2 class="h2 rv">수업 종류</h2>
+<div class="cls rv"><div class="cl"><img data-slot="img-01" src="https://assets.mixkit.co/videos/48556/48556-thumb-720-0.jpg" width="560" height="700" loading="lazy" alt="1:1 기구 수업 모습"><div><h3>1:1 기구</h3><p>자세 평가 후 맞춤 수업</p></div></div><div class="cl"><img data-slot="img-02" src="https://assets.mixkit.co/videos/48548/48548-thumb-720-0.jpg" width="560" height="700" loading="lazy" alt="그룹 기구 수업 모습"><div><h3>그룹 기구</h3><p>정원 6명 리포머 수업</p></div></div><div class="cl"><img data-slot="img-03" src="https://assets.mixkit.co/videos/45764/45764-thumb-720-0.jpg" width="560" height="700" loading="lazy" alt="소도구 수업 모습"><div><h3>소도구</h3><p>링·볼·밴드로 하는 매트 수업</p></div></div><div class="cl"><img data-slot="img-04" src="https://assets.mixkit.co/videos/48566/48566-thumb-720-0.jpg" width="560" height="700" loading="lazy" alt="재활 연계 수업 모습"><div><h3>재활 연계</h3><p>통증이 있다면 상담 먼저</p></div></div></div></div></section>
+
+<section class="sec" id="time" style="padding-top:0"><div class="wrap"><p class="lab rv">TIMETABLE</p><h2 class="h2 rv">주간 시간표</h2><p class="lead rv">예약 앱에서 수업을 골라 신청해요. 시간표는 달마다 바뀔 수 있어요.</p>
+<div class="tt-wrap rv"><table><caption class="sr">요일별 수업 시간표</caption><thead><tr><th scope="col">시간</th><th scope="col">월</th><th scope="col">화</th><th scope="col">수</th><th scope="col">목</th><th scope="col">금</th><th scope="col">토</th></tr></thead>
+<tbody><tr><td>07:00</td><td><span class="tag t2">기구</span></td><td><span class="tag t1">그룹</span></td><td><span class="tag t2">기구</span></td><td><span class="tag t1">그룹</span></td><td><span class="tag t2">기구</span></td><td>-</td></tr><tr><td>10:00</td><td><span class="tag t1">그룹</span></td><td><span class="tag t3">소도구</span></td><td><span class="tag t1">그룹</span></td><td><span class="tag t3">소도구</span></td><td><span class="tag t1">그룹</span></td><td><span class="tag t2">기구</span></td></tr><tr><td>12:20</td><td><span class="tag t3">소도구</span></td><td><span class="tag t2">기구</span></td><td><span class="tag t3">소도구</span></td><td><span class="tag t2">기구</span></td><td><span class="tag t3">소도구</span></td><td><span class="tag t1">그룹</span></td></tr><tr><td>19:00</td><td><span class="tag t2">기구</span></td><td><span class="tag t1">그룹</span></td><td><span class="tag t2">기구</span></td><td><span class="tag t1">그룹</span></td><td><span class="tag t2">기구</span></td><td>-</td></tr><tr><td>20:30</td><td><span class="tag t1">그룹</span></td><td><span class="tag t2">기구</span></td><td><span class="tag t1">그룹</span></td><td><span class="tag t2">기구</span></td><td>-</td><td>-</td></tr></tbody></table></div></div></section>
+
+<section class="sec" style="padding-top:0"><div class="wrap"><p class="lab rv">INSTRUCTOR</p><h2 class="h2 rv">강사</h2>
+<div class="ins rv"><div class="in"><img data-slot="img-05" src="https://assets.mixkit.co/videos/48565/48565-thumb-720-0.jpg" width="500" height="500" loading="lazy" alt="대표 강사 이온 수업 장면"><h3>대표 강사 이온</h3><p>국제 필라테스 자격 · 지도 12년</p></div><div class="in"><img data-slot="img-06" src="https://assets.mixkit.co/videos/48559/48559-thumb-720-0.jpg" width="500" height="500" loading="lazy" alt="강사 문결 수업 장면"><h3>강사 문결</h3><p>재활 필라테스 · 지도 8년</p></div><div class="in"><img data-slot="img-07" src="https://assets.mixkit.co/videos/48562/48562-thumb-720-0.jpg" width="500" height="500" loading="lazy" alt="강사 하나 수업 장면"><h3>강사 하나</h3><p>그룹 기구 · 지도 6년</p></div></div></div></section>
+
+<section class="sec" id="pass" style="padding-top:0"><div class="wrap"><p class="lab rv">PASS</p><h2 class="h2 rv">수강권</h2><p class="lead rv">기본 가격이에요. 이벤트와 기간 할인은 상담 때 안내해 드려요.</p>
+<div class="pass rv"><div class="ps"><h3>그룹 기구 10회</h3><p class="pr">300,000원</p><p>유효기간 2개월</p></div><div class="ps hl"><h3>1:1 기구 10회</h3><p class="pr">650,000원</p><p>자세 평가 포함</p></div><div class="ps"><h3>소도구 무제한</h3><p class="pr">160,000원</p><p>1개월</p></div></div></div></section>
+
+<section class="sec" id="trial" style="padding-top:0"><div class="wrap"><div class="trial rv"><img data-slot="img-08" src="https://assets.mixkit.co/videos/48550/48550-thumb-720-0.jpg" width="720" height="900" loading="lazy" alt="리포머에서 수업하는 모습">
+<div><p class="lab" style="text-align:left">TRIAL</p><h2 class="h2" style="text-align:left">1회 체험 신청</h2><p style="color:var(--mu)">체험은 자세 평가와 기구 수업 30분으로 진행해요. 편한 운동복만 준비해 오세요.</p>
+<form data-demo><label for="p-n">이름</label><input id="p-n" autocomplete="name" required><label for="p-p">연락처</label><input id="p-p" type="tel" autocomplete="tel" required><label for="p-t">희망 시간대</label><select id="p-t"><option>평일 오전</option><option>평일 점심</option><option>평일 저녁</option><option>토요일</option></select><button type="submit">체험 신청하기</button><p class="fmsg" data-msg tabindex="-1" hidden role="status">템플릿 예시 화면이라 실제로 접수되지는 않아요. 제작하면 이 폼으로 예약 문의가 바로 들어와요.</p></form></div></div></div></section>
+
+<section class="sec" style="padding-top:0"><div class="wrap"><p class="lab rv">FAQ</p><h2 class="h2 rv">자주 묻는 질문</h2><div class="faq rv">
+<details><summary>운동을 처음 해도 되나요?</summary><p>네. 첫 수업에서 자세 평가를 하고 쉬운 동작부터 시작해요.</p></details><details><summary>허리 통증이 있어도 괜찮나요?</summary><p>통증 정도에 따라 1:1 수업을 먼저 권해요. 치료가 필요한 경우 병원 진료를 먼저 받아 주세요.</p></details><details><summary>수강권 일시정지가 되나요?</summary><p>출장·질병 등 사유가 있으면 한 번 정지할 수 있어요. 기간은 상담 때 안내해 드려요.</p></details><details><summary>샤워 시설이 있나요?</summary><p>개인 샤워실 2곳과 수건, 드라이어가 있어요.</p></details>
+</div></div></section>
+
+<section class="sec" style="padding-top:0" aria-label="오시는 길"><div class="wrap"><p class="lab rv">LOCATION</p><h2 class="h2 rv">오시는 길</h2><div class="loc rv"><dl><dt>ADDRESS</dt><dd>경기 성남시 분당구 [상세 주소] 4층</dd><dt>SUBWAY</dt><dd>정자역 2번 출구 도보 3분</dd><dt>HOURS</dt><dd>평일 07:00~22:00 · 토 09:00~15:00 · 일 휴무</dd><dt>PARKING</dt><dd>건물 주차장 2시간 무료</dd></dl><div class="map" role="img" aria-label="지도 자리">지도가 들어갈 자리</div></div></div></section>
+</main>
+<footer class="ft"><div class="wrap ft-in">
+<div><b class="ft-logo">온결 필라테스</b><p>경기 성남시 분당구 [상세 주소] · 평일 07:00~22:00, 토 09:00~15:00</p></div>
+<div class="ft-biz"><p>상호 [상호] · 대표 [대표자명] · 사업자등록번호 [000-00-00000]</p><p>주소 [사업장 주소] · 문의 [대표 번호]</p><p class="note">이 화면은 비즈헬프 프리미엄 템플릿 예시입니다. 업체명·사진·가격은 모두 예시예요.</p></div>
+</div></footer>
+<script>
+(() => {
+  const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // 여러 페이지형: #/메뉴 주소로 페이지를 바꾼다(제작 때는 메뉴별 실제 파일로 나눔)
+  const pages = [...document.querySelectorAll('[data-page]')];
+  if (pages.length) {
+    const base = document.title;
+    const go = (first) => {
+      const k = (location.hash.indexOf('#/') === 0 ? decodeURIComponent(location.hash.slice(2)) : '') || pages[0].dataset.page;
+      const t = pages.find((p) => p.dataset.page === k) || pages[0];
+      pages.forEach((p) => { p.hidden = p !== t; });
+      document.body.classList.toggle('sub', t !== pages[0]);
+      document.querySelectorAll('[data-nav] a').forEach((a) => { if (a.getAttribute('href') === '#/' + t.dataset.page) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+      document.title = t === pages[0] ? base : t.dataset.title + ' | ' + base;
+      if (!first) { scrollTo(0, 0); dispatchEvent(new Event('scroll')); const h = t.querySelector('h1,h2'); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); } }
+    };
+    addEventListener('hashchange', () => go(false)); go(true);
+  }
+  // 히어로 영상: 움직임 줄이기 설정이면 포스터만
+  document.querySelectorAll('video[data-hero]').forEach((v) => {
+    if (RM) { v.removeAttribute('autoplay'); v.pause(); v.preload = 'none'; return; }
+    const p = v.play(); if (p) p.catch(() => {});
+  });
+  // 등장 효과
+  const io = 'IntersectionObserver' in window ? new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -10% 0px' }) : null;
+  document.querySelectorAll('.rv').forEach((el) => (io ? io.observe(el) : el.classList.add('in')));
+  // 스크롤 시퀀스: 섹션을 내리는 만큼 영상이 앞으로 감기고, 단계 글이 차례로 바뀐다
+  document.querySelectorAll('.seq').forEach((sec) => {
+    const v = sec.querySelector('.seq-v'), steps = [...sec.querySelectorAll('[data-step]')], bar = sec.querySelector('.seq-bar');
+    const show = (i) => steps.forEach((s, k) => { s.classList.toggle('on', k === i); s.setAttribute('aria-hidden', k === i ? 'false' : 'true'); });
+    if (RM) { steps.forEach((s) => { s.classList.add('on'); s.removeAttribute('aria-hidden'); }); if (v) v.preload = 'none'; return; }
+    let dur = 0, want = 0, ticking = false, ready = false;
+    if (v) {
+      v.muted = true; v.pause();
+      const ok = () => { dur = v.duration || 0; ready = dur > 0; };
+      v.addEventListener('loadedmetadata', ok); if (v.readyState >= 1) ok();
+      // 일부 휴대폰은 첫 재생 전 seek가 안 돼서 한 번 재생 후 멈춘다
+      const kick = () => { const p = v.play(); if (p) p.then(() => v.pause()).catch(() => {}); window.removeEventListener('touchstart', kick); };
+      window.addEventListener('touchstart', kick, { passive: true, once: true });
+    }
+    const frame = () => {
+      ticking = false;
+      const r = sec.getBoundingClientRect(), total = sec.offsetHeight - innerHeight;
+      const p = Math.min(1, Math.max(0, -r.top / (total || 1)));
+      if (bar) bar.style.width = (p * 100).toFixed(2) + '%';
+      show(Math.min(steps.length - 1, Math.floor(p * steps.length * 0.999)));
+      if (v && ready) { want = p * (dur - 0.05); if (Math.abs(v.currentTime - want) > 0.03 && !v.seeking) v.currentTime = want; }
+    };
+    const on = () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } };
+    addEventListener('scroll', on, { passive: true }); addEventListener('resize', on); if (v) v.addEventListener('seeked', () => { if (Math.abs(v.currentTime - want) > 0.08) on(); });
+    frame();
+  });
+  // 모바일 메뉴
+  const tg = document.querySelector('[data-nav-toggle]'), nav = document.querySelector('[data-nav]');
+  if (tg && nav) {
+    tg.addEventListener('click', () => { const o = tg.getAttribute('aria-expanded') !== 'true'; tg.setAttribute('aria-expanded', String(o)); nav.classList.toggle('open', o); });
+    nav.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => { tg.setAttribute('aria-expanded', 'false'); nav.classList.remove('open'); }));
+  }
+  // 탭
+  document.querySelectorAll('[role="tablist"]').forEach((tl) => {
+    const tabs = [...tl.querySelectorAll('[role="tab"]')];
+    const sel = (t) => tabs.forEach((x) => { const on = x === t; x.setAttribute('aria-selected', String(on)); x.tabIndex = on ? 0 : -1; document.getElementById(x.getAttribute('aria-controls')).hidden = !on; });
+    tabs.forEach((t, i) => { t.addEventListener('click', () => sel(t)); t.addEventListener('keydown', (e) => { const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (d) { e.preventDefault(); const n = tabs[(i + d + tabs.length) % tabs.length]; sel(n); n.focus(); } }); });
+  });
+  // 헤더 배경
+  const hd = document.querySelector('[data-hd]');
+  if (hd) { const f = () => hd.classList.toggle('solid', scrollY > 40); addEventListener('scroll', f, { passive: true }); f(); }
+  // 하단 고정 신청 바(랜딩형): 첫 화면을 지나면 나타나고, 신청 폼이 보이면 숨는다
+  const stk = document.querySelector('[data-stk]'), cs = document.getElementById('consult');
+  if (stk) { const f = () => { const r = cs ? cs.getBoundingClientRect() : null; const nearForm = r && r.top < innerHeight && r.bottom > 0; stk.classList.toggle('on', scrollY > innerHeight * 0.6 && !nearForm); }; addEventListener('scroll', f, { passive: true }); f(); }
+  // 예약 폼(템플릿 예시)
+  document.querySelectorAll('form[data-demo]').forEach((f) => f.addEventListener('submit', (e) => { e.preventDefault(); const m = f.querySelector('[data-msg]'); if (m) { m.hidden = false; m.focus(); } }));
+})();
+</script>
+</body>
+</html>

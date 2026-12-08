@@ -1,0 +1,82 @@
+[
+  {
+    "id": "hero",
+    "src": "https://images.unsplash.com/photo-1708388065153-8b8b29c700c3?auto=format&fit=crop&w=1600&h=1000&q=75",
+    "ratio": "16:10",
+    "prompt": "Sizzling marbled hanwoo beef slices on a charcoal grill at a Korean barbecue restaurant table, side dishes and lettuce wraps around, warm evening light, close-up, Korean setting, Korean people where people appear, no text, no letters, no logos, no signage, photorealistic photo, natural light, 35mm",
+    "alt": "얇게 썬 소고기와 쌈 채소가 놓인 상",
+    "page": "index"
+  },
+  {
+    "id": "signature",
+    "src": "https://images.unsplash.com/photo-1661366394743-fe30fe478ef7?auto=format&fit=crop&w=900&h=1100&q=75",
+    "ratio": "4:5",
+    "prompt": "Overhead view of a Korean restaurant table set with grilled beef, doenjang stew, rice and many banchan side dishes in ceramic bowls, Korean setting, Korean people where people appear, no text, no letters, no logos, no signage, photorealistic photo, natural light, 35mm",
+    "alt": "여러 가지 한식 요리와 반찬이 차려진 상",
+    "page": "index"
+  },
+  {
+    "id": "side",
+    "src": "https://images.unsplash.com/photo-1560100927-c32f29063ade?auto=format&fit=crop&w=800&h=600&q=75",
+    "ratio": "4:3",
+    "prompt": "Assorted Korean namul side dishes in small stainless bowls on a wooden table, Korean setting, Korean people where people appear, no text, no letters, no logos, no signage, photorealistic photo, natural light, 35mm",
+    "alt": "그릇에 담긴 여러 가지 나물 반찬",
+    "page": "index"
+  },
+  {
+    "id": "grill",
+    "src": "https://images.unsplash.com/photo-1600565193348-f74bd3c7ccdf?auto=format&fit=crop&w=800&h=600&q=75",
+    "ratio": "4:3",
+    "prompt": "Korean chef tending glowing charcoal in a grill pit in a restaurant kitchen, embers and smoke, Korean setting, Korean people where people appear, no text, no letters, no logos, no signage, photorealistic photo, natural light, 35mm",
+    "alt": "불 앞에서 요리하는 모습",
+    "page": "index"
+  },
+  {
+    "id": "hall",
+    "src": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=800&h=600&q=75",
+    "ratio": "4:3",
+    "prompt": "Cozy Korean barbecue restaurant dining hall with wooden tables, built-in grills and warm pendant lights, empty seats, Korean setting, Korean people where people appear, no text, no letters, no logos, no signage, photorealistic photo, natural light, 35mm",
+    "alt": "조명 아래 테이블이 놓인 홀",
+    "page": "index"
+  },
+  {
+    "id": "menu-beef",
+    "src": "https://images.unsplash.com/photo-1708388065153-8b8b29c700c3?auto=format&fit=crop&w=900&h=700&q=75",
+    "ratio": "9:7",
+    "prompt": "Raw marbled hanwoo beef cuts arranged on a wooden board with salt, garlic and green chili, Korean restaurant, Korean setting, Korean people where people appear, no text, no letters, no logos, no signage, photorealistic photo, natural light, 35mm",
+    "alt": "얇게 썬 소고기와 쌈 채소가 놓인 상",
+    "page": "menu/"
+  },
+  {
+    "id": "menu-lunch",
+    "src": "https://images.unsplash.com/photo-1498654896293-37aacf113fd9?auto=format&fit=crop&w=900&h=700&q=75",
+    "ratio": "9:7",
+    "prompt": "Korean bibimbap with seasoned vegetables and egg yolk in a stone bowl with side dishes, lunch set, top view, Korean setting, Korean people where people appear, no text, no letters, no logos, no signage, photorealistic photo, natural light, 35mm",
+    "alt": "나물과 달걀을 올린 비빔밥",
+    "page": "menu/"
+  },
+  {
+    "id": "store-hall",
+    "src": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=800&h=600&q=75",
+    "ratio": "4:3",
+    "prompt": "Spacious Korean barbecue restaurant hall with rows of wooden tables with built-in grills and ventilation hoods, warm light, no people, Korean setting, Korean people where people appear, no text, no letters, no logos, no signage, photorealistic photo, natural light, 35mm",
+    "alt": "조명 아래 테이블이 놓인 홀",
+    "page": "store/"
+  },
+  {
+    "id": "store-room",
+    "src": "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=800&h=600&q=75",
+    "ratio": "4:3",
+    "prompt": "Private dining room in a Korean restaurant with a long wooden table for six, set with dishes, sliding door, warm lighting, Korean setting, Korean people where people appear, no text, no letters, no logos, no signage, photorealistic photo, natural light, 35mm",
+    "alt": "저녁 테이블",
+    "page": "store/"
+  },
+  {
+    "id": "store-out",
+    "src": "https://images.unsplash.com/photo-1555636222-cae831e670b3?auto=format&fit=crop&w=800&h=600&q=75",
+    "ratio": "4:3",
+    "prompt": "Exterior of a small Korean restaurant on a neighborhood street at dusk, warm light from windows, no readable signage, Korean setting, Korean people where people appear, no text, no letters, no logos, no signage, photorealistic photo, natural light, 35mm",
+    "alt": "골목의 작은 상가",
+    "page": "store/"
+  }
+]

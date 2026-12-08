@@ -1,0 +1,106 @@
+[
+ {
+  "id": "hero",
+  "src": "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1920&q=70",
+  "ratio": "16:9",
+  "prompt": "Overhead-to-eye-level view of a Korean fine dining chef in a dark charcoal open kitchen carefully plating a seasonal course on handmade celadon ceramic, tweezers placing a petal garnish, warm spotlight, deep shadows, gold accents, luxurious moody atmosphere, photorealistic editorial photography, set in South Korea, any people are Korean, no text, no letters, no logos, no watermark",
+  "alt": "코스 요리를 담는 셰프",
+  "file": "index.html"
+ },
+ {
+  "id": "hero-video",
+  "type": "video",
+  "src": "https://videos.pexels.com/video-files/7008581/7008581-hd_1280_720_25fps.mp4",
+  "from": "hero",
+  "ratio": "16:9",
+  "prompt": "Slow cinematic dolly-in toward the plate as the chef places the final garnish, steam rising softly, 5 seconds, 24fps, shallow depth of field"
+ },
+ {
+  "id": "story",
+  "src": "https://images.unsplash.com/photo-1612179343574-31b219a3915c?auto=format&fit=crop&w=1100&q=70",
+  "ratio": "4:5",
+  "prompt": "A single elegant Korean course dish (aged soy-glazed fish with seasonal greens) on a pale blue handmade ceramic plate, dark slate table, soft side light, minimalist fine dining styling, photorealistic editorial photography, set in South Korea, any people are Korean, no text, no letters, no logos, no watermark",
+  "alt": "푸른 도자기 접시에 담긴 한식 요리",
+  "file": "index.html"
+ },
+ {
+  "id": "scrub-poster",
+  "src": "https://images.unsplash.com/photo-1600565193348-f74bd3c7ccdf?auto=format&fit=crop&w=1600&q=60",
+  "ratio": "16:9",
+  "prompt": "Wide shot of a Korean chef at a charcoal grill in a dark fine dining kitchen, flames and sparks, copper pans, cinematic warm rim light, photorealistic editorial photography, set in South Korea, any people are Korean, no text, no letters, no logos, no watermark",
+  "alt": "숯불 앞의 셰프",
+  "file": "index.html"
+ },
+ {
+  "id": "scrub-video",
+  "type": "video",
+  "src": "https://videos.pexels.com/video-files/19905887/19905887-hd_1280_720_24fps.mp4",
+  "from": "scrub-poster",
+  "ratio": "16:9",
+  "prompt": "From the poster frame: slow continuous push-in over 5 seconds from the chef at the grill to hands plating the dish, smooth single take, no cuts"
+ },
+ {
+  "id": "course",
+  "src": "https://images.unsplash.com/photo-1708388065153-8b8b29c700c3?auto=format&fit=crop&w=800&q=70",
+  "ratio": "1:1",
+  "prompt": "Thinly sliced marbled Korean hanwoo beef with ssam lettuce leaves and small banchan bowls on a dark wooden table, fine dining styling, top-down 45 degree angle, photorealistic editorial photography, set in South Korea, any people are Korean, no text, no letters, no logos, no watermark",
+  "alt": "소고기와 쌈 채소가 놓인 상",
+  "file": "index.html"
+ },
+ {
+  "id": "chef",
+  "src": "https://images.unsplash.com/photo-1600565193348-f74bd3c7ccdf?auto=format&fit=crop&w=1200&q=70",
+  "ratio": "3:4",
+  "prompt": "Portrait of a Korean head chef in his 40s wearing a dark linen apron, standing calmly in a dim fine dining kitchen with fire behind, confident gentle expression, photorealistic editorial photography, set in South Korea, any people are Korean, no text, no letters, no logos, no watermark",
+  "alt": "불 앞의 셰프",
+  "file": "index.html"
+ },
+ {
+  "id": "gal-1",
+  "src": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1000&q=65",
+  "ratio": "4:5",
+  "prompt": "Interior of an intimate 18-seat Korean fine dining room at night, walnut counter, hanji paper lamps, celadon vases, warm dim lighting, empty seats set for service, photorealistic editorial photography, set in South Korea, any people are Korean, no text, no letters, no logos, no watermark",
+  "alt": "다이닝 홀",
+  "file": "index.html"
+ },
+ {
+  "id": "gal-2",
+  "src": "https://images.unsplash.com/photo-1661366394743-fe30fe478ef7?auto=format&fit=crop&w=800&q=65",
+  "ratio": "16:9",
+  "prompt": "A full Korean course table spread with many small dishes and banchan in brass and ceramic bowls, warm overhead light, photorealistic editorial photography, set in South Korea, any people are Korean, no text, no letters, no logos, no watermark",
+  "alt": "한식 상차림",
+  "file": "index.html"
+ },
+ {
+  "id": "gal-3",
+  "src": "https://images.unsplash.com/photo-1560100927-c32f29063ade?auto=format&fit=crop&w=600&q=65",
+  "ratio": "3:4",
+  "prompt": "Assorted seasoned namul vegetable side dishes in small ceramic bowls, close-up, dark background, photorealistic editorial photography, set in South Korea, any people are Korean, no text, no letters, no logos, no watermark",
+  "alt": "나물 반찬",
+  "file": "index.html"
+ },
+ {
+  "id": "gal-4",
+  "src": "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=800&q=65",
+  "ratio": "16:9",
+  "prompt": "Evening table with wine glasses, white tablecloth and a plated Korean fusion course, candles, bokeh, photorealistic editorial photography, set in South Korea, any people are Korean, no text, no letters, no logos, no watermark",
+  "alt": "저녁 테이블",
+  "file": "index.html"
+ },
+ {
+  "id": "gal-5",
+  "src": "https://images.unsplash.com/photo-1498654896293-37aacf113fd9?auto=format&fit=crop&w=600&q=65",
+  "ratio": "1:1",
+  "prompt": "Bibimbap with namul and egg yolk in a brass bowl beside kimchi, top-down, refined styling, photorealistic editorial photography, set in South Korea, any people are Korean, no text, no letters, no logos, no watermark",
+  "alt": "비빔밥",
+  "file": "index.html"
+ },
+ {
+  "id": "map-bg",
+  "src": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1400&q=60",
+  "ratio": "16:9",
+  "prompt": "Exterior entrance of a modern Korean fine dining restaurant in Seongsu-dong at dusk, concrete and wood facade, soft warm interior glow, photorealistic editorial photography, set in South Korea, any people are Korean, no text, no letters, no logos, no watermark",
+  "alt": "식당 외관",
+  "file": "index.html"
+ }
+]

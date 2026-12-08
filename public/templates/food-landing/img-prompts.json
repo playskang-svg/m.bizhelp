@@ -1,0 +1,44 @@
+[
+  {
+    "id": "hero",
+    "src": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1800&h=1200&q=75",
+    "ratio": "3:2",
+    "prompt": "Warm-lit Korean restaurant private dining hall with long wooden tables set for a year-end group dinner, pendant lights, cozy evening mood, empty seats, no text, no letters, no logos, no signage, photorealistic photo, natural light",
+    "alt": "은은한 조명 아래 테이블이 놓인 다이닝 홀"
+  },
+  {
+    "id": "c1",
+    "src": "https://images.unsplash.com/photo-1661366394743-fe30fe478ef7?auto=format&fit=crop&w=900&h=675&q=75",
+    "ratio": "4:3",
+    "prompt": "Korean group dinner table with assorted banchan, bossam and stew in stoneware, overhead warm light, no text, no letters, no logos, no signage, photorealistic photo, natural light",
+    "alt": "여러 가지 한식 요리와 반찬이 차려진 상"
+  },
+  {
+    "id": "c2",
+    "src": "https://images.unsplash.com/photo-1708388065153-8b8b29c700c3?auto=format&fit=crop&w=900&h=675&q=75",
+    "ratio": "4:3",
+    "prompt": "Thinly sliced Korean beef with fresh ssam vegetables on a dark stone table, festive dinner, warm tone, no text, no letters, no logos, no signage, photorealistic photo, natural light",
+    "alt": "얇게 썬 소고기와 쌈 채소가 놓인 상"
+  },
+  {
+    "id": "c3",
+    "src": "https://images.unsplash.com/photo-1612179343574-31b219a3915c?auto=format&fit=crop&w=900&h=675&q=75",
+    "ratio": "4:3",
+    "prompt": "Elegant Korean course dish plated on blue ceramic, fine dining style, soft side light, no text, no letters, no logos, no signage, photorealistic photo, natural light",
+    "alt": "푸른 도자기 접시에 담긴 한식 요리"
+  },
+  {
+    "id": "space",
+    "src": "https://images.unsplash.com/photo-1567533708067-239a2371890b?auto=format&fit=crop&w=1200&h=900&q=75",
+    "ratio": "4:3",
+    "prompt": "Korean coworkers sharing dishes at a long table in a cozy restaurant room, candid, faces softly blurred, warm evening, no text, no letters, no logos, no signage, photorealistic photo, natural light",
+    "alt": "식탁에서 음식을 덜어 먹는 모습"
+  },
+  {
+    "id": "space2",
+    "src": "https://images.unsplash.com/photo-1560100927-c32f29063ade?auto=format&fit=crop&w=900&h=600&q=75",
+    "ratio": "3:2",
+    "prompt": "Close-up of assorted Korean namul side dishes in stainless bowls on a wooden table, no text, no letters, no logos, no signage, photorealistic photo, natural light",
+    "alt": "그릇에 담긴 여러 가지 나물 반찬"
+  }
+]

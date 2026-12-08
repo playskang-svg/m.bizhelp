@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,follow">
+<title>진료안내 | 바른숲내과의원 · 비즈헬프 템플릿</title>
+<meta name="description" content="진료시간, 예약·접수 방법, 처음 오시는 분 안내, 주차와 오시는 길을 정리한 진료안내 페이지">
+<meta name="theme-color" content="#0f766e">
+<meta property="og:type" content="website">
+<meta property="og:title" content="동네 내과·가정의학과 여러 페이지 홈페이지 템플릿 · 비즈헬프">
+<meta property="og:description" content="진료시간, 예약·접수 방법, 처음 오시는 분 안내, 주차와 오시는 길을 정리한 진료안내 페이지">
+<meta property="og:url" content="https://m.bizhelp.kr/templates/clinic-multi/guide/">
+<meta property="og:image" content="https://m.bizhelp.kr/img/shots/clinic-multi-og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{--ink:#15211f;--ink2:#2d3b38;--muted:#5d6b68;--line:#e1e8e6;--bg:#fbfaf7;--alt:#f1f5f3;--g:#0f766e;--g2:#14918a;--gs:#e3f2ef;--sun:#f4a940;--sans:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;--wrap:1160px}
+*,*::before,*::after{box-sizing:border-box}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.75;word-break:keep-all;overflow-wrap:anywhere;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit;color:inherit}
+.wrap{width:min(100% - 40px,var(--wrap));margin:0 auto}
+.skip{position:absolute;left:-9999px}.skip:focus{left:12px;top:12px;z-index:99;background:#fff;padding:8px 12px;border-radius:8px}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.top{background:var(--g);color:#d8efeb;font-size:14px}
+.top .wrap{display:flex;justify-content:space-between;gap:12px;padding:7px 0;flex-wrap:wrap}
+.top b{color:#fff}
+.hd{position:sticky;top:0;z-index:40;background:rgba(251,250,247,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hd .wrap{display:flex;align-items:center;gap:16px;height:70px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:-.02em}
+.logo i{width:36px;height:36px;border-radius:50%;background:var(--g);display:grid;place-items:center}
+.logo i svg{width:20px;height:20px;stroke:#fff;fill:none;stroke-width:2.4}
+.logo small{display:block;font-size:12px;font-weight:600;color:var(--muted);line-height:1}
+.gnb{margin-left:auto;display:flex;gap:2px}
+.gnb a{padding:9px 14px;border-radius:999px;font-weight:600;font-size:16px;color:var(--ink2)}
+.gnb a:hover{background:var(--gs)}
+.gnb a[aria-current=page]{background:var(--g);color:#fff}
+.call{margin-left:8px;display:inline-flex;align-items:center;gap:6px;font-weight:800;color:var(--g);border:1.5px solid var(--g);border-radius:999px;padding:8px 16px;white-space:nowrap}
+.mt{display:none;margin-left:auto;width:44px;height:44px;border:1px solid var(--line);border-radius:12px;background:#fff;cursor:pointer}
+.mt span{display:block;width:18px;height:2px;background:var(--ink);margin:4px auto}
+@media (max-width:860px){.mt{display:block}.call{display:none}.gnb{position:fixed;inset:70px 0 auto 0;flex-direction:column;background:#fff;padding:12px 20px 20px;border-bottom:1px solid var(--line);display:none;box-shadow:0 20px 30px rgba(0,0,0,.06)}.gnb.open{display:flex}.gnb a{padding:14px;font-size:18px;border-radius:12px}}
+.sec{padding:84px 0}.sec.alt{background:var(--alt)}
+.eyebrow{display:inline-block;font-size:14px;font-weight:700;color:var(--g);background:var(--gs);border-radius:999px;padding:4px 12px}
+h1,h2,h3{letter-spacing:-.025em;line-height:1.35;margin:0}
+.h2{font-size:clamp(26px,3.4vw,38px);font-weight:800;margin:14px 0 12px}
+.lead{color:var(--muted);max-width:620px;margin:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:15px 24px;border-radius:14px;font-weight:700;background:var(--g);color:#fff;border:0;cursor:pointer;transition:background .15s,transform .15s}
+.btn:hover{background:var(--g2);transform:translateY(-1px)}.btn.sun{background:var(--sun);color:#2a1c05}.btn.line{background:#fff;color:var(--g);border:1.5px solid var(--g)}
+.ex{font-size:11px;font-weight:700;color:#7c8a87;border:1px solid #cdd7d4;border-radius:4px;padding:0 5px;margin-left:6px;vertical-align:middle;font-style:normal}
+.ph{background:var(--g);color:#fff;position:relative;overflow:hidden}
+.ph::after{content:"";position:absolute;right:-80px;top:-80px;width:320px;height:320px;border-radius:50%;background:rgba(255,255,255,.07)}
+.ph .wrap{padding:60px 0 54px;position:relative;z-index:1;display:grid;grid-template-columns:1fr auto;gap:30px;align-items:end}
+.ph h1{font-size:clamp(30px,4.4vw,46px);font-weight:800;margin:8px 0}.ph p{margin:0;color:#cfe9e4;max-width:560px}
+.crumb{font-size:14px;color:#a9d8d0}
+.ph img{width:220px;aspect-ratio:1;object-fit:cover;border-radius:50%;border:6px solid rgba(255,255,255,.18)}
+@media (max-width:760px){.ph .wrap{grid-template-columns:1fr}.ph img{display:none}}
+.note{background:#fff8ea;border:1px solid #f3dcae;border-radius:14px;padding:16px 18px;font-size:15px;color:#5e4614}
+.ft{background:#10201d;color:#93a6a2;font-size:14px;padding:52px 0 36px}
+.ft .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px;border-bottom:1px solid #22413b;padding-bottom:24px;margin-bottom:20px}
+.ft .logo{color:#fff}.ft .logo small{color:#7d938e}.ft nav{display:flex;gap:16px;flex-wrap:wrap}.ft nav a{color:#cfe1dd;font-weight:600}
+.ft p{margin:4px 0}.ft b{color:#cfe1dd;font-weight:600}
+.dock{display:none}
+@media (max-width:860px){.dock{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:45;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line)}.dock a{padding:13px;border-radius:12px;text-align:center;font-weight:800;background:var(--gs);color:var(--g)}.dock a+a{background:var(--g);color:#fff}body{padding-bottom:70px}}
+.rv{opacity:0;transform:translateY(20px);transition:opacity .7s ease,transform .7s ease}.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}.rv{opacity:1;transform:none}}
+.hrs{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.hrs th,.hrs td{padding:14px 18px;text-align:left;border-bottom:1px solid var(--line)}.hrs th{background:var(--gs);color:var(--g);font-size:14px}
+.hrs tr:last-child td{border:0}.hrs td:first-child{font-weight:800;width:90px}.hrs td:last-child{color:var(--muted);font-size:15px}
+.hrs tr.now td{background:#fff6e3}.hrs tr.now td:first-child::after{content:"오늘";margin-left:8px;font-size:11px;background:var(--sun);color:#2a1c05;border-radius:999px;padding:1px 7px}
+.hrs tr.off td{color:#b0413e}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}@media (max-width:860px){.two{grid-template-columns:1fr}}
+.steps{list-style:none;padding:0;margin:30px 0 0;display:grid;grid-template-columns:repeat(4,1fr);gap:14px;counter-reset:s}
+.steps li{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px;counter-increment:s;position:relative}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--g);color:#fff;font-weight:800;margin-bottom:12px}
+.steps b{display:block;font-size:18px}.steps p{margin:4px 0 0;font-size:15px;color:var(--muted)}
+@media (max-width:860px){.steps{grid-template-columns:1fr 1fr}}@media (max-width:520px){.steps{grid-template-columns:1fr}}
+.ways{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:28px}
+.ways div{background:#fff;border-radius:20px;padding:24px;border:1px solid var(--line)}
+.ways b{font-size:18px;display:block;margin-bottom:4px}.ways p{margin:0 0 12px;color:var(--muted);font-size:15px}
+@media (max-width:760px){.ways{grid-template-columns:1fr}}
+.bring{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
+.bring div{display:flex;gap:12px;align-items:center;background:#fff;border-radius:16px;padding:16px;border:1px solid var(--line);font-weight:600}
+.bring i{font-style:normal;font-size:22px}
+@media (max-width:560px){.bring{grid-template-columns:1fr}}
+.park{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:28px}
+.park img{border-radius:22px;aspect-ratio:4/3;object-fit:cover;width:100%}
+.park dl{margin:0;display:grid;gap:16px}.park dt{font-weight:800;color:var(--g)}.park dd{margin:2px 0 0;color:var(--ink2)}
+@media (max-width:760px){.park{grid-template-columns:1fr}}</style>
+</head>
+<body>
+<a class="skip" href="#main">본문 바로가기</a>
+<div class="top"><div class="wrap"><span>오늘 진료 <b id="today">평일 09:00~18:30</b></span><span>점심시간 13:00~14:00 · 일요일·공휴일 휴진</span></div></div>
+<header class="hd"><div class="wrap">
+<a class="logo" href="../" aria-label="바른숲내과의원 홈"><i><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></i><span>바른숲내과의원<small>내과 · 가정의학과</small></span></a>
+<button class="mt" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="gnb"><span></span><span></span><span></span></button>
+<nav class="gnb" id="gnb" aria-label="주 메뉴"><a href="../">홈</a><a href="../guide/" aria-current="page">진료안내</a><a href="../care/">진료과목·검진</a><a href="../doctors/">의료진</a></nav>
+<a class="call" href="tel:000-0000-0000">☎ [000-0000-0000]</a>
+</div></header>
+<main id="main">
+<section class="ph"><div class="wrap"><div><p class="crumb"><a href="../">홈</a> / 진료안내</p><h1>진료안내</h1><p>진료시간과 예약 방법, 처음 오실 때 챙길 것을 한 페이지에 모았습니다.</p></div><img src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=1400&h=700&q=70" alt="" width="440" height="440"></div></section>
+<section class="sec" id="hours"><div class="wrap two">
+<div><span class="eyebrow">진료시간</span><h2 class="h2">요일별 진료시간</h2><p class="lead">접수 마감은 진료 종료 30분 전입니다. 학회·휴가로 휴진할 때는 2주 전에 공지합니다.</p>
+<p class="note" style="margin-top:20px">독감 접종 기간(10~12월)에는 대기가 길어질 수 있어요. 예약하시면 덜 기다리십니다.</p></div>
+<table class="hrs"><thead><tr><th>요일</th><th>진료시간</th><th>비고</th></tr></thead><tbody>
+<tr data-day="1"><td>월</td><td>09:00 ~ 18:30</td><td>점심 13:00~14:00</td></tr>
+<tr data-day="2"><td>화</td><td>09:00 ~ 18:30</td><td>점심 13:00~14:00</td></tr>
+<tr data-day="3"><td>수</td><td>09:00 ~ 20:00</td><td>야간 진료</td></tr>
+<tr data-day="4"><td>목</td><td>09:00 ~ 18:30</td><td>점심 13:00~14:00</td></tr>
+<tr data-day="5"><td>금</td><td>09:00 ~ 18:30</td><td>점심 13:00~14:00</td></tr>
+<tr data-day="6"><td>토</td><td>09:00 ~ 13:00</td><td>점심시간 없이 진료</td></tr>
+<tr data-day="0" class="off"><td>일·공휴일</td><td>휴진</td><td></td></tr></tbody></table>
+</div></section>
+
+<section class="sec alt" id="reserve"><div class="wrap">
+<span class="eyebrow">예약·접수</span><h2 class="h2">예약은 세 가지 방법으로</h2>
+<div class="ways" data-rv>
+<div><b>전화 예약</b><p>진료시간 중 언제든 원하는 날짜와 시간을 말씀해 주세요.</p><a class="btn" href="tel:000-0000-0000">☎ [000-0000-0000]</a></div>
+<div><b>온라인 예약</b><p>[예약 앱·네이버 예약]에서 비어 있는 시간을 바로 고를 수 있습니다.</p><a class="btn line" href="#">[예약 링크]</a></div>
+<div><b>현장 접수</b><p>예약 없이 오셔도 진료합니다. 예약 환자와 순서대로 봅니다.</p><a class="btn line" href="#parking">오시는 길</a></div>
+</div>
+<ol class="steps" data-rv>
+<li><b>접수</b><p>신분증을 내고 증상을 간단히 적어 주세요.</p></li>
+<li><b>대기·검사</b><p>필요하면 혈압·체온을 먼저 잽니다.</p></li>
+<li><b>진료</b><p>증상과 검사 결과를 설명드립니다.</p></li>
+<li><b>수납·처방</b><p>처방전은 1층 약국과 연결됩니다.</p></li>
+</ol>
+</div></section>
+
+<section class="sec"><div class="wrap">
+<span class="eyebrow">처음 오시는 분</span><h2 class="h2">챙겨 오시면 좋아요</h2>
+<div class="bring" data-rv>
+<div><i>🪪</i>신분증 (모바일 신분증 가능)</div>
+<div><i>💊</i>지금 드시는 약 또는 약 봉투</div>
+<div><i>📄</i>다른 병원 검사 결과지</div>
+<div><i>🍽️</i>공복 검사·내시경은 전날 저녁 9시 이후 금식</div>
+</div>
+</div></section>
+
+<section class="sec alt" id="parking"><div class="wrap">
+<span class="eyebrow">주차·오시는 길</span><h2 class="h2">주차는 건물 지하에서</h2>
+<div class="park"><img src="https://images.unsplash.com/photo-1538108149393-fbbd81895907?auto=format&fit=crop&w=900&h=640&q=70" alt="의원 건물 입구와 복도" loading="lazy" width="900" height="675">
+<dl><div><dt>주소</dt><dd>[의원 주소] [건물명] 3층</dd></div><div><dt>주차</dt><dd>건물 지하 1~2층 · 진료 시 1시간 무료(접수대에서 등록)</dd></div><div><dt>지하철</dt><dd>[역 이름] [번] 출구에서 직진 300m</dd></div><div><dt>버스</dt><dd>[정류장 이름] 하차 · [버스 번호]</dd></div><div><dt>엘리베이터</dt><dd>휠체어·유모차 이용 가능</dd></div></dl></div>
+</div></section>
+</main>
+<footer class="ft"><div class="wrap">
+<div class="row"><a class="logo" href="../"><i><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></i><span>바른숲내과의원<small>내과 · 가정의학과</small></span></a><nav aria-label="하단 메뉴"><a href="../">홈</a><a href="../guide/">진료안내</a><a href="../care/">진료과목·검진</a><a href="../doctors/">의료진</a></nav></div>
+<p><b>바른숲내과의원</b> · 대표원장 [의사 이름] · 사업자등록번호 [000-00-00000] · 요양기관번호 [00000000]</p>
+<p>[의원 주소] · 전화 [000-0000-0000] · 팩스 [000-0000-0000]</p>
+<p>비급여 진료비용은 원내 게시 및 [비급여 진료비용 안내 링크]에서 확인하실 수 있습니다.</p>
+<p>이 페이지는 비즈헬프 홈페이지 템플릿 예시입니다. 의원명·의료진·시간은 가상이며, 의료광고는 의료법에 맞게 게재해 주세요.</p>
+</div></footer>
+<div class="dock"><a href="../guide/#hours">진료시간</a><a href="tel:000-0000-0000">전화 예약</a></div>
+<script>
+(function(){
+  var b=document.querySelector('.mt'),n=document.getElementById('gnb');
+  b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'메뉴 닫기':'메뉴 열기')});
+  var H={0:null,1:['09:00','18:30'],2:['09:00','18:30'],3:['09:00','20:00'],4:['09:00','18:30'],5:['09:00','18:30'],6:['09:00','13:00']};
+  var d=new Date(),h=H[d.getDay()],t=document.getElementById('today'),dn='일월화수목금토'[d.getDay()]+'요일';
+  if(t)t.textContent=h?dn+' '+h[0]+'~'+h[1]:dn+' 휴진';
+  document.querySelectorAll('[data-day]').forEach(function(r){if(+r.dataset.day===d.getDay())r.classList.add('now')});
+  var rm=matchMedia('(prefers-reduced-motion: reduce)').matches,els=[].slice.call(document.querySelectorAll('[data-rv]>*'));
+  els.forEach(function(e){e.classList.add('rv')});
+  if(rm||!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')})}else{var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{rootMargin:'0px 0px -8% 0px'});els.forEach(function(e,i){e.style.transitionDelay=(i%4)*70+'ms';io.observe(e)})}
+})();
+</script>
+<script src="/assets/preview-bar.js" data-slug="clinic-multi" data-name="동네 내과·가정의학과 여러 페이지" defer></script>
+</body>
+</html>

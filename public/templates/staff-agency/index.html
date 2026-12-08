@@ -1,0 +1,543 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,follow">
+<title>든든인력개발 | 인력사무소·직업소개 홈페이지 템플릿 · 비즈헬프</title>
+<meta name="description" content="인력 분야, 이용 절차, 요금 기준표, 구직자 등록, 현장 사진, 인력 요청 폼을 담은 인력사무소·직업소개소 홈페이지">
+<meta name="theme-color" content="#16181b">
+<meta property="og:type" content="website">
+<meta property="og:title" content="인력사무소·직업소개 홈페이지 템플릿 · 비즈헬프">
+<meta property="og:description" content="인력 분야, 이용 절차, 요금 기준표, 구직자 등록, 현장 사진, 인력 요청 폼을 담은 인력사무소 홈페이지">
+<meta property="og:url" content="https://m.bizhelp.kr/templates/staff-agency/">
+<meta property="og:image" content="https://m.bizhelp.kr/img/shots/staff-agency-og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{
+  --ink:#16181b;--ink2:#2c3036;--muted:#5c636c;--line:#e3e5e8;--bg:#fff;--alt:#f5f5f2;
+  --y:#ffc400;--y2:#ffd94d;--ysoft:#fff6d6;--red:#d6402b;
+  --sans:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --wrap:1200px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.7;word-break:keep-all;overflow-wrap:anywhere;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--y);outline-offset:3px}
+.wrap{width:min(100% - 32px,var(--wrap));margin-inline:auto}
+.skip{position:absolute;left:-999px;top:8px;z-index:100;background:var(--ink);color:#fff;padding:8px 14px}.skip:focus{left:8px}
+section{scroll-margin-top:72px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 26px;border-radius:12px;font-weight:800;font-size:16px;border:2px solid transparent;cursor:pointer;transition:transform .15s,background .2s,color .2s}
+.btn:active{transform:translateY(1px)}
+.btn-y{background:var(--y);color:var(--ink)}.btn-y:hover{background:var(--y2)}
+.btn-w{border-color:rgba(255,255,255,.7);color:#fff}.btn-w:hover{background:#fff;color:var(--ink)}
+.btn-k{background:var(--ink);color:#fff}.btn-k:hover{background:#000}
+
+/* header */
+.hd{position:sticky;top:0;z-index:50;background:var(--ink);color:#fff}
+.hd-in{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
+.logo{display:flex;align-items:center;gap:10px}
+.logo-mark{width:34px;height:34px;border-radius:9px;background:var(--y);display:grid;place-items:center;flex:none}
+.logo b{font-size:19px;font-weight:900;letter-spacing:-.03em}
+.logo small{display:block;font-size:11px;color:#b9bcc1;line-height:1;margin-top:3px;letter-spacing:.02em}
+.nav{display:flex;align-items:center;gap:2px}
+.nav a{padding:8px 12px;font-size:15px;font-weight:600;color:#d9dbde}
+.nav a:hover{color:var(--y)}
+.nav .btn{min-height:42px;padding:0 18px;margin-left:8px;font-size:14.5px;color:var(--ink)}
+.nav .btn:hover{color:var(--ink)}
+.menu-btn{display:none;width:44px;height:44px;border:1px solid #3a3e44;background:transparent;border-radius:10px;cursor:pointer;align-items:center;justify-content:center}
+.menu-btn span,.menu-btn span::before,.menu-btn span::after{display:block;width:18px;height:2px;background:#fff;transition:.2s}
+.menu-btn span{position:relative}.menu-btn span::before,.menu-btn span::after{content:"";position:absolute;left:0}
+.menu-btn span::before{top:-6px}.menu-btn span::after{top:6px}
+.menu-btn[aria-expanded="true"] span{background:transparent}
+.menu-btn[aria-expanded="true"] span::before{top:0;transform:rotate(45deg)}
+.menu-btn[aria-expanded="true"] span::after{top:0;transform:rotate(-45deg)}
+
+/* hero */
+.hero{position:relative;color:#fff;background:#111}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(100deg,rgba(14,15,17,.94) 0%,rgba(14,15,17,.78) 46%,rgba(14,15,17,.35) 100%)}
+.hero-in{position:relative;z-index:2;display:grid;grid-template-columns:1.25fr .85fr;gap:48px;align-items:center;padding:92px 0 104px}
+.chip{display:inline-flex;align-items:center;gap:8px;background:var(--y);color:var(--ink);font-weight:800;font-size:13.5px;padding:6px 12px;border-radius:999px}
+.chip i{width:8px;height:8px;border-radius:50%;background:var(--red);animation:pulse 1.4s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.25}}
+.hero h1{font-size:clamp(34px,5.4vw,62px);line-height:1.16;letter-spacing:-.04em;margin:18px 0 18px;font-weight:900}
+.hero h1 em{font-style:normal;color:var(--y)}
+.hero p{color:rgba(255,255,255,.86);font-size:clamp(15.5px,1.7vw,18px);max-width:560px;margin:0 0 30px}
+.hero-cta{display:flex;flex-wrap:wrap;gap:10px}
+.board{background:rgba(255,255,255,.97);color:var(--ink);border-radius:18px;padding:22px 22px 18px;box-shadow:0 24px 50px rgba(0,0,0,.35)}
+.board-h{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px}
+.board-h b{font-size:17px}
+.board-h small{font-size:12px;color:var(--muted)}
+.board ul{list-style:none;margin:0;padding:0}
+.board li{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-top:1px dashed var(--line);font-weight:600}
+.board li span{font-size:14.5px}
+.board li strong{font-size:20px;font-weight:900;letter-spacing:-.02em}
+.board li strong em{font-style:normal;font-size:13px;color:var(--muted);margin-left:2px;font-weight:600}
+.board .note{margin:10px 0 0;font-size:12.5px;color:var(--muted)}
+.tape{background:repeating-linear-gradient(135deg,var(--y) 0 22px,var(--ink) 22px 44px);height:12px}
+
+/* stats */
+.stats{background:var(--ink);color:#fff}
+.stats-in{display:grid;grid-template-columns:repeat(4,1fr)}
+.stat{padding:28px 20px;border-right:1px solid #2c3036;text-align:center}
+.stat:last-child{border-right:0}
+.stat strong{display:block;font-size:clamp(26px,3.4vw,38px);font-weight:900;color:var(--y);letter-spacing:-.03em;line-height:1.2}
+.stat>span{font-size:14px;color:#c3c6cb}
+
+/* sections */
+.sec{padding:100px 0}.sec.alt{background:var(--alt)}
+.sh{margin-bottom:44px;max-width:720px}
+.sh .k{display:inline-block;font-size:13px;font-weight:800;color:var(--ink);background:var(--ysoft);border-left:4px solid var(--y);padding:3px 10px;margin-bottom:14px}
+.sh h2{font-size:clamp(27px,3.6vw,42px);line-height:1.25;letter-spacing:-.035em;margin:0 0 12px;font-weight:900}
+.sh p{margin:0;color:var(--muted);font-size:16.5px}
+
+/* fields */
+.fields{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.field{position:relative;border-radius:16px;overflow:hidden;background:#fff;border:1px solid var(--line);display:flex;flex-direction:column}
+.field figure{margin:0;aspect-ratio:16/10;overflow:hidden;background:#ddd}
+.field figure img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.field:hover figure img{transform:scale(1.04)}
+.field .b{padding:20px 22px 22px}
+.field h3{margin:0 0 6px;font-size:20px;letter-spacing:-.02em}
+.field p{margin:0 0 12px;color:var(--muted);font-size:15px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{font-size:13px;font-weight:700;background:var(--alt);border-radius:999px;padding:3px 10px}
+.field .no{position:absolute;top:12px;left:12px;background:var(--y);color:var(--ink);font-weight:900;font-size:13px;border-radius:8px;padding:3px 9px}
+
+/* steps */
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:14px;counter-reset:s}
+.steps li{position:relative;background:#fff;border-radius:16px;padding:26px 22px 24px;border:1px solid var(--line)}
+.steps li::before{counter-increment:s;content:"STEP " counter(s);display:inline-block;font-size:12px;font-weight:900;letter-spacing:.06em;background:var(--ink);color:var(--y);border-radius:6px;padding:3px 8px;margin-bottom:14px}
+.steps li:not(:last-child)::after{content:"";position:absolute;right:-12px;top:50%;width:10px;height:10px;border-top:3px solid var(--y);border-right:3px solid var(--y);transform:translateY(-50%) rotate(45deg);z-index:1}
+.steps h3{margin:0 0 6px;font-size:19px}
+.steps p{margin:0;color:var(--muted);font-size:15px}
+.steps .t{display:block;margin-top:12px;font-weight:800;font-size:14px;color:var(--ink)}
+
+/* fee */
+.fee-wrap{display:grid;grid-template-columns:1.4fr .8fr;gap:24px;align-items:start}
+.tbl{width:100%;border-collapse:collapse;background:#fff;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+.tbl th,.tbl td{padding:15px 16px;text-align:left;border-bottom:1px solid var(--line);font-size:15.5px}
+.tbl thead th{background:var(--ink);color:#fff;font-size:14px;font-weight:700}
+.tbl tbody tr:last-child td{border-bottom:0}
+.tbl td strong{font-weight:900;font-size:17px}
+.tbl td small{display:block;color:var(--muted);font-size:13px}
+.ex{display:inline-block;font-size:11.5px;font-weight:800;color:var(--red);border:1px solid var(--red);border-radius:5px;padding:0 6px;margin-left:6px;vertical-align:2px}
+.aside-box{background:var(--ink);color:#fff;border-radius:16px;padding:26px}
+.aside-box h3{margin:0 0 10px;font-size:19px;color:var(--y)}
+.aside-box ul{margin:0;padding-left:18px;color:#dcdee1;font-size:15px}
+.aside-box li+li{margin-top:6px}
+
+/* job */
+.job{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.job figure{margin:0;border-radius:20px;overflow:hidden;position:relative}
+.job figure img{width:100%;aspect-ratio:4/3.4;object-fit:cover}
+.job figure figcaption{position:absolute;left:16px;bottom:16px;background:var(--y);color:var(--ink);font-weight:800;font-size:14px;border-radius:10px;padding:6px 12px}
+.need{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:22px 0 26px}
+.need div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.need b{display:block;font-size:15.5px}
+.need span{font-size:13.5px;color:var(--muted)}
+.check{list-style:none;margin:0;padding:0}
+.check li{position:relative;padding-left:30px;margin:8px 0;font-size:15.5px}
+.check li::before{content:"";position:absolute;left:0;top:4px;width:20px;height:20px;border-radius:6px;background:var(--y) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M2 6.2l2.6 2.6L10 3.4' fill='none' stroke='%2316181b' stroke-width='2'/%3E%3C/svg%3E") center no-repeat}
+
+/* gallery */
+.gal{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:220px 220px;gap:10px}
+.gal figure{margin:0;border-radius:14px;overflow:hidden;position:relative;background:#ccc}
+.gal figure:first-child{grid-row:span 2}
+.gal img{width:100%;height:100%;object-fit:cover}
+.gal figcaption{position:absolute;left:10px;bottom:10px;background:rgba(22,24,27,.82);color:#fff;font-size:13px;font-weight:600;border-radius:8px;padding:3px 9px}
+
+/* faq */
+.faq{max-width:860px}
+.faq details{background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:10px}
+.faq summary{list-style:none;cursor:pointer;padding:18px 54px 18px 20px;font-weight:800;font-size:16.5px;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::before{content:"Q";color:var(--y);background:var(--ink);border-radius:6px;font-size:13px;padding:1px 7px;margin-right:10px}
+.faq summary::after{content:"+";position:absolute;right:20px;top:50%;transform:translateY(-50%);font-size:24px;font-weight:400}
+.faq details[open] summary::after{content:"−"}
+.faq details p{margin:0;padding:0 20px 20px 52px;color:var(--ink2)}
+
+/* location */
+.loc{display:grid;grid-template-columns:1.2fr .8fr;gap:24px}
+.map{border-radius:18px;min-height:340px;background:#e9e7df;position:relative;overflow:hidden;border:1px solid var(--line)}
+.map::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,255,255,.55) 1px,transparent 1px) 0 0/44px 44px,linear-gradient(0deg,rgba(255,255,255,.55) 1px,transparent 1px) 0 0/44px 44px}
+.map .road{position:absolute;background:#fff;box-shadow:0 0 0 1px #d8d5ca}
+.map .r1{left:0;right:0;top:58%;height:22px}.map .r2{top:0;bottom:0;left:36%;width:18px}.map .r3{left:52%;right:0;top:24%;height:12px;transform:rotate(-8deg)}
+.pin{position:absolute;left:36%;top:58%;transform:translate(-30%,-110%);background:var(--ink);color:#fff;font-weight:800;font-size:14px;border-radius:12px;padding:8px 12px;white-space:nowrap}
+.pin::after{content:"";position:absolute;left:18px;bottom:-8px;border:8px solid transparent;border-top-color:var(--ink);border-bottom:0}
+.pin i{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--y);margin-right:7px}
+.info{background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px}
+.info dl{margin:0}
+.info dt{font-size:13px;font-weight:800;color:var(--muted);margin-top:14px}
+.info dt:first-child{margin-top:0}
+.info dd{margin:2px 0 0;font-size:16px;font-weight:600}
+.info dd small{display:block;font-weight:400;color:var(--muted);font-size:14px}
+.copy{margin-top:18px;display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 14px;cursor:pointer;font-weight:700;font-size:14px}
+
+/* form */
+.tabs{display:inline-flex;background:#fff;border:1px solid var(--line);border-radius:14px;padding:5px;margin-bottom:18px}
+.tabs button{border:0;background:transparent;border-radius:10px;padding:10px 20px;font-weight:800;cursor:pointer;color:var(--muted)}
+.tabs button[aria-selected="true"]{background:var(--ink);color:var(--y)}
+.form{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 16px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:28px}
+.form[hidden]{display:none}
+.f label{display:block;font-size:14px;font-weight:700;margin-bottom:6px}
+.f input,.f select,.f textarea{width:100%;border:1px solid #cfd3d8;border-radius:10px;padding:12px 14px;background:#fff;min-height:48px}
+.f textarea{min-height:110px;resize:vertical}
+.f input:focus,.f select:focus,.f textarea:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 3px var(--ysoft)}
+.w2{grid-column:span 2}.w3{grid-column:1/-1}
+.agree{grid-column:1/-1;display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--muted)}
+.agree input{margin-top:5px;width:17px;height:17px;flex:none}
+.submit-row{grid-column:1/-1;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.form-msg{margin:0;font-weight:700;color:var(--red)}
+
+/* footer */
+.ft{background:#0f1012;color:#a9adb3;padding:44px 0 100px;font-size:14px}
+.ft-in{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.ft b{color:#fff;font-size:17px}
+.ft address{font-style:normal;margin-top:8px;line-height:1.9}
+.ft address span{margin-right:14px;white-space:nowrap}
+.ft nav a{margin-left:16px;color:#d6d8db}
+.ft .reg{display:inline-block;margin-top:10px;border:1px solid #33373d;border-radius:8px;padding:4px 10px;color:#e2e4e6}
+
+/* mobile call bar */
+.callbar{position:fixed;left:0;right:0;bottom:0;z-index:60;display:none;grid-template-columns:1fr 1.4fr;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(22,24,27,.96)}
+.callbar a{min-height:50px;font-size:15.5px}
+
+.rv{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}.rv.in{opacity:1;transform:none}
+
+@media (max-width:1000px){
+  .hero-in{grid-template-columns:1fr;gap:30px;padding:64px 0 72px}
+  .fields{grid-template-columns:1fr 1fr}
+  .steps{grid-template-columns:1fr 1fr}
+  .steps li:nth-child(2)::after{display:none}
+  .fee-wrap,.job,.loc{grid-template-columns:1fr}
+}
+@media (max-width:860px){
+  .menu-btn{display:inline-flex}
+  .nav{position:absolute;left:0;right:0;top:68px;background:var(--ink);flex-direction:column;align-items:stretch;padding:8px 16px 18px;display:none;border-top:1px solid #2c3036}
+  .nav.open{display:flex}
+  .nav a{padding:13px 4px;border-bottom:1px solid #26292e}
+  .nav .btn{margin:12px 0 0}
+  .callbar{display:grid}
+}
+@media (max-width:640px){
+  .sec{padding:72px 0}
+  .stats-in{grid-template-columns:1fr 1fr}
+  .stat:nth-child(2){border-right:0}.stat:nth-child(-n+2){border-bottom:1px solid #2c3036}
+  .fields,.steps{grid-template-columns:1fr}
+  .steps li::after{display:none}
+  .need{grid-template-columns:1fr}
+  .gal{grid-template-columns:1fr 1fr;grid-template-rows:200px 140px 140px}
+  .gal figure:first-child{grid-column:span 2;grid-row:auto}
+  .gal figure:nth-child(5){display:none}
+  .form{grid-template-columns:1fr;padding:20px}
+  .w2{grid-column:auto}
+  .tbl th:nth-child(3),.tbl td:nth-child(3){display:none}
+  .hero-cta .btn{flex:1 1 100%}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">본문 바로가기</a>
+
+<header class="hd">
+  <div class="wrap hd-in">
+    <a class="logo" href="#top" aria-label="든든인력개발 처음으로">
+      <span class="logo-mark" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M3 12a7 7 0 0114 0v2H3z" fill="#16181b"/><rect x="2" y="13.5" width="16" height="2.5" rx="1" fill="#16181b"/><path d="M9 5h2v4H9z" fill="#ffc400"/></svg></span>
+      <span><b>든든인력개발</b><small>화성 봉담 · 유료직업소개</small></span>
+    </a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="메뉴 열기"><span></span></button>
+    <nav class="nav" id="nav" aria-label="주요 메뉴">
+      <a href="#fields">인력 분야</a>
+      <a href="#process">이용 절차</a>
+      <a href="#fee">요금 기준</a>
+      <a href="#job">구직 등록</a>
+      <a href="#site">현장</a>
+      <a href="#location">오시는 길</a>
+      <a class="btn btn-y" href="#contact">인력 요청</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero" id="top">
+  <img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=1800&h=1100&q=72" width="1800" height="1100" alt="넓은 공사 부지에 안전모를 쓰고 나란히 선 작업자들" fetchpriority="high">
+  <div class="wrap hero-in">
+    <div>
+      <span class="chip"><i aria-hidden="true"></i>새벽 5시부터 배정 · 당일 요청 가능</span>
+      <h1>내일 아침 필요한 인원,<br><em>오늘 저녁까지</em> 맞춰 드립니다.</h1>
+      <p>건설 현장 조공부터 물류 상하차, 공장 라인, 청소·이사까지. 든든인력개발은 화성·오산·수원 현장에 검증된 인력을 보내고, 출근부터 정산까지 한 번에 챙깁니다.</p>
+      <div class="hero-cta">
+        <a class="btn btn-y" href="#contact" data-tab="req">인력 요청하기
+          <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
+        <a class="btn btn-w" href="#job">일자리 찾기 · 구직 등록</a>
+      </div>
+    </div>
+    <aside class="board" aria-label="오늘 배정 가능 인원 예시">
+      <div class="board-h"><b>오늘 배정 가능 인원</b><small>매일 오후 6시 갱신 <span class="ex">예시</span></small></div>
+      <ul>
+        <li><span>건설 조공</span><strong>14<em>명</em></strong></li>
+        <li><span>기공(목수·철근·타일)</span><strong>5<em>명</em></strong></li>
+        <li><span>물류 상하차</span><strong>9<em>명</em></strong></li>
+        <li><span>공장 생산 라인</span><strong>7<em>명</em></strong></li>
+        <li><span>청소·미화</span><strong>4<em>명</em></strong></li>
+      </ul>
+      <p class="note">10명 이상 단체 요청은 전날 오후 3시까지 연락 주시면 맞추기 쉽습니다.</p>
+    </aside>
+  </div>
+</section>
+<div class="tape" aria-hidden="true"></div>
+
+<div class="stats">
+  <div class="wrap stats-in" role="list" aria-label="든든인력개발 숫자">
+    <div class="stat" role="listitem"><strong><span data-count="1240">1,240</span>명</strong><span>등록 구직자</span></div>
+    <div class="stat" role="listitem"><strong><span data-count="180">180</span>곳</strong><span>거래 현장·업체</span></div>
+    <div class="stat" role="listitem"><strong>05:00</strong><span>새벽 출근 배정</span></div>
+    <div class="stat" role="listitem"><strong><span data-count="11">11</span>년</strong><span>화성 봉담 한자리</span></div>
+  </div>
+</div>
+
+<section class="sec" id="fields">
+  <div class="wrap">
+    <div class="sh">
+      <span class="k">인력 분야</span>
+      <h2>현장 일이라면 대부분 맞춰 드립니다</h2>
+      <p>필요한 일과 인원만 알려 주세요. 경력과 자격, 안전교육 이수 여부를 확인한 분만 현장에 보냅니다.</p>
+    </div>
+    <div class="fields">
+      <article class="field"><span class="no">01</span><figure><img src="https://images.unsplash.com/photo-1587582423116-ec07293f0395?auto=format&fit=crop&w=800&h=500&q=70" width="800" height="500" loading="lazy" alt="목조 골조 위에서 안전모를 쓰고 작업하는 건설 노동자"></figure>
+        <div class="b"><h3>건설 현장</h3><p>조공, 기공 보조, 철거·정리, 자재 운반을 맡습니다.</p><div class="tags"><span>조공</span><span>목수·철근 보조</span><span>철거</span></div></div></article>
+      <article class="field"><span class="no">02</span><figure><img src="https://images.unsplash.com/photo-1586528116022-aeda1613c63d?auto=format&fit=crop&w=800&h=500&q=70" width="800" height="500" loading="lazy" alt="물류 창고 통로를 오가는 작업자들"></figure>
+        <div class="b"><h3>물류 상하차</h3><p>택배 터미널, 물류센터 상하차와 분류, 입출고 보조.</p><div class="tags"><span>상하차</span><span>분류</span><span>야간 가능</span></div></div></article>
+      <article class="field"><span class="no">03</span><figure><img src="https://images.unsplash.com/photo-1589793463357-5fb813435467?auto=format&fit=crop&w=800&h=500&q=70" width="800" height="500" loading="lazy" alt="공장 조립 라인에서 작업하는 사람들"></figure>
+        <div class="b"><h3>제조·생산 라인</h3><p>포장, 검수, 단순 조립. 단기부터 몇 달 단위까지.</p><div class="tags"><span>포장·검수</span><span>조립</span><span>장기 파견 상담</span></div></div></article>
+      <article class="field"><span class="no">04</span><figure><img src="https://images.unsplash.com/photo-1718152421680-d1580e843cc9?auto=format&fit=crop&w=800&h=500&q=70" width="800" height="500" loading="lazy" alt="노란 조끼를 입고 바닥 청소 장비를 다루는 작업자"></figure>
+        <div class="b"><h3>청소·미화</h3><p>준공 청소, 입주 청소, 건물·상가 정기 미화.</p><div class="tags"><span>준공 청소</span><span>입주 청소</span><span>정기 미화</span></div></div></article>
+      <article class="field"><span class="no">05</span><figure><img src="https://images.unsplash.com/photo-1714647211902-bb711d643a17?auto=format&fit=crop&w=800&h=500&q=70" width="800" height="500" loading="lazy" alt="거실에서 이삿짐 상자를 옮기는 사람"></figure>
+        <div class="b"><h3>이사·짐 운반</h3><p>사무실 이전, 가구 운반, 창고 정리 일손.</p><div class="tags"><span>사무실 이전</span><span>짐 운반</span></div></div></article>
+      <article class="field"><span class="no">06</span><figure><img src="https://images.unsplash.com/photo-1774931363306-5a896cd4dd02?auto=format&fit=crop&w=800&h=500&q=70" width="800" height="500" loading="lazy" alt="맑은 날 콘크리트를 붓는 작업자들"></figure>
+        <div class="b"><h3>행사·농촌 일손</h3><p>행사 설치·철거, 수확철 농가 일손까지.</p><div class="tags"><span>행사 설치</span><span>농가 일손</span></div></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="sec alt" id="process">
+  <div class="wrap">
+    <div class="sh">
+      <span class="k">이용 절차</span>
+      <h2>전화 한 통이면<br>다음 날 아침 현장에 도착합니다</h2>
+    </div>
+    <ol class="steps">
+      <li><h3>인력 요청</h3><p>날짜, 현장 주소, 일의 내용, 필요한 인원을 알려 주세요.</p><span class="t">전날 오후 6시까지</span></li>
+      <li><h3>배정·확인</h3><p>경력과 안전교육을 확인해 인원을 정하고, 이름과 연락처를 문자로 보내 드립니다.</p><span class="t">전날 저녁</span></li>
+      <li><h3>현장 출근</h3><p>정해진 시간에 출근하고 담당자에게 도착 확인을 받습니다. 결원이 생기면 바로 채웁니다.</p><span class="t">당일 오전 7시 전후</span></li>
+      <li><h3>작업 확인·정산</h3><p>작업 시간을 확인한 뒤 정산서를 보내 드립니다. 세금계산서 발행이 됩니다.</p><span class="t">당일 또는 월 정산</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec" id="fee">
+  <div class="wrap">
+    <div class="sh">
+      <span class="k">요금 기준</span>
+      <h2>일당 기준을 미리 보여 드립니다</h2>
+      <p>아래는 8시간 기준 예시 금액입니다. 실제 금액은 현장 위치, 작업 시간, 장비와 위험도에 따라 달라져 상담 후 확정합니다.</p>
+    </div>
+    <div class="fee-wrap">
+      <table class="tbl">
+        <caption class="skip">직종별 일당 기준 예시</caption>
+        <thead><tr><th scope="col">직종</th><th scope="col">일당 기준</th><th scope="col">기준 시간</th><th scope="col">비고</th></tr></thead>
+        <tbody>
+          <tr><td>건설 조공</td><td><strong>[금액]</strong><span class="ex">예시</span></td><td>08:00~17:00</td><td><small>점심 1시간 포함</small></td></tr>
+          <tr><td>기공 보조(목수·철근·타일)</td><td><strong>[금액]</strong><span class="ex">예시</span></td><td>08:00~17:00</td><td><small>경력 확인 후 배정</small></td></tr>
+          <tr><td>물류 상하차</td><td><strong>[금액]</strong><span class="ex">예시</span></td><td>주간·야간 선택</td><td><small>야간은 할증</small></td></tr>
+          <tr><td>청소·미화</td><td><strong>[금액]</strong><span class="ex">예시</span></td><td>09:00~18:00</td><td><small>장비 지참 여부 따라 다름</small></td></tr>
+          <tr><td>이사·짐 운반</td><td><strong>[금액]</strong><span class="ex">예시</span></td><td>반일·종일</td><td><small>층수·엘리베이터 따라 다름</small></td></tr>
+        </tbody>
+      </table>
+      <div class="aside-box">
+        <h3>미리 알려 드리는 것</h3>
+        <ul>
+          <li>소개 요금과 수수료는 직업안정법에서 정한 기준 안에서 받습니다.</li>
+          <li>연장 작업은 시작 전에 현장 담당자와 함께 확인합니다.</li>
+          <li>당일 취소는 출근 전이면 요금이 없습니다. 출근 후 취소는 상담으로 정합니다.</li>
+          <li>세금계산서, 작업 확인서를 드립니다.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec alt" id="job">
+  <div class="wrap job">
+    <figure>
+      <img src="https://images.unsplash.com/photo-1589939705384-5185137a7f0f?auto=format&fit=crop&w=1000&h=850&q=70" width="1000" height="850" loading="lazy" alt="안전모와 조끼를 입고 작업장에서 공구를 다루는 작업자">
+      <figcaption>일자리를 찾는 분께</figcaption>
+    </figure>
+    <div>
+      <div class="sh" style="margin-bottom:0">
+        <span class="k">구직자 등록</span>
+        <h2>오늘 등록하면<br>내일부터 일할 수 있어요</h2>
+        <p>처음이어도 괜찮습니다. 할 수 있는 일과 가능한 요일만 알려 주시면 맞는 현장부터 연결해 드립니다.</p>
+      </div>
+      <div class="need">
+        <div><b>신분증</b><span>주민등록증·운전면허증</span></div>
+        <div><b>통장 사본</b><span>일당 입금용 본인 계좌</span></div>
+        <div><b>건설업 기초안전교육 이수증</b><span>건설 현장 일을 하실 분</span></div>
+        <div><b>자격증(있다면)</b><span>지게차, 용접, 굴착기 등</span></div>
+      </div>
+      <ul class="check">
+        <li>일당은 작업 확인 후 약속한 날짜에 본인 계좌로 입금합니다.</li>
+        <li>안전화·안전모가 없으면 첫 출근 때 빌려 드립니다.</li>
+        <li>원하지 않는 일, 무리한 현장은 거절하셔도 불이익이 없습니다.</li>
+      </ul>
+      <p style="margin:26px 0 0"><a class="btn btn-k" href="#contact" data-tab="job">구직 등록 문의하기</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="site">
+  <div class="wrap">
+    <div class="sh">
+      <span class="k">현장</span>
+      <h2>이런 현장에 함께 나갑니다</h2>
+    </div>
+    <div class="gal">
+      <figure><img src="https://images.unsplash.com/photo-1760161306014-e2dcc13cbdf8?auto=format&fit=crop&w=900&h=900&q=70" width="900" height="900" loading="lazy" alt="안전모와 조끼를 입은 작업자 두 명의 뒷모습"><figcaption>신축 현장 · 화성 향남</figcaption></figure>
+      <figure><img src="https://images.unsplash.com/photo-1740914994657-f1cdffdc418e?auto=format&fit=crop&w=600&h=440&q=70" width="600" height="440" loading="lazy" alt="대형 물류 창고의 노란 지게차"><figcaption>물류센터 · 오산</figcaption></figure>
+      <figure><img src="https://images.unsplash.com/photo-1778074762022-c33cc42f79ae?auto=format&fit=crop&w=600&h=440&q=70" width="600" height="440" loading="lazy" alt="두 작업자가 태블릿으로 도면을 확인하는 모습"><figcaption>현장 확인</figcaption></figure>
+      <figure><img src="https://images.unsplash.com/photo-1662309376159-b95fb193d96b?auto=format&fit=crop&w=600&h=440&q=70" width="600" height="440" loading="lazy" alt="벽에 걸린 주황색 안전모와 형광 안전 조끼"><figcaption>안전 장비 대여</figcaption></figure>
+      <figure><img src="https://images.unsplash.com/photo-1774931363306-5a896cd4dd02?auto=format&fit=crop&w=600&h=440&q=70" width="600" height="440" loading="lazy" alt="콘크리트 타설 작업 중인 작업자들"><figcaption>타설 보조 · 수원</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="sec alt" id="faq">
+  <div class="wrap">
+    <div class="sh"><span class="k">자주 묻는 질문</span><h2>처음 연락 주시는 분들이 많이 물어보세요</h2></div>
+    <div class="faq">
+      <details><summary>당일 인력 요청이 가능한가요?</summary><p>새벽 5시부터 오전 7시 사이에 연락 주시면 남은 인원 안에서 당일 배정해 드립니다. 확실하게 맞추려면 전날 오후 6시까지 요청해 주세요.</p></details>
+      <details><summary>몇 명까지 보내 줄 수 있나요?</summary><p>일반 현장은 하루 30명 안팎까지 보내 드립니다. 그보다 많으면 날짜를 정해 미리 모집합니다.</p></details>
+      <details><summary>구직자 등록은 어떻게 하나요?</summary><p>신분증을 가지고 사무실에 오시거나, 아래 문의 폼에 연락처를 남겨 주세요. 등록은 10분이면 끝나고 비용은 없습니다.</p></details>
+      <details><summary>일당은 언제 지급되나요?</summary><p>일용 근무는 작업 확인 후 약속한 날짜에 본인 계좌로 입금합니다. 지급 일정은 등록할 때 안내해 드립니다.</p></details>
+      <details><summary>산재·보험 처리는 어떻게 되나요?</summary><p>근로자를 쓰는 사업장 기준으로 산재보험이 적용됩니다. 현장마다 확인 절차가 달라 배정 전에 함께 확인합니다.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="location">
+  <div class="wrap">
+    <div class="sh"><span class="k">오시는 길</span><h2>봉담 버스터미널 옆, 새벽에도 불이 켜져 있어요</h2></div>
+    <div class="loc">
+      <div class="map" role="img" aria-label="사무실 위치 약도: 봉담읍 큰길 교차로 근처">
+        <span class="road r1"></span><span class="road r2"></span><span class="road r3"></span>
+        <span class="pin"><i></i>든든인력개발</span>
+      </div>
+      <div class="info">
+        <dl>
+          <dt>주소</dt><dd>경기도 화성시 봉담읍 [도로명 주소] 1층<small>봉담 버스터미널에서 걸어서 3분</small></dd>
+          <dt>운영 시간</dt><dd>평일·토요일 04:30~18:00<small>일요일·공휴일은 전화 예약만 받습니다</small></dd>
+          <dt>주차</dt><dd>건물 앞 3대<small>새벽 시간에는 길가 주차가 가능합니다</small></dd>
+          <dt>전화</dt><dd>031-000-0000</dd>
+        </dl>
+        <button class="copy" type="button" data-copy="경기도 화성시 봉담읍 [도로명 주소] 1층"><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3 11V3h8" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>주소 복사</span></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec alt" id="contact">
+  <div class="wrap">
+    <div class="sh"><span class="k">문의</span><h2>필요한 인원, 찾는 일자리를 남겨 주세요</h2><p>남겨 주신 내용은 배정과 연락 목적으로만 씁니다. 급한 요청은 전화가 가장 빠릅니다.</p></div>
+    <div class="tabs" role="tablist" aria-label="문의 종류">
+      <button type="button" role="tab" id="tab-req" aria-selected="true" aria-controls="form-req">인력 요청</button>
+      <button type="button" role="tab" id="tab-job" aria-selected="false" aria-controls="form-job">구직 등록</button>
+    </div>
+    <form class="form" id="form-req" role="tabpanel" aria-labelledby="tab-req" data-demo novalidate>
+      <div class="f"><label for="r-co">회사·현장명</label><input id="r-co" autocomplete="organization" required></div>
+      <div class="f"><label for="r-name">담당자</label><input id="r-name" autocomplete="name" required></div>
+      <div class="f"><label for="r-tel">연락처</label><input id="r-tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000"></div>
+      <div class="f"><label for="r-type">필요한 일</label><select id="r-type"><option>건설 조공</option><option>기공 보조</option><option>물류 상하차</option><option>공장 생산 라인</option><option>청소·미화</option><option>이사·짐 운반</option><option>기타</option></select></div>
+      <div class="f"><label for="r-num">인원</label><input id="r-num" type="number" min="1" inputmode="numeric" placeholder="예) 5"></div>
+      <div class="f"><label for="r-date">작업 날짜</label><input id="r-date" type="date"></div>
+      <div class="f w3"><label for="r-addr">현장 주소</label><input id="r-addr" placeholder="예) 화성시 향남읍 ○○ 신축 현장"></div>
+      <div class="f w3"><label for="r-msg">작업 내용</label><textarea id="r-msg" placeholder="예) 내장 마감 자재 운반, 3층까지 계단, 안전화 필수"></textarea></div>
+      <label class="agree"><input type="checkbox" required> 인력 배정 연락을 위한 개인정보 수집·이용에 동의합니다. (이름, 연락처 / 요청 처리 후 1년 보관)</label>
+      <div class="submit-row"><button class="btn btn-y" type="submit">인력 요청 보내기</button><p class="form-msg" role="status" hidden></p></div>
+    </form>
+    <form class="form" id="form-job" role="tabpanel" aria-labelledby="tab-job" data-demo novalidate hidden>
+      <div class="f"><label for="j-name">이름</label><input id="j-name" autocomplete="name" required></div>
+      <div class="f"><label for="j-tel">연락처</label><input id="j-tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000"></div>
+      <div class="f"><label for="j-area">사는 곳</label><input id="j-area" placeholder="예) 화성 봉담"></div>
+      <div class="f"><label for="j-type">하고 싶은 일</label><select id="j-type"><option>건설 현장</option><option>물류 상하차</option><option>공장 생산 라인</option><option>청소·미화</option><option>이사·짐 운반</option><option>무엇이든 가능</option></select></div>
+      <div class="f"><label for="j-days">가능한 요일</label><select id="j-days"><option>매일</option><option>평일만</option><option>주말만</option><option>요일 협의</option></select></div>
+      <div class="f"><label for="j-cert">안전교육 이수</label><select id="j-cert"><option>이수함</option><option>아직 안 함</option><option>모름</option></select></div>
+      <div class="f w3"><label for="j-msg">경력·자격증</label><textarea id="j-msg" placeholder="예) 물류센터 2년, 지게차 자격증 있음"></textarea></div>
+      <label class="agree"><input type="checkbox" required> 일자리 연결을 위한 개인정보 수집·이용에 동의합니다. (이름, 연락처, 사는 곳 / 등록 해지 시 바로 삭제)</label>
+      <div class="submit-row"><button class="btn btn-k" type="submit">구직 등록 문의 보내기</button><p class="form-msg" role="status" hidden></p></div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="ft">
+  <div class="wrap ft-in">
+    <div>
+      <b>든든인력개발</b>
+      <address>
+        <span>상호 든든인력개발</span><span>대표 [대표자명]</span><span>경기도 화성시 봉담읍 [도로명 주소]</span><br>
+        <span>사업자등록번호 000-00-00000</span><span>전화 031-000-0000</span>
+      </address>
+      <span class="reg">유료직업소개사업 등록번호 [등록번호]</span>
+      <p style="margin:12px 0 0">© 2026 든든인력개발. 홈페이지 제작 예시이며 업체 정보와 수치는 가상입니다. 사진은 Unsplash 무료 이미지입니다.</p>
+    </div>
+    <nav aria-label="하단 메뉴"><a href="#fields">인력 분야</a><a href="#fee">요금 기준</a><a href="#job">구직 등록</a><a href="#contact">문의</a></nav>
+  </div>
+</footer>
+
+<div class="callbar" aria-label="빠른 연락">
+  <a class="btn btn-w" href="tel:0310000000">전화하기</a>
+  <a class="btn btn-y" href="#contact" data-tab="req">인력 요청</a>
+</div>
+
+<script>
+(function(){
+  var btn=document.querySelector('.menu-btn'),nav=document.getElementById('nav');
+  function setMenu(o){btn.setAttribute('aria-expanded',o);btn.setAttribute('aria-label',o?'메뉴 닫기':'메뉴 열기');nav.classList.toggle('open',o)}
+  btn.addEventListener('click',function(){setMenu(btn.getAttribute('aria-expanded')!=='true')});
+  nav.addEventListener('click',function(e){if(e.target.closest('a'))setMenu(false)});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')setMenu(false)});
+
+  var tabs=[].slice.call(document.querySelectorAll('[role="tab"]'));
+  function show(id){tabs.forEach(function(t){var on=t.id==='tab-'+id;t.setAttribute('aria-selected',on);document.getElementById(t.getAttribute('aria-controls')).hidden=!on})}
+  tabs.forEach(function(t){t.addEventListener('click',function(){show(t.id.slice(4))})});
+  document.querySelectorAll('[data-tab]').forEach(function(a){a.addEventListener('click',function(){show(a.dataset.tab)})});
+
+  var cp=document.querySelector('.copy');
+  cp.addEventListener('click',function(){var t=cp.dataset.copy,l=cp.querySelector('span');function ok(){l.textContent='복사했어요';setTimeout(function(){l.textContent='주소 복사'},1800)}if(navigator.clipboard){navigator.clipboard.writeText(t).then(ok,function(){l.textContent=t})}else{l.textContent=t}});
+
+  document.querySelectorAll('form[data-demo]').forEach(function(f){f.addEventListener('submit',function(e){e.preventDefault();var m=f.querySelector('.form-msg');m.textContent='미리보기 화면이라 실제로 접수되지 않아요.';m.hidden=false})});
+})();
+</script>
+<script>
+(function(){
+  var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var els=[].slice.call(document.querySelectorAll('.sh,.field,.steps li,.tbl,.aside-box,.job>*,.gal figure,.faq details,.loc>*'));
+  els.forEach(function(e){e.classList.add('rv')});
+  if(rm||!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return}
+  var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{rootMargin:'0px 0px -8% 0px'});
+  els.forEach(function(e){io.observe(e)});
+  document.querySelectorAll('[data-count]').forEach(function(n){var to=+n.dataset.count,t0=null;function fmt(v){return v.toLocaleString('ko-KR')}function step(t){t0=t0||t;var p=Math.min(1,(t-t0)/1200);n.textContent=fmt(Math.round(to*(1-Math.pow(1-p,3))));if(p<1)requestAnimationFrame(step)}var o=new IntersectionObserver(function(es){if(es[0].isIntersecting){n.textContent='0';requestAnimationFrame(step);o.disconnect()}});o.observe(n)});
+})();
+</script>
+<script src="/assets/preview-bar.js" data-slug="staff-agency" data-name="인력사무소·직업소개" defer></script>
+</body>
+</html>

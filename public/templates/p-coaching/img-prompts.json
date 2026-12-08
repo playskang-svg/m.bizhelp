@@ -1,0 +1,44 @@
+[
+  {
+    "id": "hero",
+    "src": "https://images.pexels.com/videos/4017223/pictures/preview-0.jpg",
+    "ratio": "16:9",
+    "prompt": "A Korean office worker woman in her early 30s studying an online data analysis course on a laptop at a tidy home desk at night, warm desk lamp, notebook with handwritten notes, city lights bokeh through window, cinematic shallow depth of field. Realistic photo, Korean setting, Korean people, natural light, no text, no letters, no logos, no watermark.",
+    "alt": "퇴근 후 집에서 노트북으로 온라인 강의를 듣는 직장인"
+  },
+  {
+    "id": "hero-video",
+    "type": "video",
+    "src": "https://videos.pexels.com/video-files/4017223/4017223-hd_1280_720_30fps.mp4",
+    "from": "hero",
+    "prompt": "Slow 5-second push-in toward the woman and laptop, she nods and writes a note, screen glow flickers softly, subtle parallax on window bokeh."
+  },
+  {
+    "id": "roadmap",
+    "src": "https://images.pexels.com/videos/5940171/pictures/preview-0.jpg",
+    "ratio": "16:9",
+    "prompt": "A Korean data coach explaining a dashboard chart on a large monitor to two adult learners in a modern study lounge, evening, moody cinematic lighting, faces partly turned away. Realistic photo, Korean setting, Korean people, natural light, no text, no letters, no logos, no watermark.",
+    "alt": "모니터의 차트를 가리키며 설명하는 코치"
+  },
+  {
+    "id": "roadmap-video",
+    "type": "video",
+    "src": "https://videos.pexels.com/video-files/5940171/5940171-hd_1280_720_25fps.mp4",
+    "from": "roadmap",
+    "prompt": "5-second slow lateral dolly from left to right past the monitor and learners, steady, no cuts, gentle focus pull to the chart."
+  },
+  {
+    "id": "bento-mobile",
+    "src": "https://images.unsplash.com/photo-1561933622-75ce65fabf85",
+    "ratio": "3:2",
+    "prompt": "Close-up of a Korean commuter holding a smartphone watching a lecture video with earbuds on a subway seat, hands and phone in focus, soft background. Realistic photo, Korean setting, Korean people, natural light, no text, no letters, no logos, no watermark.",
+    "alt": "휴대폰으로 강의를 보는 수강생"
+  },
+  {
+    "id": "coach",
+    "src": "https://images.unsplash.com/photo-1555570624-8f1a389fe8d7",
+    "ratio": "4:5",
+    "prompt": "Portrait of a friendly Korean male data analyst coach in his late 30s, smart casual, seated at a wooden table with a laptop, bright modern studio, looking slightly off camera. Realistic photo, Korean setting, Korean people, natural light, no text, no letters, no logos, no watermark.",
+    "alt": "테이블에 앉아 있는 대표 코치"
+  }
+]

@@ -150,7 +150,7 @@
   const q = $('#tpl-q');
   const qx = $('#tpl-qx');
   const slugOf = (card) => $('.card-dev', card).getAttribute('href').split('/')[2];
-  const haystack = new Map(cards.map((c) => [c, [c.dataset.cat, $('.card-name', c).textContent, $('h3', c).textContent, $('.card-desc', c).textContent, slugOf(c)].join(' ').toLowerCase()]));
+  const haystack = new Map(cards.map((c) => [c, [c.dataset.cat, c.dataset.tier === 'pro' ? '유료 영상 프리미엄' : '무료', $('.card-name', c).textContent, $('h3', c).textContent, $('.card-desc', c).textContent, slugOf(c)].join(' ').toLowerCase()]));
   let cat = 'all';
   let open = false;
   let query = '';
@@ -175,7 +175,7 @@
     more.hidden = !folded();
     let n = 0;
     cards.forEach((card) => {
-      const show = (cat === 'all' || card.dataset.cat === cat) && hit(card);
+      const show = (cat === 'all' || card.dataset.cat === cat || (cat === 'pro' && card.dataset.tier === 'pro')) && hit(card);
       card.hidden = !show;
       if (!show || reduce || !animate) return;
       card.classList.remove('rv', 'in', 'pop');

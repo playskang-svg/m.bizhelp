@@ -1,0 +1,554 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,follow">
+<title>햇살마루 주간보호센터 | 주간보호센터 홈페이지 템플릿 · 비즈헬프</title>
+<meta name="description" content="센터 소개, 하루 일과, 프로그램, 이용 대상과 절차, 비용 안내, 송영, 식단, 시설 사진, 상담·견학 신청을 담은 주간보호센터 홈페이지">
+<meta name="theme-color" content="#2f5d50">
+<meta property="og:type" content="website">
+<meta property="og:title" content="주간보호센터 홈페이지 템플릿 · 비즈헬프">
+<meta property="og:description" content="하루 일과, 프로그램, 이용 절차, 비용 안내, 송영, 식단, 상담·견학 신청을 담은 주간보호센터 홈페이지">
+<meta property="og:url" content="https://m.bizhelp.kr/templates/care-daycare/">
+<meta property="og:image" content="https://m.bizhelp.kr/img/shots/care-daycare-og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap">
+<style>
+:root{
+  --ink:#2b2622;--muted:#6d645c;--line:#eadfd2;--bg:#fffaf3;--cream:#fbf1e3;--white:#fff;
+  --green:#2f5d50;--green2:#3f7566;--gsoft:#e5efe9;--sun:#f2a541;--sunsoft:#fdecd2;--coral:#d9734e;
+  --sans:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --serif:"Gowun Batang","Nanum Myeongjo",serif;
+  --wrap:1160px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.75;word-break:keep-all;overflow-wrap:anywhere;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.wrap{width:min(100% - 36px,var(--wrap));margin-inline:auto}
+.skip{position:absolute;left:-999px;top:8px;z-index:100;background:var(--green);color:#fff;padding:8px 14px}.skip:focus{left:8px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+section{scroll-margin-top:76px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 28px;border-radius:999px;font-weight:700;font-size:17px;border:2px solid transparent;cursor:pointer;transition:background .2s,color .2s,transform .15s}
+.btn:active{transform:translateY(1px)}
+.btn-g{background:var(--green);color:#fff}.btn-g:hover{background:var(--green2)}
+.btn-s{background:var(--sun);color:#3a2a10}.btn-s:hover{background:#f5b35c}
+.btn-o{border-color:var(--green);color:var(--green);background:#fff}.btn-o:hover{background:var(--gsoft)}
+
+/* header */
+.hd{position:sticky;top:0;z-index:50;background:rgba(255,250,243,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.hd-in{display:flex;align-items:center;justify-content:space-between;height:74px;gap:16px}
+.logo{display:flex;align-items:center;gap:10px}
+.logo b{font-family:var(--serif);font-size:21px;font-weight:700;color:var(--green)}
+.logo small{display:block;font-size:12px;color:var(--muted);line-height:1;margin-top:2px}
+.nav{display:flex;align-items:center;gap:2px}
+.nav a{padding:8px 12px;font-size:16px;font-weight:600;color:#4a423b}
+.nav a:hover{color:var(--green)}
+.nav .btn{min-height:46px;padding:0 20px;margin-left:8px;font-size:15.5px;color:#fff}
+.menu-btn{display:none;width:46px;height:46px;border:1px solid var(--line);background:#fff;border-radius:12px;cursor:pointer;align-items:center;justify-content:center}
+.menu-btn span,.menu-btn span::before,.menu-btn span::after{display:block;width:18px;height:2px;background:var(--ink);transition:.2s}
+.menu-btn span{position:relative}.menu-btn span::before,.menu-btn span::after{content:"";position:absolute;left:0}
+.menu-btn span::before{top:-6px}.menu-btn span::after{top:6px}
+.menu-btn[aria-expanded="true"] span{background:transparent}
+.menu-btn[aria-expanded="true"] span::before{top:0;transform:rotate(45deg)}
+.menu-btn[aria-expanded="true"] span::after{top:0;transform:rotate(-45deg)}
+
+/* hero */
+.hero{padding:56px 0 80px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;right:-160px;top:-160px;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,var(--sunsoft) 0,rgba(253,236,210,0) 70%)}
+.hero-in{position:relative;display:grid;grid-template-columns:1fr 1.05fr;gap:56px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:14.5px;font-weight:700;color:var(--green);background:var(--gsoft);border-radius:999px;padding:6px 14px}
+.hero h1{font-family:var(--serif);font-weight:700;font-size:clamp(32px,4.6vw,54px);line-height:1.3;letter-spacing:-.02em;margin:20px 0 18px}
+.hero h1 em{font-style:normal;color:var(--coral)}
+.hero p{font-size:clamp(16.5px,1.7vw,18.5px);color:var(--muted);margin:0 0 30px;max-width:520px}
+.hero-cta{display:flex;flex-wrap:wrap;gap:10px}
+.hero-meta{display:flex;flex-wrap:wrap;gap:18px;margin-top:28px;font-size:15px;color:var(--muted)}
+.hero-meta b{color:var(--ink)}
+.hero-art{position:relative}
+.hero-art .main{border-radius:200px 200px 28px 28px;overflow:hidden;box-shadow:0 30px 60px rgba(70,50,30,.18)}
+.hero-art .main img{width:100%;aspect-ratio:4/4.3;object-fit:cover}
+.hero-art .sub{position:absolute;left:-36px;bottom:-30px;width:42%;border-radius:22px;overflow:hidden;border:6px solid var(--bg);box-shadow:0 16px 30px rgba(70,50,30,.16)}
+.hero-art .sub img{aspect-ratio:1;object-fit:cover;width:100%}
+.hero-art .note{position:absolute;right:-12px;top:30px;background:#fff;border-radius:18px;padding:14px 18px;box-shadow:0 14px 30px rgba(70,50,30,.14);font-size:14.5px;line-height:1.5}
+.hero-art .note b{display:block;font-size:20px;color:var(--green)}
+
+/* sections */
+.sec{padding:96px 0}.sec.cream{background:var(--cream)}.sec.white{background:var(--white)}
+.sh{margin-bottom:44px;max-width:700px}
+.sh.c{margin-inline:auto;text-align:center}
+.sh .k{display:inline-block;font-size:14px;font-weight:700;color:var(--coral);letter-spacing:.04em;margin-bottom:10px}
+.sh h2{font-family:var(--serif);font-weight:700;font-size:clamp(27px,3.4vw,40px);line-height:1.35;letter-spacing:-.02em;margin:0 0 14px}
+.sh p{margin:0;color:var(--muted);font-size:17px}
+
+/* about */
+.about{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center}
+.about figure{margin:0;border-radius:28px;overflow:hidden}
+.about figure img{width:100%;aspect-ratio:4/3.3;object-fit:cover}
+.values{display:grid;gap:14px;margin-top:8px}
+.value{display:flex;gap:16px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px 20px}
+.value .ic{flex:none;width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:var(--sunsoft)}
+.value h3{margin:0 0 2px;font-size:18px}
+.value p{margin:0;color:var(--muted);font-size:15.5px}
+
+/* timeline */
+.day{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;list-style:none;margin:0;padding:0;position:relative}
+.day li{background:#fff;border-radius:22px;padding:24px 22px;border:1px solid var(--line);position:relative}
+.day time{display:inline-block;font-weight:800;font-size:15px;color:#fff;background:var(--green);border-radius:999px;padding:2px 12px;margin-bottom:12px}
+.day h3{margin:0 0 6px;font-size:18.5px}
+.day p{margin:0;color:var(--muted);font-size:15.5px}
+.day li.pm time{background:var(--coral)}
+
+/* programs */
+.progs{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.prog{background:#fff;border-radius:24px;overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column}
+.prog figure{margin:0;aspect-ratio:4/3;overflow:hidden}
+.prog img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.prog:hover img{transform:scale(1.04)}
+.prog .b{padding:18px 20px 22px}
+.prog .tag{font-size:13px;font-weight:700;color:var(--green);background:var(--gsoft);border-radius:999px;padding:2px 10px}
+.prog h3{margin:10px 0 6px;font-size:19px}
+.prog p{margin:0;color:var(--muted);font-size:15.5px}
+
+/* eligibility */
+.elig{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.card{background:#fff;border-radius:24px;padding:30px;border:1px solid var(--line)}
+.card h3{font-family:var(--serif);margin:0 0 16px;font-size:23px}
+.grades{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px}
+.grades span{text-align:center;background:var(--gsoft);border-radius:14px;padding:12px 6px;font-weight:700;color:var(--green);font-size:15.5px}
+.grades span.alt{background:var(--sunsoft);color:#8a5a12;grid-column:span 2}
+.card ul{margin:0;padding-left:20px;color:var(--muted)}
+.card li+li{margin-top:6px}
+.flow{list-style:none;margin:0;padding:0;counter-reset:f}
+.flow li{position:relative;padding:0 0 20px 54px}
+.flow li::before{counter-increment:f;content:counter(f);position:absolute;left:0;top:0;width:36px;height:36px;border-radius:50%;background:var(--coral);color:#fff;font-weight:800;display:grid;place-items:center}
+.flow li:not(:last-child)::after{content:"";position:absolute;left:17px;top:40px;bottom:4px;width:2px;background:var(--line)}
+.flow b{display:block;font-size:17.5px}
+.flow span{color:var(--muted);font-size:15.5px}
+
+/* cost */
+.cost{display:grid;grid-template-columns:1.2fr .8fr;gap:24px;align-items:start}
+.tbl{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border-radius:22px;overflow:hidden;border:1px solid var(--line)}
+.tbl th,.tbl td{padding:16px 18px;text-align:left;border-bottom:1px solid var(--line);font-size:16px;vertical-align:top}
+.tbl thead th{background:var(--green);color:#fff;font-weight:700;font-size:15px}
+.tbl tbody tr:last-child td{border-bottom:0}
+.tbl td small{display:block;color:var(--muted);font-size:14px}
+.notice{background:var(--sunsoft);border-radius:22px;padding:26px}
+.notice h3{margin:0 0 10px;font-size:19px}
+.notice ul{margin:0;padding-left:20px;font-size:15.5px;color:#5b4a36}
+.notice li+li{margin-top:6px}
+
+/* transport + meal */
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.van{display:flex;gap:20px;align-items:center;margin-bottom:18px}
+.van svg{flex:none}
+.areas{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.areas span{background:var(--gsoft);color:var(--green);border-radius:999px;padding:4px 13px;font-weight:700;font-size:15px}
+.meal-img{border-radius:18px;overflow:hidden;margin-bottom:16px}
+.meal-img img{width:100%;aspect-ratio:16/8;object-fit:cover}
+.menu{width:100%;border-collapse:collapse;font-size:15px}
+.menu th,.menu td{padding:9px 8px;border-bottom:1px dashed var(--line);text-align:left}
+.menu th{width:58px;color:var(--coral);font-weight:800}
+
+/* gallery */
+.gal{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:210px;gap:12px}
+.gal figure{margin:0;border-radius:20px;overflow:hidden;position:relative}
+.gal figure.big{grid-column:span 2;grid-row:span 2}
+.gal img{width:100%;height:100%;object-fit:cover}
+.gal figcaption{position:absolute;left:12px;bottom:12px;background:rgba(255,250,243,.92);color:var(--ink);font-size:14px;font-weight:600;border-radius:999px;padding:3px 12px}
+
+/* staff */
+.staff{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.person{background:#fff;border:1px solid var(--line);border-radius:22px;padding:26px 20px;text-align:center}
+.avatar{width:84px;height:84px;border-radius:50%;margin:0 auto 14px;display:grid;place-items:center;font-family:var(--serif);font-size:30px;font-weight:700;color:#fff}
+.person h3{margin:0;font-size:18.5px}
+.person .role{color:var(--coral);font-weight:700;font-size:14.5px}
+.person p{margin:10px 0 0;color:var(--muted);font-size:15px}
+
+/* faq */
+.faq{max-width:860px;margin-inline:auto}
+.faq details{background:#fff;border:1px solid var(--line);border-radius:18px;margin-bottom:10px}
+.faq summary{list-style:none;cursor:pointer;padding:20px 56px 20px 22px;font-weight:700;font-size:17.5px;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";position:absolute;right:24px;top:50%;width:10px;height:10px;border-right:2px solid var(--green);border-bottom:2px solid var(--green);transform:translateY(-70%) rotate(45deg);transition:transform .2s}
+.faq details[open] summary::after{transform:translateY(-30%) rotate(225deg)}
+.faq details p{margin:0;padding:0 22px 22px;color:var(--muted)}
+
+/* location */
+.loc{display:grid;grid-template-columns:1.15fr .85fr;gap:24px}
+.map{border-radius:24px;min-height:340px;background:#eef0e6;position:relative;overflow:hidden;border:1px solid var(--line)}
+.map .road{position:absolute;background:#fff;box-shadow:0 0 0 1px #dcdccd}
+.map .r1{left:0;right:0;top:55%;height:24px}.map .r2{top:0;bottom:0;left:58%;width:18px}
+.map .park{position:absolute;left:8%;top:12%;width:34%;height:30%;border-radius:40px;background:#d5e4cf}
+.pin{position:absolute;left:58%;top:55%;transform:translate(-40%,-115%);background:var(--green);color:#fff;font-weight:700;font-size:15px;border-radius:14px;padding:8px 14px;white-space:nowrap}
+.pin::after{content:"";position:absolute;left:22px;bottom:-8px;border:8px solid transparent;border-top-color:var(--green);border-bottom:0}
+.info{background:#fff;border:1px solid var(--line);border-radius:24px;padding:28px}
+.info dt{font-size:14px;font-weight:700;color:var(--coral);margin-top:14px}
+.info dt:first-child{margin-top:0}
+.info dd{margin:2px 0 0;font-size:17px;font-weight:600}
+.info dd small{display:block;font-weight:400;color:var(--muted);font-size:15px}
+.copy{margin-top:18px;display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 16px;cursor:pointer;font-weight:700;font-size:15px}
+
+/* form */
+.form-box{display:grid;grid-template-columns:.8fr 1.2fr;gap:32px;background:var(--green);color:#fff;border-radius:32px;padding:44px}
+.form-box h2{font-family:var(--serif);font-size:clamp(26px,3vw,36px);line-height:1.35;margin:0 0 14px}
+.form-box .lead{color:#d7e6df;margin:0 0 20px}
+.form-box .tel{font-size:28px;font-weight:800;color:var(--sun)}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px;background:#fff;color:var(--ink);border-radius:24px;padding:26px}
+.f label{display:block;font-size:15px;font-weight:700;margin-bottom:6px}
+.f input,.f select,.f textarea{width:100%;border:1px solid #d9cfc2;border-radius:12px;padding:12px 14px;background:#fff;min-height:50px}
+.f textarea{min-height:104px;resize:vertical}
+.f input:focus,.f select:focus,.f textarea:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 3px var(--gsoft)}
+.w2{grid-column:1/-1}
+.radios{display:flex;flex-wrap:wrap;gap:8px}
+.radios label{display:inline-flex;align-items:center;gap:6px;border:1px solid #d9cfc2;border-radius:999px;padding:8px 14px;font-weight:600;font-size:15px;cursor:pointer;margin:0}
+.radios input{accent-color:var(--green)}
+.agree{grid-column:1/-1;display:flex;gap:10px;align-items:flex-start;font-size:14.5px;color:var(--muted)}
+.agree input{margin-top:6px;width:17px;height:17px;flex:none;accent-color:var(--green)}
+.submit-row{grid-column:1/-1;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.form-msg{margin:0;font-weight:700;color:var(--coral)}
+
+/* footer */
+.ft{background:#2a2420;color:#c9bfb4;padding:46px 0 110px;font-size:14.5px}
+.ft-in{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.ft b{color:#fff;font-family:var(--serif);font-size:19px}
+.ft address{font-style:normal;margin-top:8px;line-height:1.9}
+.ft address span{margin-right:14px;white-space:nowrap}
+.ft nav a{margin-left:16px;color:#efe6dc}
+
+.callbar{position:fixed;left:0;right:0;bottom:0;z-index:60;display:none;grid-template-columns:1fr 1.4fr;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(255,250,243,.97);border-top:1px solid var(--line)}
+.callbar a{min-height:52px;font-size:16px}
+
+.rv{opacity:0;transform:translateY(18px);transition:opacity .7s,transform .7s}.rv.in{opacity:1;transform:none}
+
+@media (max-width:1020px){
+  .hero-in,.about,.cost,.loc,.form-box{grid-template-columns:1fr}
+  .hero-art{max-width:560px;margin:0 auto 30px}
+  .day,.progs,.staff{grid-template-columns:1fr 1fr}
+  .elig,.duo{grid-template-columns:1fr}
+}
+@media (max-width:860px){
+  .menu-btn{display:inline-flex}
+  .nav{position:absolute;left:0;right:0;top:74px;background:var(--bg);flex-direction:column;align-items:stretch;padding:8px 18px 20px;display:none;border-bottom:1px solid var(--line)}
+  .nav.open{display:flex}
+  .nav a{padding:14px 4px;border-bottom:1px solid var(--line)}
+  .nav .btn{margin:14px 0 0}
+  .callbar{display:grid}
+}
+@media (max-width:640px){
+  body{font-size:16.5px}
+  .sec{padding:70px 0}
+  .hero{padding:32px 0 60px}
+  .hero-art .sub{left:-6px;bottom:-24px;width:38%}
+  .hero-art .note{right:4px;top:14px;padding:10px 14px}
+  .hero-cta .btn{flex:1 1 100%}
+  .day,.progs,.staff{grid-template-columns:1fr}
+  .gal{grid-template-columns:1fr 1fr;grid-auto-rows:150px}
+  .form-box{padding:28px 18px;border-radius:24px}
+  .form{grid-template-columns:1fr;padding:20px}
+  .tbl th,.tbl td{padding:13px 12px;font-size:15px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">본문 바로가기</a>
+
+<header class="hd">
+  <div class="wrap hd-in">
+    <a class="logo" href="#top" aria-label="햇살마루 주간보호센터 처음으로">
+      <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="22" r="9" fill="#f2a541"/><g stroke="#f2a541" stroke-width="2.4" stroke-linecap="round"><path d="M20 6v4M8.7 10.7l2.8 2.8M31.3 10.7l-2.8 2.8M4 22h4M32 22h4"/></g><path d="M4 31h32" stroke="#2f5d50" stroke-width="3" stroke-linecap="round"/></svg>
+      <span><b>햇살마루</b><small>주간보호센터 · 천안</small></span>
+    </a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="메뉴 열기"><span></span></button>
+    <nav class="nav" id="nav" aria-label="주요 메뉴">
+      <a href="#about">센터 소개</a>
+      <a href="#day">하루 일과</a>
+      <a href="#program">프로그램</a>
+      <a href="#guide">이용 안내</a>
+      <a href="#cost">비용</a>
+      <a href="#gallery">시설</a>
+      <a class="btn btn-g" href="#contact">상담·견학 신청</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero" id="top">
+  <div class="wrap hero-in">
+    <div>
+      <span class="eyebrow">장기요양기관 · 주야간보호</span>
+      <h1>낮에는 즐겁게 지내시고,<br>저녁에는 <em>편안히</em> 집으로.</h1>
+      <p>햇살마루는 어르신이 하루를 활기 있게 보내시도록 인지·운동·여가 프로그램과 따뜻한 식사, 집 앞 송영까지 챙기는 천안 신부동의 주간보호센터입니다.</p>
+      <div class="hero-cta">
+        <a class="btn btn-g" href="#contact">상담·견학 신청하기</a>
+        <a class="btn btn-o" href="tel:0410000000">전화 상담 041-000-0000</a>
+      </div>
+      <div class="hero-meta"><span><b>평일·토요일</b> 08:00~19:00</span><span><b>정원</b> 49명</span><span><b>송영</b> 집 앞까지</span></div>
+    </div>
+    <div class="hero-art">
+      <div class="main"><img src="https://images.unsplash.com/photo-1762955911431-4c44c7c3f408?auto=format&fit=crop&w=1100&h=1180&q=72" width="1100" height="1180" alt="요양보호사가 어르신의 색칠 활동을 곁에서 돕는 모습" fetchpriority="high"></div>
+      <div class="sub"><img src="https://images.unsplash.com/photo-1634089916298-9fa27180526c?auto=format&fit=crop&w=500&h=500&q=70" width="500" height="500" loading="lazy" alt="환하게 웃으며 엄지를 들어 보이는 할머니"></div>
+      <div class="note"><b>견학 환영</b>미리 연락 주시면<br>프로그램 시간에 맞춰 안내해요</div>
+    </div>
+  </div>
+</section>
+
+<section class="sec white" id="about">
+  <div class="wrap about">
+    <figure><img src="https://images.unsplash.com/photo-1761692980299-2a09a152e6a5?auto=format&fit=crop&w=1000&h=830&q=70" width="1000" height="830" loading="lazy" alt="서로 맞잡은 어르신들의 손"></figure>
+    <div>
+      <div class="sh" style="margin-bottom:24px">
+        <span class="k">센터 소개</span>
+        <h2>가족이 일하는 낮 동안,<br>어르신의 하루를 함께합니다</h2>
+        <p>집에서 지내시기를 바라는 마음은 지키고, 혼자 계시는 시간은 줄이는 곳. 햇살마루는 어르신 한 분 한 분의 생활 습관을 먼저 듣고 하루 계획을 세웁니다.</p>
+      </div>
+      <div class="values">
+        <div class="value"><span class="ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M12 21s-8-5-8-11a4.5 4.5 0 018-2.8A4.5 4.5 0 0120 10c0 6-8 11-8 11z" fill="#d9734e"/></svg></span><div><h3>어르신 맞춤 돌봄 계획</h3><p>입소 상담 때 건강 상태, 좋아하시는 것, 식사 습관을 기록해 반영합니다.</p></div></div>
+        <div class="value"><span class="ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="17" rx="3" fill="none" stroke="#2f5d50" stroke-width="2"/><path d="M8 9h8M8 13h8M8 17h5" stroke="#2f5d50" stroke-width="2"/></svg></span><div><h3>매일 보내는 알림장</h3><p>식사량, 활동, 컨디션을 보호자께 문자로 알려 드립니다.</p></div></div>
+        <div class="value"><span class="ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z" fill="none" stroke="#2f5d50" stroke-width="2"/><path d="M8.5 12l2.5 2.5L16 9.5" fill="none" stroke="#d9734e" stroke-width="2"/></svg></span><div><h3>안전을 먼저</h3><p>낙상 예방 동선, 미끄럼 방지 바닥, 간호 인력의 투약·건강 체크.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="day">
+  <div class="wrap">
+    <div class="sh c"><span class="k">하루 일과</span><h2>규칙적인 하루가<br>몸과 마음을 지켜 줍니다</h2></div>
+    <ol class="day">
+      <li><time>08:00</time><h3>모시러 가기 · 건강 체크</h3><p>집 앞에서 차량으로 모신 뒤 혈압·체온을 확인하고 따뜻한 차를 드립니다.</p></li>
+      <li><time>10:00</time><h3>오전 프로그램</h3><p>인지 활동, 체조, 노래 교실을 요일별로 운영합니다.</p></li>
+      <li><time>12:00</time><h3>점심 · 휴식</h3><p>영양사가 짠 식단으로 식사 후 양치를 돕고 편히 쉬십니다.</p></li>
+      <li class="pm"><time>14:00</time><h3>오후 활동 · 간식</h3><p>미술, 원예, 산책. 오후 3시 반에는 간식을 드립니다.</p></li>
+      <li class="pm"><time>16:00</time><h3>개별 활동</h3><p>보행 연습, 회상 대화, 좋아하시는 TV 프로그램 함께 보기.</p></li>
+      <li class="pm"><time>17:00</time><h3>저녁 식사</h3><p>원하시는 분은 저녁까지 드시고 귀가하십니다.</p></li>
+      <li class="pm"><time>18:00</time><h3>댁으로 모셔다 드리기</h3><p>보호자께 오늘의 컨디션을 전하고 댁 안까지 모셔 드립니다.</p></li>
+      <li class="pm"><time>19:00</time><h3>운영 종료</h3><p>보호자 사정에 따라 귀가 시간을 조정해 드립니다.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec cream" id="program">
+  <div class="wrap">
+    <div class="sh"><span class="k">프로그램</span><h2>손을 쓰고, 몸을 움직이고,<br>함께 웃는 시간</h2><p>프로그램은 어르신의 인지 상태와 체력에 맞춰 소그룹으로 나눠 진행합니다.</p></div>
+    <div class="progs">
+      <article class="prog"><figure><img src="https://images.unsplash.com/photo-1762955913084-96ea3f986468?auto=format&fit=crop&w=700&h=525&q=70" width="700" height="525" loading="lazy" alt="요양보호사와 함께 뜨개질을 하는 어르신들"></figure><div class="b"><span class="tag">인지</span><h3>인지 활동</h3><p>뜨개질, 퍼즐, 회상 카드, 계산 놀이로 기억과 집중을 깨웁니다.</p></div></article>
+      <article class="prog"><figure><img src="https://images.unsplash.com/photo-1702648158754-484755fadf79?auto=format&fit=crop&w=700&h=525&q=70" width="700" height="525" loading="lazy" alt="어르신들이 실내에서 음악에 맞춰 움직이는 모습"></figure><div class="b"><span class="tag">운동</span><h3>건강 체조</h3><p>의자 체조, 근력 밴드, 걷기 연습으로 낙상 위험을 줄입니다.</p></div></article>
+      <article class="prog"><figure><img src="https://images.unsplash.com/photo-1773227060944-dc7b00b09ae2?auto=format&fit=crop&w=700&h=525&q=70" width="700" height="525" loading="lazy" alt="어르신들이 둘러앉아 함께 노래하며 활동하는 모습"></figure><div class="b"><span class="tag">음악</span><h3>노래 교실</h3><p>익숙한 가요와 민요를 부르고 악기를 두드리며 기분을 북돋웁니다.</p></div></article>
+      <article class="prog"><figure><img src="https://images.unsplash.com/photo-1790470743840-11dfd4fba6ef?auto=format&fit=crop&w=700&h=525&q=70" width="700" height="525" loading="lazy" alt="노란 물감으로 나무 상자를 칠하는 어르신들"></figure><div class="b"><span class="tag">미술·원예</span><h3>미술과 원예</h3><p>색칠, 만들기, 화분 가꾸기. 완성한 작품은 댁으로 보내 드립니다.</p></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="sec white" id="guide">
+  <div class="wrap">
+    <div class="sh"><span class="k">이용 대상과 절차</span><h2>장기요양등급이 있으면<br>이용하실 수 있습니다</h2></div>
+    <div class="elig">
+      <div class="card">
+        <h3>이용 대상</h3>
+        <div class="grades"><span>1등급</span><span>2등급</span><span>3등급</span><span>4등급</span><span>5등급</span><span class="alt">인지지원등급</span></div>
+        <ul>
+          <li>국민건강보험공단에서 장기요양등급을 받은 어르신</li>
+          <li>인지지원등급은 주야간보호 이용이 가능하며, 인지 활동 중심으로 프로그램을 짭니다.</li>
+          <li>아직 등급이 없으시면 신청 방법부터 함께 안내해 드립니다.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>이용 절차</h3>
+        <ol class="flow">
+          <li><b>장기요양 인정 신청</b><span>국민건강보험공단 지사 방문, 전화, 홈페이지로 신청합니다.</span></li>
+          <li><b>방문 조사 · 등급 판정</b><span>공단 직원이 방문해 조사하고, 판정 결과를 우편으로 받습니다.</span></li>
+          <li><b>센터 상담 · 견학</b><span>보호자와 함께 오셔서 시설과 프로그램을 직접 보세요.</span></li>
+          <li><b>계약 · 이용 시작</b><span>이용 요일과 시간을 정하고 다음 날부터 이용하실 수 있습니다.</span></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="cost">
+  <div class="wrap">
+    <div class="sh"><span class="k">비용 안내</span><h2>비용은 장기요양 급여 기준을 따릅니다</h2><p>급여 비용의 대부분은 장기요양보험에서 부담하고, 어르신은 정해진 본인부담금만 내십니다.</p></div>
+    <div class="cost">
+      <table class="tbl">
+        <caption class="sr">비용 항목 안내</caption>
+        <thead><tr><th scope="col">항목</th><th scope="col">기준</th></tr></thead>
+        <tbody>
+          <tr><td>급여 비용</td><td>장기요양등급과 하루 이용 시간에 따라 보건복지부 고시 수가로 정해집니다.<small>센터가 임의로 정하는 금액이 아닙니다.</small></td></tr>
+          <tr><td>본인부담금</td><td>등급·이용 시간별 고시 기준에 따릅니다.<small>정확한 금액은 상담 때 등급과 이용 계획을 보고 계산해 드립니다.</small></td></tr>
+          <tr><td>식사·간식비</td><td>비급여 항목으로 따로 받습니다.<small>[1식 금액] · 이용 계약서에 명시</small></td></tr>
+          <tr><td>그 밖의 비급여</td><td>개인 위생용품 등 실제 쓰신 비용만 받습니다.</td></tr>
+        </tbody>
+      </table>
+      <div class="notice">
+        <h3>미리 확인하세요</h3>
+        <ul>
+          <li>월 이용 한도액은 등급마다 다르며, 한도를 넘는 이용분은 전액 본인 부담입니다.</li>
+          <li>비용 내역은 매달 명세서로 드리고, 장기요양기관 정보는 국민건강보험공단 누리집에서 확인하실 수 있습니다.</li>
+          <li>계약 전 비급여 항목과 금액을 서면으로 안내해 드립니다.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec cream" id="care">
+  <div class="wrap duo">
+    <div class="card">
+      <h3>송영 안내</h3>
+      <div class="van">
+        <svg width="96" height="60" viewBox="0 0 96 60" aria-hidden="true"><rect x="4" y="12" width="70" height="34" rx="8" fill="#2f5d50"/><path d="M74 22h10l8 10v14H74z" fill="#3f7566"/><rect x="12" y="19" width="14" height="11" rx="2" fill="#fdecd2"/><rect x="30" y="19" width="14" height="11" rx="2" fill="#fdecd2"/><rect x="48" y="19" width="14" height="11" rx="2" fill="#fdecd2"/><path d="M78 25h6l5 6h-11z" fill="#fdecd2"/><circle cx="22" cy="47" r="7" fill="#2b2622"/><circle cx="76" cy="47" r="7" fill="#2b2622"/><circle cx="22" cy="47" r="3" fill="#eadfd2"/><circle cx="76" cy="47" r="3" fill="#eadfd2"/><path d="M8 38h62" stroke="#f2a541" stroke-width="3"/></svg>
+        <p style="margin:0;color:var(--muted)">휠체어 리프트 차량을 포함해 차량 3대로 아침저녁 집 앞까지 모십니다. 요양보호사가 함께 타고 승하차를 돕습니다.</p>
+      </div>
+      <b>송영 가능 지역</b>
+      <div class="areas"><span>동남구 신부동</span><span>안서동</span><span>원성동</span><span>서북구 쌍용동</span><span>성정동</span><span>두정동</span></div>
+      <p style="margin:0;color:var(--muted);font-size:15.5px">그 밖의 지역은 동선을 확인해 안내해 드립니다.</p>
+    </div>
+    <div class="card">
+      <h3>이번 주 식단 <span style="font-family:var(--sans);font-size:13px;color:var(--coral);border:1px solid var(--coral);border-radius:6px;padding:0 6px;vertical-align:4px">예시</span></h3>
+      <div class="meal-img"><img src="https://images.unsplash.com/photo-1763470260582-894ae15f43bb?auto=format&fit=crop&w=900&h=450&q=70" width="900" height="450" loading="lazy" alt="두부와 김이 들어간 된장국 한 그릇"></div>
+      <table class="menu">
+        <caption class="sr">요일별 점심 식단 예시</caption>
+        <tbody>
+          <tr><th scope="row">월</th><td>잡곡밥, 소고기무국, 고등어조림, 시금치나물</td></tr>
+          <tr><th scope="row">화</th><td>흑미밥, 된장국, 닭살채소볶음, 도라지무침</td></tr>
+          <tr><th scope="row">수</th><td>콩나물밥, 맑은 어묵국, 계란찜, 백김치</td></tr>
+          <tr><th scope="row">목</th><td>보리밥, 미역국, 돼지고기 수육, 부추무침</td></tr>
+          <tr><th scope="row">금</th><td>쌀밥, 들깨버섯탕, 가자미구이, 연근조림</td></tr>
+        </tbody>
+      </table>
+      <p style="margin:12px 0 0;color:var(--muted);font-size:15px">씹기 어려우신 분께는 다진 식사·죽으로 바꿔 드립니다.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec white" id="gallery">
+  <div class="wrap">
+    <div class="sh"><span class="k">시설 사진</span><h2>햇살이 잘 드는 1층, 문턱 없는 공간</h2></div>
+    <div class="gal">
+      <figure class="big"><img src="https://images.unsplash.com/photo-1772160106706-db0586ccf607?auto=format&fit=crop&w=900&h=860&q=70" width="900" height="860" loading="lazy" alt="소파에 앉아 웃으며 이야기를 나누는 두 어르신"><figcaption>거실 쉼터</figcaption></figure>
+      <figure><img src="https://images.unsplash.com/photo-1761839257513-a921710a4291?auto=format&fit=crop&w=600&h=420&q=70" width="600" height="420" loading="lazy" alt="정원에서 분홍 꽃을 바라보는 어르신들"><figcaption>작은 정원</figcaption></figure>
+      <figure><img src="https://images.unsplash.com/photo-1666819691716-827f78d892f3?auto=format&fit=crop&w=600&h=420&q=70" width="600" height="420" loading="lazy" alt="여러 반찬이 담긴 식판"><figcaption>식당</figcaption></figure>
+      <figure><img src="https://images.unsplash.com/photo-1543333995-a78aea2eee50?auto=format&fit=crop&w=600&h=420&q=70" width="600" height="420" loading="lazy" alt="휠체어를 탄 어르신과 함께 산책하는 보호자"><figcaption>산책 시간</figcaption></figure>
+      <figure><img src="https://images.unsplash.com/photo-1700553856089-1ea9261143a7?auto=format&fit=crop&w=600&h=420&q=70" width="600" height="420" loading="lazy" alt="환하게 웃는 할머니"><figcaption>원예 활동 날</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="team">
+  <div class="wrap">
+    <div class="sh c"><span class="k">선생님 소개</span><h2>매일 같은 얼굴로 맞이합니다</h2></div>
+    <div class="staff">
+      <div class="person"><div class="avatar" style="background:#2f5d50" aria-hidden="true">김</div><h3>김○○</h3><span class="role">센터장 · 사회복지사</span><p>노인복지 현장 15년. 상담과 돌봄 계획을 맡습니다.</p></div>
+      <div class="person"><div class="avatar" style="background:#d9734e" aria-hidden="true">이</div><h3>이○○</h3><span class="role">간호조무사</span><p>투약, 혈압·혈당 체크, 건강 이상 시 보호자 연락.</p></div>
+      <div class="person"><div class="avatar" style="background:#f2a541" aria-hidden="true">박</div><h3>박○○</h3><span class="role">요양보호사</span><p>식사·이동·화장실 도움과 프로그램 보조.</p></div>
+      <div class="person"><div class="avatar" style="background:#3f7566" aria-hidden="true">최</div><h3>최○○</h3><span class="role">물리치료사</span><p>보행 연습과 근력 운동, 어르신별 운동 계획.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec white" id="faq">
+  <div class="wrap">
+    <div class="sh c"><span class="k">자주 묻는 질문</span><h2>보호자분들이 많이 물어보세요</h2></div>
+    <div class="faq">
+      <details><summary>일주일에 며칠만 이용해도 되나요?</summary><p>네, 가능합니다. 주 2~3일만 오시는 분도 계십니다. 등급별 월 한도 안에서 요일과 시간을 정합니다.</p></details>
+      <details><summary>치매 증상이 있어도 이용할 수 있나요?</summary><p>장기요양등급이나 인지지원등급이 있으면 이용하실 수 있습니다. 상담 때 증상과 생활 습관을 자세히 듣고 맞는 소그룹을 정합니다.</p></details>
+      <details><summary>약은 센터에서 챙겨 주나요?</summary><p>보호자가 보내 주신 약을 간호 인력이 시간에 맞춰 드리고 알림장에 기록합니다.</p></details>
+      <details><summary>견학은 언제 할 수 있나요?</summary><p>평일 오전 10시~오후 4시 사이에 가능합니다. 프로그램을 직접 보실 수 있도록 미리 시간을 정해 주세요.</p></details>
+      <details><summary>등급이 아직 없는데 상담받을 수 있나요?</summary><p>물론입니다. 장기요양 인정 신청 방법과 준비 서류를 안내해 드립니다.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="location">
+  <div class="wrap">
+    <div class="sh"><span class="k">오시는 길</span><h2>천안 신부동, 버스 정류장 바로 앞</h2></div>
+    <div class="loc">
+      <div class="map" role="img" aria-label="센터 위치 약도: 큰길 교차로와 근린공원 옆">
+        <span class="park"></span><span class="road r1"></span><span class="road r2"></span>
+        <span class="pin">햇살마루 주간보호센터</span>
+      </div>
+      <div class="info">
+        <dl>
+          <dt>주소</dt><dd>충청남도 천안시 동남구 [도로명 주소] 1층<small>신부동 ○○정류장에서 걸어서 1분</small></dd>
+          <dt>운영 시간</dt><dd>월~토 08:00~19:00<small>일요일·공휴일 휴무</small></dd>
+          <dt>주차</dt><dd>건물 뒤 전용 주차 5대</dd>
+          <dt>전화</dt><dd>041-000-0000</dd>
+        </dl>
+        <button class="copy" type="button" data-copy="충청남도 천안시 동남구 [도로명 주소] 1층"><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3 11V3h8" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>주소 복사</span></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec white" id="contact">
+  <div class="wrap">
+    <div class="form-box">
+      <div>
+        <h2>궁금한 점부터<br>편하게 물어보세요</h2>
+        <p class="lead">신청을 남겨 주시면 사회복지사가 하루 안에 연락드립니다. 등급이 없으셔도 괜찮습니다.</p>
+        <p style="margin:0;color:#d7e6df">전화 상담</p>
+        <a class="tel" href="tel:0410000000">041-000-0000</a>
+      </div>
+      <form class="form" data-demo novalidate>
+        <div class="f w2"><span style="display:block;font-size:15px;font-weight:700;margin-bottom:6px">신청 종류</span>
+          <div class="radios" role="radiogroup" aria-label="신청 종류"><label><input type="radio" name="kind" checked> 전화 상담</label><label><input type="radio" name="kind"> 방문 견학</label><label><input type="radio" name="kind"> 등급 신청 안내</label></div></div>
+        <div class="f"><label for="c-name">보호자 성함</label><input id="c-name" autocomplete="name" required></div>
+        <div class="f"><label for="c-tel">연락처</label><input id="c-tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000"></div>
+        <div class="f"><label for="c-rel">어르신과의 관계</label><select id="c-rel"><option>자녀</option><option>배우자</option><option>손자녀</option><option>본인</option><option>기타</option></select></div>
+        <div class="f"><label for="c-grade">장기요양등급</label><select id="c-grade"><option>1~2등급</option><option>3~5등급</option><option>인지지원등급</option><option>신청 중</option><option>아직 없음</option></select></div>
+        <div class="f w2"><label for="c-msg">어르신 상황</label><textarea id="c-msg" placeholder="예) 80세 어머니, 혼자 걷기 가능, 주 3일 이용 희망"></textarea></div>
+        <label class="agree"><input type="checkbox" required> 상담 연락을 위한 개인정보 수집·이용에 동의합니다. (성함, 연락처 / 상담 종료 후 1년 보관)</label>
+        <div class="submit-row"><button class="btn btn-s" type="submit">상담·견학 신청하기</button><p class="form-msg" role="status" hidden></p></div>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="ft">
+  <div class="wrap ft-in">
+    <div>
+      <b>햇살마루 주간보호센터</b>
+      <address>
+        <span>대표 [대표자명]</span><span>충청남도 천안시 동남구 [도로명 주소]</span><br>
+        <span>장기요양기관기호 [기관기호]</span><span>고유번호 000-00-00000</span><span>전화 041-000-0000</span>
+      </address>
+      <p style="margin:12px 0 0">© 2026 햇살마루 주간보호센터. 홈페이지 제작 예시이며 기관 정보와 식단은 가상입니다. 사진은 Unsplash 무료 이미지입니다.</p>
+    </div>
+    <nav aria-label="하단 메뉴"><a href="#program">프로그램</a><a href="#cost">비용 안내</a><a href="#faq">자주 묻는 질문</a><a href="#contact">상담 신청</a></nav>
+  </div>
+</footer>
+
+<div class="callbar" aria-label="빠른 연락">
+  <a class="btn btn-o" href="tel:0410000000">전화 상담</a>
+  <a class="btn btn-g" href="#contact">견학 신청</a>
+</div>
+
+<script>
+(function(){
+  var btn=document.querySelector('.menu-btn'),nav=document.getElementById('nav');
+  function setMenu(o){btn.setAttribute('aria-expanded',o);btn.setAttribute('aria-label',o?'메뉴 닫기':'메뉴 열기');nav.classList.toggle('open',o)}
+  btn.addEventListener('click',function(){setMenu(btn.getAttribute('aria-expanded')!=='true')});
+  nav.addEventListener('click',function(e){if(e.target.closest('a'))setMenu(false)});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')setMenu(false)});
+  var cp=document.querySelector('.copy');
+  cp.addEventListener('click',function(){var t=cp.dataset.copy,l=cp.querySelector('span');function ok(){l.textContent='복사했어요';setTimeout(function(){l.textContent='주소 복사'},1800)}if(navigator.clipboard){navigator.clipboard.writeText(t).then(ok,function(){l.textContent=t})}else{l.textContent=t}});
+  document.querySelectorAll('form[data-demo]').forEach(function(f){f.addEventListener('submit',function(e){e.preventDefault();var m=f.querySelector('.form-msg');m.textContent='미리보기 화면이라 실제로 접수되지 않아요.';m.hidden=false})});
+  var els=[].slice.call(document.querySelectorAll('.sh,.value,.day li,.prog,.card,.tbl,.notice,.gal figure,.person,.faq details,.loc>*,.form-box'));
+  els.forEach(function(e){e.classList.add('rv')});
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return}
+  var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{rootMargin:'0px 0px -8% 0px'});
+  els.forEach(function(e){io.observe(e)});
+})();
+</script>
+<script src="/assets/preview-bar.js" data-slug="care-daycare" data-name="주간보호센터" defer></script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+[
+  {
+    "id": "hero",
+    "src": "https://images.unsplash.com/photo-1708242152350-4c34d2ee5a4d?auto=format&fit=crop&w=1600&h=1000&q=75",
+    "ratio": "16:10",
+    "prompt": "Sunny Korean residential neighborhood with apartment buildings, trees and a small park, street level view, Korean setting, Korean people where people appear, no text, no letters, no logos, no signage, photorealistic photo, natural light, 35mm",
+    "alt": "나란히 선 아파트 동",
+    "page": "index"
+  },
+  {
+    "id": "list1",
+    "src": "https://images.unsplash.com/photo-1743906487902-a9ce042ecc5c?auto=format&fit=crop&w=900&h=600&q=75",
+    "ratio": "3:2",
+    "prompt": "Korean apartment complex beside a river on a clear day, wide view, Korean setting, Korean people where people appear, no text, no letters, no logos, no signage, photorealistic photo, natural light, 35mm",
+    "alt": "강변 아파트 단지",
+    "page": "index"
+  },
+  {
+    "id": "list2",
+    "src": "https://images.unsplash.com/photo-1744273876148-71718f401231?auto=format&fit=crop&w=900&h=600&q=75",
+    "ratio": "3:2",
+    "prompt": "Newly built red brick low-rise villa building in a Korean residential neighborhood, blue sky, Korean setting, Korean people where people appear, no text, no letters, no logos, no signage, photorealistic photo, natural light, 35mm",
+    "alt": "벽돌 마감 건물 외관",
+    "page": "index"
+  },
+  {
+    "id": "list3",
+    "src": "https://images.unsplash.com/photo-1597554031118-c5852b661724?auto=format&fit=crop&w=900&h=600&q=75",
+    "ratio": "3:2",
+    "prompt": "Clean bright small studio apartment room in Korea with a bed and window light, minimal furniture, Korean setting, Korean people where people appear, no text, no letters, no logos, no signage, photorealistic photo, natural light, 35mm",
+    "alt": "빛이 들어오는 방",
+    "page": "index"
+  },
+  {
+    "id": "list4",
+    "src": "https://images.unsplash.com/photo-1602161100872-7daa350808e3?auto=format&fit=crop&w=900&h=600&q=75",
+    "ratio": "3:2",
+    "prompt": "High-rise Korean apartment complex at sunset seen from a park, Korean setting, Korean people where people appear, no text, no letters, no logos, no signage, photorealistic photo, natural light, 35mm",
+    "alt": "고층 아파트 단지 전경",
+    "page": "listings/"
+  },
+  {
+    "id": "list5",
+    "src": "https://images.unsplash.com/photo-1604328698692-f76ea9498e76?auto=format&fit=crop&w=900&h=600&q=75",
+    "ratio": "3:2",
+    "prompt": "Empty ground-floor retail shop with large glass storefront on a Korean neighborhood street, Korean setting, Korean people where people appear, no text, no letters, no logos, no signage, photorealistic photo, natural light, 35mm",
+    "alt": "유리 진열창 1층 상가",
+    "page": "listings/"
+  },
+  {
+    "id": "list6",
+    "src": "https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=900&h=600&q=75",
+    "ratio": "3:2",
+    "prompt": "Empty bright office space with high ceiling and windows in a Korean building, Korean setting, Korean people where people appear, no text, no letters, no logos, no signage, photorealistic photo, natural light, 35mm",
+    "alt": "천장이 높은 업무 공간",
+    "page": "listings/"
+  },
+  {
+    "id": "area-school",
+    "src": "https://images.unsplash.com/photo-1588768829390-afc43256d440?auto=format&fit=crop&w=900&h=600&q=75",
+    "ratio": "3:2",
+    "prompt": "Korean elementary school children walking to school on a safe tree-lined sidewalk, seen from behind, morning, Korean setting, Korean people where people appear, no text, no letters, no logos, no signage, photorealistic photo, natural light, 35mm",
+    "alt": "햇빛이 드는 창가",
+    "page": "area/"
+  },
+  {
+    "id": "area-transit",
+    "src": "https://images.unsplash.com/photo-1756086187643-009773fff286?auto=format&fit=crop&w=900&h=600&q=75",
+    "ratio": "3:2",
+    "prompt": "Korean subway station entrance near apartment buildings, commuters walking, daytime, Korean setting, Korean people where people appear, no text, no letters, no logos, no signage, photorealistic photo, natural light, 35mm",
+    "alt": "창밖으로 보이는 도시",
+    "page": "area/"
+  },
+  {
+    "id": "area-market",
+    "src": "https://images.unsplash.com/photo-1555636222-cae831e670b3?auto=format&fit=crop&w=900&h=600&q=75",
+    "ratio": "3:2",
+    "prompt": "Lively Korean neighborhood traditional market street with produce stalls, people shopping, no readable signs, Korean setting, Korean people where people appear, no text, no letters, no logos, no signage, photorealistic photo, natural light, 35mm",
+    "alt": "골목의 작은 상가",
+    "page": "area/"
+  },
+  {
+    "id": "area-park",
+    "src": "https://images.unsplash.com/photo-1743906487902-a9ce042ecc5c?auto=format&fit=crop&w=900&h=600&q=75",
+    "ratio": "3:2",
+    "prompt": "Riverside park walking path next to Korean apartment complex with people jogging and cycling, evening light, Korean setting, Korean people where people appear, no text, no letters, no logos, no signage, photorealistic photo, natural light, 35mm",
+    "alt": "강변 풍경",
+    "page": "area/"
+  }
+]

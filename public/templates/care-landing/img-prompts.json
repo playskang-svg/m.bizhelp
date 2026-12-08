@@ -1,0 +1,30 @@
+[
+  {
+    "id": "hero",
+    "src": "https://images.unsplash.com/photo-1762955911431-4c44c7c3f408?auto=format&fit=crop&w=1000&h=1250&q=75",
+    "ratio": "4:5",
+    "prompt": "Korean caregiver in a pastel uniform gently helping an elderly Korean woman with a coloring activity at a bright day care center table, warm and respectful, no text, no letters, no logos, no signage, photorealistic photo, natural light",
+    "alt": "요양보호사가 어르신의 색칠 활동을 곁에서 돕는 모습"
+  },
+  {
+    "id": "why-prog",
+    "src": "https://images.unsplash.com/photo-1773227060944-dc7b00b09ae2?auto=format&fit=crop&w=900&h=675&q=75",
+    "ratio": "4:3",
+    "prompt": "Group of elderly Korean seniors singing and clapping together in a sunny activity room with a caregiver, no text, no letters, no logos, no signage, photorealistic photo, natural light",
+    "alt": "어르신들이 둘러앉아 함께 노래하며 활동하는 모습"
+  },
+  {
+    "id": "why-meal",
+    "src": "https://images.unsplash.com/photo-1666819691716-827f78d892f3?auto=format&fit=crop&w=900&h=675&q=75",
+    "ratio": "4:3",
+    "prompt": "Healthy Korean meal tray with rice, soup and soft side dishes prepared for seniors, top view, no text, no letters, no logos, no signage, photorealistic photo, natural light",
+    "alt": "여러 반찬이 담긴 식판"
+  },
+  {
+    "id": "why-ride",
+    "src": "https://images.unsplash.com/photo-1543333995-a78aea2eee50?auto=format&fit=crop&w=900&h=675&q=75",
+    "ratio": "4:3",
+    "prompt": "Caregiver pushing an elderly Korean man in a wheelchair along a calm park path, autumn light, seen from behind, no text, no letters, no logos, no signage, photorealistic photo, natural light",
+    "alt": "휠체어를 탄 어르신과 함께 산책하는 보호자"
+  }
+]

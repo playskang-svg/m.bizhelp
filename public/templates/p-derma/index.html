@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,follow">
+<title>결피부과 | 프리미엄 피부과 홈페이지 템플릿 · 비즈헬프</title>
+<meta name="description" content="잡지처럼 정돈된 화면과 스크롤 연출로 피부 고민별 진료를 안내하는 피부과 홈페이지. 고민별 진료, 진료 원칙, 진료시간, 예약">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://assets.mixkit.co" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&display=swap">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-size:16px;line-height:1.7;word-break:keep-all;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased}
+img,video{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3,h4,p{margin:0}
+ul,ol{margin:0;padding:0;list-style:none}
+[hidden]{display:none!important}
+.wrap{max-width:var(--w,1200px);margin:0 auto;padding:0 22px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:-999px;top:8px;z-index:99;background:#000;color:#fff;padding:8px 14px;border-radius:8px}
+.skip:focus{left:8px}
+:focus-visible{outline:3px solid var(--ac);outline-offset:3px;border-radius:6px}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+/* 스크롤 시퀀스 공통 */
+.seq{position:relative;height:var(--seq-h,320vh)}
+.seq-stick{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.seq-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.seq-step{transition:opacity .6s ease,transform .6s ease;opacity:0;transform:translateY(24px)}
+.seq-step.on{opacity:1;transform:none}
+.seq-bar{position:absolute;left:0;bottom:0;height:3px;background:var(--ac);width:calc(var(--p,0)*100%);z-index:3}
+.seq.static{height:auto}
+.seq.static .seq-stick{position:relative;height:auto;min-height:0}
+.seq.static .seq-step{opacity:1;transform:none}
+details summary{cursor:pointer;list-style:none}
+details summary::-webkit-details-marker{display:none}
+.demo-note{font-size:13px;opacity:.75}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv{opacity:1;transform:none;transition:none}*{animation:none!important}}
+
+:root{--ac:#9C5B4B;--blush:#F2E4DC;--ink:#2B2220;--ink-2:#7A6A65;--bg:#FBF7F4;--line:#E9DDD6;--w:1280px}
+body{color:var(--ink);background:var(--bg)}
+.sf{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;letter-spacing:-.01em}
+header.top{position:sticky;top:0;z-index:20;background:rgba(251,247,244,.85);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.top .wrap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:68px}
+nav.mn{display:flex;gap:26px;font-size:14px}nav.mn a{text-decoration:none;color:var(--ink-2)}nav.mn a:hover{color:var(--ink)}
+.logo{text-decoration:none;text-align:center;line-height:1.1}.logo b{display:block;font-size:26px}.logo small{font-size:11px;letter-spacing:.32em;color:var(--ink-2)}
+.right{justify-self:end;display:flex;gap:10px;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:11px 20px;background:var(--ink);color:#fff;text-decoration:none;font-weight:600;font-size:14px;border:0;font:inherit;font-weight:600;cursor:pointer}
+.pill.line{background:none;color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.menu-btn{display:none;background:none;border:0;font:inherit;font-weight:600}
+/* 히어로: 큰 영문 + 가운데 알약 모양 영상 */
+.hero{padding:56px 0 40px;text-align:center}
+.hero .k{font-size:13px;letter-spacing:.3em;color:var(--ac)}
+.hero h1{font-size:clamp(44px,7.6vw,118px);line-height:1.02;margin:16px 0 0;font-weight:500}
+.hero h1 span{display:block;font-family:"Pretendard Variable",sans-serif;font-size:clamp(26px,3.4vw,46px);font-weight:700;letter-spacing:-.04em;margin-top:14px;line-height:1.3}
+.frame{position:relative;margin:44px auto 0;width:min(1180px,calc(100% - 44px));aspect-ratio:21/9;border-radius:999px;overflow:hidden}
+.frame video{width:100%;height:100%;object-fit:cover}
+.hero p.lead{max-width:34em;margin:32px auto 0;color:var(--ink-2);font-size:17px}
+.hero .btns{display:flex;gap:10px;justify-content:center;margin-top:24px}
+/* 고민 탭 */
+section{padding:120px 0}
+.h2{font-size:clamp(34px,4.4vw,60px);line-height:1.1;font-weight:500}
+.h2 + p{color:var(--ink-2);margin-top:14px;max-width:32em}
+.tabs{margin-top:44px}
+.tl{display:flex;gap:8px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:14px}
+.tl button{font:inherit;font-weight:600;border:0;background:none;padding:10px 18px;border-radius:999px;color:var(--ink-2);cursor:pointer}
+.tl button[aria-selected=true]{background:var(--ink);color:#fff}
+.tp{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;padding-top:40px}
+.tp .ph{aspect-ratio:5/4;border-radius:24px;background:center/cover}
+.tp h3{font-size:28px;letter-spacing:-.03em;margin-bottom:14px}.tp p{color:var(--ink-2)}
+.tp ul{margin-top:22px;display:grid;gap:10px}.tp li{padding:14px 18px;background:#fff;border:1px solid var(--line);border-radius:14px;display:flex;justify-content:space-between;gap:12px}
+.tp li span{color:var(--ink-2);font-size:14px}
+/* 시퀀스: 영상이 작은 카드에서 화면 가득으로 커진다 */
+.seq{--seq-h:330vh;background:var(--blush)}
+.seq-stick{display:grid;place-items:center}
+.seq .vbox{position:absolute;inset:0;margin:auto;width:calc(38% + 62% * var(--p,0));height:calc(46% + 54% * var(--p,0));border-radius:calc(40px * (1 - var(--p,0)));overflow:hidden;transition:none}
+.seq .vbox::after{content:"";position:absolute;inset:0;background:rgba(43,34,32,calc(.15 + .4 * var(--p,0)))}
+.seq-txt{position:absolute;left:6vw;bottom:10vh;z-index:2;color:#fff;width:min(520px,88vw)}
+.seq-txt ol{position:relative;min-height:220px}
+.seq-step{position:absolute;inset:auto 0 0 0}
+.seq-step em{font-style:normal;font-size:13px;letter-spacing:.25em;opacity:.85}
+.seq-step h3{font-size:clamp(28px,3.4vw,46px);margin:10px 0;line-height:1.2;letter-spacing:-.03em}
+.seq-step p{opacity:.9}
+.seq-title{position:absolute;top:9vh;left:0;right:0;text-align:center;z-index:2;font-size:clamp(28px,4vw,54px)}
+.seq.static .vbox{position:relative;width:auto;height:56vh;margin:0 22px;border-radius:24px}.seq.static .seq-txt{position:relative;left:0;bottom:0;color:var(--ink);padding:32px 22px;width:auto}.seq.static .seq-step{position:relative;margin-bottom:28px}.seq.static .seq-title{position:relative;top:0;padding:56px 0 24px}.seq.static .seq-txt ol{min-height:0}
+/* 가로 스크롤 카드 */
+.hs{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(280px,30%);gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 22px 24px;margin:40px auto 0;max-width:1280px;scrollbar-width:thin}
+.hs article{scroll-snap-align:start;background:#fff;border:1px solid var(--line);border-radius:24px;overflow:hidden}
+.hs .ph{aspect-ratio:1;background:center/cover}
+.hs div.t{padding:22px}.hs h3{font-size:20px}.hs p{color:var(--ink-2);font-size:15px;margin-top:6px}
+/* 원칙 */
+.rule{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--ink)}
+.rule div{padding:30px 28px 10px 0}
+.rule b{font-size:44px;display:block;color:var(--ac)}
+.rule h3{font-size:19px;margin:8px 0}.rule p{color:var(--ink-2);font-size:15px}
+/* 예약 */
+.bk{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;background:var(--ink);color:#fff;border-radius:40px;padding:64px}
+.bk table{width:100%;border-collapse:collapse;margin-top:24px}.bk td{padding:12px 0;border-bottom:1px solid rgba(255,255,255,.14)}.bk td+td{text-align:right}
+.bk .n{opacity:.7;font-size:14px;margin-top:14px}
+.bk form{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-content:start}
+.bk label{font-size:13px;opacity:.75;display:block;margin-bottom:6px}
+.bk input,.bk select,.bk textarea{width:100%;font:inherit;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.2);color:#fff;border-radius:14px;padding:13px 14px}
+.bk select option{color:#000}
+.bk .full{grid-column:1/-1}.bk .pill{background:#fff;color:var(--ink);justify-content:center;padding:15px}
+.out{background:rgba(255,255,255,.1);border-radius:12px;padding:12px;font-size:14px}
+.faq{max-width:860px;margin:0 auto}
+.faq details{border-bottom:1px solid var(--line);padding:24px 4px}
+.faq summary{font-size:19px;font-weight:600;display:flex;justify-content:space-between}
+.faq summary::after{content:"↓";color:var(--ac);transition:transform .3s}.faq details[open] summary::after{transform:rotate(180deg)}
+.faq details p{color:var(--ink-2);margin-top:12px}
+.loc{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.loc .m{border-radius:28px;background:var(--blush);min-height:320px;display:grid;place-items:center;color:var(--ink-2)}
+.loc dl{display:grid;grid-template-columns:90px 1fr;margin:0}.loc dt,.loc dd{margin:0;padding:16px 0;border-bottom:1px solid var(--line)}.loc dt{color:var(--ac);font-weight:600}
+footer{padding:56px 0;border-top:1px solid var(--line);color:var(--ink-2);font-size:14px;text-align:center}
+footer p span{display:inline-block;margin:0 8px}footer small{display:block;margin-top:14px}
+@media (max-width:960px){
+ .top .wrap{grid-template-columns:auto 1fr auto}.logo{text-align:left}
+ nav.mn{position:fixed;inset:68px 0 auto;background:var(--bg);flex-direction:column;padding:22px;display:none;border-bottom:1px solid var(--line)}nav.mn.open{display:flex}.menu-btn{display:block;justify-self:end}.right{display:none}
+ .frame{aspect-ratio:4/5;border-radius:200px 200px 28px 28px}
+ .tp,.bk,.loc{grid-template-columns:1fr}.bk{padding:36px 22px;border-radius:28px}.bk form{grid-template-columns:1fr}
+ .rule{grid-template-columns:1fr}.hs{grid-auto-columns:78%}
+ .seq .vbox{width:calc(80% + 20% * var(--p,0));height:calc(50% + 50% * var(--p,0))}
+ section{padding:84px 0}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">본문 바로가기</a>
+<header class="top"><div class="wrap">
+  <nav class="mn" data-nav aria-label="주요 메뉴"><a href="#concern">고민별 진료</a><a href="#journey">진료 과정</a><a href="#program">프로그램</a><a href="#book">예약</a><a href="#faq">FAQ</a></nav>
+  <a class="logo" href="#top"><b class="sf">Gyeol</b><small>결피부과의원</small></a>
+  <div class="right"><a class="pill line" href="#loc">오시는 길</a><a class="pill" href="#book">예약하기</a></div>
+  <button class="menu-btn" data-menu aria-expanded="false" aria-label="메뉴 열기">메뉴</button>
+</div></header>
+<main id="main">
+<section class="hero" id="top">
+  <div class="wrap"><span class="k">DERMATOLOGY · 성수</span>
+  <h1 class="sf">Skin, as it is.<span>피부 결을 먼저 읽는 피부과</span></h1></div>
+  <div class="frame rv"><video data-hero autoplay muted loop playsinline preload="metadata" poster="https://assets.mixkit.co/videos/52152/52152-thumb-720-0.jpg" aria-label="눈을 감고 부드러운 관리를 받는 여성"><source src="https://assets.mixkit.co/videos/52152/52152-720.mp4" type="video/mp4"></video></div>
+  <div class="wrap"><p class="lead">피부 상태는 사람마다, 계절마다 달라요. 확대 진단으로 지금의 피부를 함께 확인하고, 꼭 필요한 시술만 단계별로 제안합니다.</p>
+  <div class="btns"><a class="pill" href="#book">진료 예약</a><a class="pill line" href="#concern">고민별로 보기</a></div></div>
+</section>
+
+<section id="concern" style="padding-top:60px"><div class="wrap">
+  <h2 class="h2 sf rv">What concerns you?</h2><p class="rv">고민을 고르면 진료 방향과 대략의 내원 횟수를 볼 수 있어요. 실제 계획은 진료 후 정해요.</p>
+  <div class="tabs rv" data-tabs>
+    <div class="tl" role="tablist" aria-label="피부 고민">
+      <button role="tab" aria-selected="true" id="tb1" aria-controls="tp1">여드름·흉터</button><button role="tab" aria-selected="false" id="tb2" aria-controls="tp2">색소·잡티</button><button role="tab" aria-selected="false" id="tb3" aria-controls="tp3">탄력·주름</button><button role="tab" aria-selected="false" id="tb4" aria-controls="tp4">일반 피부 질환</button>
+    </div>
+    <div class="tp" role="tabpanel" id="tp1" aria-labelledby="tb1"><div class="ph" style="background-image:url(https://assets.mixkit.co/videos/12843/12843-thumb-720-0.jpg)" role="img" aria-label="피부 관리 중인 여성"></div><div><h3>여드름·흉터</h3><p>염증 여드름은 먼저 진료와 약 처방으로 가라앉히고, 남은 자국은 상태에 맞춰 단계별로 관리해요.</p><ul><li>염증 진료·처방<span>건강보험 적용</span></li><li>압출·필링 관리<span>2~4주 간격 (예시)</span></li><li>흉터 레이저 상담<span>진료 후 결정</span></li></ul></div></div>
+    <div class="tp" role="tabpanel" id="tp2" aria-labelledby="tb2" hidden><div class="ph" style="background-image:url(https://assets.mixkit.co/videos/52153/52153-thumb-720-0.jpg)" role="img" aria-label="얼굴 레이저 관리를 받는 모습"></div><div><h3>색소·잡티</h3><p>기미, 주근깨, 잡티는 종류가 달라 접근도 달라요. 확대 진단으로 색소 종류부터 구분합니다.</p><ul><li>색소 진단<span>첫 방문</span></li><li>토닝·색소 레이저<span>횟수는 진료 후 안내</span></li><li>홈케어 안내<span>자외선 차단 포함</span></li></ul></div></div>
+    <div class="tp" role="tabpanel" id="tp3" aria-labelledby="tb3" hidden><div class="ph" style="background-image:url(https://assets.mixkit.co/videos/52159/52159-thumb-720-0.jpg)" role="img" aria-label="얼굴 리프팅 마사지를 받는 여성"></div><div><h3>탄력·주름</h3><p>나이와 피부 두께에 맞춰 리프팅, 스킨부스터 등 방법을 나눠 설명드려요. 무리한 시술은 권하지 않습니다.</p><ul><li>피부 두께·탄력 측정<span>첫 방문</span></li><li>리프팅 상담<span>장비별 차이 설명</span></li><li>스킨부스터 상담<span>진료 후 결정</span></li></ul></div></div>
+    <div class="tp" role="tabpanel" id="tp4" aria-labelledby="tb4" hidden><div class="ph" style="background-image:url(https://assets.mixkit.co/videos/33201/33201-thumb-720-0.jpg)" role="img" aria-label="얼굴에 크림을 바르는 여성"></div><div><h3>일반 피부 질환</h3><p>아토피, 두드러기, 습진, 사마귀, 무좀 같은 질환은 건강보험으로 진료해요.</p><ul><li>피부 질환 진료<span>건강보험 적용</span></li><li>알레르기 검사<span>필요 시</span></li><li>소아 피부 진료<span>보호자 동반</span></li></ul></div></div>
+  </div>
+</div></section>
+
+<div class="seq" id="journey">
+  <div class="seq-stick">
+    <h2 class="seq-title sf">Your first visit</h2>
+    <div class="vbox"><video class="seq-vid" muted playsinline preload="auto" poster="https://assets.mixkit.co/videos/33201/33201-thumb-720-0.jpg" aria-label="크림을 바르며 피부를 살피는 여성"><source src="https://assets.mixkit.co/videos/33201/33201-720.mp4" type="video/mp4"></video></div>
+    <div class="seq-txt"><ol>
+      <li class="seq-step"><em>01 · DIAGNOSIS</em><h3>확대 진단으로<br>피부부터 봐요</h3><p>피부 확대 촬영으로 유분, 색소, 모공 상태를 화면에 띄워 같이 확인해요.</p></li>
+      <li class="seq-step"><em>02 · PLAN</em><h3>필요한 것만<br>단계별로</h3><p>지금 할 것과 나중에 해도 되는 것을 나누고, 비용을 먼저 안내해요.</p></li>
+      <li class="seq-step"><em>03 · CARE</em><h3>시술은 의사가<br>직접 확인해요</h3><p>시술 강도와 부위를 진료 의사가 정하고, 진행 중에도 상태를 살펴요.</p></li>
+      <li class="seq-step"><em>04 · AFTER</em><h3>집에서의 관리까지</h3><p>시술 후 주의사항과 다음 내원 시기를 문자로 보내 드려요.</p></li>
+    </ol></div>
+    <i class="seq-bar" aria-hidden="true"></i>
+  </div>
+</div>
+
+<section id="program" style="padding-bottom:60px"><div class="wrap"><h2 class="h2 sf rv">Programs</h2><p class="rv">자주 찾는 관리 프로그램이에요. 비용은 원내와 홈페이지 비급여 안내에 게시합니다.</p></div>
+  <div class="hs" tabindex="0" aria-label="관리 프로그램 목록(옆으로 넘겨 보세요)">
+    <article><div class="ph" style="background-image:url(https://assets.mixkit.co/videos/52162/52162-thumb-720-0.jpg)" role="img" aria-label="얼굴 관리를 받는 모습"></div><div class="t"><h3>진정·보습 관리</h3><p>건조하고 예민해진 피부를 위한 기본 관리</p></div></article>
+    <article><div class="ph" style="background-image:url(https://assets.mixkit.co/videos/52165/52165-thumb-720-0.jpg)" role="img" aria-label="얼굴에 마스크팩을 바르는 모습"></div><div class="t"><h3>모공·피지 관리</h3><p>피지 분비가 많은 분을 위한 정기 관리</p></div></article>
+    <article><div class="ph" style="background-image:url(https://assets.mixkit.co/videos/52146/52146-thumb-720-0.jpg)" role="img" aria-label="피부 클렌징 관리"></div><div class="t"><h3>여드름 케어</h3><p>진료와 함께하는 압출·진정 관리</p></div></article>
+    <article><div class="ph" style="background-image:url(https://assets.mixkit.co/videos/50426/50426-thumb-720-0.jpg)" role="img" aria-label="보습 크림을 바르는 여성"></div><div class="t"><h3>홈케어 상담</h3><p>지금 쓰는 화장품을 가져오시면 함께 봐요</p></div></article>
+  </div>
+</section>
+
+<section style="padding-top:40px"><div class="wrap">
+  <div class="rule rv">
+    <div><b class="sf">i.</b><h3>설명 먼저, 시술은 다음</h3><p>첫 방문에 시술을 권하지 않아요. 진단 결과를 먼저 이해하실 수 있게 설명드려요.</p></div>
+    <div><b class="sf">ii.</b><h3>비용은 미리, 그대로</h3><p>안내한 비용에서 추가 항목이 생기면 시술 전에 다시 여쭤봅니다.</p></div>
+    <div><b class="sf">iii.</b><h3>결과는 사람마다 달라요</h3><p>같은 시술도 피부에 따라 반응이 다를 수 있다는 점을 미리 말씀드려요.</p></div>
+  </div>
+</div></section>
+
+<section id="book" style="padding-top:20px"><div class="wrap">
+  <div class="bk rv">
+    <div><h2 class="h2 sf" style="color:#fff">Hours</h2>
+      <table><tbody><tr><td>월 – 금</td><td>10:00 – 19:00</td></tr><tr><td>수요일</td><td>10:00 – 21:00 (야간)</td></tr><tr><td>토요일</td><td>10:00 – 15:00</td></tr><tr><td>점심시간</td><td>13:00 – 14:00</td></tr><tr><td>일요일·공휴일</td><td>휴진</td></tr></tbody></table>
+      <p class="n">예약제로 운영해요. 당일 예약은 전화로 문의해 주세요.</p></div>
+    <form data-demo><div><label for="g-n">이름</label><input id="g-n" autocomplete="name" required></div><div><label for="g-p">연락처</label><input id="g-p" type="tel" autocomplete="tel" required></div>
+      <div><label for="g-c">고민</label><select id="g-c"><option>여드름·흉터</option><option>색소·잡티</option><option>탄력·주름</option><option>일반 피부 질환</option></select></div><div><label for="g-d">희망일</label><input id="g-d" type="date"></div>
+      <div class="full"><label for="g-m">남길 말</label><textarea id="g-m" rows="3"></textarea></div>
+      <button class="pill full" type="submit">예약 신청하기</button><p class="out full" data-out hidden></p></form>
+  </div>
+</div></section>
+
+<section id="faq" style="padding-top:40px"><div class="wrap faq">
+  <h2 class="h2 sf rv" style="text-align:center;margin-bottom:28px">FAQ</h2>
+  <details class="rv"><summary>첫 방문에 시술도 받을 수 있나요?</summary><p>진단 후 원하시면 가능해요. 다만 피부 상태에 따라 다음 방문을 권해 드릴 수 있어요.</p></details>
+  <details class="rv"><summary>시술 비용은 어디서 보나요?</summary><p>비급여 진료비는 원내 게시판과 홈페이지 비급여 안내에 공개합니다. 상담 때 항목별로 다시 알려 드려요.</p></details>
+  <details class="rv"><summary>시술 후 바로 화장해도 되나요?</summary><p>시술마다 달라요. 시술 후 주의사항을 문자로 보내 드립니다.</p></details>
+  <details class="rv"><summary>남성도 진료하나요?</summary><p>물론이에요. 여드름, 모공, 두피 고민으로 많이 오세요.</p></details>
+</div></section>
+
+<section id="loc" style="padding-top:20px"><div class="wrap loc">
+  <div class="m rv" role="img" aria-label="지도 자리">지도 (제작 시 실제 지도로 바뀝니다)</div>
+  <dl class="rv"><dt>주소</dt><dd>[서울시 성동구 ○○로 00, 5층]</dd><dt>지하철</dt><dd>[성수역 3번 출구에서 걸어서 4분]</dd><dt>주차</dt><dd>건물 기계식 주차 (진료 시 1시간 무료, 예시)</dd><dt>전화</dt><dd>[02-000-0000]</dd></dl>
+</div></section>
+</main>
+<footer><div class="wrap">
+  <p><span>상호 [결피부과의원]</span><span>대표자 [이름]</span><span>사업자등록번호 [000-00-00000]</span><span>요양기관번호 [00000000]</span></p>
+  <p><span>주소 [서울시 성동구 ○○로 00]</span></p>
+  <small>시술 효과와 회복 기간은 개인에 따라 다르며, 부작용이 생길 수 있습니다. 시술 전 의사와 충분히 상담하세요. © 2026 결피부과의원</small>
+</div></footer>
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // 히어로 영상: 동작 줄이기 설정이면 멈추고 포스터만 보인다
+  document.querySelectorAll('video[data-hero]').forEach((v) => {
+    if (reduce) { v.removeAttribute('autoplay'); v.pause(); return; }
+    const p = v.play(); if (p && p.catch) p.catch(() => {});
+  });
+  // 등장 효과
+  const io = 'IntersectionObserver' in window ? new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' }) : null;
+  document.querySelectorAll('.rv').forEach((el) => (io && !reduce ? io.observe(el) : el.classList.add('in')));
+  // 스크롤 시퀀스: 섹션을 내리는 만큼 영상 시간이 움직이고, 단계 글이 차례로 켜진다
+  document.querySelectorAll('.seq').forEach((sec) => {
+    const v = sec.querySelector('.seq-vid'), steps = [...sec.querySelectorAll('.seq-step')];
+    const fallback = () => { sec.classList.add('static'); steps.forEach((s) => s.classList.add('on')); if (v) { v.removeAttribute('src'); v.load && v.load(); } };
+    if (reduce || !v) return fallback();
+    let dur = 0, want = 0, cur = 0, raf = 0, primed = false;
+    v.addEventListener('loadedmetadata', () => { dur = v.duration || 0; });
+    v.addEventListener('error', fallback);
+    const prime = () => { if (primed) return; primed = true; const p = v.play(); if (p && p.then) p.then(() => v.pause()).catch(() => {}); };
+    const tick = () => {
+      raf = 0;
+      if (dur) { cur += (want - cur) * 0.18; if (Math.abs(want - cur) > 0.01) { try { v.currentTime = cur; } catch (e) {} raf = requestAnimationFrame(tick); } }
+    };
+    const onScroll = () => {
+      const r = sec.getBoundingClientRect(), span = sec.offsetHeight - innerHeight;
+      const p = Math.min(1, Math.max(0, -r.top / (span || 1)));
+      sec.style.setProperty('--p', p.toFixed(4));
+      if (r.top < innerHeight && r.bottom > 0) prime();
+      want = p * Math.max(0, dur - 0.05);
+      steps.forEach((s, i) => { const a = i / steps.length, b = (i + 1) / steps.length; s.classList.toggle('on', p >= a - 0.02 && (p < b || i === steps.length - 1)); });
+      if (!raf) raf = requestAnimationFrame(tick);
+    };
+    addEventListener('scroll', onScroll, { passive: true });
+    addEventListener('resize', onScroll);
+    onScroll();
+  });
+  // 메뉴 열기(모바일)
+  const nb = document.querySelector('[data-menu]'), nav = document.querySelector('[data-nav]');
+  if (nb && nav) nb.addEventListener('click', () => { const o = nav.classList.toggle('open'); nb.setAttribute('aria-expanded', String(o)); });
+  nav && nav.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => { nav.classList.remove('open'); nb && nb.setAttribute('aria-expanded', 'false'); }));
+  // 데모 폼: 템플릿이라 실제로 보내지 않는다
+  document.querySelectorAll('form[data-demo]').forEach((f) => f.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const o = f.querySelector('[data-out]'); if (o) { o.hidden = false; o.textContent = '템플릿 미리보기라 실제로 접수되지 않아요. 제작하면 이 자리에 실제 예약·상담 접수가 연결됩니다.'; }
+  }));
+  // 탭
+  document.querySelectorAll('[data-tabs]').forEach((t) => {
+    const bs = [...t.querySelectorAll('[role=tab]')], ps = [...t.querySelectorAll('[role=tabpanel]')];
+    bs.forEach((b, i) => b.addEventListener('click', () => { bs.forEach((x, j) => { x.setAttribute('aria-selected', String(i === j)); ps[j].hidden = i !== j; }); }));
+  });
+})();
+</script>
+</body>
+</html>

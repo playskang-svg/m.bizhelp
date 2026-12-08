@@ -1,0 +1,66 @@
+[
+  {
+    "id": "hero",
+    "src": "https://images.unsplash.com/photo-1738566061846-610d6620720d?auto=format&fit=crop&w=900&h=1125&q=75",
+    "ratio": "4:5",
+    "prompt": "Korean tax accountant in a navy blazer explaining documents to a small business owner across a desk in a bright modern office, Korean setting, Korean people where people appear, no text, no letters, no logos, no signage, photorealistic photo, natural light, 35mm",
+    "alt": "상담실에서 상담자가 설명하는 모습",
+    "page": "index"
+  },
+  {
+    "id": "svc-tax",
+    "src": "https://images.unsplash.com/photo-1758691737605-69a0e78bd193?auto=format&fit=crop&w=800&h=600&q=75",
+    "ratio": "4:3",
+    "prompt": "Smiling Korean accountant with glasses reviewing a laptop spreadsheet at an office desk, Korean setting, Korean people where people appear, no text, no letters, no logos, no signage, photorealistic photo, natural light, 35mm",
+    "alt": "안경을 쓰고 미소 짓는 세무사",
+    "page": "services/"
+  },
+  {
+    "id": "svc-labor",
+    "src": "https://images.unsplash.com/photo-1517502884422-41eaead166d4?auto=format&fit=crop&w=800&h=600&q=75",
+    "ratio": "4:3",
+    "prompt": "Korean labor consultant and a cafe owner talking at a small table with an employment contract and pen, Korean setting, Korean people where people appear, no text, no letters, no logos, no signage, photorealistic photo, natural light, 35mm",
+    "alt": "상담 테이블에서 대화하는 모습",
+    "page": "services/"
+  },
+  {
+    "id": "svc-admin",
+    "src": "https://images.unsplash.com/photo-1543132220-4bf3de6e10ae?auto=format&fit=crop&w=800&h=600&q=75",
+    "ratio": "4:3",
+    "prompt": "Korean administrative agent in a suit organizing permit application documents in folders at a desk, Korean setting, Korean people where people appear, no text, no letters, no logos, no signage, photorealistic photo, natural light, 35mm",
+    "alt": "정장을 입은 전문가",
+    "page": "services/"
+  },
+  {
+    "id": "p1",
+    "src": "https://images.unsplash.com/photo-1665224752136-4dbe2dfc8195?auto=format&fit=crop&w=600&h=750&q=75",
+    "ratio": "4:5",
+    "prompt": "Portrait of a confident Korean male tax accountant in his 40s in a dark suit, arms crossed, office background softly blurred, Korean setting, Korean people where people appear, no text, no letters, no logos, no signage, photorealistic photo, natural light, 35mm",
+    "alt": "대표 세무사",
+    "page": "about/"
+  },
+  {
+    "id": "p2",
+    "src": "https://images.unsplash.com/photo-1736939666660-d4c776e0532c?auto=format&fit=crop&w=600&h=750&q=75",
+    "ratio": "4:5",
+    "prompt": "Portrait of a Korean female labor attorney in her 30s holding a document folder, bright office background, Korean setting, Korean people where people appear, no text, no letters, no logos, no signage, photorealistic photo, natural light, 35mm",
+    "alt": "서류철을 든 노무사",
+    "page": "about/"
+  },
+  {
+    "id": "p3",
+    "src": "https://images.unsplash.com/photo-1758691737605-69a0e78bd193?auto=format&fit=crop&w=600&h=750&q=75",
+    "ratio": "4:5",
+    "prompt": "Portrait of a friendly Korean administrative agent with glasses in his 30s in a shirt and tie, smiling, office, Korean setting, Korean people where people appear, no text, no letters, no logos, no signage, photorealistic photo, natural light, 35mm",
+    "alt": "미소 짓는 행정사",
+    "page": "about/"
+  },
+  {
+    "id": "office",
+    "src": "https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=900&h=600&q=75",
+    "ratio": "3:2",
+    "prompt": "Bright modern Korean small professional office with a consultation table, bookshelves of binders and large windows, no people, Korean setting, Korean people where people appear, no text, no letters, no logos, no signage, photorealistic photo, natural light, 35mm",
+    "alt": "창이 넓은 사무실",
+    "page": "about/"
+  }
+]

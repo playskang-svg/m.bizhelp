@@ -1,0 +1,107 @@
+[
+  {
+    "id": "hero",
+    "src": "https://assets.mixkit.co/videos/49556/49556-thumb-720-0.jpg",
+    "ratio": "16:9",
+    "prompt": "wide cinematic shot of a Korean female hairstylist blow-drying a Korean woman's long glossy hair, dark moody salon with warm brass lamps. Setting: a calm boutique hair salon in Seongsu, Seoul, warm dark interior with cream accents and brass details. photorealistic, shot in South Korea, Korean people, natural skin texture, soft natural light, shallow depth of field, editorial commercial photography, no text, no letters, no logos, no watermark.",
+    "alt": "살롱에서 디자이너가 긴 머리를 드라이하는 모습"
+  },
+  {
+    "id": "hero-video",
+    "type": "video",
+    "src": "https://assets.mixkit.co/videos/49556/49556-720.mp4",
+    "from": "hero",
+    "prompt": "5-second shot: slow dolly-in toward the stylist and client while hair moves gently in the airflow. Smooth stabilized camera, realistic motion, seamless loop feel, no text."
+  },
+  {
+    "id": "process",
+    "src": "https://assets.mixkit.co/videos/33481/33481-thumb-720-0.jpg",
+    "ratio": "16:9",
+    "prompt": "close-up of scissors precisely cutting the tips of a Korean woman's straight hair, comb in the other hand, dark background. Setting: a calm boutique hair salon in Seongsu, Seoul, warm dark interior with cream accents and brass details. photorealistic, shot in South Korea, Korean people, natural skin texture, soft natural light, shallow depth of field, editorial commercial photography, no text, no letters, no logos, no watermark.",
+    "alt": "가위로 머리 끝을 다듬는 손"
+  },
+  {
+    "id": "process-video",
+    "type": "video",
+    "src": "https://assets.mixkit.co/videos/33481/33481-720.mp4",
+    "from": "process",
+    "prompt": "5-second shot: slow lateral tracking shot along the hair as the scissors close, hair strands falling. Smooth continuous motion suitable for scroll scrubbing, no cuts, no text."
+  },
+  {
+    "id": "img-01",
+    "src": "https://assets.mixkit.co/videos/40126/40126-thumb-720-0.jpg",
+    "ratio": "3:4",
+    "prompt": "a Korean male hairstylist in a black apron trimming a client's bob haircut in front of a large round mirror. Setting: a calm boutique hair salon in Seongsu, Seoul, warm dark interior with cream accents and brass details. photorealistic, shot in South Korea, Korean people, natural skin texture, soft natural light, shallow depth of field, editorial commercial photography, no text, no letters, no logos, no watermark.",
+    "alt": "살롱에서 디자이너가 머리를 다듬는 모습"
+  },
+  {
+    "id": "img-02",
+    "src": "https://assets.mixkit.co/videos/43232/43232-thumb-720-0.jpg",
+    "ratio": "3:4",
+    "prompt": "portrait of a Korean female head stylist in her 40s, black outfit, holding scissors and comb, confident gentle smile. Setting: a calm boutique hair salon in Seongsu, Seoul, warm dark interior with cream accents and brass details. photorealistic, shot in South Korea, Korean people, natural skin texture, soft natural light, shallow depth of field, editorial commercial photography, no text, no letters, no logos, no watermark.",
+    "alt": "원장 서윤 디자이너"
+  },
+  {
+    "id": "img-03",
+    "src": "https://assets.mixkit.co/videos/33481/33481-thumb-720-0.jpg",
+    "ratio": "3:4",
+    "prompt": "portrait of a Korean male stylist in his 30s with neat short hair, working on a man's two-block haircut. Setting: a calm boutique hair salon in Seongsu, Seoul, warm dark interior with cream accents and brass details. photorealistic, shot in South Korea, Korean people, natural skin texture, soft natural light, shallow depth of field, editorial commercial photography, no text, no letters, no logos, no watermark.",
+    "alt": "실장 도현 디자이너"
+  },
+  {
+    "id": "img-04",
+    "src": "https://assets.mixkit.co/videos/49556/49556-thumb-720-0.jpg",
+    "ratio": "3:4",
+    "prompt": "portrait of a young Korean female colorist applying hair color with a brush, foils on the counter. Setting: a calm boutique hair salon in Seongsu, Seoul, warm dark interior with cream accents and brass details. photorealistic, shot in South Korea, Korean people, natural skin texture, soft natural light, shallow depth of field, editorial commercial photography, no text, no letters, no logos, no watermark.",
+    "alt": "디자이너 하린"
+  },
+  {
+    "id": "img-05",
+    "src": "https://assets.mixkit.co/videos/14336/14336-thumb-720-0.jpg",
+    "ratio": "3:4",
+    "prompt": "portrait of a Korean female stylist in her 30s doing a scalp care treatment at the shampoo station. Setting: a calm boutique hair salon in Seongsu, Seoul, warm dark interior with cream accents and brass details. photorealistic, shot in South Korea, Korean people, natural skin texture, soft natural light, shallow depth of field, editorial commercial photography, no text, no letters, no logos, no watermark.",
+    "alt": "디자이너 지우"
+  },
+  {
+    "id": "img-06",
+    "src": "https://assets.mixkit.co/videos/16031/16031-thumb-720-0.jpg",
+    "ratio": "3:4",
+    "prompt": "back view of a Korean woman with freshly styled soft waves, salon mirror reflection. Setting: a calm boutique hair salon in Seongsu, Seoul, warm dark interior with cream accents and brass details. photorealistic, shot in South Korea, Korean people, natural skin texture, soft natural light, shallow depth of field, editorial commercial photography, no text, no letters, no logos, no watermark.",
+    "alt": "웨이브를 완성한 뒷머리"
+  },
+  {
+    "id": "img-07",
+    "src": "https://assets.mixkit.co/videos/40121/40121-thumb-720-0.jpg",
+    "ratio": "3:4",
+    "prompt": "detail of salon tools on a dark walnut counter: scissors, round brush, clips, warm light. Setting: a calm boutique hair salon in Seongsu, Seoul, warm dark interior with cream accents and brass details. photorealistic, shot in South Korea, Korean people, natural skin texture, soft natural light, shallow depth of field, editorial commercial photography, no text, no letters, no logos, no watermark.",
+    "alt": "살롱 도구"
+  },
+  {
+    "id": "img-08",
+    "src": "https://assets.mixkit.co/videos/16047/16047-thumb-720-0.jpg",
+    "ratio": "3:4",
+    "prompt": "Korean man getting a clean side-part cut, stylist using clippers, monochrome-toned interior. Setting: a calm boutique hair salon in Seongsu, Seoul, warm dark interior with cream accents and brass details. photorealistic, shot in South Korea, Korean people, natural skin texture, soft natural light, shallow depth of field, editorial commercial photography, no text, no letters, no logos, no watermark.",
+    "alt": "남성 커트 장면"
+  },
+  {
+    "id": "img-09",
+    "src": "https://assets.mixkit.co/videos/11662/11662-thumb-720-0.jpg",
+    "ratio": "3:4",
+    "prompt": "stylist rinsing a client's hair at a backwash basin, steam and soft light. Setting: a calm boutique hair salon in Seongsu, Seoul, warm dark interior with cream accents and brass details. photorealistic, shot in South Korea, Korean people, natural skin texture, soft natural light, shallow depth of field, editorial commercial photography, no text, no letters, no logos, no watermark.",
+    "alt": "샴푸 장면"
+  },
+  {
+    "id": "img-10",
+    "src": "https://assets.mixkit.co/videos/40128/40128-thumb-720-0.jpg",
+    "ratio": "3:4",
+    "prompt": "Korean woman smiling at mirror after a layered haircut, stylist adjusting the ends. Setting: a calm boutique hair salon in Seongsu, Seoul, warm dark interior with cream accents and brass details. photorealistic, shot in South Korea, Korean people, natural skin texture, soft natural light, shallow depth of field, editorial commercial photography, no text, no letters, no logos, no watermark.",
+    "alt": "시술 후 거울을 보는 고객"
+  },
+  {
+    "id": "img-11",
+    "src": "https://assets.mixkit.co/videos/40127/40127-thumb-720-0.jpg",
+    "ratio": "3:4",
+    "prompt": "empty boutique salon interior at evening, two styling chairs, round mirrors, warm lamps. Setting: a calm boutique hair salon in Seongsu, Seoul, warm dark interior with cream accents and brass details. photorealistic, shot in South Korea, Korean people, natural skin texture, soft natural light, shallow depth of field, editorial commercial photography, no text, no letters, no logos, no watermark.",
+    "alt": "살롱 인테리어"
+  }
+]

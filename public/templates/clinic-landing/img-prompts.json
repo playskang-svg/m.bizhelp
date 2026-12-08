@@ -1,0 +1,16 @@
+[
+  {
+    "id": "hero",
+    "src": "https://images.unsplash.com/photo-1666214280557-f1b5022eb634?auto=format&fit=crop&w=1800&h=780&q=75",
+    "ratio": "21:9",
+    "prompt": "Korean doctor in a white coat explaining health checkup results on a monitor to a middle-aged Korean patient in a bright clean clinic room, calm and trustworthy, no text, no letters, no logos, no signage, photorealistic photo, natural light",
+    "alt": "검사 영상을 보며 결과를 설명하는 의사"
+  },
+  {
+    "id": "flow",
+    "src": "https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=1000&h=750&q=75",
+    "ratio": "4:3",
+    "prompt": "Korean nurse in scrubs kindly guiding a middle-aged Korean patient at a clinic reception desk, clean bright interior, no text, no letters, no logos, no signage, photorealistic photo, natural light",
+    "alt": "건강검진 안내를 받는 모습"
+  }
+]

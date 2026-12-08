@@ -1,0 +1,23 @@
+[
+  {
+    "id": "why-move",
+    "src": "https://images.unsplash.com/photo-1714647211902-bb711d643a17?auto=format&fit=crop&w=900&h=600&q=75",
+    "ratio": "3:2",
+    "prompt": "Korean movers in matching uniforms carrying labeled moving boxes out of an apartment, bright day, no text, no letters, no logos, no signage, photorealistic photo, natural light",
+    "alt": "이삿짐 상자를 옮기는 작업자"
+  },
+  {
+    "id": "why-clean",
+    "src": "https://images.unsplash.com/photo-1718152421680-d1580e843cc9?auto=format&fit=crop&w=900&h=600&q=75",
+    "ratio": "3:2",
+    "prompt": "Korean cleaning crew member in a yellow vest operating a floor scrubber in an empty new apartment, no text, no letters, no logos, no signage, photorealistic photo, natural light",
+    "alt": "바닥 청소 장비를 다루는 작업자"
+  },
+  {
+    "id": "why-pest",
+    "src": "https://images.unsplash.com/photo-1662309376159-b95fb193d96b?auto=format&fit=crop&w=900&h=600&q=75",
+    "ratio": "3:2",
+    "prompt": "Pest control technician in protective gear spraying along a kitchen baseboard in a Korean apartment, face covered by mask, no text, no letters, no logos, no signage, photorealistic photo, natural light",
+    "alt": "벽에 걸린 주황색 안전모와 형광 안전 조끼"
+  }
+]

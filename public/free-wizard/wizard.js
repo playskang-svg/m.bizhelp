@@ -169,6 +169,8 @@ ${typeBlock(m)}${m.type !== 'contact' ? photoBlock(m) : ''}</div></details>`; })
     let list = CFG.templates.filter((t) => want.includes(t.slug) || want.includes(t.cat) || (t.inds || []).includes(i?.key));
     if (!list.length) list = CFG.templates;
     const pt = S.pageType || 'one';
+    // 고른 홈페이지 종류(여러 페이지·쇼핑몰·랜딩)가 이 업종에 없으면 다른 업종의 같은 종류 템플릿도 보여 준다
+    for (const k of ['free', 'pro']) if (!list.some((t) => (t.kind || 'one') === pt && (t.tier === 'pro') === (k === 'pro'))) list = list.concat(CFG.templates.filter((t) => (t.kind || 'one') === pt && (t.tier === 'pro') === (k === 'pro') && !list.includes(t)));
     list = [...list].sort((a, b) => (b.kind === pt) - (a.kind === pt) || (a.tier === 'pro') - (b.tier === 'pro'));
     const free = list.filter((t) => t.tier !== 'pro'), pro = list.filter((t) => t.tier === 'pro');
     const card = (t) => { const lock = t.tier === 'pro' && !proOk(); return `<div class="tpw${t.tier === 'pro' ? ' pro' : ''}"><button type="button" class="tp${lock ? ' locked' : ''}" data-act="${lock ? 'locked' : 'pick'}" data-k="design.template" data-v="${t.slug}" aria-pressed="${S.design.template === t.slug}"${lock ? ' aria-disabled="true"' : ''}><img src="/img/shots/${t.slug}-m.webp" alt="" loading="lazy" onerror="this.style.visibility='hidden'">${t.tier === 'pro' ? `<span class="tpl-lock">${lock ? '🔒 ' : ''}유료 · 영상</span>` : ''}<div><b>${esc(t.name)}</b>${esc(t.title)}<em class="tpk">${KIND_L[t.kind] || '한 페이지'}</em></div></button><a class="tpv" href="/templates/${t.slug}/" target="_blank" rel="noopener">미리보기</a></div>`; };

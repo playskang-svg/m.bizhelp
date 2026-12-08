@@ -1,0 +1,107 @@
+[
+  {
+    "id": "hero",
+    "src": "https://assets.mixkit.co/videos/15806/15806-thumb-720-0.jpg",
+    "ratio": "16:9",
+    "prompt": "close-up of a Korean nail artist painting soft pink gel polish on a client's nails, pastel background, bright airy light. Setting: a bright pastel nail and eyelash studio in Haeundae, Busan, pink and lavender tones, clean white desks. photorealistic, shot in South Korea, Korean people, natural skin texture, soft natural light, shallow depth of field, editorial commercial photography, no text, no letters, no logos, no watermark.",
+    "alt": "파스텔 젤네일을 바르는 손"
+  },
+  {
+    "id": "hero-video",
+    "type": "video",
+    "src": "https://assets.mixkit.co/videos/15806/15806-720.mp4",
+    "from": "hero",
+    "prompt": "5-second shot: slow push-in on the brush stroke across the nail, gentle bokeh shift. Smooth stabilized camera, realistic motion, seamless loop feel, no text."
+  },
+  {
+    "id": "process",
+    "src": "https://assets.mixkit.co/videos/13088/13088-thumb-720-0.jpg",
+    "ratio": "3:4",
+    "prompt": "macro of a nail technician doing cuticle care with a small pusher, then curing gel under a small LED lamp. Setting: a bright pastel nail and eyelash studio in Haeundae, Busan, pink and lavender tones, clean white desks. photorealistic, shot in South Korea, Korean people, natural skin texture, soft natural light, shallow depth of field, editorial commercial photography, no text, no letters, no logos, no watermark.",
+    "alt": "큐티클 케어와 젤 경화"
+  },
+  {
+    "id": "process-video",
+    "type": "video",
+    "src": "https://assets.mixkit.co/videos/13088/13088-720.mp4",
+    "from": "process",
+    "prompt": "5-second shot: slow overhead tilt from the cuticle pusher to the glowing LED lamp. Smooth continuous motion suitable for scroll scrubbing, no cuts, no text."
+  },
+  {
+    "id": "img-01",
+    "src": "https://assets.mixkit.co/videos/13088/13088-thumb-720-0.jpg",
+    "ratio": "1:1",
+    "prompt": "elegant hand with glossy red gel nails and a small gold art detail, resting on pink fabric. Setting: a bright pastel nail and eyelash studio in Haeundae, Busan, pink and lavender tones, clean white desks. photorealistic, shot in South Korea, Korean people, natural skin texture, soft natural light, shallow depth of field, editorial commercial photography, no text, no letters, no logos, no watermark.",
+    "alt": "빨간 젤네일 아트를 한 손"
+  },
+  {
+    "id": "img-02",
+    "src": "https://assets.mixkit.co/videos/15804/15804-thumb-720-0.jpg",
+    "ratio": "3:4",
+    "prompt": "hand with milky pink french gel nails holding a ceramic cup. Setting: a bright pastel nail and eyelash studio in Haeundae, Busan, pink and lavender tones, clean white desks. photorealistic, shot in South Korea, Korean people, natural skin texture, soft natural light, shallow depth of field, editorial commercial photography, no text, no letters, no logos, no watermark.",
+    "alt": "네일 디자인 예시 1"
+  },
+  {
+    "id": "img-03",
+    "src": "https://assets.mixkit.co/videos/7167/7167-thumb-720-0.jpg",
+    "ratio": "3:4",
+    "prompt": "hand with lavender gradient gel nails and tiny pearl decorations. Setting: a bright pastel nail and eyelash studio in Haeundae, Busan, pink and lavender tones, clean white desks. photorealistic, shot in South Korea, Korean people, natural skin texture, soft natural light, shallow depth of field, editorial commercial photography, no text, no letters, no logos, no watermark.",
+    "alt": "네일 디자인 예시 2"
+  },
+  {
+    "id": "img-04",
+    "src": "https://assets.mixkit.co/videos/15806/15806-thumb-720-0.jpg",
+    "ratio": "3:4",
+    "prompt": "hand with minimal nude nails and thin silver line art. Setting: a bright pastel nail and eyelash studio in Haeundae, Busan, pink and lavender tones, clean white desks. photorealistic, shot in South Korea, Korean people, natural skin texture, soft natural light, shallow depth of field, editorial commercial photography, no text, no letters, no logos, no watermark.",
+    "alt": "네일 디자인 예시 3"
+  },
+  {
+    "id": "img-05",
+    "src": "https://assets.mixkit.co/videos/13082/13082-thumb-720-0.jpg",
+    "ratio": "3:4",
+    "prompt": "hand with mint and white checkered nail art on a pastel backdrop. Setting: a bright pastel nail and eyelash studio in Haeundae, Busan, pink and lavender tones, clean white desks. photorealistic, shot in South Korea, Korean people, natural skin texture, soft natural light, shallow depth of field, editorial commercial photography, no text, no letters, no logos, no watermark.",
+    "alt": "네일 디자인 예시 4"
+  },
+  {
+    "id": "img-06",
+    "src": "https://assets.mixkit.co/videos/15835/15835-thumb-720-0.jpg",
+    "ratio": "3:4",
+    "prompt": "hand with deep burgundy winter nails and glitter accent. Setting: a bright pastel nail and eyelash studio in Haeundae, Busan, pink and lavender tones, clean white desks. photorealistic, shot in South Korea, Korean people, natural skin texture, soft natural light, shallow depth of field, editorial commercial photography, no text, no letters, no logos, no watermark.",
+    "alt": "네일 디자인 예시 5"
+  },
+  {
+    "id": "img-07",
+    "src": "https://assets.mixkit.co/videos/13087/13087-thumb-720-0.jpg",
+    "ratio": "3:4",
+    "prompt": "hand with soft cherry blossom flower nail art. Setting: a bright pastel nail and eyelash studio in Haeundae, Busan, pink and lavender tones, clean white desks. photorealistic, shot in South Korea, Korean people, natural skin texture, soft natural light, shallow depth of field, editorial commercial photography, no text, no letters, no logos, no watermark.",
+    "alt": "네일 디자인 예시 6"
+  },
+  {
+    "id": "img-08",
+    "src": "https://assets.mixkit.co/videos/15125/15125-thumb-720-0.jpg",
+    "ratio": "3:4",
+    "prompt": "hand with chrome glazed donut style nails catching light. Setting: a bright pastel nail and eyelash studio in Haeundae, Busan, pink and lavender tones, clean white desks. photorealistic, shot in South Korea, Korean people, natural skin texture, soft natural light, shallow depth of field, editorial commercial photography, no text, no letters, no logos, no watermark.",
+    "alt": "네일 디자인 예시 7"
+  },
+  {
+    "id": "img-09",
+    "src": "https://assets.mixkit.co/videos/7166/7166-thumb-720-0.jpg",
+    "ratio": "1:1",
+    "prompt": "Korean female nail artist in her 30s at her desk holding a brush, pastel studio, friendly smile. Setting: a bright pastel nail and eyelash studio in Haeundae, Busan, pink and lavender tones, clean white desks. photorealistic, shot in South Korea, Korean people, natural skin texture, soft natural light, shallow depth of field, editorial commercial photography, no text, no letters, no logos, no watermark.",
+    "alt": "원장 소이"
+  },
+  {
+    "id": "img-10",
+    "src": "https://assets.mixkit.co/videos/13083/13083-thumb-720-0.jpg",
+    "ratio": "1:1",
+    "prompt": "Korean female lash artist applying eyelash extensions to a client lying down, ring light. Setting: a bright pastel nail and eyelash studio in Haeundae, Busan, pink and lavender tones, clean white desks. photorealistic, shot in South Korea, Korean people, natural skin texture, soft natural light, shallow depth of field, editorial commercial photography, no text, no letters, no logos, no watermark.",
+    "alt": "아티스트 유나"
+  },
+  {
+    "id": "img-11",
+    "src": "https://assets.mixkit.co/videos/13086/13086-thumb-720-0.jpg",
+    "ratio": "1:1",
+    "prompt": "Korean female artist doing a pedicure with care, clean towels, soft light. Setting: a bright pastel nail and eyelash studio in Haeundae, Busan, pink and lavender tones, clean white desks. photorealistic, shot in South Korea, Korean people, natural skin texture, soft natural light, shallow depth of field, editorial commercial photography, no text, no letters, no logos, no watermark.",
+    "alt": "아티스트 채원"
+  }
+]

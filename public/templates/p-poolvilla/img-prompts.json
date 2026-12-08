@@ -1,0 +1,146 @@
+[
+ {
+  "id": "hero",
+  "src": "https://images.unsplash.com/photo-1600011689032-8b628b8a8747?auto=format&fit=crop&w=1920&q=65",
+  "ratio": "16:9",
+  "prompt": "Private infinity pool villa on the Yangyang coast of Korea at golden hour, white modern villa, pool edge merging with the East Sea, a Korean couple walking by the pool, photorealistic editorial photography, set in South Korea, any people are Korean, no text, no letters, no logos, no watermark",
+  "alt": "바다를 향한 풀빌라",
+  "file": "index.html"
+ },
+ {
+  "id": "hero-video",
+  "type": "video",
+  "src": "https://videos.pexels.com/video-files/29743154/12785060_1280_720_30fps.mp4",
+  "from": "hero",
+  "ratio": "16:9",
+  "prompt": "Slow drone push forward over the infinity pool toward the sea at sunset, 5 seconds, gentle ripples"
+ },
+ {
+  "id": "about",
+  "src": "https://images.unsplash.com/photo-1584132967334-10e028bd69f7?auto=format&fit=crop&w=900&q=70",
+  "ratio": "4:5",
+  "prompt": "Wooden deck with a pool overlooking the sea and pine trees, Korean east coast, morning, photorealistic editorial photography, set in South Korea, any people are Korean, no text, no letters, no logos, no watermark",
+  "alt": "바다가 보이는 데크",
+  "file": "index.html"
+ },
+ {
+  "id": "villa1-1",
+  "src": "https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=1100&q=70",
+  "ratio": "16:11",
+  "prompt": "Two-storey white modern pool villa with a rectangular heated pool, sea view, clear sky, photorealistic editorial photography, set in South Korea, any people are Korean, no text, no letters, no logos, no watermark",
+  "alt": "오션 스위트 외관",
+  "file": "index.html"
+ },
+ {
+  "id": "villa1-2",
+  "src": "https://images.unsplash.com/photo-1596394516093-501ba68a0ba6?auto=format&fit=crop&w=1100&q=70",
+  "ratio": "16:11",
+  "prompt": "Bedroom of a pool villa with king bed and floor-to-ceiling window showing mountains and sea, photorealistic editorial photography, set in South Korea, any people are Korean, no text, no letters, no logos, no watermark",
+  "alt": "오션 스위트 침실",
+  "file": "index.html"
+ },
+ {
+  "id": "villa2-1",
+  "src": "https://images.unsplash.com/photo-1580587771525-78b9dba3b914?auto=format&fit=crop&w=1100&q=70",
+  "ratio": "16:11",
+  "prompt": "Single-storey modern villa with lawn and pool at sunset, warm sky reflections, photorealistic editorial photography, set in South Korea, any people are Korean, no text, no letters, no logos, no watermark",
+  "alt": "선셋 빌라 외관",
+  "file": "index.html"
+ },
+ {
+  "id": "villa2-2",
+  "src": "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=1100&q=70",
+  "ratio": "16:11",
+  "prompt": "Cozy villa bedroom with white linen and warm lamps, photorealistic editorial photography, set in South Korea, any people are Korean, no text, no letters, no logos, no watermark",
+  "alt": "선셋 빌라 침실",
+  "file": "index.html"
+ },
+ {
+  "id": "villa3-1",
+  "src": "https://images.unsplash.com/photo-1602343168117-bb8ffe3e2e9f?auto=format&fit=crop&w=1100&q=70",
+  "ratio": "16:11",
+  "prompt": "White villa with garden lawn and pool, small dog-friendly fence, greenery, photorealistic editorial photography, set in South Korea, any people are Korean, no text, no letters, no logos, no watermark",
+  "alt": "가든 빌라 외관",
+  "file": "index.html"
+ },
+ {
+  "id": "villa3-2",
+  "src": "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1100&q=70",
+  "ratio": "16:11",
+  "prompt": "Pool terrace at dusk with sun loungers and warm lights, photorealistic editorial photography, set in South Korea, any people are Korean, no text, no letters, no logos, no watermark",
+  "alt": "가든 빌라 테라스",
+  "file": "index.html"
+ },
+ {
+  "id": "scrub-poster",
+  "src": "https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&w=1600&q=60",
+  "ratio": "16:9",
+  "prompt": "Tropical-style villa pool surrounded by greenery, clear water, morning light, Korean resort, photorealistic editorial photography, set in South Korea, any people are Korean, no text, no letters, no logos, no watermark",
+  "alt": "수영장",
+  "file": "index.html"
+ },
+ {
+  "id": "scrub-video",
+  "type": "video",
+  "src": "https://videos.pexels.com/video-files/29395554/12661406_1280_720_50fps.mp4",
+  "from": "scrub-poster",
+  "ratio": "16:9",
+  "prompt": "From the poster frame: 5 second time-lapse feeling from afternoon to sunset to night with pool lights turning on, slow lateral camera move"
+ },
+ {
+  "id": "gal-1",
+  "src": "https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&w=700&q=65",
+  "ratio": "4:3",
+  "prompt": "Infinity pool facing the ocean with deck chairs, photorealistic editorial photography, set in South Korea, any people are Korean, no text, no letters, no logos, no watermark",
+  "alt": "바다 수영장",
+  "file": "index.html"
+ },
+ {
+  "id": "gal-2",
+  "src": "https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?auto=format&fit=crop&w=700&h=900&q=65",
+  "ratio": "3:4",
+  "prompt": "Pool at twilight with tall palms and pink sky, photorealistic editorial photography, set in South Korea, any people are Korean, no text, no letters, no logos, no watermark",
+  "alt": "노을 수영장",
+  "file": "index.html"
+ },
+ {
+  "id": "gal-3",
+  "src": "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=700&q=65",
+  "ratio": "4:3",
+  "prompt": "Bedside with window view and linen curtains, photorealistic editorial photography, set in South Korea, any people are Korean, no text, no letters, no logos, no watermark",
+  "alt": "침실",
+  "file": "index.html"
+ },
+ {
+  "id": "gal-4",
+  "src": "https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&w=700&h=900&q=65",
+  "ratio": "3:4",
+  "prompt": "Pool surrounded by lush forest, aerial angle, photorealistic editorial photography, set in South Korea, any people are Korean, no text, no letters, no logos, no watermark",
+  "alt": "숲속 수영장",
+  "file": "index.html"
+ },
+ {
+  "id": "gal-5",
+  "src": "https://images.unsplash.com/photo-1600011689032-8b628b8a8747?auto=format&fit=crop&w=700&q=65",
+  "ratio": "4:3",
+  "prompt": "Pool reflecting a sunset sky, photorealistic editorial photography, set in South Korea, any people are Korean, no text, no letters, no logos, no watermark",
+  "alt": "노을",
+  "file": "index.html"
+ },
+ {
+  "id": "gal-6",
+  "src": "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=700&q=65",
+  "ratio": "4:3",
+  "prompt": "Evening terrace with warm lights by the pool, photorealistic editorial photography, set in South Korea, any people are Korean, no text, no letters, no logos, no watermark",
+  "alt": "저녁 테라스",
+  "file": "index.html"
+ },
+ {
+  "id": "map-bg",
+  "src": "https://images.unsplash.com/photo-1499793983690-e29da59ef1c2?auto=format&fit=crop&w=1000&q=55",
+  "ratio": "16:9",
+  "prompt": "Aerial view of Yangyang beach coastline in Korea with pine forest, photorealistic editorial photography, set in South Korea, any people are Korean, no text, no letters, no logos, no watermark",
+  "alt": "해변 전경",
+  "file": "index.html"
+ }
+]

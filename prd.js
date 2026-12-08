@@ -53,7 +53,7 @@ async function config(request, env) {
   const p = m ? null : await pendingOf(request, env).catch(() => null);
   return json({
     providers: socialProviders(env).map((k) => ({ key: k, label: PROVIDERS[k].label })),
-    templates: templates.map(({ slug, cat, name, title, tier, kind }) => ({ slug, cat, name, title, tier: tier || 'free', kind: kind || 'one' })),
+    templates: templates.map(({ slug, cat, name, title, tier, kind, inds }) => ({ slug, cat, name, title, tier: tier || 'free', kind: kind || 'one', inds: inds || [] })),
     paid: m ? await paidMember(env, m) : false,
     member: m ? { name: m.name, phone: m.phone, email: m.email } : null,
     pending: p ? { provider: p.p, label: PROVIDERS[p.p]?.label || p.p, name: p.name, email: p.email, phone: p.phone || '', fixed: !!(p.email && p.v) } : null,

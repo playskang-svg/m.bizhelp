@@ -1,0 +1,114 @@
+[
+  {
+    "id": "hero",
+    "src": "https://images.unsplash.com/photo-1698491973400-65c0cc1fb0ce?auto=format&fit=crop&w=1800&h=1100&q=72",
+    "ratio": "16:9",
+    "prompt": "Dramatic low-angle shot of a glossy red sports coupe in a dark premium detailing studio, LED light strips reflecting on paint, moody cinematic contrast, photorealistic, Korean detailing studio in Seoul, Korean technicians when people appear, no brand logos, no text, no license plate text, no watermark",
+    "alt": "어두운 작업장의 붉은 스포츠카"
+  },
+  {
+    "id": "hero-video",
+    "type": "video",
+    "src": "https://assets.mixkit.co/videos/74/74-720.mp4",
+    "from": "hero",
+    "prompt": "Slow 5-second orbit around the front quarter of the car, light reflections sliding across the paint, smooth gimbal motion"
+  },
+  {
+    "id": "scrub",
+    "src": "https://images.unsplash.com/photo-1761312834150-4beefff097a7?auto=format&fit=crop&w=1800&h=1100&q=72",
+    "ratio": "16:9",
+    "prompt": "Extreme close-up of a polished car body panel and headlight under studio lights, mirror-like reflection, photorealistic, Korean detailing studio in Seoul, Korean technicians when people appear, no brand logos, no text, no license plate text, no watermark",
+    "alt": "광택이 오른 차량 표면 근접 사진"
+  },
+  {
+    "id": "scrub-video",
+    "type": "video",
+    "src": "https://assets.mixkit.co/videos/63/63-720.mp4",
+    "from": "scrub",
+    "prompt": "Constant-speed 5-second slider move along the car body from headlight to rear, reflections flowing, suitable for scroll scrubbing"
+  },
+  {
+    "id": "svc-repair",
+    "src": "https://images.unsplash.com/photo-1654862848927-fd91673f954c?auto=format&fit=crop&w=900&h=1000&q=72",
+    "ratio": "4:5",
+    "prompt": "Imported sedan on a lift in a clean modern Korean auto repair shop, diagnostic tablet, photorealistic, Korean detailing studio in Seoul, Korean technicians when people appear, no brand logos, no text, no license plate text, no watermark",
+    "alt": "정비 리프트 위의 차량"
+  },
+  {
+    "id": "svc-polish",
+    "src": "https://images.unsplash.com/photo-1633014041037-f5446fb4ce99?auto=format&fit=crop&w=900&h=1000&q=72",
+    "ratio": "4:5",
+    "prompt": "Korean technician machine-polishing a black car hood, foam pad, inspection light, photorealistic, Korean detailing studio in Seoul, Korean technicians when people appear, no brand logos, no text, no license plate text, no watermark",
+    "alt": "광택 작업"
+  },
+  {
+    "id": "svc-ppf",
+    "src": "https://images.unsplash.com/photo-1708805282683-50a060eba80f?auto=format&fit=crop&w=900&h=1000&q=72",
+    "ratio": "4:5",
+    "prompt": "Technician applying clear paint protection film to a car bumper with squeegee, photorealistic, Korean detailing studio in Seoul, Korean technicians when people appear, no brand logos, no text, no license plate text, no watermark",
+    "alt": "보호 필름 작업"
+  },
+  {
+    "id": "svc-interior",
+    "src": "https://images.unsplash.com/photo-1667321206703-38b0596b395d?auto=format&fit=crop&w=900&h=1000&q=72",
+    "ratio": "4:5",
+    "prompt": "Luxury car interior with clean leather seats after detailing, soft light, photorealistic, Korean detailing studio in Seoul, Korean technicians when people appear, no brand logos, no text, no license plate text, no watermark",
+    "alt": "차량 실내"
+  },
+  {
+    "id": "svc-wash",
+    "src": "https://images.unsplash.com/photo-1652987086612-d948b775d358?auto=format&fit=crop&w=900&h=1000&q=72",
+    "ratio": "4:5",
+    "prompt": "Foam hand wash of a dark car in a covered wash bay, water droplets, photorealistic, Korean detailing studio in Seoul, Korean technicians when people appear, no brand logos, no text, no license plate text, no watermark",
+    "alt": "거품 세차"
+  },
+  {
+    "id": "svc-storage",
+    "src": "https://images.unsplash.com/photo-1598472057716-dcc2419b3d01?auto=format&fit=crop&w=900&h=1000&q=72",
+    "ratio": "4:5",
+    "prompt": "Sports car parked in a minimal clean garage with spotlight, photorealistic, Korean detailing studio in Seoul, Korean technicians when people appear, no brand logos, no text, no license plate text, no watermark",
+    "alt": "차고의 스포츠카"
+  },
+  {
+    "id": "gallery-1",
+    "src": "https://images.unsplash.com/photo-1761312834150-4beefff097a7?auto=format&fit=crop&w=600&h=800&q=72",
+    "ratio": "3:4",
+    "prompt": "Detailing work detail shot 1: polished headlight, photorealistic, Korean detailing studio in Seoul, Korean technicians when people appear, no brand logos, no text, no license plate text, no watermark",
+    "alt": "디테일링 작업 사진 1"
+  },
+  {
+    "id": "gallery-2",
+    "src": "https://images.unsplash.com/photo-1520340356584-f9917d1eea6f?auto=format&fit=crop&w=600&h=800&q=72",
+    "ratio": "3:4",
+    "prompt": "Detailing work detail shot 2: wheel and brake caliper close-up, photorealistic, Korean detailing studio in Seoul, Korean technicians when people appear, no brand logos, no text, no license plate text, no watermark",
+    "alt": "디테일링 작업 사진 2"
+  },
+  {
+    "id": "gallery-3",
+    "src": "https://images.unsplash.com/photo-1606873650325-b0db3fdc2c71?auto=format&fit=crop&w=600&h=800&q=72",
+    "ratio": "3:4",
+    "prompt": "Detailing work detail shot 3: stitched leather steering wheel, photorealistic, Korean detailing studio in Seoul, Korean technicians when people appear, no brand logos, no text, no license plate text, no watermark",
+    "alt": "디테일링 작업 사진 3"
+  },
+  {
+    "id": "gallery-4",
+    "src": "https://images.unsplash.com/photo-1632823469850-2f77dd9c7f93?auto=format&fit=crop&w=600&h=800&q=72",
+    "ratio": "3:4",
+    "prompt": "Detailing work detail shot 4: water beading on ceramic coating, photorealistic, Korean detailing studio in Seoul, Korean technicians when people appear, no brand logos, no text, no license plate text, no watermark",
+    "alt": "디테일링 작업 사진 4"
+  },
+  {
+    "id": "gallery-5",
+    "src": "https://images.unsplash.com/photo-1607860108855-64acf2078ed9?auto=format&fit=crop&w=600&h=800&q=72",
+    "ratio": "3:4",
+    "prompt": "Detailing work detail shot 5: technician inspecting paint with light, photorealistic, Korean detailing studio in Seoul, Korean technicians when people appear, no brand logos, no text, no license plate text, no watermark",
+    "alt": "디테일링 작업 사진 5"
+  },
+  {
+    "id": "gallery-6",
+    "src": "https://images.unsplash.com/photo-1698491973400-65c0cc1fb0ce?auto=format&fit=crop&w=600&h=800&q=72",
+    "ratio": "3:4",
+    "prompt": "Detailing work detail shot 6: finished car under studio light, photorealistic, Korean detailing studio in Seoul, Korean technicians when people appear, no brand logos, no text, no license plate text, no watermark",
+    "alt": "디테일링 작업 사진 6"
+  }
+]
