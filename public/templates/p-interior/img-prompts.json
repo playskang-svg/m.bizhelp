@@ -4,7 +4,10 @@
     "src": "https://images.unsplash.com/photo-1677568554453-ae5baf28da6c?auto=format&fit=crop&w=1800&h=1100&q=72",
     "ratio": "16:9",
     "prompt": "Sunlit minimalist living room in a renovated Seoul apartment, white oak floor, cream boucle sofa, linen curtains, large windows with city view, calm warm palette, photorealistic interior photography, Korean apartment, no people, no text, no logo, no watermark",
-    "alt": "햇빛이 드는 밝은 거실"
+    "alt": "햇빛이 드는 밝은 거실",
+    "out": "/templates/p-interior/img/hero.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/6896ece2-bbc0-4fac-a276-97a51ceab2bc/image-studio-6896ece2-bbc0-4fac-a276-97a51ceab2bc-1.png",
+    "cost": 97
   },
   {
     "id": "hero-video",
@@ -18,7 +21,10 @@
     "src": "https://images.unsplash.com/photo-1677568556685-09e40967e1f4?auto=format&fit=crop&w=1800&h=1100&q=72",
     "ratio": "16:9",
     "prompt": "Finished modern Korean apartment interior with open living-dining space, warm wood and plaster walls, soft evening light, photorealistic interior photography, Korean apartment, no people, no text, no logo, no watermark",
-    "alt": "시공이 끝난 거실과 다이닝"
+    "alt": "시공이 끝난 거실과 다이닝",
+    "out": "/templates/p-interior/img/scrub.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/27ae267b-8010-46db-86f8-3881350d02f4/image-studio-27ae267b-8010-46db-86f8-3881350d02f4-1.png",
+    "cost": 97
   },
   {
     "id": "scrub-video",
@@ -32,62 +38,89 @@
     "src": "https://images.unsplash.com/photo-1444419988131-046ed4e5ffd6?auto=format&fit=crop&w=1600&h=900&q=72",
     "ratio": "16:9",
     "prompt": "Old worn Korean apartment room before renovation, peeling wallpaper, damaged floor, same camera angle as the after shot, photorealistic interior photography, Korean apartment, no people, no text, no logo, no watermark",
-    "alt": "시공 전 방"
+    "alt": "시공 전 방",
+    "out": "/templates/p-interior/img/before.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/019ae6a9-ee4b-4587-ae14-e569fcbbe882/image-studio-019ae6a9-ee4b-4587-ae14-e569fcbbe882-1.png",
+    "cost": 97
   },
   {
     "id": "after",
     "src": "https://images.unsplash.com/photo-1677568556685-09e40967e1f4?auto=format&fit=crop&w=1600&h=900&q=72",
     "ratio": "16:9",
     "prompt": "The same room after renovation, bright oak floor, smooth white walls, large window, minimal furniture, identical camera angle, photorealistic interior photography, Korean apartment, no people, no text, no logo, no watermark",
-    "alt": "시공 후 거실"
+    "alt": "시공 후 거실",
+    "out": "/templates/p-interior/img/after.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/47c822c1-6511-48dc-8fd2-b72027d5a39c/image-studio-47c822c1-6511-48dc-8fd2-b72027d5a39c-1.png",
+    "cost": 97
   },
   {
     "id": "work-1",
     "src": "https://images.unsplash.com/photo-1677568554453-ae5baf28da6c?auto=format&fit=crop&w=800&h=1000&q=72",
     "ratio": "4:5",
     "prompt": "Portfolio photo of a renovated Korean space, living room with white oak, photorealistic interior photography, Korean apartment, no people, no text, no logo, no watermark",
-    "alt": "[아파트명] 34평 시공 사진"
+    "alt": "[아파트명] 34평 시공 사진",
+    "out": "/templates/p-interior/img/work-1.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/eae1db75-1056-4cc4-b155-93b399ab0ad2/image-studio-eae1db75-1056-4cc4-b155-93b399ab0ad2-1.png",
+    "cost": 97
   },
   {
     "id": "work-2",
     "src": "https://images.unsplash.com/photo-1772475385350-d130ebe22bf5?auto=format&fit=crop&w=800&h=1000&q=72",
     "ratio": "4:5",
     "prompt": "Portfolio photo of a renovated Korean space, kitchen with island table, photorealistic interior photography, Korean apartment, no people, no text, no logo, no watermark",
-    "alt": "[단지명] 42평 시공 사진"
+    "alt": "[단지명] 42평 시공 사진",
+    "out": "/templates/p-interior/img/work-2.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/db7a046c-4730-4f28-ab35-6e801f3652b9/image-studio-db7a046c-4730-4f28-ab35-6e801f3652b9-1.png",
+    "cost": 97
   },
   {
     "id": "work-3",
     "src": "https://images.unsplash.com/photo-1733426107854-ee00a25d72a7?auto=format&fit=crop&w=800&h=1000&q=72",
     "ratio": "4:5",
     "prompt": "Portfolio photo of a renovated Korean space, bathroom with window bathtub, photorealistic interior photography, Korean apartment, no people, no text, no logo, no watermark",
-    "alt": "[오피스텔] 욕실 시공 사진"
+    "alt": "[오피스텔] 욕실 시공 사진",
+    "out": "/templates/p-interior/img/work-3.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/39683f6f-c862-4cda-adb7-5d3b23a8fdc5/image-studio-39683f6f-c862-4cda-adb7-5d3b23a8fdc5-1.png",
+    "cost": 97
   },
   {
     "id": "work-4",
     "src": "https://images.unsplash.com/photo-1610276173132-c47d148ab626?auto=format&fit=crop&w=800&h=1000&q=72",
     "ratio": "4:5",
     "prompt": "Portfolio photo of a renovated Korean space, kitchen with wooden countertop and storage, photorealistic interior photography, Korean apartment, no people, no text, no logo, no watermark",
-    "alt": "[빌라] 24평 시공 사진"
+    "alt": "[빌라] 24평 시공 사진",
+    "out": "/templates/p-interior/img/work-4.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/200a34de-b586-4ca8-853d-d8a84bba9df4/image-studio-200a34de-b586-4ca8-853d-d8a84bba9df4-1.png",
+    "cost": 97
   },
   {
     "id": "work-5",
     "src": "https://images.unsplash.com/photo-1592106163564-ff2e75907459?auto=format&fit=crop&w=800&h=1000&q=72",
     "ratio": "4:5",
     "prompt": "Portfolio photo of a renovated Korean space, cafe with red accent and lighting, photorealistic interior photography, Korean apartment, no people, no text, no logo, no watermark",
-    "alt": "[카페명] 상가 시공 사진"
+    "alt": "[카페명] 상가 시공 사진",
+    "out": "/templates/p-interior/img/work-5.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/d73dee15-f1e5-42e4-8cd3-c84e1c4d09ea/image-studio-d73dee15-f1e5-42e4-8cd3-c84e1c4d09ea-1.png",
+    "cost": 97
   },
   {
     "id": "work-6",
     "src": "https://images.unsplash.com/photo-1590564310616-4984760edb51?auto=format&fit=crop&w=800&h=1000&q=72",
     "ratio": "4:5",
     "prompt": "Portfolio photo of a renovated Korean space, commercial lounge with curved mirror and pink tones, photorealistic interior photography, Korean apartment, no people, no text, no logo, no watermark",
-    "alt": "[라운지] 상업공간 시공 사진"
+    "alt": "[라운지] 상업공간 시공 사진",
+    "out": "/templates/p-interior/img/work-6.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/608d85a2-fe5e-4c8d-b3d3-fdfe099ff155/image-studio-608d85a2-fe5e-4c8d-b3d3-fdfe099ff155-1.png",
+    "cost": 97
   },
   {
     "id": "work-7",
     "src": "https://images.unsplash.com/photo-1733425844220-feab971190ff?auto=format&fit=crop&w=800&h=1000&q=72",
     "ratio": "4:5",
     "prompt": "Portfolio photo of a renovated Korean space, calm-toned bathroom with recessed faucet, photorealistic interior photography, Korean apartment, no people, no text, no logo, no watermark",
-    "alt": "[아파트명] 욕실 시공 사진"
+    "alt": "[아파트명] 욕실 시공 사진",
+    "out": "/templates/p-interior/img/work-7.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/9ab7c2a4-ea7d-4c91-a3f0-723c9fe324f4/image-studio-9ab7c2a4-ea7d-4c91-a3f0-723c9fe324f4-1.png",
+    "cost": 97
   }
 ]
