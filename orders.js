@@ -256,11 +256,29 @@ function sianOrderPage(env, url) {
     : `<label class="opt"><input type="checkbox" name="add_${k}" data-unit="${unit}">${n}<small>${won(unit)}원</small></label>`).join('');
   return shell(`${s.name} 새 홈페이지`, `
 <style>
-.hero{background:#18191b;color:#fff;border-radius:18px;padding:22px 18px;margin-bottom:14px}
-.hero .k{margin:0 0 4px;font-size:13px;font-weight:700;color:#ffb199}.hero h1{color:#fff;margin:0 0 8px;font-size:23px}.hero p{margin:0;color:#c9ccd3;font-size:14.5px}
-.vs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}.vs div{border-radius:12px;padding:12px;display:grid;gap:2px;font-size:13.5px}
-.vs small{font-weight:700;font-size:12px;opacity:.8}.vs b{font-size:16px;line-height:1.3;margin-bottom:4px}
-.vs .now{background:#3a1f19;color:#ffd5c9}.vs .new{background:#163322;color:#c8f1d6}.hero .note{color:#8a8f98}
+.hero{position:relative;overflow:hidden;isolation:isolate;background:#0c0e12;color:#fff;border-radius:22px;padding:24px 18px 20px;margin-bottom:14px;box-shadow:0 20px 50px -20px rgba(12,14,18,.6)}
+.hero::before{content:"";position:absolute;inset:-20px;z-index:-2;background:var(--ph) center/cover;opacity:.34;filter:blur(4px) saturate(1.25)}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(110% 60% at 0% 0%,rgba(255,74,31,.42),transparent 62%),radial-gradient(80% 50% at 100% 62%,rgba(74,222,128,.16),transparent 65%),linear-gradient(180deg,rgba(12,14,18,.5),rgba(12,14,18,.94) 72%)}
+.hero .k{display:inline-flex;align-items:center;gap:8px;margin:0 0 12px;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);font-size:12.5px;font-weight:700;color:#ffd6c9;backdrop-filter:blur(8px)}
+.hero .k i{width:7px;height:7px;border-radius:50%;background:#4ade80;animation:hpl 2s infinite}
+.hero h1{color:#fff;margin:0 0 10px;font-size:27px;line-height:1.25;letter-spacing:-.035em}
+.hero h1 span{background:linear-gradient(90deg,#ff6a3d,#ffc75a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{margin:0;color:#d3d6dc;font-size:14.5px}
+.dev{position:relative;display:block;margin:20px 2px 18px;padding-right:21%;color:#fff;text-decoration:none;animation:hfl 6s ease-in-out infinite}
+.dev .lap{display:block;border-radius:10px;overflow:hidden;background:#1f2228;border:1px solid rgba(255,255,255,.16);box-shadow:0 26px 50px -12px rgba(0,0,0,.7)}
+.dev .bar{display:flex;align-items:center;gap:5px;height:22px;padding:0 8px;background:#2a2d34}
+.dev .bar i{width:7px;height:7px;border-radius:50%;background:#ff5f57}.dev .bar i+i{background:#febc2e}.dev .bar i+i+i{background:#28c840}
+.dev .bar em{flex:1;margin-left:8px;font-style:normal;font-size:10.5px;color:#c5f2d4;background:#17191e;border-radius:6px;padding:2px 8px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dev .lap img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover}
+.dev .ph{position:absolute;right:0;bottom:-12px;width:26%;border-radius:14px;overflow:hidden;border:3px solid #0c0e12;outline:1px solid rgba(255,255,255,.28);box-shadow:0 20px 40px -8px rgba(0,0,0,.75);background:#000}
+.dev .ph img{display:block;width:100%;height:auto;aspect-ratio:300/650;object-fit:cover}
+.dev .go{position:absolute;left:10px;bottom:10px;font-size:12px;font-weight:700;background:rgba(12,14,18,.72);border:1px solid rgba(255,255,255,.2);padding:6px 11px;border-radius:999px;backdrop-filter:blur(6px)}
+@keyframes hfl{50%{transform:translateY(-6px)}}
+@keyframes hpl{0%{box-shadow:0 0 0 0 rgba(74,222,128,.7)}70%{box-shadow:0 0 0 9px rgba(74,222,128,0)}100%{box-shadow:0 0 0 0 rgba(74,222,128,0)}}
+@media (prefers-reduced-motion:reduce){.dev,.hero .k i{animation:none}}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}.vs div{border-radius:14px;padding:12px;display:grid;gap:2px;font-size:13.5px;backdrop-filter:blur(8px)}
+.vs small{font-weight:700;font-size:12px;opacity:.85}.vs b{font-size:16px;line-height:1.3;margin-bottom:4px}
+.vs .now{background:rgba(110,34,20,.55);border:1px solid rgba(255,140,110,.28);color:#ffd5c9}.vs .new{background:rgba(18,84,48,.55);border:1px solid rgba(120,230,160,.3);color:#c8f1d6}.vs .new b::before{content:"✓ "}.hero .note{color:#9aa0a8}
 .why{list-style:none;margin:0;padding:0;display:grid;gap:10px}.why li{padding-left:26px;position:relative;font-size:14px;color:var(--sub)}
 .why li::before{content:"✓";position:absolute;left:0;top:0;width:18px;height:18px;border-radius:50%;background:var(--ink);color:#fff;font-size:11px;display:grid;place-items:center;margin-top:3px}
 .why b{display:block;color:var(--ink);font-size:15px}
@@ -273,9 +291,10 @@ function sianOrderPage(env, url) {
 .opt input[type=number]{width:64px;margin-left:10px;font:inherit;padding:6px;border:1px solid var(--line);border-radius:8px;text-align:center}
 .sub{font-size:14px;font-weight:700;margin:14px 0 8px}
 </style>
-<div class="hero"><p class="k">${esc(s.name)} 전용으로 지어 둔 홈페이지</p>
-<h1>손님은 전화하기 전에<br>홈페이지부터 열어 봅니다</h1>
-<p>지금은 그 첫 화면에서 손님을 놓치고 있어요. 새 홈페이지는 바로 쓸 수 있게 준비돼 있습니다.</p>${vs}</div>
+<div class="hero" style="--ph:url('/img/sian/${esc(s.slug)}/hero.webp')"><p class="k"><i></i>${esc(s.name)} 전용으로 지어 둔 홈페이지</p>
+<h1>손님은 전화하기 전에<br><span>홈페이지부터</span> 열어 봅니다</h1>
+<p>지금은 그 첫 화면에서 손님을 놓치고 있어요. 새 홈페이지는 바로 쓸 수 있게 준비돼 있습니다.</p>
+<a class="dev" href="/sian/${esc(s.slug)}/?full=1" target="_blank" rel="noopener" aria-label="새 홈페이지 전체 미리보기"><span class="lap"><span class="bar"><i></i><i></i><i></i><em>🔒 m.bizhelp.kr/${esc(s.slug)}</em></span><img src="${esc(s.shotD2x || s.shotD)}" width="1280" height="800" alt="${esc(s.name)} 새 홈페이지 PC 화면"></span><span class="ph"><img src="${esc(s.shotM)}" width="300" height="650" alt="${esc(s.name)} 새 홈페이지 휴대폰 화면"></span><span class="go">전체 미리보기 ↗</span></a>${vs}</div>
 <div class="card"><ul class="why">
 <li><b>보안 경고 없이 열리는 온라인 건물</b>인증서 자동 갱신으로 만료 걱정이 없어요</li>
 <li><b>검색과 AI 답변에 잡히는 설계</b>구글·네이버, ChatGPT 같은 AI가 회사 정보를 정확히 가져가게(SEO·AEO·GEO)</li>
