@@ -13,10 +13,10 @@ const has = (f) => fs.existsSync(path.join(ROOT, 'public', 'img', 'shots', f));
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 // 밝은 화면과 어두운 화면을 번갈아, 무료(영상 포함)와 유료를 섞어 보여 준다(2026-12-08 사용자: 어두운 템플릿만 보이지 않게).
 const CH = [
-  { name: '돌봄·복지', slug: 'care-silver', pick: (t) => t.cat === '사회복지·돌봄', text: '어르신 수업, 주간보호, 아동 돌봄까지. 센터의 하루를 실제 장면처럼 보여 주고 상담 신청으로 이어져요.' },
+  { name: '인테리어·시공', slug: 'p-interior', pick: (t) => /interior|home-service/.test(t.slug), text: '완공 사진과 시공 과정을 넓게 보여 주고, 평형별 견적 문의와 현장 상담 예약으로 이어져요.' },
   { name: '물류·기업', slug: 'p-logi', pick: (t) => t.cat === '기업형' || (t.inds || []).includes('logi'), text: '화물 조회창을 첫 화면에 두고, 입고부터 배송까지 단계를 차례로 보여 줘요. 연혁, 인증, 견적 문의가 이어져요.' },
   { name: '병원·뷰티', slug: 'p-dental', pick: (t) => t.cat === '병원·뷰티', text: '진료·시술 과정을 차례차례 보여 주고, 의료진, 시간표, 예약 버튼을 가까이 두었어요.' },
-  { name: '인력·용역', slug: 'staff-agency', pick: (t) => t.cat === '인력·용역', text: '새벽 현장 배차부터 출근, 정산까지. 인력 요청과 구직 등록을 첫 화면에서 바로 받아요.' },
+  { name: '인력·돌봄', slug: 'staff-agency', pick: (t) => t.cat === '인력·용역' || t.cat === '사회복지·돌봄', text: '새벽 현장 배차부터 출근, 정산까지. 어르신 수업과 주간보호, 방문요양 센터의 하루도 실제 장면처럼 보여 줘요.' },
   { name: '교육·키즈', slug: 'p-kids', pick: (t) => t.cat === '교육', text: '수업 시간표와 선생님, 체험 신청을 한 흐름으로 묶었어요. 아이 사진 앨범과 공지도 들어가요.' },
   { name: '음식·쇼핑', slug: 'p-cafe', pick: (t) => t.cat === '음식·숙박' || t.kind === 'shop', text: '메뉴와 공간, 상품 목록과 장바구니, 예약 시간대까지. 원두몰은 용량·분쇄 선택과 정기구독도 있어요.' },
 ];

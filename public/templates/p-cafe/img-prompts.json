@@ -1,146 +1,191 @@
 [
- {
-  "id": "hero",
-  "src": "https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=900&q=70",
-  "ratio": "9:16",
-  "prompt": "Korean barista pouring a rosetta latte art into a ceramic cup at a sunlit specialty coffee bar, terracotta and cream tones, close-up of hands and cup, photorealistic editorial photography, set in South Korea, any people are Korean, no text, no letters, no logos, no watermark",
-  "alt": "라떼아트를 그리는 바리스타",
-  "file": "index.html"
- },
- {
-  "id": "hero-video",
-  "type": "video",
-  "src": "https://videos.pexels.com/video-files/34505177/14619761_720_1280_30fps.mp4",
-  "from": "hero",
-  "ratio": "9:16",
-  "prompt": "Vertical 9:16 macro of milk pouring and forming latte art, gentle slow motion, 5 seconds, warm morning light"
- },
- {
-  "id": "scrub-poster",
-  "src": "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1600&q=60",
-  "ratio": "16:9",
-  "prompt": "Three latte cups with latte art on a wooden counter of a cozy Korean roastery cafe, roaster machine softly blurred behind, warm light, photorealistic editorial photography, set in South Korea, any people are Korean, no text, no letters, no logos, no watermark",
-  "alt": "라떼 세 잔",
-  "file": "index.html"
- },
- {
-  "id": "scrub-video",
-  "type": "video",
-  "src": "https://videos.pexels.com/video-files/36881321/15623455_1280_720_30fps.mp4",
-  "from": "scrub-poster",
-  "ratio": "16:9",
-  "prompt": "From the poster frame: 5 second single take moving from green coffee beans to the roaster drum to espresso extraction to latte art pour, slow smooth camera"
- },
- {
-  "id": "subscribe",
-  "src": "https://images.unsplash.com/photo-1497935586351-b67a49e012bf?auto=format&fit=crop&w=1000&q=70",
-  "ratio": "4:3",
-  "prompt": "Freshly roasted coffee beans, a kraft paper coffee bag without any label text, and a cup of pour-over coffee on a wooden table, top-down, photorealistic editorial photography, set in South Korea, any people are Korean, no text, no letters, no logos, no watermark",
-  "alt": "원두와 커피잔",
-  "file": "index.html"
- },
- {
-  "id": "bakery-1",
-  "src": "https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=500&q=70",
-  "ratio": "1:1",
-  "prompt": "Two flaky butter croissants on a linen cloth, close-up, morning light, Korean bakery cafe, photorealistic editorial photography, set in South Korea, any people are Korean, no text, no letters, no logos, no watermark",
-  "alt": "크루아상",
-  "file": "index.html"
- },
- {
-  "id": "bakery-2",
-  "src": "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=500&q=70",
-  "ratio": "1:1",
-  "prompt": "Three rustic whole-wheat campagne loaves on a wooden board, flour dust, bakery, photorealistic editorial photography, set in South Korea, any people are Korean, no text, no letters, no logos, no watermark",
-  "alt": "캄파뉴",
-  "file": "index.html"
- },
- {
-  "id": "space-1",
-  "src": "https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=600&q=65",
-  "ratio": "3:4",
-  "prompt": "Bright minimalist Korean cafe interior with window seats, plants, light wood tables, afternoon sun, photorealistic editorial photography, set in South Korea, any people are Korean, no text, no letters, no logos, no watermark",
-  "alt": "카페 내부",
-  "file": "index.html"
- },
- {
-  "id": "space-2",
-  "src": "https://images.unsplash.com/photo-1507914372368-b2b085b925a1?auto=format&fit=crop&w=600&q=65",
-  "ratio": "3:4",
-  "prompt": "Smiling Korean female barista in a cream apron behind an espresso machine, photorealistic editorial photography, set in South Korea, any people are Korean, no text, no letters, no logos, no watermark",
-  "alt": "바리스타",
-  "file": "index.html"
- },
- {
-  "id": "space-3",
-  "src": "https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=600&q=65",
-  "ratio": "3:4",
-  "prompt": "Hand drip coffee being brewed with a gooseneck kettle into a glass server, close-up, photorealistic editorial photography, set in South Korea, any people are Korean, no text, no letters, no logos, no watermark",
-  "alt": "핸드드립",
-  "file": "index.html"
- },
- {
-  "id": "space-4",
-  "src": "https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&fit=crop&w=600&q=65",
-  "ratio": "3:4",
-  "prompt": "Cafe table by a large window with a cup of coffee and a book, soft sunlight, photorealistic editorial photography, set in South Korea, any people are Korean, no text, no letters, no logos, no watermark",
-  "alt": "창가 테이블",
-  "file": "index.html"
- },
- {
-  "id": "product-eth",
-  "src": "https://images.unsplash.com/photo-1447933601403-0c6688de566e?auto=format&fit=crop&w=700&h=525&q=70",
-  "ratio": "4:3",
-  "prompt": "Light roasted Ethiopian coffee beans in a small ceramic bowl with jasmine flowers and lemon peel, cream background, product shot, photorealistic editorial photography, set in South Korea, any people are Korean, no text, no letters, no logos, no watermark",
-  "alt": "예가체프 원두",
-  "file": "index.html (JS 상품 배열 P)"
- },
- {
-  "id": "product-col",
-  "src": "https://images.unsplash.com/photo-1497935586351-b67a49e012bf?auto=format&fit=crop&w=700&h=525&q=70",
-  "ratio": "4:3",
-  "prompt": "Medium roasted coffee beans with milk chocolate pieces and caramel, cream background, product shot, photorealistic editorial photography, set in South Korea, any people are Korean, no text, no letters, no logos, no watermark",
-  "alt": "콜롬비아 원두",
-  "file": "index.html (JS 상품 배열 P)"
- },
- {
-  "id": "product-ken",
-  "src": "https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=700&h=525&q=70",
-  "ratio": "4:3",
-  "prompt": "Coffee beans with blackcurrants and grapefruit slice, product shot on warm beige background, photorealistic editorial photography, set in South Korea, any people are Korean, no text, no letters, no logos, no watermark",
-  "alt": "케냐 원두",
-  "file": "index.html (JS 상품 배열 P)"
- },
- {
-  "id": "product-soop",
-  "src": "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=700&h=525&q=70",
-  "ratio": "4:3",
-  "prompt": "Dark roasted house blend coffee beans with hazelnuts on a terracotta tray, product shot, photorealistic editorial photography, set in South Korea, any people are Korean, no text, no letters, no logos, no watermark",
-  "alt": "하우스 블렌드",
-  "file": "index.html (JS 상품 배열 P)"
- },
- {
-  "id": "product-deca",
-  "src": "https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=700&h=525&q=70",
-  "ratio": "4:3",
-  "prompt": "Decaf coffee beans in a glass jar with brown sugar cubes, soft product lighting, photorealistic editorial photography, set in South Korea, any people are Korean, no text, no letters, no logos, no watermark",
-  "alt": "디카페인 원두",
-  "file": "index.html (JS 상품 배열 P)"
- },
- {
-  "id": "product-drip",
-  "src": "https://images.unsplash.com/photo-1559925393-8be0ec4767c8?auto=format&fit=crop&w=700&h=525&q=70",
-  "ratio": "4:3",
-  "prompt": "Ten drip coffee bags without any printed text arranged neatly in a kraft gift box, product shot, photorealistic editorial photography, set in South Korea, any people are Korean, no text, no letters, no logos, no watermark",
-  "alt": "드립백 세트",
-  "file": "index.html (JS 상품 배열 P)"
- },
- {
-  "id": "og",
-  "src": "https://images.unsplash.com/photo-1447933601403-0c6688de566e?auto=format&fit=crop&w=1200&h=630&q=70",
-  "ratio": "1.91:1",
-  "prompt": "Specialty coffee beans and a latte on a cream table, wide banner composition with empty space on the left, photorealistic editorial photography, set in South Korea, any people are Korean, no text, no letters, no logos, no watermark",
-  "alt": "대표 이미지",
-  "file": "index.html og:image"
- }
+  {
+    "id": "hero",
+    "src": "https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=900&q=70",
+    "ratio": "9:16",
+    "prompt": "Korean barista pouring a rosetta latte art into a ceramic cup at a sunlit specialty coffee bar, terracotta and cream tones, close-up of hands and cup, photorealistic editorial photography, set in South Korea, any people are Korean, no text, no letters, no logos, no watermark",
+    "alt": "라떼아트를 그리는 바리스타",
+    "file": "index.html",
+    "out": "/templates/p-cafe/img/hero.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/17b4b934-afcc-419d-99cb-0252bf98e798/image-studio-17b4b934-afcc-419d-99cb-0252bf98e798-1.png",
+    "cost": 98
+  },
+  {
+    "id": "hero-video",
+    "type": "video",
+    "src": "https://videos.pexels.com/video-files/34505177/14619761_720_1280_30fps.mp4",
+    "from": "hero",
+    "ratio": "9:16",
+    "prompt": "Vertical 9:16 macro of milk pouring and forming latte art, gentle slow motion, 5 seconds, warm morning light"
+  },
+  {
+    "id": "scrub-poster",
+    "src": "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1600&q=60",
+    "ratio": "16:9",
+    "prompt": "Three latte cups with latte art on a wooden counter of a cozy Korean roastery cafe, roaster machine softly blurred behind, warm light, photorealistic editorial photography, set in South Korea, any people are Korean, no text, no letters, no logos, no watermark",
+    "alt": "라떼 세 잔",
+    "file": "index.html",
+    "out": "/templates/p-cafe/img/scrub-poster.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/698fcb82-f4dc-4420-a72e-2df0f630fc05/image-studio-698fcb82-f4dc-4420-a72e-2df0f630fc05-1.png",
+    "cost": 97
+  },
+  {
+    "id": "scrub-video",
+    "type": "video",
+    "src": "https://videos.pexels.com/video-files/36881321/15623455_1280_720_30fps.mp4",
+    "from": "scrub-poster",
+    "ratio": "16:9",
+    "prompt": "From the poster frame: 5 second single take moving from green coffee beans to the roaster drum to espresso extraction to latte art pour, slow smooth camera"
+  },
+  {
+    "id": "subscribe",
+    "src": "https://images.unsplash.com/photo-1497935586351-b67a49e012bf?auto=format&fit=crop&w=1000&q=70",
+    "ratio": "4:3",
+    "prompt": "Freshly roasted coffee beans, a kraft paper coffee bag without any label text, and a cup of pour-over coffee on a wooden table, top-down, photorealistic editorial photography, set in South Korea, any people are Korean, no text, no letters, no logos, no watermark",
+    "alt": "원두와 커피잔",
+    "file": "index.html",
+    "out": "/templates/p-cafe/img/subscribe.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/57928a4c-984b-4014-b222-1da76e78abf6/image-studio-57928a4c-984b-4014-b222-1da76e78abf6-1.png",
+    "cost": 97
+  },
+  {
+    "id": "bakery-1",
+    "src": "https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=500&q=70",
+    "ratio": "1:1",
+    "prompt": "Two flaky butter croissants on a linen cloth, close-up, morning light, Korean bakery cafe, photorealistic editorial photography, set in South Korea, any people are Korean, no text, no letters, no logos, no watermark",
+    "alt": "크루아상",
+    "file": "index.html",
+    "out": "/templates/p-cafe/img/bakery-1.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/0ed3adac-42b3-4a08-80b6-479439c3d7b7/image-studio-0ed3adac-42b3-4a08-80b6-479439c3d7b7-1.png",
+    "cost": 119
+  },
+  {
+    "id": "bakery-2",
+    "src": "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=500&q=70",
+    "ratio": "1:1",
+    "prompt": "Three rustic whole-wheat campagne loaves on a wooden board, flour dust, bakery, photorealistic editorial photography, set in South Korea, any people are Korean, no text, no letters, no logos, no watermark",
+    "alt": "캄파뉴",
+    "file": "index.html",
+    "out": "/templates/p-cafe/img/bakery-2.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/b5221944-366a-4b07-827e-7a6a26a166cc/image-studio-b5221944-366a-4b07-827e-7a6a26a166cc-1.png",
+    "cost": 119
+  },
+  {
+    "id": "space-1",
+    "src": "https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=600&q=65",
+    "ratio": "3:4",
+    "prompt": "Bright minimalist Korean cafe interior with window seats, plants, light wood tables, afternoon sun, photorealistic editorial photography, set in South Korea, any people are Korean, no text, no letters, no logos, no watermark",
+    "alt": "카페 내부",
+    "file": "index.html",
+    "out": "/templates/p-cafe/img/space-1.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/b17e39f7-9096-40f4-a42c-53a7ddb4e34e/image-studio-b17e39f7-9096-40f4-a42c-53a7ddb4e34e-1.png",
+    "cost": 97
+  },
+  {
+    "id": "space-2",
+    "src": "https://images.unsplash.com/photo-1507914372368-b2b085b925a1?auto=format&fit=crop&w=600&q=65",
+    "ratio": "3:4",
+    "prompt": "Smiling Korean female barista in a cream apron behind an espresso machine, photorealistic editorial photography, set in South Korea, any people are Korean, no text, no letters, no logos, no watermark",
+    "alt": "바리스타",
+    "file": "index.html",
+    "out": "/templates/p-cafe/img/space-2.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/add1121b-997c-4429-a64b-6cd9eb8ce6ec/image-studio-add1121b-997c-4429-a64b-6cd9eb8ce6ec-1.png",
+    "cost": 97
+  },
+  {
+    "id": "space-3",
+    "src": "https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=600&q=65",
+    "ratio": "3:4",
+    "prompt": "Hand drip coffee being brewed with a gooseneck kettle into a glass server, close-up, photorealistic editorial photography, set in South Korea, any people are Korean, no text, no letters, no logos, no watermark",
+    "alt": "핸드드립",
+    "file": "index.html",
+    "out": "/templates/p-cafe/img/space-3.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/5a273e35-118c-42c4-938e-8eed9ae8b2ee/image-studio-5a273e35-118c-42c4-938e-8eed9ae8b2ee-1.png",
+    "cost": 97
+  },
+  {
+    "id": "space-4",
+    "src": "https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&fit=crop&w=600&q=65",
+    "ratio": "3:4",
+    "prompt": "Cafe table by a large window with a cup of coffee and a book, soft sunlight, photorealistic editorial photography, set in South Korea, any people are Korean, no text, no letters, no logos, no watermark",
+    "alt": "창가 테이블",
+    "file": "index.html",
+    "out": "/templates/p-cafe/img/space-4.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/0659829d-e436-4036-a181-648d1d33f609/image-studio-0659829d-e436-4036-a181-648d1d33f609-1.png",
+    "cost": 97
+  },
+  {
+    "id": "product-eth",
+    "src": "https://images.unsplash.com/photo-1447933601403-0c6688de566e?auto=format&fit=crop&w=700&h=525&q=70",
+    "ratio": "4:3",
+    "prompt": "Light roasted Ethiopian coffee beans in a small ceramic bowl with jasmine flowers and lemon peel, cream background, product shot, photorealistic editorial photography, set in South Korea, any people are Korean, no text, no letters, no logos, no watermark",
+    "alt": "예가체프 원두",
+    "file": "index.html (JS 상품 배열 P)",
+    "out": "/templates/p-cafe/img/product-eth.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/69e1c8ad-489e-49c5-bbaf-ecd40f3f57f2/image-studio-69e1c8ad-489e-49c5-bbaf-ecd40f3f57f2-1.png",
+    "cost": 97
+  },
+  {
+    "id": "product-col",
+    "src": "https://images.unsplash.com/photo-1497935586351-b67a49e012bf?auto=format&fit=crop&w=700&h=525&q=70",
+    "ratio": "4:3",
+    "prompt": "Medium roasted coffee beans with milk chocolate pieces and caramel, cream background, product shot, photorealistic editorial photography, set in South Korea, any people are Korean, no text, no letters, no logos, no watermark",
+    "alt": "콜롬비아 원두",
+    "file": "index.html (JS 상품 배열 P)",
+    "out": "/templates/p-cafe/img/product-col.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/79585c0c-fa5e-43df-9047-808c970ec78f/image-studio-79585c0c-fa5e-43df-9047-808c970ec78f-1.png",
+    "cost": 97
+  },
+  {
+    "id": "product-ken",
+    "src": "https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=700&h=525&q=70",
+    "ratio": "4:3",
+    "prompt": "Coffee beans with blackcurrants and grapefruit slice, product shot on warm beige background, photorealistic editorial photography, set in South Korea, any people are Korean, no text, no letters, no logos, no watermark",
+    "alt": "케냐 원두",
+    "file": "index.html (JS 상품 배열 P)",
+    "out": "/templates/p-cafe/img/product-ken.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/6c2853b2-8716-470c-b04a-9256b53eef76/image-studio-6c2853b2-8716-470c-b04a-9256b53eef76-1.png",
+    "cost": 97
+  },
+  {
+    "id": "product-soop",
+    "src": "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=700&h=525&q=70",
+    "ratio": "4:3",
+    "prompt": "Dark roasted house blend coffee beans with hazelnuts on a terracotta tray, product shot, photorealistic editorial photography, set in South Korea, any people are Korean, no text, no letters, no logos, no watermark",
+    "alt": "하우스 블렌드",
+    "file": "index.html (JS 상품 배열 P)",
+    "out": "/templates/p-cafe/img/product-soop.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/5542fd2f-bba2-430b-b654-39d71abd9e18/image-studio-5542fd2f-bba2-430b-b654-39d71abd9e18-1.png",
+    "cost": 97
+  },
+  {
+    "id": "product-deca",
+    "src": "https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=700&h=525&q=70",
+    "ratio": "4:3",
+    "prompt": "Decaf coffee beans in a glass jar with brown sugar cubes, soft product lighting, photorealistic editorial photography, set in South Korea, any people are Korean, no text, no letters, no logos, no watermark",
+    "alt": "디카페인 원두",
+    "file": "index.html (JS 상품 배열 P)",
+    "out": "/templates/p-cafe/img/product-deca.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/0dd74afb-4e80-4c1e-8b97-bc5ec033c7f2/image-studio-0dd74afb-4e80-4c1e-8b97-bc5ec033c7f2-1.png",
+    "cost": 97
+  },
+  {
+    "id": "product-drip",
+    "src": "https://images.unsplash.com/photo-1559925393-8be0ec4767c8?auto=format&fit=crop&w=700&h=525&q=70",
+    "ratio": "4:3",
+    "prompt": "Ten drip coffee bags without any printed text arranged neatly in a kraft gift box, product shot, photorealistic editorial photography, set in South Korea, any people are Korean, no text, no letters, no logos, no watermark",
+    "alt": "드립백 세트",
+    "file": "index.html (JS 상품 배열 P)",
+    "out": "/templates/p-cafe/img/product-drip.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/d7ebf1c9-ca87-4c13-9cc1-a63741be350d/image-studio-d7ebf1c9-ca87-4c13-9cc1-a63741be350d-1.png",
+    "cost": 97
+  },
+  {
+    "id": "og",
+    "src": "https://images.unsplash.com/photo-1447933601403-0c6688de566e?auto=format&fit=crop&w=1200&h=630&q=70",
+    "ratio": "1.91:1",
+    "prompt": "Specialty coffee beans and a latte on a cream table, wide banner composition with empty space on the left, photorealistic editorial photography, set in South Korea, any people are Korean, no text, no letters, no logos, no watermark",
+    "alt": "대표 이미지",
+    "file": "index.html og:image"
+  }
 ]

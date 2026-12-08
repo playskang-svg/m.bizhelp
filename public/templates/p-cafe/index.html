@@ -265,8 +265,7 @@ html,body{overflow-x:clip}
   <div class="hero-vwrap reveal">
    <div class="sticker" aria-hidden="true">로스팅 후<br>24시간 안<br>발송</div>
    <div class="hero-vid">
-    <video id="heroVideo" data-slot="hero-video" autoplay muted loop playsinline preload="metadata" poster="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=900&q=70" aria-hidden="true">
-     <source src="https://videos.pexels.com/video-files/34505177/14619761_720_1280_30fps.mp4" type="video/mp4">
+    <video id="heroVideo" data-slot="hero-video" autoplay muted loop playsinline preload="metadata" poster="/templates/p-cafe/img/hero.webp" aria-hidden="true">
     </video>
    </div>
   </div>
@@ -277,7 +276,7 @@ html,body{overflow-x:clip}
 
 <section class="scrub" aria-label="한 잔이 만들어지는 과정">
  <div class="scrub-stick">
-  <img class="poster" data-slot="scrub-poster" src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1600&q=60" alt="" aria-hidden="true">
+  <img class="poster" data-slot="scrub-poster" src="/templates/p-cafe/img/scrub-poster.webp" alt="" aria-hidden="true">
   <video data-slot="scrub-video" muted playsinline preload="auto" aria-hidden="true"><source src="https://videos.pexels.com/video-files/36881321/15623455_1280_720_30fps.mp4" type="video/mp4"></video>
   <div class="s-card">
    <div class="s-num" id="sNum">01</div>
@@ -307,7 +306,7 @@ html,body{overflow-x:clip}
 <section class="sec" id="subscribe" style="padding-top:0">
  <div class="wrap">
   <div class="sub reveal">
-   <div class="sub-img"><img data-slot="subscribe" src="https://images.unsplash.com/photo-1497935586351-b67a49e012bf?auto=format&fit=crop&w=1000&q=70" alt="원두와 커피잔이 놓인 나무 테이블" loading="lazy"></div>
+   <div class="sub-img"><img data-slot="subscribe" src="/templates/p-cafe/img/subscribe.webp" alt="원두와 커피잔이 놓인 나무 테이블" loading="lazy"></div>
    <div class="sub-txt">
     <span class="kick" style="color:#f0b08f">Subscription</span>
     <h2 class="h2">떨어질 때쯤<br><em>알아서</em> 도착해요</h2>
@@ -333,8 +332,8 @@ html,body{overflow-x:clip}
     <h2 class="h2">매장 메뉴</h2>
     <p class="lead">빵은 매일 아침 매장에서 굽습니다. 오븐에서 나오는 시간에 맞춰 오시면 가장 따뜻해요.</p>
     <div class="board-imgs">
-     <img data-slot="bakery-1" src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=500&q=70" alt="결이 살아 있는 크루아상" loading="lazy">
-     <img data-slot="bakery-2" src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=500&q=70" alt="나무 위에 놓인 통곡물 캄파뉴" loading="lazy">
+     <img data-slot="bakery-1" src="/templates/p-cafe/img/bakery-1.webp" alt="결이 살아 있는 크루아상" loading="lazy">
+     <img data-slot="bakery-2" src="/templates/p-cafe/img/bakery-2.webp" alt="나무 위에 놓인 통곡물 캄파뉴" loading="lazy">
     </div>
    </div>
    <div class="menu-col">
@@ -361,10 +360,10 @@ html,body{overflow-x:clip}
 <section class="sec" style="padding-top:0" aria-label="매장 사진">
  <div class="wrap">
   <div class="space">
-   <figure><img data-slot="space-1" src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=600&q=65" alt="창가 자리가 있는 밝은 카페 내부" loading="lazy"></figure>
-   <figure><img data-slot="space-2" src="https://images.unsplash.com/photo-1507914372368-b2b085b925a1?auto=format&fit=crop&w=600&q=65" alt="에스프레소 머신 앞에서 웃는 바리스타" loading="lazy"></figure>
-   <figure><img data-slot="space-3" src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=600&q=65" alt="핸드드립으로 커피를 내리는 모습" loading="lazy"></figure>
-   <figure><img data-slot="space-4" src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&fit=crop&w=600&q=65" alt="큰 창으로 햇빛이 드는 카페 테이블" loading="lazy"></figure>
+   <figure><img data-slot="space-1" src="/templates/p-cafe/img/space-1.webp" alt="창가 자리가 있는 밝은 카페 내부" loading="lazy"></figure>
+   <figure><img data-slot="space-2" src="/templates/p-cafe/img/space-2.webp" alt="에스프레소 머신 앞에서 웃는 바리스타" loading="lazy"></figure>
+   <figure><img data-slot="space-3" src="/templates/p-cafe/img/space-3.webp" alt="핸드드립으로 커피를 내리는 모습" loading="lazy"></figure>
+   <figure><img data-slot="space-4" src="/templates/p-cafe/img/space-4.webp" alt="큰 창으로 햇빛이 드는 카페 테이블" loading="lazy"></figure>
   </div>
  </div>
 </section>
@@ -433,16 +432,16 @@ html,body{overflow-x:clip}
  var RM=window.matchMedia('(prefers-reduced-motion: reduce)').matches,SD=navigator.connection&&navigator.connection.saveData;
  var U='https://images.unsplash.com/photo-';
  var P=[
-  {id:'eth',f:'single',name:'에티오피아 예가체프',origin:'에티오피아 · 워시드 · G1',notes:['자스민','레몬','홍차'],roast:22,price:16000,img:U+'1447933601403-0c6688de566e',badge:'BEST',hot:1},
-  {id:'col',f:'single',name:'콜롬비아 우일라',origin:'콜롬비아 · 워시드',notes:['밀크초콜릿','자두','캐러멜'],roast:48,price:15000,img:U+'1497935586351-b67a49e012bf'},
-  {id:'ken',f:'single',name:'케냐 니에리 AA',origin:'케냐 · 워시드',notes:['블랙커런트','자몽','와인'],roast:35,price:18000,img:U+'1442512595331-e89e73853f31',badge:'한정'},
-  {id:'soop',f:'blend',name:'하우스 블렌드 숲길',origin:'브라질 · 콜롬비아 · 에티오피아',notes:['헤이즐넛','다크초콜릿','고소함'],roast:68,price:13000,img:U+'1495474472287-4d71bcdd2085',badge:'매장 원두'},
-  {id:'deca',f:'blend',name:'디카페인 블렌드',origin:'콜롬비아 · 슈가케인 공정',notes:['흑설탕','견과','부드러움'],roast:58,price:15000,img:U+'1509042239860-f550ce710b93'},
-  {id:'drip',f:'drip',name:'드립백 10개입',origin:'싱글 2종 + 블렌드 1종 구성',notes:['선물','사무실','캠핑'],roast:45,price:14000,img:U+'1559925393-8be0ec4767c8',drip:1}
+  {id:'eth',f:'single',name:'에티오피아 예가체프',origin:'에티오피아 · 워시드 · G1',notes:['자스민','레몬','홍차'],roast:22,price:16000,img:'img/product-eth.webp',badge:'BEST',hot:1},
+  {id:'col',f:'single',name:'콜롬비아 우일라',origin:'콜롬비아 · 워시드',notes:['밀크초콜릿','자두','캐러멜'],roast:48,price:15000,img:'img/product-col.webp'},
+  {id:'ken',f:'single',name:'케냐 니에리 AA',origin:'케냐 · 워시드',notes:['블랙커런트','자몽','와인'],roast:35,price:18000,img:'img/product-ken.webp',badge:'한정'},
+  {id:'soop',f:'blend',name:'하우스 블렌드 숲길',origin:'브라질 · 콜롬비아 · 에티오피아',notes:['헤이즐넛','다크초콜릿','고소함'],roast:68,price:13000,img:'img/product-soop.webp',badge:'매장 원두'},
+  {id:'deca',f:'blend',name:'디카페인 블렌드',origin:'콜롬비아 · 슈가케인 공정',notes:['흑설탕','견과','부드러움'],roast:58,price:15000,img:'img/product-deca.webp'},
+  {id:'drip',f:'drip',name:'드립백 10개입',origin:'싱글 2종 + 블렌드 1종 구성',notes:['선물','사무실','캠핑'],roast:45,price:14000,img:'img/product-drip.webp',drip:1}
  ];
  function won(n){return n.toLocaleString('ko-KR')+'원'}
  var grid=document.getElementById('grid');
- grid.innerHTML=P.map(function(p){return '<article class="card reveal" data-f="'+p.f+'"><div class="card-img"><img data-slot="product-'+p.id+'" src="'+p.img+'?auto=format&fit=crop&w=700&h=525&q=70" alt="'+p.name+' 상품 사진" loading="lazy" width="700" height="525">'+(p.badge?'<span class="badge'+(p.hot?' hot':'')+'">'+p.badge+'</span>':'')+'</div><div class="card-b"><div><h3>'+p.name+'</h3><p class="origin">'+p.origin+'</p></div><div class="notes">'+p.notes.map(function(n){return '<span>'+n+'</span>'}).join('')+'</div><div class="roast"><span>라이트</span><span class="bar" role="img" aria-label="로스팅 정도 '+p.roast+'%"><i style="left:'+p.roast+'%"></i></span><span>다크</span></div>'+(p.drip?'<div class="opts"><select aria-label="구성" data-o="size"><option value="1">10개입</option><option value="2">20개입 (+12,000원)</option></select><select aria-label="분쇄" data-o="grind" disabled><option>드립백</option></select></div>':'<div class="opts"><select aria-label="용량" data-o="size"><option value="1">200g</option><option value="2">500g (+'+won(Math.round(p.price*1.25/100)*100)+')</option></select><select aria-label="분쇄" data-o="grind"><option>홀빈</option><option>핸드드립</option><option>모카포트</option><option>에스프레소</option></select></div>')+'<div class="card-f"><b data-price>'+won(p.price)+'</b><button class="add" data-add="'+p.id+'">담기</button></div></div></article>'}).join('');
+ grid.innerHTML=P.map(function(p){return '<article class="card reveal" data-f="'+p.f+'"><div class="card-img"><img data-slot="product-'+p.id+'" src="'+p.img+'" alt="'+p.name+' 상품 사진" loading="lazy" width="700" height="525">'+(p.badge?'<span class="badge'+(p.hot?' hot':'')+'">'+p.badge+'</span>':'')+'</div><div class="card-b"><div><h3>'+p.name+'</h3><p class="origin">'+p.origin+'</p></div><div class="notes">'+p.notes.map(function(n){return '<span>'+n+'</span>'}).join('')+'</div><div class="roast"><span>라이트</span><span class="bar" role="img" aria-label="로스팅 정도 '+p.roast+'%"><i style="left:'+p.roast+'%"></i></span><span>다크</span></div>'+(p.drip?'<div class="opts"><select aria-label="구성" data-o="size"><option value="1">10개입</option><option value="2">20개입 (+12,000원)</option></select><select aria-label="분쇄" data-o="grind" disabled><option>드립백</option></select></div>':'<div class="opts"><select aria-label="용량" data-o="size"><option value="1">200g</option><option value="2">500g (+'+won(Math.round(p.price*1.25/100)*100)+')</option></select><select aria-label="분쇄" data-o="grind"><option>홀빈</option><option>핸드드립</option><option>모카포트</option><option>에스프레소</option></select></div>')+'<div class="card-f"><b data-price>'+won(p.price)+'</b><button class="add" data-add="'+p.id+'">담기</button></div></div></article>'}).join('');
  function priceOf(p,s){return s==='2'?(p.drip?p.price+12000:p.price+Math.round(p.price*1.25/100)*100):p.price}
  grid.addEventListener('change',function(e){var c=e.target.closest('.card');if(!c||e.target.dataset.o!=='size')return;var p=P.filter(function(x){return x.id===c.querySelector('[data-add]').dataset.add})[0];c.querySelector('[data-price]').textContent=won(priceOf(p,e.target.value))});
  // filter
@@ -453,7 +452,7 @@ html,body{overflow-x:clip}
  function toast(t){var el=document.getElementById('toast');el.textContent=t;el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(function(){el.classList.remove('on')},1800)}
  function add(item){var k=item.key,ex=cart.filter(function(x){return x.key===k})[0];if(ex)ex.q++;else cart.push(item);save();toast(item.name+' 담았어요')}
  grid.addEventListener('click',function(e){var b=e.target.closest('[data-add]');if(!b)return;var p=P.filter(function(x){return x.id===b.dataset.add})[0],c=b.closest('.card'),s=c.querySelector('[data-o=size]'),g=c.querySelector('[data-o=grind]'),opt=s.options[s.selectedIndex].text.split(' (')[0]+' · '+g.value;add({key:p.id+'|'+s.value+'|'+g.value,name:p.name,opt:opt,price:priceOf(p,s.value),img:p.img,q:1});b.textContent='담았어요';b.classList.add('done');setTimeout(function(){b.textContent='담기';b.classList.remove('done')},1400)});
- document.getElementById('subForm').addEventListener('submit',function(e){e.preventDefault();var r=this.querySelector('input:checked');add({key:'sub|'+r.value,name:'정기구독',opt:r.value+' · 이달의 원두',price:+r.dataset.price,img:U+'1497935586351-b67a49e012bf',q:1});openC()});
+ document.getElementById('subForm').addEventListener('submit',function(e){e.preventDefault();var r=this.querySelector('input:checked');add({key:'sub|'+r.value,name:'정기구독',opt:r.value+' · 이달의 원두',price:+r.dataset.price,img:'img/product-col.webp',q:1});openC()});
  function render(){var n=cart.reduce(function(a,x){return a+x.q},0),sum=cart.reduce(function(a,x){return a+x.q*x.price},0),ship=sum===0||sum>=30000?0:3500;
   document.getElementById('cartCnt').textContent=n;
   document.getElementById('cartList').innerHTML=cart.length?cart.map(function(x,i){return '<div class="ci"><img src="'+x.img+'?auto=format&fit=crop&w=150&h=150&q=60" alt=""><div><h4>'+x.name+'</h4><small>'+x.opt+'</small><div class="qty"><button data-q="-1" data-i="'+i+'" aria-label="'+x.name+' 수량 줄이기">−</button><span>'+x.q+'</span><button data-q="1" data-i="'+i+'" aria-label="'+x.name+' 수량 늘리기">+</button></div></div><div><div class="pr">'+won(x.q*x.price)+'</div><button class="rm" data-rm="'+i+'">삭제</button></div></div>'}).join(''):'<p class="empty">장바구니가 비어 있어요.<br>원두를 골라 담아 보세요.</p>';
