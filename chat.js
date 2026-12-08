@@ -171,7 +171,7 @@ async function notifyOps(env, adminOrigin, th, kind, text) {
   const who = `${th.name ? `${th.name} · ` : ''}${contactOf(th)}`;
   await Promise.allSettled([
     kind !== 'new' || !(await online(env)) ? kakaoMemo(env, `[${site} ${head}] ${who}\n${clip(text, 120)}`, link) : null,
-    mail(env, OPS_MAIL, `[${site} ${head}] ${who} · ${clip(text, 40)}`,
+    mail(env, OPS_MAIL, `[비즈헬프] ${site} ${head} · ${who} · ${clip(text, 40)}`, // Apps Script는 제목이 '[비즈헬프]'로 시작해야 보낸다
       [`${site} ${head}`, `손님: ${who}`, `페이지: ${th.origin || ''}${th.page || ''}`, '', text, '', `답하기: ${link}`].join('\n'),
       `<div style="font:15px/1.7 -apple-system,'Malgun Gothic',sans-serif;max-width:560px"><p><b>${esc(site)} ${head}</b><br>손님: ${esc(who)}<br>페이지: ${esc((th.origin || '') + (th.page || ''))}</p><p style="white-space:pre-wrap;background:#f5f6f8;padding:12px 14px;border-radius:10px">${esc(text)}</p><p><a href="${esc(link)}" style="display:inline-block;background:#d23f0a;color:#fff;text-decoration:none;font-weight:700;padding:12px 22px;border-radius:10px">${kind === 'new' ? '대화 보기' : '답하러 가기'}</a></p></div>`),
   ]);
@@ -362,7 +362,7 @@ async function adminApi(request, env, url, rest) {
   if (away && th.email && (seen?.m ?? 9999) > 300) {
     const cfg = SITES[th.site] || SITES.m;
     const back = `${th.origin || url.origin}/?chat=${id}.${th.vkey}`;
-    mailed = await mail(env, th.email, `[${cfg.name}] 상담 답변이 도착했어요`, [`${cfg.name} 담당자 답변입니다.`, '', text, '', `이어서 대화하기: ${back}`, '', '이 메일에 바로 답장하셔도 돼요.'].join('\n'),
+    mailed = await mail(env, th.email, `[비즈헬프] ${cfg.name === '비즈헬프' ? '' : `${cfg.name} `}상담 답변이 도착했어요`, [`${cfg.name} 담당자 답변입니다.`, '', text, '', `이어서 대화하기: ${back}`, '', '이 메일에 바로 답장하셔도 돼요.'].join('\n'),
       `<div style="font:15px/1.7 -apple-system,'Malgun Gothic',sans-serif;max-width:560px;color:#18191b"><p>${esc(cfg.name)} 담당자 답변입니다.</p><p style="white-space:pre-wrap;background:#f5f6f8;padding:12px 14px;border-radius:10px">${esc(text)}</p><p><a href="${esc(back)}" style="display:inline-block;background:#d23f0a;color:#fff;text-decoration:none;font-weight:700;padding:12px 22px;border-radius:10px">이어서 대화하기</a></p><p style="color:#5f646d;font-size:13px">이 메일에 바로 답장하셔도 돼요.</p></div>`, cfg.replyTo, cfg.name).catch(() => false);
     if (mailed) await db.prepare("UPDATE chat_threads SET mailed_at = datetime('now') WHERE id = ?").bind(id).run();
   }
