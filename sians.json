@@ -1,0 +1,18 @@
+[
+  {
+    "slug": "dongyoung",
+    "name": "㈜동영티엘에스",
+    "industry": "신차·중고차·수출 차량 탁송",
+    "region": "인천 부평",
+    "source": "회사소개서",
+    "reason": "보안 접속(https) 안 됨",
+    "summary": "1992년부터 차량 운송만 해 온 탁송 전문 회사. 보유 차량 30대 이상, 전 차량 적재물 배상책임보험 2억 원 이상, 수출 항만 5곳 운송.",
+    "highlights": ["33년 운송 연혁 타임라인", "권역별 차량 현황(수도권·경상권·전라권)", "탁송 견적 문의 폼", "보험·인증 한눈에"],
+    "shot": "/img/sian/dongyoung/hero.webp",
+    "shotD": "/img/sian/dongyoung/shot-d.webp",
+    "shotD2x": "/img/sian/dongyoung/shot-d2x.webp",
+    "shotM": "/img/sian/dongyoung/shot-m.webp",
+    "status": "preview",
+    "domain": ""
+  }
+]

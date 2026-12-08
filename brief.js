@@ -15,7 +15,27 @@ const COMMON_TAIL = [
   ['domain', '원하는 주소', 'text', false, '없으면 비워 두세요. 업체이름.bizhelp.kr 무료 주소를 드려요'],
   ['memo', '하고 싶은 말·요청사항', 'textarea', false, '원하는 색·느낌, 꼭 넣을 내용, 오픈 희망일 등'],
 ];
+const SIAN_TAIL = COMMON_TAIL.filter((f) => f[0] !== 'domain');
+const SIAN_FIX = [
+  ['fixes', '시안에서 고칠 점', 'textarea', false, '틀린 숫자, 빼고 싶은 내용, 바꿔 넣을 사진 등. 없으면 비워 두세요'],
+  ['photos', '직접 찍은 사진으로 바꿀까요?', 'select:네, 사진 보낼게요|지금 사진 그대로', false, ''],
+];
 export const PLAN_FORMS = {
+  sian: { title: '시안 홈페이지 열기 · m.bizhelp.kr 주소', sections: [
+    ['기본 정보', BASIC('회사명')],
+    ['시안 수정', [...SIAN_FIX, ['slugWish', '원하는 주소 뒷부분', 'text', false, '예: dongyoung → m.bizhelp.kr/dongyoung']]],
+    ['그 밖에', SIAN_TAIL],
+  ] },
+  sian_dom: { title: '시안 홈페이지 열기 · 내 도메인 연결', sections: [
+    ['기본 정보', BASIC('회사명')],
+    ['시안 수정', SIAN_FIX],
+    ['도메인', [
+      ['domain', '연결할 도메인', 'text', true, '예: dongyoungtls.com (없으면 원하는 이름)'],
+      ['domainOwn', '도메인이 있나요?', 'select:있음 · 구입처 알려 드림|없음 · 새로 사 주세요(구입비 실비)|모르겠음', true, ''],
+      ['registrar', '도메인 구입처·담당자', 'text', false, '예: 가비아, 후이즈, 코리아나임 / 관리하는 분 연락처'],
+    ]],
+    ['그 밖에', SIAN_TAIL],
+  ] },
   one: { title: '원페이지형 · 소개 한 장', sections: [
     ['기본 정보', BASIC('이름 또는 상호')],
     ['소개', [
@@ -147,7 +167,7 @@ export function buildBrief(o, data) {
 /* ---------- 의뢰서 작성 화면 ---------- */
 function depositCard(o) {
   if (o.status === 'paid' || o.method !== 'bank') return '';
-  return `<div class="card pay"><b>착수금 입금 안내</b><p class="hint" style="margin:2px 0 8px">입금 확인 전이어도 의뢰서를 먼저 보내 주세요. 입금이 확인되면 바로 제작을 시작해요.</p>
+  return `<div class="card pay"><b>${String(o.plan || '').startsWith('sian') ? '결제 금액 입금 안내' : '착수금 입금 안내'}</b><p class="hint" style="margin:2px 0 8px">입금 확인 전이어도 의뢰서를 먼저 보내 주세요. 입금이 확인되면 바로 제작을 시작해요.</p>
 <div class="row"><span>계좌</span><b>${BANK.name} ${BANK.number}<button type="button" class="copy" data-c="${BANK.number.replace(/-/g, '')}">복사</button></b></div>
 <div class="row"><span>예금주</span><b>${BANK.holder}</b></div>
 <div class="row"><span>입금액</span><b>${won(o.amount)}원</b></div>

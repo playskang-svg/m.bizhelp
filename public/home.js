@@ -97,7 +97,7 @@
     requestAnimationFrame(tick);
   });
 
-  // 업종 고르기 + 키워드 찾기 + 휴대폰에서는 처음 8개만 보여 주고 '25종 모두 보기'
+  // 업종 고르기 + 키워드 찾기 + 휴대폰에서는 처음 8개만 보여 주고 'N종 모두 보기'
   const FOLD = 8;
   const grid = $('#tpl-grid');
   const chips = $$('.chip');

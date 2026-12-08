@@ -1,0 +1,41 @@
+// sians.json → 홈(public/index.html)의 "업체별 시안" 카드 묶음을 다시 쓴다.
+//   node scripts/sians.mjs
+// 시안은 구매 전이라 첫 화면 미리보기만 만든다(전체 페이지는 결제 뒤 제작).
+// 카드에 필요한 그림: shotD(PC 640x400), shotD2x(1280x800), shotM(휴대폰 300x650)
+import fs from 'node:fs/promises';
+import path from 'node:path';
+
+const ROOT = path.resolve(import.meta.dirname, '..');
+const list = JSON.parse(await fs.readFile(path.join(ROOT, 'sians.json'), 'utf8')).filter((s) => s.status === 'preview');
+const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+
+const card = (s) => `      <li class="sian" data-slug="${esc(s.slug)}">
+        <button type="button" class="sian-dev" data-open="${esc(s.slug)}" aria-label="${esc(s.name)} 시안 크게 보기">
+          <span class="bw"><span class="bw-bar" aria-hidden="true"><i></i><i></i><i></i><span class="bw-url">m.bizhelp.kr/${esc(s.slug)}</span></span><span class="bw-img"><img src="${esc(s.shotD)}" width="640" height="400" alt="" loading="lazy" decoding="async"></span></span>
+          <span class="ph" aria-hidden="true"><img src="${esc(s.shotM)}" width="300" height="650" alt="" loading="lazy" decoding="async"></span>
+        </button>
+        <div class="sian-body">
+          <p class="sian-tag"><span>${esc(s.reason)}</span><span>${esc(s.source)} 기반</span></p>
+          <h3>${esc(s.name)}</h3>
+          <p class="sian-ind">${esc(s.industry)} · ${esc(s.region)}</p>
+          <p class="sian-price"><s>390,000원</s><b>190,000원</b></p>
+          <p class="sian-act"><button type="button" class="lk" data-open="${esc(s.slug)}">크게 보기</button><a class="pill" href="/order?plan=sian&amp;sian=${esc(s.slug)}">이 홈페이지 열기</a></p>
+        </div>
+        <template class="sian-more">
+          <p class="sm-sum">${esc(s.summary)}</p>
+          <ul class="sm-hl">${(s.highlights || []).map((h) => `<li>${esc(h)}</li>`).join('')}</ul>
+          <div class="sm-shots"><img src="${esc(s.shotD2x || s.shotD)}" width="1280" height="800" alt="${esc(s.name)} 홈페이지 시안 PC 첫 화면"><img src="${esc(s.shotM)}" width="300" height="650" alt="${esc(s.name)} 홈페이지 시안 휴대폰 첫 화면"></div>
+        </template>
+      </li>
+`;
+
+const p = path.join(ROOT, 'public', 'index.html');
+const raw = await fs.readFile(p, 'utf8');
+const nl = raw.includes('\r\n') ? '\r\n' : '\n';
+const s = raw.replace(/\r\n/g, '\n');
+const A = '      <!-- sians:start -->\n', B = '      <!-- sians:end -->';
+const a = s.indexOf(A), b = s.indexOf(B);
+if (a < 0 || b < 0) throw new Error('index.html에 sians:start/end 표시가 없어요');
+const out = s.slice(0, a + A.length) + list.map(card).join('') + s.slice(b);
+await fs.writeFile(p, out.replace(/\n/g, nl));
+console.log(`시안 카드 ${list.length}장 → public/index.html`);

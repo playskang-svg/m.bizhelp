@@ -1,6 +1,7 @@
 // m.bizhelp.kr — 정적 페이지 + 상담 신청 API. 접수는 on.bizhelp.kr과 같은 D1(bizhelp-leads)에 쌓여 db.bizhelp.kr에서 본다.
 // 주문·결제(/order, /admin)는 orders.js. 같은 D1의 orders 테이블을 쓴다.
 import templates from './templates.json';
+import sians from './sians.json';
 import { orderRoutes } from './orders.js';
 import { withRef } from './partners.js';
 import { freeRoutes } from './free.js';
@@ -70,6 +71,35 @@ async function lead(request, env, url) {
   return json({ ok: true });
 }
 
+// 업체별 시안(sians.json). status 'preview': /sian/<슬러그>/ 에서 결제 띠와 함께 미리보기(검색 제외).
+// 결제 후 status를 'live'로 바꾸고 배포하면 m.bizhelp.kr/<슬러그>/ (domain을 넣으면 그 도메인에서도)로 띠·시안 문구 없이 열린다.
+// 맞춤 도메인은 wrangler.jsonc routes에 { pattern: "도메인", custom_domain: true }를 더해야 한다.
+async function sianRoute(request, env, url) {
+  if (request.method !== 'GET' && request.method !== 'HEAD') return null;
+  const byDomain = sians.find((s) => s.status === 'live' && s.domain && (url.hostname === s.domain || url.hostname === `www.${s.domain}`));
+  const m = url.pathname.match(/^\/(sian\/)?([a-z0-9-]+)\/?$/);
+  const s = byDomain || (m && sians.find((x) => x.slug === m[2]));
+  if (!s) return null;
+  if (!byDomain && m[1]) { // /sian/<슬러그>/
+    if (s.status === 'live') return Response.redirect(new URL(`/${s.slug}/`, url), 301);
+    if (!url.pathname.endsWith('/')) return Response.redirect(new URL(`/sian/${s.slug}/`, url), 301);
+    const res = await env.ASSETS.fetch(new Request(new URL(`/sian/${s.slug}/`, url), request));
+    const out = new Response(res.body, res);
+    out.headers.set('x-robots-tag', 'noindex, nofollow');
+    return out;
+  }
+  if (!byDomain && s.status !== 'live') return null; // 아직 안 연 시안은 /<슬러그> 로 열지 않는다
+  if (byDomain && url.pathname !== '/') return null; // 이미지·자산은 그대로
+  if (!byDomain && !url.pathname.endsWith('/')) return Response.redirect(new URL(`/${s.slug}/`, url), 301);
+  const res = await env.ASSETS.fetch(new Request(new URL(`/sian/${s.slug}/`, url), request));
+  return new HTMLRewriter()
+    .on('script[data-sian-bar]', { element: (e) => e.remove() })
+    .on('[data-sian-note]', { element: (e) => e.remove() })
+    .on('meta[name="robots"]', { element: (e) => e.setAttribute('content', 'index,follow') })
+    .on('title', { text: (t) => { t.replace(t.text.replace(' (홈페이지 시안)', '')); } })
+    .transform(new Response(res.body, { status: res.status, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'public, max-age=300' } }));
+}
+
 const HSTS = 'max-age=31536000'; // 하위 도메인 전체(includeSubDomains)는 다른 bizhelp 사이트 확인 전이라 걸지 않는다
 
 export default {
@@ -98,6 +128,8 @@ async function route(request, env, ctx, url) {
     }
     const free = await freeRoutes(request, env, url, ctx, readSmallBody); // 무료 원페이지(/free, /api/free, /p/<슬러그>)
     if (free) return free;
+    const sian = await sianRoute(request, env, url);
+    if (sian) return sian;
     // 템플릿 목록은 홈에 있다
     if (url.pathname === '/templates' || url.pathname === '/templates/') return Response.redirect(new URL('/#templates', url), 302);
     const order = await orderRoutes(request, env, url, templates, ctx);

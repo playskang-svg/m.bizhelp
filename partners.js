@@ -2,7 +2,7 @@
 // 수수료는 두 번: 착수금 결제 당일 착수금×20%(1차), 잔금 결제 후 3일 이내 잔금×20%(2차). 출금 신청 없이 지급 예정으로 쌓이고
 // 운영자가 3.3% 원천징수 후 이체 → 관리 화면 "지급 완료". 환불·취소 건은 수수료 없음(지급 뒤 환불은 다음 지급에서 뺀다).
 // 주민번호·계좌는 D1에 두지 않는다. /partner/payout-info가 서명한 링크로 구글 Apps Script 폼을 열고, 거기 시트에만 저장된다.
-import { PLANS, won, esc, json, html, shell, adminToken } from './orders.js';
+import { PLANS, planOf, won, esc, json, html, shell, adminToken } from './orders.js';
 
 export const RATE = 20; // %, 파트너별 rate 칸으로 바꿀 수 있다
 const FINAL_DAYS = 3; // 잔금 결제 후 2차 지급 기한
@@ -66,7 +66,7 @@ export async function addCommission(env, o, stage = 'deposit') {
   if (!o.ref_code) return;
   const p = await env.LEADS.prepare('SELECT id, rate, name, code, payout_ready FROM partners WHERE code = ?').bind(o.ref_code).first();
   if (!p) return;
-  const price = PLANS[o.plan]?.price || o.amount * 2;
+  const price = planOf(o.plan)?.price || o.amount * 2; // 시안 주문은 전액 결제라 price = amount
   const base = stage === 'deposit' ? o.amount : price - o.amount;
   const amount = Math.floor((base * p.rate) / 100);
   const due = stage === 'deposit' ? "datetime('now')" : `datetime('now', '+${FINAL_DAYS} days')`;
@@ -147,7 +147,7 @@ const ex = (plan) => won(Math.floor((PLANS[plan].price * RATE) / 100));
 // 상품 설명은 홈(public/index.html) 가격 영역과 같게 유지한다. 홈 가격·구성이 바뀌면 여기도 고친다
 const PLAN_INFO = {
   one: { what: '업체 소개·이벤트·개인 프로필을 한 장에', days: '제작 1주', items: ['섹션 8개까지', '문의 폼 하나', '휴대폰 화면 맞춤'] },
-  tpl: { what: '업종별 템플릿 27종 중 하나를 업체 내용으로', days: '제작 1주', items: ['메뉴 5개, 공지 게시판 하나', '지도와 문의 폼', '가장 많이 고르는 상품'] },
+  tpl: { what: '업종별 템플릿 28종 중 하나를 업체 내용으로', days: '제작 1주', items: ['메뉴 5개, 공지 게시판 하나', '지도와 문의 폼', '가장 많이 고르는 상품'] },
   biz: { what: '메뉴가 많고 직접 글을 올리는 회사', days: '제작 2~3주', items: ['메뉴 12개, 게시판 3개까지', '공지·글 올리는 관리자 화면', '영문 페이지는 따로 견적'] },
   shop: { what: '상품을 팔고 주문을 받는 온라인 매장', days: '제작 3~4주', items: ['상품 50개 등록', '장바구니·주문 관리·회원 기능', '결제는 고객 명의 PG 연결'] },
 };
@@ -236,10 +236,10 @@ function landing(p) {
   return page('파트너 모집', `
 <h1>소개하면 제작비의 ${RATE}%를 드려요</h1>
 <p class="lead">블로그·인스타에 비즈헬프 홈페이지 제작을 소개해 주세요. 발급받은 내 링크로 들어온 손님이 계약하면 총 제작비의 ${RATE}%를 지급해 드려요.</p>${topLink}
-<a class="intro" href="/" target="_blank" rel="noopener"><img src="/img/og-home.jpg" alt="비즈헬프 홈페이지 제작 사이트 첫 화면: 템플릿 27종 중 고르면 1주일 이내 홈페이지 완성" width="1200" height="630"><span>소개할 사이트 둘러보기 →</span></a>
+<a class="intro" href="/" target="_blank" rel="noopener"><img src="/img/og-home.jpg" alt="비즈헬프 홈페이지 제작 사이트 첫 화면: 템플릿 28종 중 고르면 1주일 이내 홈페이지 완성" width="1200" height="630"><span>소개할 사이트 둘러보기 →</span></a>
 
 <h2>어떤 상품인가요</h2>
-<div class="card"><p style="margin:0 0 10px">작은 가게, 병원, 회사가 <b>업종별 템플릿 27종</b> 중 하나를 고르면 그 업체 내용으로 바꿔 <b>1~4주 안에</b> 홈페이지를 열어 드리는 서비스예요.</p>
+<div class="card"><p style="margin:0 0 10px">작은 가게, 병원, 회사가 <b>업종별 템플릿 28종</b> 중 하나를 고르면 그 업체 내용으로 바꿔 <b>1~4주 안에</b> 홈페이지를 열어 드리는 서비스예요.</p>
 <div class="row"><span>제작비</span><b>19만원부터</b></div>
 <div class="row"><span>서버비·보안인증서(SSL)</span><b>해마다 0원</b></div>
 <div class="row"><span>기본 포함</span><b>휴대폰 화면 맞춤, 네이버·구글 검색 등록, 문의 폼, 수정 2회</b></div>
@@ -258,7 +258,7 @@ function landing(p) {
 <li>예약·진료 안내가 필요한 치과, 한의원, 미용실, 필라테스</li>
 <li>회사 소개서 대신 홈페이지가 필요한 제조·IT·세무·인테리어 업체</li>
 <li>스마트스토어 말고 자기 쇼핑몰을 갖고 싶은 판매자</li></ul>
-<p class="note">홍보에 쓰기 좋은 사실: 19만원부터, 템플릿 27종 미리보기, 서버비 0원, 도메인 없으면 bizhelp 무료 주소, 템플릿형 1주일 완성.</p></div>
+<p class="note">홍보에 쓰기 좋은 사실: 19만원부터, 템플릿 28종 미리보기, 서버비 0원, 도메인 없으면 bizhelp 무료 주소, 템플릿형 1주일 완성.</p></div>
 
 <h2>검색으로 손님 찾는 법</h2>
 ${targetsBlock()}
