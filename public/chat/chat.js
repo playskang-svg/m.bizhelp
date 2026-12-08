@@ -29,7 +29,7 @@
   const q = new URLSearchParams(location.search).get('chat');
   if (q && /^[a-z0-9]{20}\.[a-z0-9]{20}$/.test(q)) { const [id, k] = q.split('.'); if (S.live?.id !== id) { S.live = { id, k }; S.lastId = 0; S.msgs = []; } save(); }
 
-  const css = document.createElement('link'); css.rel = 'stylesheet'; css.href = `${API}/chat/chat.css?v=3`; document.head.append(css);
+  const css = document.createElement('link'); css.rel = 'stylesheet'; css.href = `${API}/chat/chat.css?v=4`; document.head.append(css);
   const root = document.createElement('div');
   root.className = `bhc bhc-${SITE}`;
   root.style.setProperty('--bhc-c', CFG.color);
