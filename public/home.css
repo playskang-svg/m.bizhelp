@@ -962,3 +962,14 @@ img.is-broken { visibility: hidden; }
 .addons-list .is-ask em { font-size: 14px; color: #fff; padding: 6px 12px; border-radius: 999px; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .25); }
 .addons-note { margin-top: 10px; font-size: 13px; color: rgba(255, 255, 255, .6); }
 @media (min-width: 960px) { .addons { padding: 32px 40px; } }
+
+/* 히어로 제목 카피 회전: 모든 카피를 한 칸에 겹쳐 높이를 고정하고, 단어가 아래에서 흐림을 벗으며 올라오고 위로 흩어지며 나간다 */
+.hero h1 .rot { display: grid; }
+.hero h1 .rot-i { grid-area: 1 / 1; }
+.hero h1 .rot-i .w { display: inline-block; opacity: 0; transform: translateY(.5em) rotateX(-40deg); filter: blur(10px); transform-origin: 50% 100%; transition: opacity .55s var(--ease), transform .8s var(--ease), filter .6s var(--ease); transition-delay: calc(var(--w) * 75ms); }
+.hero h1 .rot-i.is-on .w { opacity: 1; transform: none; filter: none; }
+.hero h1 .rot-i.is-first .w { transition: none; }
+.hero h1 .rot-i.is-out .w { opacity: 0; transform: translateY(-.45em); filter: blur(10px); transition-duration: .45s; transition-delay: calc(var(--w) * 35ms); }
+.hero h1 .rot-i:not(.is-on) em { animation: none; background-size: 0 2px; }
+.hero h1 .rot-i.is-on:not(.is-first) em { animation: sweep 1s var(--ease) .55s both; }
+.hero h1 .rot-i.is-on em { text-shadow: 0 0 28px rgba(255, 120, 60, .35); }

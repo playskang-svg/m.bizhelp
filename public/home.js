@@ -54,6 +54,46 @@
     new IntersectionObserver(([en]) => { lightIn = en.isIntersecting; lightRun(); }, { rootMargin: '150px 0px' }).observe(light);
   }
 
+  // 히어로 제목: 카피 몇 개를 단어 단위로 번갈아 보여 준다. 첫 카피는 HTML에 있고(검색·JS 없음 대비), 나머지는 여기서 붙인다.
+  const h1 = $('#h1');
+  const ROT = [
+    '광고는 멈춰도, <br class="br-d"><em>홈페이지는</em> 계속 일해요',
+    '검색하면 나오는 회사, <br class="br-d">시작은 <em>무료로</em>',
+    '사진 몇 장이면 <br class="br-d">우리 회사 <em>홈페이지 완성</em>',
+  ];
+  if (h1 && !reduce) {
+    const wrapWords = (html) => {
+      const box = document.createElement('span');
+      box.className = 'rot-i';
+      const src = document.createElement('div');
+      src.innerHTML = html;
+      let n = 0;
+      const word = (node) => { const w = document.createElement('span'); w.className = 'w'; w.style.setProperty('--w', n++); w.append(node); return w; };
+      src.childNodes.forEach((c) => {
+        if (c.nodeType === 3) {
+          c.textContent.split(/(\s+)/).forEach((t) => { if (!t) return; if (/^\s+$/.test(t)) box.append(' '); else box.append(word(document.createTextNode(t))); });
+        } else if (c.nodeName === 'BR') box.append(c.cloneNode());
+        else box.append(word(c.cloneNode(true)));
+      });
+      return box;
+    };
+    const rot = document.createElement('span');
+    rot.className = 'rot';
+    const items = [h1.innerHTML, ...ROT].map(wrapWords);
+    items.forEach((it, i) => { if (i) it.setAttribute('aria-hidden', 'true'); rot.append(it); });
+    items[0].classList.add('is-on', 'is-first');
+    h1.replaceChildren(rot);
+    let cur = 0;
+    setInterval(() => {
+      if (root.classList.contains('is-still') || document.hidden) return;
+      const old = items[cur];
+      cur = (cur + 1) % items.length;
+      const nx = items[cur];
+      old.classList.remove('is-on', 'is-first'); old.classList.add('is-out'); old.setAttribute('aria-hidden', 'true');
+      nx.classList.remove('is-out'); nx.classList.add('is-on'); nx.removeAttribute('aria-hidden');
+      setTimeout(() => old.classList.remove('is-out'), 900);
+    }, 4200);
+  }
   // 움직이는 화면(띠 슬라이드·히어로 영상·빛 영상) 멈추기/다시 재생
   const motionBtn = $('#motion-btn');
   motionBtn.addEventListener('click', () => {
