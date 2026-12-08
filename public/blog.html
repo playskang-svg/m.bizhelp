@@ -105,20 +105,19 @@
 <section id="ask" class="soft">
   <div class="wrap">
     <h2>블로그 전환 상담 신청</h2>
-    <p class="sec-lead">블로그 주소만 적어 주셔도 돼요. 평일 하루 안에 남겨 주신 번호나 메일로 연락드릴게요.</p>
+    <p class="sec-lead">블로그 주소만 적어 주셔도 돼요. 평일 하루 안에 남겨 주신 이메일로 답장드릴게요.</p>
     <form class="form" id="f" data-tag="블로그 전환" novalidate>
       <div><label for="name">상호 또는 성함 <span class="req">*</span></label><input id="name" name="name" data-err="상호 또는 성함을 적어 주세요." maxlength="50" autocomplete="organization" placeholder="예) 온담 한식당"><p class="err" id="e-name" aria-live="polite"></p></div>
-      <div><label for="phone">연락처 <span class="req">*</span></label><input id="phone" name="phone" data-err="연락처를 정확히 적어 주세요." type="tel" maxlength="20" autocomplete="tel" placeholder="010-0000-0000"><p class="err" id="e-phone" aria-live="polite"></p></div>
-      <div><label for="email">이메일</label><input id="email" name="email" data-err="이메일 형식을 확인해 주세요." type="email" maxlength="100" autocomplete="email" placeholder="name@example.com"><p class="err" id="e-email" aria-live="polite"></p></div>
+      <div><label for="email">답장 받을 이메일 <span class="req">*</span></label><input id="email" name="email" data-err="답장 받을 이메일을 정확히 적어 주세요." type="email" maxlength="100" autocomplete="email" placeholder="name@example.com"><p class="err" id="e-email" aria-live="polite"></p></div>
       <div><label for="blog">블로그 주소 <span class="req">*</span></label><input id="blog" name="blog" data-m="블로그" data-min="4" data-err="블로그 주소를 적어 주세요." maxlength="200" inputmode="url" placeholder="예) blog.naver.com/아이디"><p class="err" id="e-blog" aria-live="polite"></p></div>
       <div><label for="how-sel">만드는 방식</label><select id="how-sel" name="how" data-m="방식"><option>상담 때 정할게요</option><option>워드프레스</option><option>클라우드플레어</option><option>그 밖의 방식</option></select></div>
       <div><label for="msg">더 알려 주실 내용</label><textarea id="msg" name="message" maxlength="700" placeholder="옮길 글 범위(전체·특정 카테고리), 원하는 도메인, 참고 사이트 등"></textarea></div>
       <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <div><label class="agree"><input type="checkbox" id="agree" data-err="동의해 주셔야 상담을 신청할 수 있어요."><span>상담 회신을 위해 이름·연락처·이메일을 수집·이용하는 데 동의해요. <a href="/terms">이용약관</a> · <a href="/privacy">개인정보처리방침</a></span></label><p class="err" id="e-agree" aria-live="polite"></p></div>
+      <div><label class="agree"><input type="checkbox" id="agree" data-err="동의해 주셔야 상담을 신청할 수 있어요."><span>상담 회신을 위해 이름·이메일을 수집·이용하는 데 동의해요. <a href="/terms">이용약관</a> · <a href="/privacy">개인정보처리방침</a></span></label><p class="err" id="e-agree" aria-live="polite"></p></div>
       <p class="msg" id="f-msg" role="alert"></p>
       <div><button class="btn btn-p" id="f-btn" type="submit">상담 신청 보내기</button></div>
     </form>
-    <div class="done" id="done" hidden tabindex="-1"><h3>신청됐어요</h3><p>평일 하루 안에 남겨 주신 번호나 메일로 연락드릴게요.</p></div>
+    <div class="done" id="done" hidden tabindex="-1"><h3>신청됐어요</h3><p>평일 하루 안에 남겨 주신 이메일로 답장드릴게요.</p></div>
   </div>
 </section>
 </main>
