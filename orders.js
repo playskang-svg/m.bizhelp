@@ -233,7 +233,7 @@ label{display:block;font-weight:600;font-size:15px;margin:0 0 6px}.f{margin-bott
 input[type=text],input[type=tel],input[type=email]{width:100%;font:inherit;padding:12px;border:1px solid var(--line);border-radius:10px;background:#fff}
 input:focus{outline:2px solid var(--ink);outline-offset:-1px}
 .opts{display:grid;gap:8px}.opt{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:12px;cursor:pointer;font-weight:500}
-.opt:has(input:checked){border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}.opt small{margin-left:auto;color:var(--sub)}.opt.add input[type=number]{width:64px;margin-left:10px;font:inherit;padding:6px;border:1px solid var(--line);border-radius:8px;text-align:center}
+.opt:has(input:checked){border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}.opt small{margin-left:auto;color:var(--sub)}.opt.add .an{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.opt.add .an b{font-weight:700}.opt.add .an small{margin-left:0;font-size:13px}.opt.add input[type=number]{flex:none;width:64px;margin-left:10px;font:inherit;padding:6px;border:1px solid var(--line);border-radius:8px;text-align:center}
 .sum{display:flex;justify-content:space-between;align-items:baseline;font-size:15px}.sum b{font-size:22px}
 .note{font-size:13px;color:var(--sub);margin:6px 0 0}.agree{display:flex;gap:10px;font-size:14px;color:var(--sub)}.agree input{margin-top:5px}
 button,.btn{display:block;width:100%;text-align:center;font:inherit;font-weight:700;font-size:17px;padding:15px;border:0;border-radius:12px;background:var(--ink);color:#fff;cursor:pointer;text-decoration:none}
@@ -424,14 +424,14 @@ function orderPage(env, url, templates, request) {
   const adds = Object.entries(PRO_ADDONS).map(([k, a]) => {
     const v = Math.max(0, Math.min(a.max, Math.floor(Number(pre[k]) || 0)));
     return a.max > 1
-      ? `<label class="opt add">${a.name}<small>${a.desc} · 개당 ${won(a.unit)}원</small><input type="number" name="add_${k}" data-unit="${a.unit}" min="0" max="${a.max}" value="${v}" inputmode="numeric" aria-label="${a.name} 개수"></label>`
-      : `<label class="opt"><input type="checkbox" name="add_${k}" data-unit="${a.unit}"${v ? ' checked' : ''}>${a.name}<small>${a.desc} · ${won(a.unit)}원</small></label>`;
+      ? `<label class="opt add"><span class="an"><b>${a.name}</b><small>${a.desc} · 개당 ${won(a.unit)}원</small></span><input type="number" name="add_${k}" data-unit="${a.unit}" min="0" max="${a.max}" value="${v}" inputmode="numeric" aria-label="${a.name} 개수"></label>`
+      : `<label class="opt add"><input type="checkbox" name="add_${k}" data-unit="${a.unit}"${v ? ' checked' : ''}><span class="an"><b>${a.name}</b><small>${a.desc} · ${won(a.unit)}원</small></span></label>`;
   }).join('');
   return shell('결제하고 시작하기', `
 <h1>결제하고 바로 시작하기</h1>
 <p class="lead">유료는 <b>${won(PRO_BASE.price)}원부터</b>예요. 필요한 기능만 골라 더하면 돼요. 결제하기를 누르면 입금 안내와 함께 제작 의뢰서가 열리고, 착수금(제작비의 절반)이 확인되면 제작을 시작해요.</p>
 <form id="f" novalidate>
-<div class="card"><label>기본</label><div class="opts"><label class="opt"><input type="radio" name="plan" value="pro" checked>${PRO_BASE.name}<small>${won(PRO_BASE.price)}원 · ${PRO_BASE.pages}페이지, 유료 템플릿(P번호) 포함</small></label></div>
+<div class="card"><label>기본</label><div class="opts"><label class="opt add"><input type="radio" name="plan" value="pro" checked><span class="an"><b>${PRO_BASE.name} ${won(PRO_BASE.price)}원</b><small>${PRO_BASE.pages}페이지, 유료 템플릿(P번호) 포함</small></span></label></div>
 <label style="margin-top:16px">필요한 기능 더하기 <small style="font-weight:400">개수 제한 없이 나중에 더 늘릴 수 있어요</small></label><div class="opts">${adds}</div>
 ${tpl ? `<p class="note">고른 템플릿: <b>${esc(tpl.code || '')} ${esc(tpl.title)}</b> (${esc(tpl.name)})${tpl.tier === 'pro' ? ' · 결제가 확인되면 신청서에서 바로 고를 수 있어요' : ''} · <a href="/templates/${esc(tpl.slug)}/" target="_blank" rel="noopener">미리보기</a></p>` : '<p class="note">템플릿은 신청서에서 고르셔도 돼요. <a href="/#templates">템플릿 보기</a></p>'}
 <input type="hidden" name="tpl" value="${esc(tpl ? tpl.slug : '')}"></div>
