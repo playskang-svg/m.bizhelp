@@ -324,7 +324,7 @@
           if (ts - t0 > 3000) {
             const max = Math.min(2600, (win.document.documentElement.scrollHeight || 0) - hgt);
             y += 1.1; if (y > max) { y = 0; t0 = ts; }
-            win.scrollTo(0, y);
+            win.scrollTo({ top: y, behavior: 'instant' });
           }
           requestAnimationFrame(step);
         };
