@@ -144,6 +144,9 @@ ${c.photoMode === 'later' ? '<p class="note">신청 뒤 받은 메일에 답장�
     }
     if (m.type === 'review') return `<div class="f"><label>후기 출처</label>${chips(`${k}.source`, ['네이버 리뷰', '카카오맵', '구글 리뷰', '직접 받은 후기'], { multi: false })}<p class="note">실제 받은 후기만 실어요. 지어낸 후기는 넣지 않아요.</p></div>`;
     if (m.type === 'location') return `${F('주소', inp('biz.addr', { ph: '도로명 주소', max: 100, ac: 'street-address' }), '8단계 사업자 정보의 주소와 같이 쓰여요.')}${F('주차', chips(`${k}.park`, ['주차 가능', '주변 유료주차', '주차 불가'], { multi: false }))}${F('대중교통', inp(`${k}.transit`, { ph: '가까운 역·정류장에서 오는 길', max: 80 }))}`;
+    if (S.cat?.key === 'estate' && (m.key === 'listings' || m.key === 'agent')) return '<div class="warn">매물을 광고할 때는 중개사무소 이름·주소·연락처·등록번호와 대표 중개사 이름을 함께 적어야 해요(공인중개사법). 사업자 정보 단계에 적어 주시면 제작 때 넣어 드려요.</div>';
+    if (S.cat?.key === 'care' && (m.key === 'apply' || m.key === 'program')) return '<div class="warn">본인부담금 면제·할인이나 선물 제공으로 이용자를 모으는 표현은 쓸 수 없어요(노인장기요양보험법). 비용은 등급·이용 시간별 기준으로 안내해 드려요.</div>';
+    if (S.cat?.key === 'staff' && m.key === 'fee') return '<div class="warn">유료 직업소개소는 등록번호와 정해진 수수료 기준을 함께 적는 것이 좋아요. 제작 때 확인해서 넣어 드려요.</div>';
     if (S.cat?.key === 'clinic' || S.cat?.key === 'beauty') return m.type === 'cases' || m.key === 'price' ? '<div class="warn">의료·미용 광고는 과장 표현(최고·유일·100%)과 치료 전후 사진 사용이 제한될 수 있어요. 제작 때 규정에 맞게 다듬어 드려요.</div>' : '';
     return '';
   }
