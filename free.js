@@ -1,3 +1,4 @@
+import postsIndex from './posts-index.json';
 // 무료 원페이지: /free 폼 → POST /api/free → D1 free_pages → /p/<슬러그>.
 // 주소는 신청한 이메일로만 알려 준다. 페이지는 FREE_DELAY_MIN분(기본 10) 뒤에 열리고, 그 시각에 Durable Object 알람이 메일을 보낸다
 // (크론은 계정 한도가 차서 못 쓴다). 메일은 Apps Script(FORM_URL, action 'mail') — 소스는 apps-script-mail.gs.
@@ -75,7 +76,7 @@ const pingIndex = (u) => Promise.all(['https://searchadvisor.naver.com/indexnow'
   .map((e) => fetch(`${e}?url=${encodeURIComponent(u)}&key=${INDEXNOW_KEY}`).catch(() => {})));
 
 // 사이트맵: 고정 화면 + 공개된 소개 페이지(demo 제외). 유료형(pro)은 우선순위를 높이고 대표 사진을 함께 싣는다
-const STATIC_URLS = ['/', '/blog', '/detail', '/free', '/privacy', '/terms'];
+const STATIC_URLS = ['/', '/blog', '/detail', '/free', '/privacy', '/terms', '/posts/', ...postsIndex.map((p) => `/posts/${p.slug}/`)];
 async function sitemap(env, url) {
   let rows = [];
   try {

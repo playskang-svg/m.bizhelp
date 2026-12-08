@@ -72,6 +72,21 @@ export const PLAN_FORMS = {
     ]],
     ['그 밖에', [['bizInfo', '사업자 정보', 'textarea', false, '상호·대표자·사업자등록번호. 모르면 나중에 알려 주셔도 돼요'], ...COMMON_TAIL]],
   ] },
+  gw: { title: '맞춤 그룹웨어 · 사내 업무 시스템', sections: [
+    ['기본 정보', BASIC('회사명')],
+    ['회사 규모', [
+      ['staff', '쓸 직원 수', 'select:10명 이하|10~30명|30~100명|100명 넘음', true, ''],
+      ['depts', '부서·팀 구성', 'textarea', false, '예: 영업팀, 운영팀, 관리팀 / 현장 기사 따로'],
+    ]],
+    ['필요한 기능', [
+      ['boards', '업무게시판', 'textarea', true, '예: 공지, 업무 보고, 결재·품의, 자료실, 일정, 차량·배차 일지'],
+      ['talk', '사내톡(직원 메신저)', 'select:필요해요|없어도 돼요|모르겠어요', false, ''],
+      ['letter', '사내레터·쪽지', 'select:필요해요|없어도 돼요|모르겠어요', false, ''],
+      ['mail', '회사 도메인 이메일', 'text', false, '예: 회사도메인.co.kr 로 직원 메일 / 지금 쓰는 메일 서비스'],
+      ['nowTools', '지금 쓰는 프로그램', 'text', false, '예: 카톡 단톡방, 엑셀, 네이버웍스'],
+    ]],
+    ['그 밖에', [['bizInfo', '사업자 정보', 'textarea', false, '상호·대표자·사업자등록번호. 모르면 나중에 알려 주셔도 돼요'], ...COMMON_TAIL]],
+  ] },
   shop: { title: '쇼핑몰형 · 온라인 매장', sections: [
     ['기본 정보', BASIC('쇼핑몰 이름')],
     ['판매 정보', [
@@ -333,10 +348,10 @@ function adminBriefPage(o, b) {
 export async function briefRoutes(request, env, url, templates, ctx) {
   const p = url.pathname;
   // 주문 없이 의뢰서 4종 미리보기(상담·홍보용). 보내기·업로드는 막힌다
-  const sm = p.match(/^\/request\/sample\/(one|tpl|biz|shop)$/);
+  const sm = p.match(/^\/request\/sample\/(one|tpl|biz|shop|gw)$/);
   if (sm) {
     const plan = sm[1];
-    const price = { one: 190000, tpl: 390000, biz: 690000, shop: 990000 }[plan];
+    const price = { one: 190000, tpl: 390000, biz: 690000, shop: 990000, gw: 3000000 }[plan];
     return formPage({ id: 0, token: 'sample', plan, plan_name: formOf(plan).title, name: '', phone: '', email: '', status: 'pending', method: 'bank', amount: price / 2, depositor: '홍길동1234' }, templates, null, true);
   }
   let m = p.match(/^\/(request|api\/request)\/([0-9a-f-]{36})(\/upload)?$/);

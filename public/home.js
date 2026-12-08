@@ -288,7 +288,7 @@
   // 주소에 담긴 상품·템플릿을 폼에 미리 넣기 (?plan= / ?tpl=)
   const form = $('#lead-form');
   const f = form.elements;
-  const PLAN = { one: '원페이지형', tpl: '템플릿형', biz: '기업형', shop: '쇼핑몰형', etc: '기타 상담(게시판,그룹웨어,유지보수 등)', other: '기타 상담(게시판,그룹웨어,유지보수 등)' };
+  const PLAN = { one: '원페이지형', tpl: '템플릿형', biz: '기업형', shop: '쇼핑몰형', gw: '맞춤 그룹웨어', etc: '기타 상담(게시판,유지보수 등)', other: '기타 상담(게시판,유지보수 등)' };
   const applyParams = (qs) => {
     const p = qs.get('plan');
     if (PLAN[p]) f.plan.value = PLAN[p];

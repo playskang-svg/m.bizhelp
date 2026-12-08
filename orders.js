@@ -11,6 +11,7 @@ export const PLANS = {
   tpl: { name: '템플릿형', price: 390000 },
   biz: { name: '기업형', price: 690000 },
   shop: { name: '쇼핑몰형', price: 990000 },
+  gw: { name: '맞춤 그룹웨어', price: 3000000, monthly: 55000 },
 };
 // 업체별 시안(sians.json, /sian/<슬러그>/): 이미 만들어 둔 페이지라 할인가 전액을 한 번에 받는다. 맞춤 도메인 연결은 작업비 5만원 추가
 export const SIAN_PLANS = {
@@ -270,7 +271,7 @@ function orderPage(env, url, templates) {
   const tplSlug = (url.searchParams.get('tpl') || '').replace(/[^a-z0-9-]/gi, '');
   const tpl = templates.find((t) => t.slug === tplSlug);
   const card = payappReady(env);
-  const opts = Object.entries(PLANS).map(([k, p]) => `<label class="opt"><input type="radio" name="plan" value="${k}" data-price="${p.price}"${k === plan ? ' checked' : ''}>${p.name}<small>제작비 ${won(p.price)}원</small></label>`).join('');
+  const opts = Object.entries(PLANS).map(([k, p]) => `<label class="opt"><input type="radio" name="plan" value="${k}" data-price="${p.price}"${k === plan ? ' checked' : ''}>${p.name}<small>제작비 ${won(p.price)}원${p.monthly ? ` · 월 관리비 ${won(p.monthly)}원` : ''}</small></label>`).join('');
   return shell('결제하고 시작하기', `
 <h1>결제하고 바로 시작하기</h1>
 <p class="lead">결제하기를 누르면 입금 안내와 함께 제작 의뢰서가 바로 열려요. 착수금(제작비의 절반) 입금이 확인되면 제작을 시작하고, 나머지 절반은 오픈 전에 내시면 돼요.</p>
