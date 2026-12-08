@@ -28,6 +28,7 @@
     <div class="sb-card">
       <p class="sb-k">여기까지 미리 보기예요</p>
       <h2>${name}의 새 온라인 건물,<br>나머지 층도 다 지어 두었어요</h2>
+      <p class="sb-note">지금 보신 화면은 <b>구조를 보여 드리는 예시</b>예요. 회사의 실제 사진과 영상을 채우면 완성도가 훨씬 올라갑니다.</p>
       <div class="sb-vs" hidden></div>
       <ul class="sb-why">
         <li><b>보안 접속 기본</b>주소창 경고 없이 열리고, 인증서는 자동 갱신돼요</li>
@@ -60,6 +61,7 @@
     .sb-card{position:relative;z-index:1;max-width:560px;margin:-150px auto 0;padding:28px 22px 26px;background:#fff;border:1px solid #ececef;border-radius:22px;
       box-shadow:0 24px 70px rgba(16,24,40,.16);text-align:center}
     .sb-k{margin:0 0 6px;font-size:13px;font-weight:700;color:#ff4a1f;letter-spacing:.02em}
+    .sb-note{margin:-6px 0 16px;padding:10px 12px;border-radius:10px;background:#fff6ec;color:#6b4a2a;font-size:13.5px;line-height:1.5}.sb-note b{color:#18191b}
     .sb-card h2{margin:0 0 16px;font-size:clamp(21px,5.2vw,27px);line-height:1.3;letter-spacing:-.02em;font-weight:800}
     .sb-vs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 16px;text-align:left}
     .sb-vs div{border-radius:14px;padding:12px 14px}

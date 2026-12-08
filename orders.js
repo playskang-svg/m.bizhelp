@@ -272,6 +272,7 @@ function sianOrderPage(env, url) {
 .dev .lap img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover}
 .dev .ph{position:absolute;right:0;bottom:-12px;width:26%;border-radius:14px;overflow:hidden;border:3px solid #0c0e12;outline:1px solid rgba(255,255,255,.28);box-shadow:0 20px 40px -8px rgba(0,0,0,.75);background:#000}
 .dev .ph img{display:block;width:100%;height:auto;aspect-ratio:300/650;object-fit:cover}
+.hero p.ex{margin:0 0 12px;padding:9px 12px;border-radius:10px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);font-size:13px;color:#e6e8ec}.hero p.ex b{color:#ffc75a}
 .dev .go{position:absolute;left:10px;bottom:10px;font-size:12px;font-weight:700;background:rgba(12,14,18,.72);border:1px solid rgba(255,255,255,.2);padding:6px 11px;border-radius:999px;backdrop-filter:blur(6px)}
 @keyframes hfl{50%{transform:translateY(-6px)}}
 @keyframes hpl{0%{box-shadow:0 0 0 0 rgba(74,222,128,.7)}70%{box-shadow:0 0 0 9px rgba(74,222,128,0)}100%{box-shadow:0 0 0 0 rgba(74,222,128,0)}}
@@ -294,7 +295,7 @@ function sianOrderPage(env, url) {
 <div class="hero" style="--ph:url('/img/sian/${esc(s.slug)}/hero.webp')"><p class="k"><i></i>${esc(s.name)} 전용으로 지어 둔 홈페이지</p>
 <h1>손님은 전화하기 전에<br><span>홈페이지부터</span> 열어 봅니다</h1>
 <p>지금은 그 첫 화면에서 손님을 놓치고 있어요. 새 홈페이지는 바로 쓸 수 있게 준비돼 있습니다.</p>
-<a class="dev" href="/sian/${esc(s.slug)}/?full=1" target="_blank" rel="noopener" aria-label="새 홈페이지 전체 미리보기"><span class="lap"><span class="bar"><i></i><i></i><i></i><em>🔒 m.bizhelp.kr/${esc(s.slug)}</em></span><img src="${esc(s.shotD2x || s.shotD)}" width="1280" height="800" alt="${esc(s.name)} 새 홈페이지 PC 화면"></span><span class="ph"><img src="${esc(s.shotM)}" width="300" height="650" alt="${esc(s.name)} 새 홈페이지 휴대폰 화면"></span><span class="go">전체 미리보기 ↗</span></a>${vs}</div>
+<a class="dev" href="/sian/${esc(s.slug)}/?full=1" target="_blank" rel="noopener" aria-label="새 홈페이지 전체 미리보기"><span class="lap"><span class="bar"><i></i><i></i><i></i><em>🔒 m.bizhelp.kr/${esc(s.slug)}</em></span><img src="${esc(s.shotD2x || s.shotD)}" width="1280" height="800" alt="${esc(s.name)} 새 홈페이지 PC 화면"></span><span class="ph"><img src="${esc(s.shotM)}" width="300" height="650" alt="${esc(s.name)} 새 홈페이지 휴대폰 화면"></span><span class="go">전체 미리보기 ↗</span></a><p class="ex">미리보기는 <b>구조를 보여 드리는 예시</b>예요. 회사의 실제 사진·영상을 채우면 완성도가 훨씬 올라갑니다.</p>${vs}</div>
 <div class="card"><ul class="why">
 <li><b>보안 경고 없이 열리는 온라인 건물</b>인증서 자동 갱신으로 만료 걱정이 없어요</li>
 <li><b>검색과 AI 답변에 잡히는 설계</b>구글·네이버, ChatGPT 같은 AI가 회사 정보를 정확히 가져가게(SEO·AEO·GEO)</li>
