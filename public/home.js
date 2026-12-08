@@ -3,6 +3,8 @@
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+// iframe 안 템플릿 문서가 그려지기 시작하면 바로(사진·영상 다 받기 전에) 실행
+const whenReady = (fr, cb) => { let done = false; const go = () => { if (!done) { done = true; cb(); } }; const t = setInterval(() => { if (!fr.isConnected) return clearInterval(t); try { const d = fr.contentDocument; if (d && d.URL.includes('/templates/') && d.readyState !== 'loading' && d.body) { clearInterval(t); go(); } } catch { clearInterval(t); } }, 150); fr.addEventListener('load', () => { clearInterval(t); go(); }, { once: true }); };
   // 휴대폰 목업 속 공사 과정 영상: 움직임 줄이기·데이터 절약이면 멈춘 첫 장면만
   if (reduce || (navigator.connection && navigator.connection.saveData)) document.querySelectorAll('.ph-vid video').forEach((v) => { v.removeAttribute('autoplay'); v.preload = 'none'; v.pause(); });
   const fine = matchMedia('(hover: hover) and (pointer: fine)');
@@ -270,7 +272,7 @@
       fr.style.width = W + 'px'; fr.style.height = H + 'px';
       const fit = () => { fr.style.transform = `scale(${box.clientWidth / W})`; };
       fit(); if ('ResizeObserver' in window) new ResizeObserver(fit).observe(box);
-      fr.addEventListener('load', () => {
+      whenReady(fr, () => {
         try { const st = fr.contentDocument.createElement('style'); st.textContent = 'html{scrollbar-width:none;scroll-behavior:auto!important}html::-webkit-scrollbar{display:none}'; fr.contentDocument.head.append(st); } catch {}
         setTimeout(() => fr.classList.add('is-on'), 200);
         let y = 0, t0 = 0;
@@ -282,7 +284,7 @@
           requestAnimationFrame(step);
         };
         requestAnimationFrame(step);
-      }, { once: true });
+      });
       fr.src = `/templates/${slug}/?embed=1`;
       box.appendChild(fr);
     };
@@ -351,7 +353,7 @@
       fr.style.width = `${w}px`; fr.style.height = `${hgt}px`;
       const fit = () => { fr.style.transform = `scale(${box.clientWidth / w})`; };
       fit(); if ('ResizeObserver' in window) new ResizeObserver(fit).observe(box);
-      fr.addEventListener('load', () => {
+      whenReady(fr, () => {
         try { const st = fr.contentDocument.createElement('style'); st.textContent = 'html{scrollbar-width:none}html::-webkit-scrollbar{display:none}'; fr.contentDocument.head.append(st); } catch {}
         setTimeout(() => fr.classList.add('is-on'), 250);
         // 첫 화면을 3초 보여 준 뒤 천천히 내려가며 섹션 연출을 보여 주고, 끝나면 맨 위로 돌아간다
@@ -368,7 +370,7 @@
           requestAnimationFrame(step);
         };
         requestAnimationFrame(step);
-      }, { once: true });
+      });
       fr.src = `/templates/${slug}/?embed=1`;
       box.appendChild(fr);
     });
