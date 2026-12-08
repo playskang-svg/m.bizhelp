@@ -83,6 +83,50 @@ h1,h2,h3,.logo{font-family:"Nanum Myeongjo",serif;font-weight:800}
 .grade{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}.grade div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;text-align:center}.grade b{display:block;font-size:22px;color:var(--acc-ink)}
 @media (max-width:860px){.hero .ph{aspect-ratio:4/3}.hero .box{margin-top:-60px;grid-template-columns:1fr;padding:28px}.svc{grid-template-columns:1fr}.grade{grid-template-columns:repeat(3,1fr)}}
 </style>
+<style id="cine">
+.cn-hero{position:relative;min-height:calc(100svh - 64px);display:flex;align-items:flex-end;color:#fff;overflow:hidden;isolation:isolate;background:#211d18}
+.cn-hero .cn-po,.cn-hero video,.cn-scene .cn-po,.cn-scene video,.cn-sub .cn-po,.cn-sub video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cn-hero .cn-po,.cn-sub .cn-po{z-index:-3;animation:cnKb 22s ease-in-out infinite alternate}
+.cn-hero video,.cn-sub video{z-index:-2}
+.cn-hero::after,.cn-sub::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(20,17,14,.55) 0%,rgba(20,17,14,0) 62%),linear-gradient(180deg,rgba(20,17,14,.3) 0%,rgba(20,17,14,.12) 38%,rgba(20,17,14,.82) 100%)}
+@keyframes cnKb{from{transform:scale(1.02)}to{transform:scale(1.1) translate(-1.2%,-1%)}}
+.cn-in{position:relative;width:min(1180px,calc(100% - 40px));margin:0 auto;padding:120px 0 clamp(36px,7vh,80px)}
+.cn-eye{display:inline-flex;gap:12px;align-items:center;font-size:14px;font-weight:600;letter-spacing:.04em;color:rgba(255,255,255,.88)}
+.cn-eye::before{content:"";width:32px;height:1px;background:currentColor}
+.cn-hero h1{font-size:clamp(34px,6vw,74px);line-height:1.13;letter-spacing:-.035em;margin:16px 0 20px;max-width:13.5em;font-weight:700;color:#fff;text-align:left}
+.cn-hero h1 em,.cn-hero h1 b,.cn-hero h1 span{font-style:normal;color:inherit;background:none;-webkit-text-fill-color:currentColor}
+.cn-hero h1 .cn-hl{box-shadow:inset 0 -.18em 0 #2f6b4f}
+.cn-lead{max-width:33em;font-size:clamp(16px,1.55vw,19px);line-height:1.75;color:rgba(255,255,255,.9);margin:0 0 28px}
+.cn-cta{display:flex;flex-wrap:wrap;gap:10px}
+.cn-btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 26px;border-radius:999px;font-weight:700;font-size:16px;text-decoration:none;transition:transform .2s,background .2s}
+.cn-btn.p{background:#2f6b4f;color:#fff}.cn-btn.p:hover{background:#24543d;transform:translateY(-2px)}
+.cn-btn.o{box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.75);color:#fff}.cn-btn.o:hover{background:rgba(255,255,255,.12)}
+.cn-meta{display:flex;flex-wrap:wrap;gap:16px 0;margin:40px 0 0;padding:20px 0 0;border-top:1px solid rgba(255,255,255,.28);list-style:none}
+.cn-meta li{padding:0 34px 0 0;margin:0 34px 0 0;border-right:1px solid rgba(255,255,255,.22)}.cn-meta li:last-child{border:0;margin:0;padding:0}
+.cn-meta b{display:block;font-size:clamp(22px,2.6vw,32px);font-weight:700;letter-spacing:-.02em;color:#fff}
+.cn-meta span{font-size:14px;color:rgba(255,255,255,.78)}
+.cn-down{position:absolute;right:max(20px,calc((100% - 1180px)/2));bottom:clamp(36px,7vh,80px);font-size:12px;letter-spacing:.2em;color:rgba(255,255,255,.75);writing-mode:vertical-rl;display:flex;gap:12px;align-items:center}
+.cn-down::after{content:"";width:1px;height:56px;background:linear-gradient(rgba(255,255,255,.8),transparent);animation:cnDn 2.2s ease-in-out infinite}
+@keyframes cnDn{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.cn-scene{position:relative;height:190vh;background:#14110e}
+.cn-stick{position:sticky;top:0;height:100svh;overflow:hidden}
+.cn-frame{position:absolute;inset:0;clip-path:inset(var(--iy,10%) var(--ix,12%) round var(--rr,28px));will-change:clip-path}
+.cn-frame .cn-po{z-index:0;transform:scale(var(--sc,1.12))}.cn-frame video{z-index:1;transform:scale(var(--sc,1.12))}
+.cn-frame::after{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(180deg,transparent 40%,rgba(14,12,10,.72))}
+.cn-cap{position:absolute;z-index:3;left:0;right:0;bottom:clamp(40px,9vh,96px);width:min(1180px,calc(100% - 40px));margin:0 auto;color:#fff;opacity:var(--to,0);transform:translateY(calc((1 - var(--to,0)) * 30px))}
+.cn-cap small{display:block;font-size:14px;letter-spacing:.06em;color:rgba(255,255,255,.8);margin-bottom:10px}
+.cn-cap strong{display:block;font-size:clamp(28px,4.6vw,56px);line-height:1.18;letter-spacing:-.03em;font-weight:700;max-width:14em}
+.cn-cap p{margin:14px 0 0;max-width:30em;font-size:clamp(15px,1.4vw,18px);line-height:1.7;color:rgba(255,255,255,.86)}
+.cn-sub{position:relative;isolation:isolate;overflow:hidden;color:#fff;min-height:44vh;display:flex;align-items:flex-end;background:#211d18!important}
+.cn-sub .wrap{position:relative;padding-top:100px;padding-bottom:36px}
+.cn-sub h1,.cn-sub p,.cn-sub .crumb,.cn-sub a{color:#fff!important}
+.cn-sub .subnav a{box-shadow:inset 0 0 0 1px rgba(255,255,255,.6);background:transparent!important}
+[data-rv]{opacity:0;transform:translateY(26px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+[data-rv].in{opacity:1;transform:none}
+html,body{overflow-x:clip}
+@media (max-width:760px){.cn-hero{min-height:calc(100svh - 56px)}.cn-in{padding-top:96px}.cn-meta li{padding-right:18px;margin-right:18px}.cn-down{display:none}.cn-scene{height:150vh}.cn-btn{flex:1 1 auto}}
+@media (prefers-reduced-motion:reduce){.cn-hero .cn-po,.cn-sub .cn-po{animation:none}.cn-down::after{animation:none}.cn-scene{height:auto}.cn-stick{position:relative;height:72vh}.cn-frame{clip-path:none}.cn-frame .cn-po,.cn-frame video{transform:none}.cn-cap{opacity:1;transform:none}[data-rv]{opacity:1;transform:none;transition:none}}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">본문 바로가기</a>
@@ -93,7 +137,7 @@ h1,h2,h3,.logo{font-family:"Nanum Myeongjo",serif;font-weight:800}
 </div></header>
 <main id="main">
 
-<section class="sub-hero"><div class="wrap"><p class="crumb">홈 / 서비스 안내</p><h1>방문 서비스 안내</h1><p>어떤 일을 도와 드리는지, 어떤 일은 하지 않는지 함께 적었어요.</p><nav class="subnav"><a href="#care">방문요양</a><a href="#bath">방문목욕</a><a href="#nurse">방문간호</a></nav></div></section>
+<section class="sub-hero cn-sub"><img class="cn-po" src="https://images.unsplash.com/photo-1543333995-a78aea2eee50?auto=format&fit=crop&w=1600&h=610&q=72" alt="" aria-hidden="true"><video autoplay muted loop playsinline preload="metadata" src="../vid/hero.mp4" aria-hidden="true"></video><div class="wrap"><p class="crumb">홈 / 서비스 안내</p><h1>방문 서비스 안내</h1><p>어떤 일을 도와 드리는지, 어떤 일은 하지 않는지 함께 적었어요.</p><nav class="subnav"><a href="#care">방문요양</a><a href="#bath">방문목욕</a><a href="#nurse">방문간호</a></nav></div></section>
 <section class="sec" id="care"><div class="wrap grid g2" style="gap:40px;align-items:center">
 <div class="ph" style="aspect-ratio:4/3"><img src="https://images.unsplash.com/photo-1772160106706-db0586ccf607?auto=format&fit=crop&w=900&h=675&q=72" alt="소파에서 이야기를 나누는 어르신과 요양보호사" width="900" height="675" data-slot="care-1" loading="lazy" decoding="async"></div>
 <div><h2>방문요양</h2><table><tbody><tr><th>돕는 일</th><td>식사 준비와 식사 돕기, 세면·양치, 옷 갈아입기, 집 안 이동, 산책, 병원·관공서 동행, 말벗</td></tr><tr><th>시간</th><td>하루 [3]시간 안팎, 요일은 상의해서 정해요 <span class="ex">예시</span></td></tr><tr><th>하지 않는 일</th><td>가족 식사 준비, 김장, 대청소처럼 어르신과 관계없는 일</td></tr></tbody></table></div></div></section>
@@ -120,6 +164,21 @@ document.querySelectorAll('[data-tabs]').forEach(w=>{const bs=w.querySelectorAll
 document.querySelectorAll('[data-filter]').forEach(w=>{const bs=w.querySelectorAll('button[data-f]'),items=document.querySelectorAll(w.dataset.filter),cnt=w.querySelector('.cnt');bs.forEach(t=>t.addEventListener('click',()=>{const f=t.dataset.f;let n=0;bs.forEach(x=>x.setAttribute('aria-pressed',x===t));items.forEach(i=>{const s=f==='all'||i.dataset.k.split(' ').includes(f);i.hidden=!s;if(s)n++;});if(cnt)cnt.textContent=n;}));});
 if(location.hash){const h=document.getElementById(location.hash.slice(1));if(h&&h.getAttribute('role')==='tab')h.click();}
 const sc=document.querySelector('.sticky-cta'),tg=document.querySelector('[data-sticky-after]');if(sc&&tg&&'IntersectionObserver'in window){let past=false;new IntersectionObserver(es=>{es.forEach(e=>{past=e.boundingClientRect.top<0;sc.classList.toggle('on',!e.isIntersecting&&past);});}).observe(tg);}
+})();
+</script>
+<script id="cine-js">
+(()=>{const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const vids=[...document.querySelectorAll('.cn-hero video,.cn-scene video,.cn-sub video')];
+vids.forEach(v=>{v.addEventListener('error',()=>v.remove(),true);if(rm){v.removeAttribute('autoplay');v.pause()}});
+if(!rm&&'IntersectionObserver' in window){const vo=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){const p=v.play();p&&p.catch(()=>{})}else v.pause()}),{threshold:.05});vids.forEach(v=>vo.observe(v))}
+const sel='main section:not(.cn-hero):not(.cn-scene):not(.cn-sub) h2, main section:not(.cn-hero):not(.cn-scene):not(.cn-sub) .wrap > *:not(h2), main section:not(.cn-hero):not(.cn-scene):not(.cn-sub) > div > *';
+const els=[...new Set(document.querySelectorAll(sel))].filter(e=>!e.closest('form')||e.matches('form'));
+if(!rm&&'IntersectionObserver' in window){els.forEach(e=>e.setAttribute('data-rv',''));const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});els.forEach(e=>io.observe(e))}
+const cn=[...document.querySelectorAll('[data-count]')];
+const run=el=>{const to=+el.dataset.count,suf=el.dataset.suf||'';if(rm){el.textContent=to+suf;return}const t0=performance.now(),d=1400;const st=t=>{const k=Math.min(1,(t-t0)/d),e=1-Math.pow(1-k,3);el.textContent=Math.round(to*e)+suf;if(k<1)requestAnimationFrame(st)};requestAnimationFrame(st)};
+if('IntersectionObserver' in window){const co=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){run(e.target);co.unobserve(e.target)}}),{threshold:.6});cn.forEach(c=>co.observe(c))}else cn.forEach(run);
+const sc=[...document.querySelectorAll('.cn-scene')];
+if(!rm&&sc.length){let tk=0;const f=()=>{tk=0;sc.forEach(s=>{const r=s.getBoundingClientRect(),h=s.offsetHeight-innerHeight;const p=Math.min(1,Math.max(0,-r.top/(h||1))),q=Math.min(1,p*1.7);s.style.setProperty('--ix',((1-q)*12).toFixed(2)+'%');s.style.setProperty('--iy',((1-q)*10).toFixed(2)+'%');s.style.setProperty('--rr',((1-q)*28).toFixed(1)+'px');s.style.setProperty('--sc',(1.12-q*.12).toFixed(3));s.style.setProperty('--to',Math.min(1,Math.max(0,(p-.32)*3)).toFixed(3))})};addEventListener('scroll',()=>{if(!tk)tk=requestAnimationFrame(f)},{passive:true});addEventListener('resize',f);f()}
 })();
 </script>
 <script src="/assets/preview-bar.js" data-slug="care-multi" data-name="재가복지·방문요양센터 (여러 페이지)" defer></script>

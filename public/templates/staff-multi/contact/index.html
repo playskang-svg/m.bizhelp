@@ -87,6 +87,63 @@ h1,h2,h3,.logo{font-family:"IBM Plex Sans KR",sans-serif;font-weight:700}
 .tabs{display:flex;gap:0;border-bottom:2px solid var(--line);margin-bottom:24px}.tabs button{min-height:50px;padding:0 22px;border:0;background:none;font-weight:700;color:var(--muted);cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px}.tabs button[aria-selected=true]{color:var(--ink);border-color:var(--acc)}
 @media (max-width:860px){.kpi{grid-template-columns:1fr 1fr}.kpi div:nth-child(2){border-right:0}.fld{grid-template-columns:1fr}.fld div{border-right:0}.job{grid-template-columns:1fr}.hero .wrap{padding-top:64px}}
 </style>
+<style id="pv-tune">
+.eye{display:inline-flex;align-items:center;gap:12px}.eye::before{content:"";width:32px;height:1px;background:currentColor}
+</style>
+<style id="pv">
+/* 고급 영상 레이아웃: 화면 가득 배경 영상 + 스크롤로 펼쳐지는 영상 장면 */
+:root{--pv-ac:#f0662a;--pv-bg:#0e1a2e}
+.pv-hero{position:relative;min-height:calc(100vh - 68px);min-height:calc(100svh - 68px);display:flex;align-items:flex-end;color:#fff;background:#0e1a2e;overflow:hidden;isolation:isolate}
+.pv-hero.pv-sub{min-height:58vh;min-height:58svh}
+.pv-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transform:scale(1.07);animation:pvZoom 16s cubic-bezier(.2,.6,.2,1) forwards;background:#0e1a2e}
+@keyframes pvZoom{to{transform:scale(1)}}
+.pv-shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(9,10,12,.38) 0%,rgba(9,10,12,.12) 34%,rgba(9,10,12,.86) 100%),linear-gradient(90deg,rgba(9,10,12,.6) 0%,rgba(9,10,12,0) 68%)}
+.pv-in{width:min(100% - 40px,1200px);margin-inline:auto;padding:120px 0 56px}
+.pv-sub .pv-in{padding:96px 0 44px}
+.pv-k{display:flex;align-items:center;gap:12px;font-size:13px;font-weight:600;letter-spacing:.12em;color:rgba(255,255,255,.8);margin:0 0 22px}
+.pv-k::before{content:"";width:36px;height:1px;background:currentColor;flex:none}
+.pv-hero h1{font-size:clamp(38px,6.6vw,88px);line-height:1.1;letter-spacing:-.045em;font-weight:800;margin:0;max-width:15ch;color:#fff}
+.pv-sub h1{font-size:clamp(32px,5vw,60px)}
+.pv-hero h1 em{font-style:normal;color:var(--pv-ac);background:none}
+.pv-hero h1 .ln{display:block;overflow:hidden;padding-bottom:.04em}
+.pv-hero h1 .ln>span{display:block;transform:translateY(105%);animation:pvUp 1.05s cubic-bezier(.2,.7,.1,1) forwards}
+.pv-hero h1 .ln:nth-child(2)>span{animation-delay:.12s}.pv-hero h1 .ln:nth-child(3)>span{animation-delay:.24s}
+@keyframes pvUp{to{transform:none}}
+.pv-lead{max-width:560px;font-size:clamp(16px,1.5vw,19px);line-height:1.75;color:rgba(255,255,255,.86);margin:26px 0 32px}
+.pv-cta{display:flex;flex-wrap:wrap;gap:10px}
+.pv-foot{display:flex;justify-content:space-between;align-items:flex-end;gap:24px 40px;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,.22);margin-top:56px;padding-top:24px}
+.pv-facts{display:flex;gap:16px 44px;flex-wrap:wrap;list-style:none;margin:0;padding:0}
+.pv-facts b{display:block;font-size:clamp(22px,2.4vw,30px);font-weight:800;letter-spacing:-.03em;line-height:1.2;color:#fff}
+.pv-facts span{font-size:13px;color:rgba(255,255,255,.72)}
+.pv-facts small{font-size:11px;color:rgba(255,255,255,.6);border:1px solid rgba(255,255,255,.35);border-radius:4px;padding:0 5px;margin-left:6px}
+.pv-cue{display:flex;align-items:center;gap:10px;font-size:12px;letter-spacing:.16em;color:rgba(255,255,255,.7)}
+.pv-cue i{position:relative;width:1px;height:40px;background:rgba(255,255,255,.3);overflow:hidden}
+.pv-cue i::after{content:"";position:absolute;left:0;top:-40%;width:1px;height:40%;background:#fff;animation:pvCue 1.8s ease-in-out infinite}
+@keyframes pvCue{to{top:100%}}
+.pv-scene{position:relative;height:170vh;background:#fff}
+.pv-stick{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;align-items:flex-end}
+.pv-frame{position:absolute;inset:0;clip-path:inset(calc(12% * (1 - var(--p,0))) calc(9% * (1 - var(--p,0))) round calc(28px * (1 - var(--p,0))));background:#0e1a2e}
+.pv-frame video{width:100%;height:100%;object-fit:cover;transform:scale(calc(1.14 - .14 * var(--p,0)))}
+.pv-frame::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(9,10,12,0) 30%,rgba(9,10,12,.78) 100%);opacity:calc(.35 + .65 * var(--p,0))}
+.pv-st{position:relative;z-index:1;color:#fff;width:min(100% - 40px,1200px);margin:0 auto;padding-bottom:9vh;opacity:var(--p,0);transform:translateY(calc(36px * (1 - var(--p,0))))}
+.pv-st .pv-k{margin-bottom:16px}
+.pv-st h2{font-size:clamp(30px,4.8vw,62px);line-height:1.15;letter-spacing:-.04em;margin:0 0 16px;max-width:17ch;font-weight:800;color:#fff}
+.pv-st p{max-width:520px;color:rgba(255,255,255,.86);font-size:17px;line-height:1.7;margin:0}
+@media (max-width:760px){
+  .pv-in{width:min(100% - 32px,1200px);padding:96px 0 36px}
+  .pv-foot{margin-top:40px}
+  .pv-facts{gap:14px 26px}
+  .pv-cue{display:none}
+  .pv-scene{height:140vh}
+  .pv-st{width:min(100% - 32px,1200px)}
+  .pv-st p{font-size:15.5px}
+}
+@media (prefers-reduced-motion:reduce){
+  .pv-bg,.pv-hero h1 .ln>span,.pv-cue i::after{animation:none!important;transform:none!important}
+  .pv-scene{height:auto}.pv-stick{position:relative;height:86vh}
+  .pv-frame{clip-path:none}.pv-frame video{transform:none}.pv-st{opacity:1;transform:none}
+}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">본문 바로가기</a>
@@ -97,7 +154,15 @@ h1,h2,h3,.logo{font-family:"IBM Plex Sans KR",sans-serif;font-weight:700}
 </div></header>
 <main id="main">
 
-<section class="sub-hero"><div class="wrap"><p class="crumb">홈 / 인력 요청·구직</p><h1>인력 요청과 구직 등록</h1><p>기업은 인력 요청, 일자리를 찾는 분은 구직 등록 탭을 눌러 주세요.</p></div></section>
+<section class="pv-hero pv-sub">
+  <video class="pv-bg" data-pv autoplay muted loop playsinline preload="metadata" poster="https://images.unsplash.com/photo-1586528116022-aeda1613c63d?auto=format&fit=crop&w=1600&h=900&q=72" aria-hidden="true" tabindex="-1"><source src="/templates/staff-multi/vid/hero.mp4" type="video/mp4"></video>
+  <div class="pv-shade" aria-hidden="true"></div>
+  <div class="pv-in">
+    <p class="pv-k">홈 · 인력 요청·구직</p>
+    <h1><span class="ln"><span>인력 요청과 구직 등록</span></span></h1>
+    <p class="pv-lead" style="margin-bottom:0">기업은 인력 요청, 일자리를 찾는 분은 구직 등록 탭을 눌러 주세요.</p>
+  </div>
+</section>
 <section class="sec"><div class="wrap grid g2" style="gap:40px;align-items:start">
 <div data-tabs><div class="tabs" role="tablist" aria-label="신청 종류"><button role="tab" aria-selected="true" aria-controls="p-biz">기업 인력 요청</button><button role="tab" aria-selected="false" aria-controls="p-seek" id="seek">구직 등록</button></div>
 <form id="p-biz" role="tabpanel" class="form" data-demo>
@@ -137,6 +202,21 @@ document.querySelectorAll('[data-tabs]').forEach(w=>{const bs=w.querySelectorAll
 document.querySelectorAll('[data-filter]').forEach(w=>{const bs=w.querySelectorAll('button[data-f]'),items=document.querySelectorAll(w.dataset.filter),cnt=w.querySelector('.cnt');bs.forEach(t=>t.addEventListener('click',()=>{const f=t.dataset.f;let n=0;bs.forEach(x=>x.setAttribute('aria-pressed',x===t));items.forEach(i=>{const s=f==='all'||i.dataset.k.split(' ').includes(f);i.hidden=!s;if(s)n++;});if(cnt)cnt.textContent=n;}));});
 if(location.hash){const h=document.getElementById(location.hash.slice(1));if(h&&h.getAttribute('role')==='tab')h.click();}
 const sc=document.querySelector('.sticky-cta'),tg=document.querySelector('[data-sticky-after]');if(sc&&tg&&'IntersectionObserver'in window){let past=false;new IntersectionObserver(es=>{es.forEach(e=>{past=e.boundingClientRect.top<0;sc.classList.toggle('on',!e.isIntersecting&&past);});}).observe(tg);}
+})();
+</script>
+<script id="pv-js">
+(function(){
+  var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var vs=[].slice.call(document.querySelectorAll('video[data-pv]'));
+  var sc=[].slice.call(document.querySelectorAll('.pv-scene'));
+  if(rm){vs.forEach(function(v){v.removeAttribute('autoplay');try{v.pause()}catch(e){}});sc.forEach(function(s){s.style.setProperty('--p',1)});return}
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting){var p=v.play();if(p&&p.catch)p.catch(function(){})}else{v.pause()}})},{threshold:.05});
+    vs.forEach(function(v){io.observe(v)});
+  }
+  function tick(){var h=innerHeight;sc.forEach(function(s){var r=s.getBoundingClientRect(),run=(r.height-h)*.75,p=run>0?Math.min(1,Math.max(0,-r.top/run)):1;s.style.setProperty('--p',p.toFixed(3))})}
+  var q=false;addEventListener('scroll',function(){if(q)return;q=true;requestAnimationFrame(function(){tick();q=false})},{passive:true});
+  addEventListener('resize',tick);tick();
 })();
 </script>
 <script src="/assets/preview-bar.js" data-slug="staff-multi" data-name="인력파견·도급 회사 (여러 페이지)" defer></script>

@@ -5,7 +5,10 @@
     "ratio": "21:8",
     "prompt": "Korean caregiver walking beside an elderly Korean man in a wheelchair along a quiet tree-lined neighborhood path in warm afternoon light, no text, no letters, no logos, no signage, photorealistic photo, natural light",
     "alt": "요양보호사와 함께 산책하는 어르신",
-    "page": "index"
+    "page": "index",
+    "out": "/templates/care-multi/img/hero.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/67304e0b-5e51-416d-a6d2-c8a2d0e3fc55/image-studio-67304e0b-5e51-416d-a6d2-c8a2d0e3fc55-1.png",
+    "cost": 97
   },
   {
     "id": "svc-care",
@@ -13,7 +16,10 @@
     "ratio": "4:3",
     "prompt": "Korean caregiver helping an elderly Korean woman with a hobby activity at a home dining table, no text, no letters, no logos, no signage, photorealistic photo, natural light",
     "alt": "어르신과 함께 활동하는 요양보호사",
-    "page": "index"
+    "page": "index",
+    "out": "/templates/care-multi/img/svc-care.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/4f0f8f2f-ca33-4d9b-92e9-7d89b3f96292/image-studio-4f0f8f2f-ca33-4d9b-92e9-7d89b3f96292-1.png",
+    "cost": 97
   },
   {
     "id": "svc-bath",
@@ -21,7 +27,10 @@
     "ratio": "4:3",
     "prompt": "Gentle close-up of an elderly Korean person hands resting on a soft towel, clean bright bathroom setting, dignified, no text, no letters, no logos, no signage, photorealistic photo, natural light",
     "alt": "수건 위에 포개진 어르신의 손",
-    "page": "index"
+    "page": "index",
+    "out": "/templates/care-multi/img/svc-bath.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/1284f9af-10ab-42f2-8d3e-d5015bab2ab0/image-studio-1284f9af-10ab-42f2-8d3e-d5015bab2ab0-1.png",
+    "cost": 97
   },
   {
     "id": "svc-nurse",
@@ -29,7 +38,10 @@
     "ratio": "4:3",
     "prompt": "Korean visiting nurse checking an elderly Korean woman blood pressure at home on a sofa, no text, no letters, no logos, no signage, photorealistic photo, natural light",
     "alt": "어르신의 손을 맞잡은 모습",
-    "page": "index"
+    "page": "index",
+    "out": "/templates/care-multi/img/svc-nurse.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/a655b36c-1608-4aaf-adf3-e053523d88ef/image-studio-a655b36c-1608-4aaf-adf3-e053523d88ef-1.png",
+    "cost": 97
   },
   {
     "id": "care-1",
@@ -37,7 +49,10 @@
     "ratio": "4:3",
     "prompt": "Korean caregiver and elderly Korean woman chatting and laughing on a sofa at home, no text, no letters, no logos, no signage, photorealistic photo, natural light",
     "alt": "소파에서 이야기를 나누는 어르신과 요양보호사",
-    "page": "service"
+    "page": "service",
+    "out": "/templates/care-multi/img/care-1.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/56394618-2e44-4925-8b06-c2e5d163a307/image-studio-56394618-2e44-4925-8b06-c2e5d163a307-1.png",
+    "cost": 97
   },
   {
     "id": "bath-1",
@@ -45,7 +60,10 @@
     "ratio": "4:3",
     "prompt": "Two Korean caregivers preparing towels and a bath chair in a clean home bathroom, no people undressed, no text, no letters, no logos, no signage, photorealistic photo, natural light",
     "alt": "어르신 활동을 돕는 요양보호사",
-    "page": "service"
+    "page": "service",
+    "out": "/templates/care-multi/img/bath-1.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/05ec0120-3fdf-4e2e-bc49-f13b2a2ce2ec/image-studio-05ec0120-3fdf-4e2e-bc49-f13b2a2ce2ec-1.png",
+    "cost": 97
   },
   {
     "id": "nurse-1",
@@ -53,7 +71,10 @@
     "ratio": "4:3",
     "prompt": "Smiling elderly Korean woman at home being greeted by a Korean visiting nurse carrying a care bag, no text, no letters, no logos, no signage, photorealistic photo, natural light",
     "alt": "환하게 웃는 어르신",
-    "page": "service"
+    "page": "service",
+    "out": "/templates/care-multi/img/nurse-1.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/977f5f58-8842-4433-8ffa-0beac96c56aa/image-studio-977f5f58-8842-4433-8ffa-0beac96c56aa-1.png",
+    "cost": 97
   },
   {
     "id": "office",
