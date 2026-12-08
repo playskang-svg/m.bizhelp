@@ -1,0 +1,647 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>협진글로벌(주) | 프로젝트 물류·국제 포워딩 전문 (홈페이지 시안)</title>
+<meta name="description" content="1987년 설립, 플랜트·프로젝트 물류 전문 포워더 협진글로벌. 프로젝트 포워딩, 해상·항공 운송, 통관, 중량물 내륙 운송. 서울 강남 본사, 해외 지사 4곳.">
+<meta name="theme-color" content="#ffffff">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+:root{
+  --bg:#fff;--alt:#f3f4f5;--ink:#15181c;--ink2:#2b3036;--muted:#59616a;--line:#dde1e5;--line2:#c9ced4;
+  --accent:#d62f37;--accent-soft:#fdecec;
+  --sans:"IBM Plex Sans KR",-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --mono:"IBM Plex Mono","IBM Plex Sans KR",ui-monospace,Menlo,Consolas,monospace;
+  --wrap:1240px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.7;overflow-x:clip;word-break:keep-all;overflow-wrap:anywhere}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.wrap{width:min(100% - 32px,var(--wrap));margin-inline:auto}
+.skip{position:absolute;left:-999px;top:8px;z-index:100;background:var(--ink);color:#fff;padding:8px 14px}
+.skip:focus{left:8px}
+section{scroll-margin-top:70px}
+.mono{font-family:var(--mono)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 24px;border-radius:2px;font-weight:600;font-size:15.5px;border:1px solid transparent;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.btn-accent{background:var(--accent);color:#fff}
+.btn-accent:hover{background:#b3242b}
+.btn-line{border-color:rgba(255,255,255,.6);color:#fff}
+.btn-line:hover{background:#fff;color:var(--ink)}
+.btn-dark{background:var(--ink);color:#fff}
+.btn-dark:hover{background:#000}
+
+/* header */
+.hd{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid var(--line)}
+.hd-in{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;min-width:0}
+.logo-mark{width:30px;height:30px;flex:none;display:grid;place-items:center;background:var(--ink)}
+.logo b{font-size:19px;letter-spacing:-.02em;font-weight:700}
+.logo small{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:var(--muted);line-height:1;margin-top:2px}
+.nav{display:flex;align-items:center;gap:2px}
+.nav a{padding:8px 11px;font-size:15px;font-weight:500;color:var(--ink2)}
+.nav a:hover{color:var(--accent)}
+.nav .btn{margin-left:10px;min-height:42px;padding:0 18px;color:#fff;font-size:14.5px}
+.nav .btn:hover{color:#fff}
+.menu-btn{display:none;width:44px;height:44px;border:1px solid var(--line2);background:#fff;cursor:pointer;align-items:center;justify-content:center;border-radius:2px}
+.menu-btn span,.menu-btn span::before,.menu-btn span::after{display:block;width:18px;height:2px;background:var(--ink);transition:.2s}
+.menu-btn span{position:relative}
+.menu-btn span::before,.menu-btn span::after{content:"";position:absolute;left:0}
+.menu-btn span::before{top:-6px}.menu-btn span::after{top:6px}
+.menu-btn[aria-expanded="true"] span{background:transparent}
+.menu-btn[aria-expanded="true"] span::before{top:0;transform:rotate(45deg)}
+.menu-btn[aria-expanded="true"] span::after{top:0;transform:rotate(-45deg)}
+
+/* hero */
+.hero{position:relative;min-height:min(88vh,760px);display:flex;align-items:flex-end;color:#fff;background:#1b1e22}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,16,19,.88) 0%,rgba(14,16,19,.6) 45%,rgba(14,16,19,.15) 100%),linear-gradient(0deg,rgba(14,16,19,.6),transparent 40%)}
+.hero-in{position:relative;padding:120px 0 150px}
+.hero .tag{font-family:var(--mono);font-size:13px;letter-spacing:.06em;color:#f6c1c4;display:flex;flex-wrap:wrap;gap:6px 14px}
+.hero .tag span+span::before{content:"/";margin-right:14px;color:rgba(255,255,255,.4)}
+.hero h1{font-size:clamp(32px,5.6vw,64px);line-height:1.18;letter-spacing:-.035em;margin:18px 0 20px;font-weight:700;max-width:820px}
+.hero h1 .u{box-shadow:inset 0 -.18em 0 var(--accent)}
+.hero p{max-width:560px;color:rgba(255,255,255,.86);font-size:clamp(15.5px,1.6vw,17.5px);margin:0 0 30px}
+.hero-cta{display:flex;flex-wrap:wrap;gap:10px}
+.spec{position:relative;margin-top:-78px;z-index:2}
+.spec-grid{display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border:1px solid var(--line);box-shadow:0 18px 40px rgba(20,24,28,.08)}
+.spec-cell{padding:26px 26px 24px;border-right:1px solid var(--line);position:relative;min-width:0}
+.spec-cell:last-child{border-right:0}
+.spec-cell small{display:block;font-family:var(--mono);font-size:12px;color:var(--muted);letter-spacing:.04em}
+.spec-cell strong{display:block;font-family:var(--mono);font-size:clamp(24px,3vw,36px);font-weight:600;letter-spacing:-.03em;margin-top:6px;line-height:1.15}
+.spec-cell strong em{font-style:normal;font-size:.5em;color:var(--muted);margin-left:4px;font-weight:500}
+.spec-cell::after{content:"";position:absolute;top:-1px;left:-1px;width:10px;height:10px;border-top:2px solid var(--accent);border-left:2px solid var(--accent)}
+
+/* section scaffolding */
+.sec{padding:110px 0}
+.sec.alt{background:var(--alt)}
+.head{display:grid;grid-template-columns:220px 1fr;gap:28px;margin-bottom:52px;align-items:start}
+.head .no{font-family:var(--mono);font-size:13px;color:var(--accent);padding-top:12px;border-top:2px solid var(--ink)}
+.head h2{font-size:clamp(26px,3.8vw,42px);line-height:1.3;letter-spacing:-.03em;margin:0 0 12px;font-weight:700}
+.head p{margin:0;color:var(--muted);max-width:640px}
+
+/* about */
+.about{display:grid;grid-template-columns:1.2fr 1fr;gap:64px}
+.about-text p{margin:0 0 16px;color:var(--ink2)}
+.about blockquote{margin:28px 0 0;padding:24px 0 0;border-top:1px solid var(--line);font-size:clamp(18px,2vw,22px);line-height:1.6;letter-spacing:-.02em;font-weight:500}
+.about blockquote cite{display:block;font-style:normal;font-size:14px;color:var(--muted);margin-top:12px;font-weight:400}
+.facts{margin:0;border-top:2px solid var(--ink)}
+.facts div{display:grid;grid-template-columns:120px 1fr;gap:16px;padding:17px 0;border-bottom:1px solid var(--line)}
+.facts dt{font-family:var(--mono);font-size:13px;color:var(--muted);padding-top:3px}
+.facts dd{margin:0;font-weight:600;font-size:17px}
+.facts dd span{display:block;font-weight:400;font-size:14px;color:var(--muted)}
+
+/* slider */
+.slider{position:relative;background:#111;overflow:hidden}
+.slides{display:flex;transition:transform .55s cubic-bezier(.2,.7,.2,1)}
+.slide{flex:0 0 100%;margin:0;position:relative;aspect-ratio:16/8}
+.slide img{width:100%;height:100%;object-fit:cover}
+.slide figcaption{position:absolute;left:0;bottom:0;right:0;padding:56px 28px 24px;background:linear-gradient(0deg,rgba(0,0,0,.75),transparent);color:#fff}
+.slide figcaption b{display:block;font-size:clamp(18px,2.2vw,24px);letter-spacing:-.02em}
+.slide figcaption span{font-size:14.5px;color:rgba(255,255,255,.82)}
+.sl-ctrl{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:16px;flex-wrap:wrap}
+.dots{display:flex;gap:8px}
+.dots button{width:36px;height:24px;border:0;background:transparent;cursor:pointer;padding:0;position:relative}
+.dots button::after{content:"";position:absolute;left:0;right:0;top:11px;height:3px;background:var(--line2)}
+.dots button[aria-current="true"]::after{background:var(--accent)}
+.arrows{display:flex;gap:6px;align-items:center}
+.arrows .count{font-family:var(--mono);font-size:13px;color:var(--muted);margin-right:10px}
+.arrows button{width:46px;height:46px;border:1px solid var(--line2);background:#fff;cursor:pointer;display:grid;place-items:center;border-radius:2px}
+.arrows button:hover{border-color:var(--ink)}
+.equip{margin-top:44px;border-top:2px solid var(--ink)}
+.equip-row{display:grid;grid-template-columns:1.3fr 1.4fr 80px;gap:16px;padding:15px 0;border-bottom:1px solid var(--line);align-items:center}
+.equip-row.th{font-family:var(--mono);font-size:12.5px;color:var(--muted);padding:12px 0}
+.equip-row b{font-weight:600}
+.equip-row .q{font-family:var(--mono);font-weight:600;text-align:right}
+.equip-row .sp{color:var(--muted);font-size:14.5px}
+.equip-total{display:flex;justify-content:flex-end;gap:12px;padding-top:14px;font-family:var(--mono);font-size:14px}
+.equip-total b{color:var(--accent)}
+
+/* process */
+.flow{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,1fr);border-top:1px solid var(--line2)}
+.flow li{padding:24px 18px 4px 0;position:relative;min-width:0}
+.flow li::before{content:"";position:absolute;top:-6px;left:0;width:11px;height:11px;background:#fff;border:2px solid var(--ink);transform:rotate(45deg)}
+.flow li:nth-child(4)::before{border-color:var(--muted);border-style:dashed}
+.flow .n{font-family:var(--mono);font-size:12.5px;color:var(--accent)}
+.flow h3{font-size:17.5px;margin:6px 0 8px;letter-spacing:-.02em;line-height:1.4}
+.flow p{margin:0;font-size:14.5px;color:var(--muted)}
+.flow-note{margin-top:28px;font-size:14px;color:var(--muted);display:flex;gap:8px;align-items:center}
+.flow-note i{width:11px;height:11px;border:2px dashed var(--muted);transform:rotate(45deg);flex:none}
+
+/* quality */
+.quality{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+.quality figure{margin:0;position:relative}
+.quality figure img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.quality figure figcaption{position:absolute;right:-1px;bottom:-1px;background:#fff;padding:16px 20px;border-top:3px solid var(--accent);max-width:80%}
+.quality figure figcaption b{font-family:var(--mono);font-size:24px;display:block;line-height:1.2}
+.quality figure figcaption span{font-size:13.5px;color:var(--muted)}
+.certs{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);margin-bottom:32px}
+.cert{background:#fff;padding:22px 20px;min-width:0}
+.cert .seal{width:40px;height:40px;border:2px solid var(--ink);border-radius:50%;display:grid;place-items:center;font-family:var(--mono);font-size:10px;font-weight:600;margin-bottom:12px}
+.cert b{display:block;font-size:16px;letter-spacing:-.01em}
+.cert span{font-size:14px;color:var(--muted)}
+.cert small{display:block;font-family:var(--mono);font-size:12px;color:var(--muted);margin-top:6px}
+.qlist{list-style:none;margin:0;padding:0}
+.qlist li{display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-bottom:1px solid var(--line);font-size:15.5px}
+.qlist li span:last-child{font-family:var(--mono);color:var(--muted);white-space:nowrap}
+
+/* products */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.chips button{min-height:42px;padding:0 16px;border:1px solid var(--line2);background:#fff;cursor:pointer;font-size:14.5px;font-weight:500;border-radius:2px}
+.chips button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.chips button span{font-family:var(--mono);font-size:12px;margin-left:6px;opacity:.7}
+.products{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.prod{background:#fff;border:1px solid var(--line);display:flex;flex-direction:column;min-width:0}
+.prod[hidden]{display:none}
+.prod .pic{aspect-ratio:4/3;overflow:hidden;background:var(--alt);position:relative}
+.prod .pic img{width:100%;height:100%;object-fit:cover}
+.prod .pic svg{width:100%;height:100%}
+.prod .cat{position:absolute;left:12px;top:12px;background:#fff;font-size:12.5px;padding:3px 9px;font-weight:600;border:1px solid var(--line)}
+.prod-body{padding:20px 20px 22px;flex:1;display:flex;flex-direction:column}
+.prod h3{font-size:18px;margin:0 0 12px;letter-spacing:-.02em;line-height:1.4}
+.prod dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:14px}
+.prod dt{font-family:var(--mono);color:var(--muted);font-size:12.5px;padding-top:2px}
+.prod dd{margin:0}
+.empty{grid-column:1/-1;padding:40px;text-align:center;color:var(--muted);border:1px dashed var(--line2)}
+
+/* records */
+.rec-top{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-block:2px solid var(--ink);margin-bottom:48px}
+.rec-top div{padding:24px 20px;border-right:1px solid var(--line);min-width:0}
+.rec-top div:last-child{border-right:0}
+.rec-top strong{display:block;font-family:var(--mono);font-size:clamp(26px,3.4vw,40px);font-weight:600;letter-spacing:-.03em;line-height:1.1}
+.rec-top span{font-size:14.5px;color:var(--muted)}
+.rec-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:56px}
+.years{list-style:none;margin:0;padding:0}
+.years li{display:grid;grid-template-columns:72px 1fr;gap:20px;padding:18px 0;border-bottom:1px solid var(--line)}
+.years .y{font-family:var(--mono);font-weight:600;color:var(--accent)}
+.years b{display:block;font-weight:600}
+.years span{color:var(--muted);font-size:14.5px}
+.partners h3{font-size:16px;margin:0 0 16px;font-weight:600}
+.partners ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line)}
+.partners li{background:#fff;padding:18px 16px;min-width:0}
+.partners li b{display:block;font-size:15.5px}
+.partners li span{font-size:13px;color:var(--muted)}
+
+/* location */
+.loc{display:grid;grid-template-columns:1.3fr 1fr;gap:0;border:1px solid var(--line);background:#fff}
+.map{position:relative;background:#eef0f2;min-height:420px;overflow:hidden}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.loc-info{padding:36px 32px}
+.loc-info h3{font-size:22px;margin:0 0 6px;letter-spacing:-.02em}
+.loc-info .addr{color:var(--ink2);margin:0 0 20px}
+.copy{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line2);background:#fff;min-height:40px;padding:0 14px;font-size:14px;cursor:pointer;border-radius:2px;margin-bottom:24px}
+.loc-info dl{margin:0}
+.loc-info dl div{padding:14px 0;border-top:1px solid var(--line)}
+.loc-info dt{font-family:var(--mono);font-size:12.5px;color:var(--accent);margin-bottom:2px}
+.loc-info dd{margin:0;font-size:15px}
+
+/* contact */
+.contact{background:var(--ink);color:#fff}
+.contact .head .no{border-top-color:#fff;color:#f19ba0}
+.contact .head p{color:rgba(255,255,255,.72)}
+form.rfq{display:grid;grid-template-columns:repeat(3,1fr);gap:18px 20px}
+.f{display:flex;flex-direction:column;gap:7px;min-width:0}
+.f.w2{grid-column:span 2}.f.w3{grid-column:1/-1}
+.f label{font-size:14px;color:rgba(255,255,255,.75)}
+.f input,.f select,.f textarea{width:100%;min-height:50px;padding:12px 14px;background:#1f2328;border:1px solid #3a4048;border-radius:2px;color:#fff;outline:none}
+.f input[type=file]{padding:11px 12px;font-size:14px}
+.f textarea{min-height:120px;resize:vertical}
+.f input:focus,.f select:focus,.f textarea:focus{border-color:#f19ba0}
+.f .hint{font-size:12.5px;color:rgba(255,255,255,.55)}
+.agree{grid-column:1/-1;display:flex;gap:10px;align-items:flex-start;font-size:14px;color:rgba(255,255,255,.75)}
+.agree input{width:18px;height:18px;margin-top:3px;accent-color:var(--accent);flex:none}
+.submit-row{grid-column:1/-1;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.form-msg{margin:0;padding:12px 16px;border-left:3px solid #f19ba0;background:#1f2328;font-size:14.5px}
+
+/* footer */
+.ft{background:#0e1013;color:#9aa1a9;font-size:13.5px;padding:40px 0}
+.ft-in{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.ft b{color:#fff;font-size:16px}
+.ft address{font-style:normal;line-height:1.9;margin-top:8px}
+.ft address span{display:inline-block;margin-right:14px}
+.ft nav{display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start}
+.ft nav a:hover{color:#fff}
+
+@media (max-width:1060px){
+  .flow{grid-template-columns:repeat(3,1fr);row-gap:20px}
+  .products{grid-template-columns:1fr 1fr}
+}
+@media (max-width:900px){
+  .menu-btn{display:inline-flex}
+  .nav{position:fixed;inset:68px 0 auto 0;flex-direction:column;align-items:stretch;background:#fff;border-bottom:1px solid var(--line);padding:8px 16px 20px;gap:0;transform:translateY(-6px);opacity:0;visibility:hidden;transition:.2s;max-height:calc(100vh - 68px);overflow:auto}
+  .nav.open{opacity:1;visibility:visible;transform:none}
+  .nav a{padding:14px 4px;border-bottom:1px solid var(--line);font-size:16.5px}
+  .nav .btn{margin:14px 0 0;min-height:50px}
+  .head{grid-template-columns:1fr;gap:14px}
+  .head .no{width:max-content;padding-right:24px}
+  .about,.quality,.rec-grid,.loc{grid-template-columns:1fr}
+  .about{gap:40px}
+  .spec-grid,.rec-top{grid-template-columns:1fr 1fr}
+  .spec-cell:nth-child(2){border-right:0}
+  .spec-cell:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  .rec-top div:nth-child(2){border-right:0}
+  .rec-top div:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  .slide{aspect-ratio:4/3}
+  .map{min-height:300px}
+  form.rfq{grid-template-columns:1fr 1fr}
+  .f.w2{grid-column:1/-1}
+  .sec{padding:84px 0}
+}
+@media (max-width:600px){
+  .hero-in{padding:80px 0 120px}
+  .hero::before{background:linear-gradient(0deg,rgba(14,16,19,.94) 35%,rgba(14,16,19,.6) 100%)}
+  .spec-cell{padding:18px 14px}
+  .flow{grid-template-columns:1fr;border-top:0;border-left:1px solid var(--line2);margin-left:6px}
+  .flow li{padding:0 0 24px 26px}
+  .flow li::before{top:6px;left:-7px}
+  .products{grid-template-columns:1fr}
+  .certs{grid-template-columns:1fr}
+  .equip-row{grid-template-columns:1fr 56px;gap:4px 12px}
+  .equip-row .sp{grid-column:1/2;grid-row:2}
+  .equip-row .q{grid-row:1/3;grid-column:2}
+  .equip-row.th .sp{display:none}
+  .partners ul{grid-template-columns:1fr}
+  form.rfq{grid-template-columns:1fr}
+  .loc-info{padding:26px 20px}
+  .facts div{grid-template-columns:96px 1fr}
+  .years li{grid-template-columns:56px 1fr;gap:14px}
+  .rec-top div{padding:18px 12px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important;animation:none!important}
+}
+
+.hero>img.kb{animation:kb 18s ease-out both}@keyframes kb{from{transform:scale(1.08)}to{transform:scale(1)}}
+.hero::before{z-index:1;background:linear-gradient(90deg,rgba(10,14,22,.92) 0%,rgba(10,14,22,.72) 42%,rgba(10,14,22,.1) 78%),linear-gradient(0deg,rgba(10,14,22,.65),transparent 45%)!important}.hero-in{z-index:2}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}.rv.in{opacity:1;transform:none}
+.flow li,.prod,.cert,.years li{transition:transform .25s ease,box-shadow .25s ease}.prod:hover{transform:translateY(-4px);box-shadow:0 18px 40px -24px rgba(0,0,0,.35)}
+@media (prefers-reduced-motion:reduce){.hero>img.kb{animation:none}.rv{opacity:1;transform:none}}
+</style>
+<meta property="og:type" content="website">
+<meta property="og:title" content="협진글로벌(주) 홈페이지 시안 · 비즈헬프">
+<meta property="og:description" content="1987년부터 플랜트·프로젝트 물류를 맡아 온 협진글로벌의 홈페이지 시안">
+<meta property="og:url" content="https://m.bizhelp.kr/sian/hyupjin/">
+<meta property="og:image" content="https://m.bizhelp.kr/img/sian/hyupjin/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">본문 바로가기</a>
+<header class="hd">
+  <div class="wrap hd-in">
+    <a class="logo" href="#top" aria-label="협진글로벌 처음으로">
+      <span class="logo-mark" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="7" fill="none" stroke="#e5b54a" stroke-width="1.6"/><path d="M2 9h14M9 2c2.6 2.2 2.6 11.8 0 14M9 2c-2.6 2.2-2.6 11.8 0 14" fill="none" stroke="#fff" stroke-width="1.3"/></svg></span>
+      <span><b>협진글로벌</b><small>PROJECT LOGISTICS FORWARDER</small></span>
+    </a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="메뉴 열기"><span></span></button>
+    <nav class="nav" id="nav" aria-label="주요 메뉴">
+      <a href="#about">회사소개</a>
+      <a href="#facility">해외 거점</a>
+      <a href="#process">수행 절차</a>
+      <a href="#quality">인증·등록</a>
+      <a href="#products">사업 분야</a>
+      <a href="#records">수행 경력</a>
+      <a href="#location">오시는 길</a>
+      <a class="btn btn-accent" href="#contact">물류 문의</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<section class="hero" id="top">
+  <img class="kb" src="/img/sian/hyupjin/hero.webp" width="1800" height="1013" alt="항만 부두에서 모듈 트레일러에 실린 대형 플랜트 모듈과 지게차" fetchpriority="high">
+  <div class="wrap hero-in">
+    <div class="tag"><span>프로젝트 포워딩 · 해상·항공 · 통관 · 내륙 운송</span><span>1987년 설립</span><span>서울 강남</span></div>
+    <h1>플랜트가 서는 현장까지,<br><span class="u">기자재를 옮깁니다</span></h1>
+    <p>협진글로벌은 가스·화공·정유·발전·담수·철강 플랜트에 들어가는 기자재를 제품 출하부터 현장 운송, 설치까지 맡는 프로젝트 물류 전문 포워더입니다.</p>
+    <div class="hero-cta">
+      <a class="btn btn-accent" href="#contact">프로젝트 물류 문의 <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>
+      <a class="btn btn-line" href="tel:0221931500">02-2193-1500 전화하기</a>
+    </div>
+  </div>
+</section>
+<div class="spec">
+  <div class="wrap">
+    <div class="spec-grid" role="list" aria-label="핵심 역량">
+      <div class="spec-cell" role="listitem"><small>설립</small><strong><span data-count="1987">1987</span><em>년</em></strong></div>
+      <div class="spec-cell" role="listitem"><small>해외 지사</small><strong><span data-count="4">4</span><em>곳</em></strong></div>
+      <div class="spec-cell" role="listitem"><small>ISO 경영시스템 인증</small><strong><span data-count="3">3</span><em>종</em></strong></div>
+      <div class="spec-cell" role="listitem"><small>주요 고객사</small><strong><span data-count="12">12</span><em>곳</em></strong></div>
+    </div>
+  </div>
+</div>
+
+<section class="sec" id="about">
+  <div class="wrap">
+    <div class="head">
+      <span class="no">01 — 회사소개</span>
+      <div><h2>적시에, 안전하게.<br>플랜트 물류 한 길만 걸었습니다</h2></div>
+    </div>
+    <div class="about">
+      <div class="about-text rv">
+        <p>1987년 협진해운 주식회사로 시작해 부산사무소를 열었고, 2020년 협진글로벌 주식회사로 이름을 바꾸며 강남 역삼동 해암빌딩으로 사옥을 옮겼습니다.</p>
+        <p>플랜트 건설은 일괄 수주(Lump-Sum Turn Key) 계약이 많아 기자재가 정해진 날에 정확히 도착해야 합니다. 선적 일정 재조정, 추가 운송비 절감, 파손·도난 방지, 통관 시간 단축까지, 프로젝트 포워딩에 특화된 경험으로 답합니다.</p>
+        <blockquote>창의적인 생각과 자신감, 신뢰를 바탕으로 고객을 위하여 항상 최선을 다하는 기업이 되겠습니다.<cite>대표이사 이문구</cite></blockquote>
+      </div>
+      <dl class="facts rv">
+        <div><dt>설립</dt><dd>1987년 11월 1일<span>협진해운㈜ 설립 · 2020년 협진글로벌㈜로 사명 변경</span></dd></div>
+        <div><dt>사업 분야</dt><dd>프로젝트 포워딩 · 국제 물류<span>해상·항공 운송, 통관, 중량물 내륙 운송</span></dd></div>
+        <div><dt>등록</dt><dd>국제물류주선업 (540호)<span>해상화물운송주선업 145호(1991) · 복합운송주선업(1997)</span></dd></div>
+        <div><dt>본사</dt><dd>서울 강남구 테헤란로4길 5<span>해암빌딩 11~12층 · 강남역 1번 출구 도보 2분</span></dd></div>
+        <div><dt>주력 분야</dt><dd>가스 · 화공 · 정유 · 발전 · 담수 · 철강<span>플랜트·프로젝트 기자재</span></dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="sec alt" id="facility">
+  <div class="wrap">
+    <div class="head">
+      <span class="no">02 — 해외 거점</span>
+      <div><h2>현장이 있는 나라에<br>지사를 먼저 냈습니다</h2><p>중동·동남아 프로젝트 현장 가까이에 지사를 두고, 국가별 통관·운송 파트너와 함께 움직입니다.</p></div>
+    </div>
+    <div class="slider" aria-roledescription="carousel" aria-label="프로젝트 물류 현장 사진">
+      <div class="slides">
+        <figure class="slide" aria-roledescription="slide" aria-label="1 / 3">
+          <img src="/img/sian/hyupjin/rail.webp" width="1400" height="788" loading="lazy" alt="크레인으로 들어 올린 전동차 차량을 부두에서 선적하는 모습">
+          <figcaption><b>철도 차량 선적</b><span>카이로 메트로 · 튀니지 전동차 운송</span></figcaption>
+        </figure>
+        <figure class="slide" aria-roledescription="slide" aria-label="2 / 3" aria-hidden="true">
+          <img src="/img/sian/hyupjin/heavy.webp" width="1400" height="788" loading="lazy" alt="모듈 트레일러에 실린 초대형 압력용기와 작업자들">
+          <figcaption><b>초중량물 내륙 운송</b><span>전용 트레일러 수배 · 운송로 검토</span></figcaption>
+        </figure>
+        <figure class="slide" aria-roledescription="slide" aria-label="3 / 3" aria-hidden="true">
+          <img src="/img/sian/hyupjin/barge.webp" width="1400" height="788" loading="lazy" alt="해상 크레인이 바지선 위로 기자재를 옮기는 모습">
+          <figcaption><b>해상 크레인 · 바지 운송</b><span>항만 접안이 어려운 현장까지</span></figcaption>
+        </figure>
+      </div>
+    </div>
+    <div class="sl-ctrl">
+      <div class="dots" role="group" aria-label="슬라이드 선택">
+        <button type="button" aria-label="1번 사진" aria-current="true"></button><button type="button" aria-label="2번 사진"></button><button type="button" aria-label="3번 사진"></button>
+      </div>
+      <div class="arrows">
+        <span class="count" aria-live="polite">01 / 03</span>
+        <button type="button" class="prev" aria-label="이전 사진"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M11 4L6 9l5 5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
+        <button type="button" class="next" aria-label="다음 사진"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M7 4l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
+      </div>
+    </div>
+    <div class="equip" role="table" aria-label="국내외 거점">
+      <div class="equip-row th" role="row"><span role="columnheader">거점</span><span class="sp" role="columnheader">역할</span><span class="q" role="columnheader">개설</span></div>
+      <div class="equip-row" role="row"><b role="cell">서울 본사</b><span class="sp" role="cell">강남 역삼동 해암빌딩 · 경영지원·프로젝트 물류팀</span><span class="q" role="cell">2020 사옥</span></div>
+      <div class="equip-row" role="row"><b role="cell">부산 · 창원</b><span class="sp" role="cell">부산사무소(창립) · 창원 사무소</span><span class="q" role="cell">1987~</span></div>
+      <div class="equip-row" role="row"><b role="cell">태국 방콕</b><span class="sp" role="cell">동남아 프로젝트</span><span class="q" role="cell">1996</span></div>
+      <div class="equip-row" role="row"><b role="cell">UAE 아부다비</b><span class="sp" role="cell">중동 프로젝트</span><span class="q" role="cell">2009</span></div>
+      <div class="equip-row" role="row"><b role="cell">사우디 담맘</b><span class="sp" role="cell">중동 프로젝트</span><span class="q" role="cell">2010</span></div>
+      <div class="equip-row" role="row"><b role="cell">쿠웨이트</b><span class="sp" role="cell">CFP 등 쿠웨이트 현장</span><span class="q" role="cell">2015</span></div>
+      <div class="equip-total"><span>해외 지사</span><b>4곳</b></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="process">
+  <div class="wrap">
+    <div class="head">
+      <span class="no">03 — 수행 절차</span>
+      <div><h2>조사부터 현장 인도까지<br>한 회사가 끝까지 봅니다</h2><p>중량물 운송 경험이 있는 전문 인력이 조사(Survey), 엔지니어링, 운송을 직접 맡습니다.</p></div>
+    </div>
+    <ol class="flow">
+      <li><span class="n">01</span><h3>현장·화물 조사</h3><p>기자재 규격과 중량, 납기, 현장 조건을 확인하고 물류 계획을 세웁니다.</p></li>
+      <li><span class="n">02</span><h3>운송 엔지니어링</h3><p>최적 운송로와 장애물 극복 방안을 검토하고 전용 트레일러를 수배합니다.</p></li>
+      <li><span class="n">03</span><h3>선적·배선</h3><p>화물 특성과 납기에 맞춰 Bulk, FCL/LCL, 항공 등 운송 방식을 제안합니다.</p></li>
+      <li><span class="n">04</span><h3>통관·면세</h3><p>국가별 통관 파트너와 서류를 검토하고 프로젝트 면세 승인 업무를 대행합니다.</p></li>
+      <li><span class="n">05</span><h3>내륙 운송·인도</h3><p>항차별 Daily Delivery Planning으로 현장 자재 관리를 돕습니다.</p></li>
+      <li><span class="n">06</span><h3>실시간 보고</h3><p>End-to-End로 물류 진행 상황을 실시간 보고합니다.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec alt" id="quality">
+  <div class="wrap">
+    <div class="head">
+      <span class="no">04 — 인증·등록</span>
+      <div><h2>큰 화물일수록<br>절차와 기록으로 지킵니다</h2></div>
+    </div>
+    <div class="quality">
+      <figure>
+        <img src="/img/sian/hyupjin/crane-v.webp" width="800" height="1000" loading="lazy" alt="두 대의 크레인이 대형 반응기를 선박에서 들어 올리는 모습">
+        <figcaption><b>ISO 3종</b><span>품질 · 환경 · 안전보건 경영시스템</span></figcaption>
+      </figure>
+      <div>
+        <div class="certs">
+          <div class="cert"><div class="seal">9001</div><b>ISO 9001</b><span>품질경영시스템</span><small>인증 보유</small></div>
+          <div class="cert"><div class="seal">14001</div><b>ISO 14001</b><span>환경경영시스템</span><small>2016년 인증</small></div>
+          <div class="cert"><div class="seal">45001</div><b>ISO 45001</b><span>안전보건경영시스템</span><small>2020년 인증</small></div>
+          <div class="cert"><div class="seal">540</div><b>국제물류주선업</b><span>등록 제540호</span><small>2013년 등록</small></div>
+        </div>
+        <h3 style="font-size:17px;margin:0 0 8px">협력사로 인정받은 기록</h3>
+        <ul class="qlist">
+          <li><span>삼성엔지니어링 우수 협력사</span><span>1999 · 물류분과</span></li>
+          <li><span>포스코건설 우수 협력사</span><span>2015 · 운송사 부문</span></li>
+          <li><span>매일경제 대한민국 1000대 기업 발표</span><span>2013</span></li>
+          <li><span>매출액 2,741억 원 · 직원 106명</span><span>2012년 기준</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="products">
+  <div class="wrap">
+    <div class="head">
+      <span class="no">05 — 사업 분야</span>
+      <div><h2>이런 화물을 맡습니다</h2><p>제품 출하부터 현장 설치까지, 네 가지 서비스를 한 번에 연결합니다.</p></div>
+    </div>
+    <div class="chips" role="group" aria-label="분야별로 보기">
+      <button type="button" data-f="all" aria-pressed="true">전체<span>4</span></button>
+      <button type="button" data-f="move" aria-pressed="false">운송<span>3</span></button>
+      <button type="button" data-f="doc" aria-pressed="false">통관<span>1</span></button>
+    </div>
+    <div class="products" aria-live="polite">
+      <article class="prod" data-c="move">
+        <div class="pic"><img src="/img/sian/hyupjin/site.webp" width="800" height="600" loading="lazy" alt="사막 위 정유 플랜트 건설 현장 전경"><span class="cat">운송</span></div>
+        <div class="prod-body"><h3>프로젝트 포워딩</h3>
+          <dl><dt>범위</dt><dd>출하 → 현장 운송 → 설치</dd><dt>대상</dt><dd>플랜트 기계·설비·자재</dd><dt>예</dt><dd>카르발라 정유공장(이라크, 2015~)</dd></dl></div>
+      </article>
+      <article class="prod" data-c="move">
+        <div class="pic"><img src="/img/sian/hyupjin/air.webp" width="800" height="600" loading="lazy" alt="대형 화물기에 화물을 싣는 트럭"><span class="cat">운송</span></div>
+        <div class="prod-body"><h3>해상 · 항공 운송</h3>
+          <dl><dt>화물</dt><dd>Bulk · Air · FCL/LCL · DG Cargo · OOG</dd><dt>예</dt><dd>GS건설 RRW(UAE, 2019) · 현대건설 VERE(베네수엘라, 2015~2017)</dd></dl></div>
+      </article>
+      <article class="prod" data-c="doc">
+        <div class="pic"><img src="/img/sian/hyupjin/ship.webp" width="800" height="600" loading="lazy" alt="선박 크레인으로 기자재를 싣는 화물선"><span class="cat">통관</span></div>
+        <div class="prod-body"><h3>통관 · 면세 컨설팅</h3>
+          <dl><dt>업무</dt><dd>수출입 통관 · 각종 허가 승인</dd><dt>면세</dt><dd>프로젝트 면세 리스트 관리 · 승인 대행</dd><dt>방식</dt><dd>국가별 통관 전문 업체 제휴</dd></dl></div>
+      </article>
+      <article class="prod" data-c="move">
+        <div class="pic"><img src="/img/sian/hyupjin/vessel.webp" width="800" height="600" loading="lazy" alt="부두에 내려놓은 대형 압력용기들과 작업자"><span class="cat">운송</span></div>
+        <div class="prod-body"><h3>중량물 내륙 운송</h3>
+          <dl><dt>대상</dt><dd>초중량물 · 플랜트 기자재</dd><dt>서비스</dt><dd>전용 트레일러 · 운송로 검토 · 일일 배차</dd><dt>예</dt><dd>CFP 프로젝트(쿠웨이트, 2015~)</dd></dl></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="sec alt" id="records">
+  <div class="wrap">
+    <div class="head">
+      <span class="no">06 — 수행 경력</span>
+      <div><h2>세계 곳곳의 현장에<br>기자재를 실어 날랐습니다</h2><p>홈페이지 수행경력에 올라 있는 프로젝트 가운데 일부입니다.</p></div>
+    </div>
+    <div class="rec-top">
+      <div><strong>1987년</strong><span>프로젝트 물류 시작</span></div>
+      <div><strong>4곳</strong><span>해외 지사</span></div>
+      <div><strong>12곳</strong><span>건설·엔지니어링 고객사</span></div>
+      <div><strong>ISO 3종</strong><span>품질·환경·안전보건</span></div>
+    </div>
+    <div class="rec-grid">
+      <ol class="years" reversed>
+        <li><span class="y">2021~</span><div><b>CAIRO METRO LINE 2</b><span>이집트 카이로 지하철</span></div></li>
+        <li><span class="y">2020~</span><div><b>CAIRO METRO LINE 3 · ICHEON CHP · PP5</b><span>철도 · 열병합 · 발전 프로젝트</span></div></li>
+        <li><span class="y">2020</span><div><b>TUNISIA 112 CARS / 28 EMUs</b><span>전동차 운송 (~2021)</span></div></li>
+        <li><span class="y">2018</span><div><b>AL-ZOUR PROJECT</b><span>쿠웨이트</span></div></li>
+        <li><span class="y">2017</span><div><b>SHOAIBA RO PH.4 · YANSAB</b><span>담수 · 석유화학 (~2020)</span></div></li>
+        <li><span class="y">2015</span><div><b>KARBALA · CFP · ARDB</b><span>이라크 · 쿠웨이트 · 태국</span></div></li>
+        <li><span class="y">1987</span><div><b>협진해운㈜ 설립</b><span>부산사무소 개설</span></div></li>
+      </ol>
+      <div class="partners">
+        <h3>함께한 고객사</h3>
+        <ul>
+          <li><b>현대건설 · 현대엔지니어링</b><span>플랜트 · 인프라</span></li>
+          <li><b>삼성엔지니어링</b><span>1994 협력사 · 1999 우수 협력사</span></li>
+          <li><b>GS건설 · 대우건설</b><span>1993 · 2010 협력사</span></li>
+          <li><b>포스코건설</b><span>2011 협력사 · 2015 우수 협력사</span></li>
+          <li><b>두산중공업 · 한화건설</b><span>기자재 · 건설</span></li>
+          <li><b>SK에코플랜트 · LS전선 · SGC이테크건설 · 현대글로비스</b><span>홈페이지 고객사</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="location">
+  <div class="wrap">
+    <div class="head">
+      <span class="no">07 — 오시는 길</span>
+      <div><h2>강남역 1번 출구에서<br>걸어서 2분입니다</h2></div>
+    </div>
+    <div class="loc">
+      <div class="map" role="img" aria-label="본사 위치 안내">
+        <svg viewBox="0 0 600 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <rect width="600" height="420" fill="#eef0f2"/>
+          <g stroke="#fff" stroke-width="16" fill="none"><path d="M0 210h600M300 0v420"/></g>
+          <circle cx="300" cy="210" r="70" fill="#d62f37" opacity=".12"/>
+          <circle cx="300" cy="210" r="12" fill="#d62f37" stroke="#fff" stroke-width="4"/>
+          <text x="300" y="262" fill="#15181c" font-size="16" font-weight="700" text-anchor="middle" font-family="sans-serif">협진글로벌 본사</text>
+          <text x="300" y="284" fill="#59616a" font-size="13" text-anchor="middle" font-family="sans-serif">해암빌딩 11~12층</text>
+        </svg>
+      </div>
+      <div class="loc-info">
+        <h3>협진글로벌(주) 본사</h3>
+        <p class="addr">서울특별시 강남구 테헤란로4길 5, 해암빌딩 11~12층 (06233)</p>
+        <button class="copy" type="button" data-copy="서울특별시 강남구 테헤란로4길 5, 해암빌딩"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><rect x="4" y="4" width="8" height="9" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M2 10V1h8" fill="none" stroke="currentColor" stroke-width="1.4"/></svg><span>주소 복사</span></button>
+        <dl>
+          <div><dt>대표전화</dt><dd><a href="tel:0221931500">02-2193-1500</a></dd></div>
+          <div><dt>프로젝트 물류</dt><dd><a href="mailto:project@hyup-jin.co.kr">project@hyup-jin.co.kr</a></dd></div>
+          <div><dt>이메일</dt><dd><a href="mailto:hyup-jin@hyup-jin.co.kr">hyup-jin@hyup-jin.co.kr</a></dd></div>
+          <div><dt>지도</dt><dd><a href="https://map.naver.com/p/search/%ED%98%91%EC%A7%84%EA%B8%80%EB%A1%9C%EB%B2%8C" target="_blank" rel="noopener">네이버 지도에서 보기 ↗</a></dd></div>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec contact" id="contact">
+  <div class="wrap">
+    <div class="head">
+      <span class="no">08 — 물류 문의</span>
+      <div><h2>화물과 일정을 알려 주시면<br>담당 팀이 연락드립니다</h2><p>지역별 담당자가 바로 받을 수 있게 정리해서 전달합니다. 남겨 주신 정보는 회신 외 용도로 쓰지 않습니다.</p></div>
+    </div>
+    <form class="rfq" data-demo novalidate>
+      <div class="f"><label for="q-co">회사명·이름</label><input id="q-co" autocomplete="organization" required></div>
+      <div class="f"><label for="q-tel">연락처</label><input id="q-tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="02-0000-0000"></div>
+      <div class="f"><label for="q-mail">이메일</label><input id="q-mail" type="email" autocomplete="email"></div>
+      <div class="f"><label for="q-mat">화물 종류</label>
+        <select id="q-mat"><option>플랜트·프로젝트 화물</option><option>초중량물 (OOG)</option><option>컨테이너 (FCL·LCL)</option><option>항공 화물</option><option>위험물 (DG)</option><option>통관·면세만</option></select></div>
+      <div class="f"><label for="q-qty">지역</label>
+        <select id="q-qty"><option>중동 (사우디·카타르·쿠웨이트)</option><option>이라크·오만·인도</option><option>동남아시아</option><option>아프리카</option><option>남북미·호주</option><option>국내 수입</option></select></div>
+      <div class="f"><label for="q-date">예상 선적 시기</label><input id="q-date" type="month"></div>
+      <div class="f w3"><label for="q-route">출발지 → 도착 현장</label><input id="q-route" placeholder="예) 울산항 → 쿠웨이트 현장"></div>
+      <div class="f w3"><label for="q-msg">요청 사항</label><textarea id="q-msg" placeholder="예) 대형 반응기 운송, 현장 하역까지 필요"></textarea></div>
+      <label class="agree"><input type="checkbox" required> 회신을 위한 개인정보 수집·이용에 동의합니다. (이름, 연락처, 이메일 / 회신 후 1년 보관)</label>
+      <div class="submit-row">
+        <button class="btn btn-accent" type="submit">문의 보내기</button>
+        <p class="form-msg" role="status" hidden></p>
+      </div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="ft">
+  <div class="wrap ft-in">
+    <div>
+      <b>협진글로벌(주)</b>
+      <address>
+        <span>대표이사 이문구</span><span>사업자등록번호 214-81-70763</span><br>
+        <span>서울특별시 강남구 테헤란로4길 5, 해암빌딩 11~12층</span><br>
+        <span>TEL 02-2193-1500</span><span>FAX 02-566-8519</span><span>hyup-jin@hyup-jin.co.kr</span>
+      </address>
+      <p style="margin:10px 0 0" data-sian-note>이 페이지는 비즈헬프가 협진글로벌 공개 홈페이지의 내용과 사진으로 만든 홈페이지 시안입니다.</p>
+    </div>
+    <nav aria-label="하단 메뉴"><a href="#about">회사소개</a><a href="#products">사업 분야</a><a href="#records">수행 경력</a><a href="#contact">물류 문의</a></nav>
+  </div>
+</footer>
+<script>
+(function(){
+  var btn=document.querySelector('.menu-btn'),nav=document.getElementById('nav');
+  function setMenu(o){btn.setAttribute('aria-expanded',o);btn.setAttribute('aria-label',o?'메뉴 닫기':'메뉴 열기');nav.classList.toggle('open',o)}
+  btn.addEventListener('click',function(){setMenu(btn.getAttribute('aria-expanded')!=='true')});
+  nav.addEventListener('click',function(e){if(e.target.closest('a'))setMenu(false)});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')setMenu(false)});
+
+  // slider
+  var track=document.querySelector('.slides'),slides=[].slice.call(track.children),dots=[].slice.call(document.querySelectorAll('.dots button')),cnt=document.querySelector('.arrows .count'),i=0;
+  function go(n){i=(n+slides.length)%slides.length;track.style.transform='translateX('+(-100*i)+'%)';slides.forEach(function(s,k){s.setAttribute('aria-hidden',k!==i)});dots.forEach(function(d,k){d.setAttribute('aria-current',k===i)});cnt.textContent=('0'+(i+1)).slice(-2)+' / '+('0'+slides.length).slice(-2)}
+  document.querySelector('.arrows .prev').addEventListener('click',function(){go(i-1)});
+  document.querySelector('.arrows .next').addEventListener('click',function(){go(i+1)});
+  dots.forEach(function(d,k){d.addEventListener('click',function(){go(k)})});
+  // clipped slides never "intersect", so lazy images would wait until shown; load them once the slider is near
+  if('IntersectionObserver' in window){var so=new IntersectionObserver(function(es){if(es[0].isIntersecting){track.querySelectorAll('img').forEach(function(im){im.loading='eager'});so.disconnect()}},{rootMargin:'300px'});so.observe(track)}
+  var sx=null;track.addEventListener('touchstart',function(e){sx=e.touches[0].clientX},{passive:true});
+  track.addEventListener('touchend',function(e){if(sx===null)return;var dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40)go(i+(dx<0?1:-1));sx=null});
+
+  // product filter
+  var chips=[].slice.call(document.querySelectorAll('.chips button')),prods=[].slice.call(document.querySelectorAll('.prod'));
+  chips.forEach(function(c){c.addEventListener('click',function(){var f=c.dataset.f;chips.forEach(function(x){x.setAttribute('aria-pressed',x===c)});prods.forEach(function(p){p.hidden=!(f==='all'||p.dataset.c===f)})})});
+
+  // copy address
+  var cp=document.querySelector('.copy');
+  cp.addEventListener('click',function(){var t=cp.dataset.copy,l=cp.querySelector('span');function ok(){l.textContent='복사했어요';setTimeout(function(){l.textContent='주소 복사'},1800)}if(navigator.clipboard){navigator.clipboard.writeText(t).then(ok,function(){l.textContent=t})}else{l.textContent=t}});
+
+  document.querySelectorAll('form[data-demo]').forEach(function(f){f.addEventListener('submit',function(e){e.preventDefault();var m=f.querySelector('.form-msg');m.textContent='미리보기 화면이라 실제로 접수되지 않아요.';m.hidden=false})});
+})();
+</script>
+<script>
+(function(){
+  var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var els=[].slice.call(document.querySelectorAll('.head,.flow li,.prod,.cert,.years li,.rec-top>div,.about-text,.facts'));
+  els.forEach(function(e){e.classList.add('rv')});
+  if(rm||!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return}
+  var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{rootMargin:'0px 0px -8% 0px'});
+  els.forEach(function(e){io.observe(e)});
+  document.querySelectorAll('[data-count]').forEach(function(n){var to=+n.dataset.count,t0=null;n.textContent='0';function step(t){t0=t0||t;var p=Math.min(1,(t-t0)/1200);n.textContent=Math.round(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(step)}var o=new IntersectionObserver(function(es){if(es[0].isIntersecting){requestAnimationFrame(step);o.disconnect()}});o.observe(n)});
+})();
+</script>
+<script src="/assets/sian-bar.js" data-sian-bar data-slug="hyupjin" data-name="협진글로벌(주)" defer></script>
+</body>
+</html>
