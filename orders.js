@@ -7,7 +7,7 @@ import sians from './sians.json';
 
 // 결제 금액은 제작비의 절반(착수금). 나머지 절반은 오픈 전에 따로 받는다(FAQ).
 export const PLANS = {
-  one: { name: '원페이지형', price: 190000 },
+  one: { name: '원페이지형', price: 290000 },
   tpl: { name: '템플릿형', price: 390000 },
   biz: { name: '기업형', price: 690000 },
   shop: { name: '쇼핑몰형', price: 990000 },
@@ -15,7 +15,7 @@ export const PLANS = {
 };
 // 업체별 시안(sians.json, /sian/<슬러그>/): 이미 만들어 둔 페이지라 할인가 전액을 한 번에 받는다. 맞춤 도메인 연결은 작업비 5만원 추가
 export const SIAN_PLANS = {
-  sian: { name: '시안 홈페이지 열기', price: 190000, list: 390000, addr: 'm.bizhelp.kr/슬러그 주소' },
+  sian: { name: '시안 홈페이지 열기', price: 290000, list: 390000, addr: 'm.bizhelp.kr/슬러그 주소' },
   sian_dom: { name: '시안 홈페이지 열기 + 내 도메인 연결', price: 240000, list: 440000, addr: '내 도메인(작업비 5만원 포함)' },
 };
 export const planOf = (k) => PLANS[k] || SIAN_PLANS[k];

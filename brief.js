@@ -351,7 +351,7 @@ export async function briefRoutes(request, env, url, templates, ctx) {
   const sm = p.match(/^\/request\/sample\/(one|tpl|biz|shop|gw)$/);
   if (sm) {
     const plan = sm[1];
-    const price = { one: 190000, tpl: 390000, biz: 690000, shop: 990000, gw: 3000000 }[plan];
+    const price = { one: 290000, tpl: 390000, biz: 690000, shop: 990000, gw: 3000000 }[plan];
     return formPage({ id: 0, token: 'sample', plan, plan_name: formOf(plan).title, name: '', phone: '', email: '', status: 'pending', method: 'bank', amount: price / 2, depositor: '홍길동1234' }, templates, null, true);
   }
   let m = p.match(/^\/(request|api\/request)\/([0-9a-f-]{36})(\/upload)?$/);

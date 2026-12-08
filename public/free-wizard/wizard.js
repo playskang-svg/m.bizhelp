@@ -302,7 +302,7 @@ ${Q('개발자에게 전할 말', '서술', `${area('applicant.note', { ph: '앞
     return `<div class="card">${head('12단계', '확인하고 신청하세요', '아래가 제작 담당에게 그대로 전달되는 신청서(PRD)예요. ‘고치기’를 누르면 그 단계로 바로 가요.')}
 ${Q('진행 방식', '선택', `<div class="cards">
 <button type="button" class="opt" data-act="pick" data-k="mode" data-v="free" aria-pressed="${S.mode === 'free'}"><b>무료형으로 신청</b><span>${S.domain.type === 'free' ? '소개 페이지 1장을 바로 만들어 메일로 보내요' : '0원 · 기본 페이지'}</span></button>
-<button type="button" class="opt" data-act="pick" data-k="mode" data-v="pro" aria-pressed="${S.mode === 'pro'}"><b>유료형 상담 신청</b><span>월 10만원부터 · 템플릿형 19만원</span></button>
+<button type="button" class="opt" data-act="pick" data-k="mode" data-v="pro" aria-pressed="${S.mode === 'pro'}"><b>유료형 상담 신청</b><span>월 10만원부터 · 원페이지형 29만원</span></button>
 <button type="button" class="opt" data-act="pick" data-k="mode" data-v="sian" aria-pressed="${S.mode === 'sian'}"><b>시안만 먼저 받기</b><span>첫 화면을 보고 결정</span></button></div>`, { req: true })}
 <div class="cost"><div><span>${S.mode === 'pro' ? '유료형' : S.mode === 'sian' ? '시안' : '무료형'}</span><b>${S.mode === 'pro' ? '상담 후 확정' : '0원'}</b></div>${extra ? `<div><span>도메인 연결</span><b>+ ${fee(extra)}</b></div>` : ''}<div class="sum"><span>지금 확정 금액</span><span>${fee(extra)}${S.mode === 'pro' ? ' + 상담 후 확정' : ''}</span></div></div>
 ${miss.length ? `<div class="miss"><b>신청하려면 ${miss.length}가지가 더 필요해요:</b> ${miss.map(([l, s]) => `<button type="button" data-act="go" data-v="${s}">${l}</button>`).join(', ')}</div>` : ''}
