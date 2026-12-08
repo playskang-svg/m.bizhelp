@@ -308,11 +308,12 @@
       if (fr) { fr.classList.remove('is-on'); const old = fr; setTimeout(() => old.remove(), 600); }
       fr = document.createElement('iframe');
       fr.className = 'live'; fr.dataset.slug = slug; fr.tabIndex = -1; fr.title = '';
-      fr.setAttribute('aria-hidden', 'true'); fr.setAttribute('scrolling', 'no');
+      fr.setAttribute('aria-hidden', 'true');
       fr.style.width = `${w}px`; fr.style.height = `${hgt}px`;
       const fit = () => { fr.style.transform = `scale(${box.clientWidth / w})`; };
       fit(); if ('ResizeObserver' in window) new ResizeObserver(fit).observe(box);
       fr.addEventListener('load', () => {
+        try { const st = fr.contentDocument.createElement('style'); st.textContent = 'html{scrollbar-width:none}html::-webkit-scrollbar{display:none}'; fr.contentDocument.head.append(st); } catch {}
         setTimeout(() => fr.classList.add('is-on'), 250);
         // 첫 화면을 3초 보여 준 뒤 천천히 내려가며 섹션 연출을 보여 주고, 끝나면 맨 위로 돌아간다
         let y = 0, t0 = 0;
