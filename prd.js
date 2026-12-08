@@ -11,7 +11,7 @@
 import templates from './templates.json';
 import { esc, json, html } from './orders.js';
 import { CATS, MAX_LINKS, normUrl } from './free-data.js';
-import { toSlug, SLUG_RE, DEMOS, memberOf, delayMin, scheduleMail, servePage } from './free.js';
+import { toSlug, romanize, SLUG_RE, DEMOS, memberOf, delayMin, scheduleMail, servePage } from './free.js';
 import { socialProviders, pendingOf, PROVIDERS } from './auth.js';
 
 const OPS_MAIL = 'adblesbiz@gmail.com';
@@ -54,6 +54,42 @@ async function config(request, env) {
 }
 
 /* ---------- 주소 ---------- */
+// 상호 → 소리 나는 대로 영문 주소(하이픈 없이). 외래어는 원래 철자(인테리어→interior),
+// 맨 앞 한 글자 성씨 뒤에 외래어가 오면 흔히 쓰는 철자(윤인테리어→yooninterior). 겹치면 뒤에 2, 3, 4…
+const LOAN = {
+  '인테리어': 'interior', '리모델링': 'remodeling', '마켓': 'market', '이마트': 'emart', '마트': 'mart', '로지스틱스': 'logistics', '로지스': 'logis', '익스프레스': 'express',
+  '폰': 'phone', '모바일': 'mobile', '텔레콤': 'telecom', '카센터': 'carcenter', '센터': 'center', '모터스': 'motors', '모터': 'motor', '오토': 'auto',
+  '카페': 'cafe', '커피': 'coffee', '베이커리': 'bakery', '키친': 'kitchen', '레스토랑': 'restaurant', '펜션': 'pension', '호텔': 'hotel', '스테이': 'stay',
+  '하우스': 'house', '하우징': 'housing', '홈즈': 'homes', '홈': 'home', '리빙': 'living', '스튜디오': 'studio', '헤어': 'hair', '살롱': 'salon', '네일': 'nail',
+  '뷰티': 'beauty', '스킨': 'skin', '클리닉': 'clinic', '덴탈': 'dental', '필라테스': 'pilates', '피트니스': 'fitness', '요가': 'yoga', '아카데미': 'academy',
+  '에듀': 'edu', '스쿨': 'school', '클래스': 'class', '랩': 'lab', '컴퍼니': 'company', '코리아': 'korea', '그룹': 'group', '솔루션': 'solution', '테크': 'tech',
+  '시스템': 'system', '디자인': 'design', '플라워': 'flower', '샵': 'shop', '숍': 'shop', '스토어': 'store', '컴퓨터': 'computer', '서비스': 'service', '케어': 'care',
+  '클린': 'clean', '크린': 'clean', '클리닝': 'cleaning', '오피스': 'office', '플러스': 'plus', '월드': 'world', '라이프': 'life', '푸드': 'food', '팜': 'farm',
+  '마스터': 'master', '프로': 'pro', '스마트': 'smart', '해피': 'happy', '베스트': 'best', '스타': 'star', '웨딩': 'wedding', '포토': 'photo', '아트': 'art',
+  '뮤직': 'music', '펫': 'pet', '스포츠': 'sports', '렌탈': 'rental', '빌딩': 'building', '스카이': 'sky', '에어컨': 'aircon', '모터사이클': 'motorcycle',
+};
+const SURNAME = { 김: 'kim', 이: 'lee', 박: 'park', 최: 'choi', 정: 'jung', 강: 'kang', 조: 'cho', 윤: 'yoon', 장: 'jang', 임: 'lim', 한: 'han', 오: 'oh', 서: 'seo', 신: 'shin', 권: 'kwon', 황: 'hwang', 안: 'ahn', 송: 'song', 류: 'ryu', 유: 'yoo', 홍: 'hong', 전: 'jeon', 고: 'ko', 문: 'moon', 양: 'yang', 손: 'son', 배: 'bae', 백: 'baek', 허: 'heo', 남: 'nam', 심: 'shim', 노: 'noh', 하: 'ha', 곽: 'kwak', 성: 'sung', 차: 'cha', 주: 'joo', 우: 'woo', 구: 'koo', 민: 'min', 진: 'jin', 지: 'ji', 채: 'chae', 원: 'won', 천: 'cheon', 방: 'bang', 공: 'kong', 현: 'hyun', 함: 'ham', 변: 'byun', 추: 'choo', 도: 'do', 석: 'seok', 선: 'sun', 설: 'seol', 마: 'ma', 길: 'gil', 연: 'yeon', 표: 'pyo', 명: 'myung', 기: 'ki', 왕: 'wang', 금: 'keum', 옥: 'ok', 육: 'yook', 탁: 'tak', 국: 'kook', 은: 'eun', 용: 'yong' };
+const LOAN_KEYS = Object.keys(LOAN).sort((a, b) => b.length - a.length);
+const loanAt = (w, i) => LOAN_KEYS.find((k) => w.startsWith(k, i));
+export function brandSlug(name) {
+  const out = [];
+  for (const word of String(name || '').normalize('NFC').toLowerCase().split(/[^0-9a-z\uac00-\ud7a3]+/).filter(Boolean)) {
+    let i = 0, run = '';
+    const flush = () => { if (run) { out.push(romanize(run)); run = ''; } };
+    while (i < word.length) {
+      const k = loanAt(word, i);
+      if (k) { flush(); out.push(LOAN[k]); i += k.length; continue; }
+      if (i === 0 && SURNAME[word[0]] && loanAt(word, 1)) { out.push(SURNAME[word[0]]); i += 1; continue; }
+      if (/[0-9a-z]/.test(word[i])) { flush(); out.push(word[i]); i += 1; continue; }
+      run += word[i]; i += 1;
+    }
+    flush();
+  }
+  let s = out.join('').replace(/[^a-z0-9]/g, '').slice(0, 26);
+  if (s && s.length < 4) s += 'biz';
+  return s;
+}
+
 export async function slugFree(env, slug) {
   if (!SLUG_RE.test(slug)) return SLUG_ERR;
   if (DEMOS[slug] || RESERVED.has(slug)) return SLUG_DUP;
@@ -63,19 +99,30 @@ export async function slugFree(env, slug) {
   return a || b ? SLUG_DUP : '';
 }
 
+// ?name=1: 상호를 받아 자동으로 만든다(겹치면 뒤에 2, 3, 4…를 붙여 빈 것을 돌려줌).
+// 직접 적은 주소는 그대로 확인하고, 겹치면 숫자 붙인 대안 3개를 준다.
+const numbered = async (env, base, n) => {
+  const list = [];
+  for (let k = 2; k < 60 && list.length < n; k++) {
+    const t = `${base.slice(0, 30 - String(k).length)}${k}`;
+    if (!(await slugFree(env, t))) list.push(t);
+  }
+  return list;
+};
 async function slugCheck(env, url) {
-  const slug = toSlug(clip(url.searchParams.get('s'), 60));
+  const raw = clip(url.searchParams.get('s'), 60);
+  if (url.searchParams.get('name')) {
+    const base = brandSlug(raw);
+    if (!base) return json({ ok: false, slug: '', error: SLUG_ERR, alts: [] });
+    if (!(await slugFree(env, base))) return json({ ok: true, slug: base });
+    const [next] = await numbered(env, base, 1);
+    return next ? json({ ok: true, slug: next }) : json({ ok: false, slug: base, error: SLUG_DUP, alts: [] });
+  }
+  const slug = toSlug(raw);
   const err = await slugFree(env, slug);
   if (!err) return json({ ok: true, slug });
-  // 겹치면 바로 쓸 수 있는 대안 2~3개
-  const alts = [];
-  if (SLUG_RE.test(slug) || slug.length >= 2) {
-    for (const s of [`${slug}-official`, `${slug}-kr`, `${slug}-${rnd(3)}`]) {
-      const t = s.slice(0, 30).replace(/-+$/, '');
-      if (alts.length < 3 && !(await slugFree(env, t))) alts.push(t);
-    }
-  }
-  return json({ ok: false, slug, error: err, alts });
+  const base = slug.replace(/\d+$/, '');
+  return json({ ok: false, slug, error: err, alts: SLUG_RE.test(slug) || base.length >= 3 ? await numbered(env, base, 3) : [] });
 }
 
 /* ---------- 파일 ---------- */

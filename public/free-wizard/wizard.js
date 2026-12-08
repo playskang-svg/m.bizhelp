@@ -19,7 +19,7 @@
     contact: { channels: [], phone: '', kakao: '', booking: '', email: '', formFields: [], notify: '' },
     biz: { name: '', ceo: '', bizno: '', addr: '', tel: '', email: '', isShop: null, mailorder: '', privacy: '', showAddr: true },
     seo: { keywords: [], registered: [], competitors: '' },
-    domain: { type: '', slug: '', slugOk: false, domain: '', registrar: '', dns: '' },
+    domain: { type: '', slug: '', slugOk: false, slugAuto: true, domain: '', registrar: '', dns: '' },
     applicant: { email: '', phone: '', name: '', time: '', agree: false, note: '', files: [], auto: {}, provider: '' },
     mode: '', freeCat: 'etc', done: null,
   });
@@ -35,7 +35,7 @@
   let saveT = 0, srvT = 0;
   function save() {
     clearTimeout(saveT);
-    saveT = setTimeout(() => { try { localStorage.setItem(LS, JSON.stringify(S)); } catch {} progress(); }, 150);
+    saveT = setTimeout(() => { try { localStorage.setItem(LS, JSON.stringify(S)); } catch {} progress(); document.dispatchEvent(new Event('wz:input')); }, 150);
     if (CFG.member) { clearTimeout(srvT); srvT = setTimeout(() => fetch('/api/prd/draft', { method: 'PUT', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ data: S }) }).catch(() => {}), 1500); }
   }
   const toast = (() => { let el, t; return (msg) => { if (!el) { el = document.createElement('div'); el.className = 'toast'; el.setAttribute('role', 'status'); document.body.append(el); } el.textContent = msg; el.classList.add('on'); clearTimeout(t); t = setTimeout(() => el.classList.remove('on'), 2600); }; })();
@@ -57,6 +57,7 @@
     return S.content[key];
   };
   const onMenus = () => S.menus.filter((m) => m.on);
+  window.WZ = { state: () => S, menus: () => onMenus() }; // guide.js(위치 안내)가 읽는다
   const aiCount = () => onMenus().filter((m) => C(m.key).photoMode === 'ai').length;
 
   /* ---------- 공용 조각 ---------- */
@@ -84,7 +85,7 @@
     return `<div class="card">${head('1단계', '어떤 일을 하시나요?', '고르시면 업종에 맞는 메뉴와 문구를 추천해 드려요.')}
 ${Q('업종', '선택', `<div class="cards">${D.IND.map((x) => `<button type="button" class="opt" data-act="cat" data-v="${x.key}" aria-pressed="${S.cat?.key === x.key}"><b>${esc(x.label)}</b><span>${esc(x.desc)}</span></button>`).join('')}</div>`, { req: true })}
 ${i ? Q('세부 업종', '선택', `<div class="chips">${i.subs.map((s) => { const [l] = Array.isArray(s) ? s : [s]; return `<button type="button" class="chip" data-act="sub" data-v="${esc(l)}" aria-pressed="${S.sub?.label === l}">${esc(l)}</button>`; }).join('')}<button type="button" class="chip" data-act="sub" data-v="기타" aria-pressed="${S.sub?.label === '기타'}">기타</button></div>
-${S.sub?.label === '기타' ? `<div class="f">${inp('subOther', { ph: '예) 반려동물 미용, 세차장', max: 30 })}<p class="note">적어 주신 업종에 맞춰 제작 담당이 메뉴를 다듬어요.</p></div>` : ''}`) : ''}
+${S.sub?.label === '기타' ? `<div class="f">${inp('subOther', { ph: '하시는 일을 짧게 적어 주세요', max: 30 })}<p class="note">적어 주신 업종에 맞춰 제작 담당이 메뉴를 다듬어요.</p></div>` : ''}`) : ''}
 </div>`;
   }
   function stepGoal() {
@@ -94,9 +95,9 @@ ${Q('목적', '선택 · 복수', chips('goals', D.GOALS))}</div>`;
   function stepBasic() {
     const f = facts();
     return `<div class="card">${head('3단계', '기본 정보', '')}
-${Q('상호(업체명)', '단답', inp('basic.name', { ph: '예) 늘길로지스', max: 60, ac: 'organization' }), { req: true })}
-${Q('한 줄 소개', '단답', `${inp('basic.tagline', { ph: '예) 천안 화물운송, 상담부터 꼼꼼하게', max: 60 })}<div class="sug" id="tag-sug">${D.taglines(f).map((t) => `<button type="button" data-act="usesug" data-k="basic.tagline" data-v="${esc(t)}">${esc(t)}</button>`).join('')}</div>`, { note: '추천 중 하나를 누르면 들어가요. 고쳐 써도 돼요.' })}
-${Q('영업 지역', '선택', `<div class="row2 stack"><select data-k="basic.region1" aria-label="시·도"><option value="">시·도 선택</option>${Object.keys(D.REGIONS).map((r) => `<option${S.basic.region1 === r ? ' selected' : ''}>${r}</option>`).join('')}</select>${inp('basic.region2', { ph: '시·군·구 예) 천안시 서북구', max: 30 })}</div>`)}
+${Q('상호(업체명)', '단답', inp('basic.name', { ph: '간판에 쓰는 이름 그대로', max: 60, ac: 'organization' }), { req: true })}
+${Q('한 줄 소개', '단답', `${inp('basic.tagline', { ph: '무엇을 하는 곳인지 한 문장으로', max: 60 })}<div class="sug" id="tag-sug">${D.taglines(f).map((t) => `<button type="button" data-act="usesug" data-k="basic.tagline" data-v="${esc(t)}">${esc(t)}</button>`).join('')}</div>`, { note: '추천 중 하나를 누르면 들어가요. 고쳐 써도 돼요.' })}
+${Q('영업 지역', '선택', `<div class="row2 stack"><select data-k="basic.region1" aria-label="시·도"><option value="">시·도 선택</option>${Object.keys(D.REGIONS).map((r) => `<option${S.basic.region1 === r ? ' selected' : ''}>${r}</option>`).join('')}</select>${inp('basic.region2', { ph: '시·군·구', max: 30 })}</div>`)}
 ${Q('주요 고객', '선택 · 복수', chips('basic.customers', D.CUSTOMERS))}
 ${Q('업력', '선택', chips('basic.years', D.YEARS, { multi: false }))}
 ${Q('이미 쓰는 주소', '단답', `${S.basic.links.map((v, n) => `<div class="f" style="display:flex;gap:6px">${inp(`basic.links.${n}`, { type: 'url', ph: '블로그·인스타·스마트플레이스·예전 홈페이지 주소', max: 200 })}${n ? `<button type="button" class="ghost" data-act="rmlink" data-v="${n}" aria-label="지우기">×</button>` : ''}</div>`).join('')}${S.basic.links.length < 4 ? '<button type="button" class="addb" data-act="addlink">+ 주소 더 넣기</button>' : ''}`, { note: '넣어 주시면 제작 담당이 내용을 참고해 페이지를 채워요.' })}
@@ -107,7 +108,7 @@ ${Q('이미 쓰는 주소', '단답', `${S.basic.links.map((v, n) => `<div class
     if (!ind()) return `<div class="card">${head('4단계', '메뉴 구성', '')}<p>먼저 1단계에서 업종을 골라 주세요.</p><button type="button" class="ghost" data-act="go" data-v="1">업종 고르러 가기</button></div>`;
     return `<div class="card">${head('4단계', '어떤 메뉴를 넣을까요?', `${esc(S.cat.label)} 업종에 맞는 메뉴를 미리 골라 두었어요. 빼거나 더하고, 화살표로 순서를 바꾸세요.`)}
 ${Q('메뉴', '선택', `<div class="menus">${S.menus.map((m, n) => `<div class="mi${m.on ? '' : ' off'}"><input type="checkbox" id="mn-${n}" data-act="mon" data-v="${n}"${m.on ? ' checked' : ''}><label class="ml" for="mn-${n}">${esc(m.label)}</label>${m.custom ? `<button type="button" class="ghost" style="padding:4px 10px" data-act="mdel" data-v="${n}">삭제</button>` : ''}<span class="mv"><button type="button" data-act="mup" data-v="${n}" aria-label="위로"${n ? '' : ' disabled'}>↑</button><button type="button" data-act="mdown" data-v="${n}" aria-label="아래로"${n < S.menus.length - 1 ? '' : ' disabled'}>↓</button></span></div>`).join('')}</div>
-<div class="f" style="display:flex;gap:6px"><input type="text" id="m-new" maxlength="20" placeholder="메뉴 직접 추가 예) 협력사 모집"><button type="button" class="ghost" data-act="madd">추가</button></div>`)}
+<div class="f" style="display:flex;gap:6px"><input type="text" id="m-new" maxlength="20" placeholder="메뉴 이름 직접 추가"><button type="button" class="ghost" data-act="madd">추가</button></div>`)}
 ${Q('페이지 구조', '선택', `<div class="cards"><button type="button" class="opt" data-act="pick" data-k="pageType" data-v="one" aria-pressed="${S.pageType === 'one'}"><b>한 페이지 스크롤형</b><span>무료형 기본. 메뉴가 한 화면에 차례로</span></button><button type="button" class="opt" data-act="pick" data-k="pageType" data-v="multi" aria-pressed="${S.pageType === 'multi'}"><b>메뉴별 여러 페이지</b><span>유료형. 메뉴마다 따로 검색 노출</span></button></div>`)}
 </div>`;
   }
@@ -122,7 +123,7 @@ ${Q('페이지 구조', '선택', `<div class="cards"><button type="button" clas
     }).join('')}</div>
 ${m.real ? '<p class="note">이 메뉴는 실제 모습을 보여 줘야 해서 AI 이미지를 쓰지 않아요. 실제 사진을 올리거나 나중에 보내 주세요.</p>' : aiFull ? `<p class="note">AI 이미지는 무료로 메뉴 ${AI_MAX}곳까지 요청할 수 있어요. 유료형 상담 고객은 제한이 없어요.</p>` : ''}
 ${c.photoMode === 'upload' ? `<div class="thumbs">${c.photos.map((id) => `<div class="th"><img src="${PREV[id] || `/api/prd/file/${id}`}" alt=""><button type="button" data-act="phdel" data-m="${m.key}" data-v="${id}" aria-label="사진 빼기">×</button></div>`).join('')}${c.photos.length < 6 ? `<label class="drop">+ 사진<br>(최대 6장)<input type="file" accept="image/*" multiple hidden data-up="${m.key}"></label>` : ''}</div>` : ''}
-${c.photoMode === 'ai' ? `<div class="ai-box">제작할 때 <b>${esc(m.label)}</b>에 어울리는 AI 예시 이미지를 만들어 넣어요. 실제 사진이 아니라는 표시를 붙여요.${F('원하는 장면 (선택)', inp(`content.${m.key}.aiPrompt`, { ph: '예) 밝은 창고 안, 지게차와 정리된 팔레트', max: 120 }))}</div>` : ''}
+${c.photoMode === 'ai' ? `<div class="ai-box">제작할 때 <b>${esc(m.label)}</b>에 어울리는 AI 예시 이미지를 만들어 넣어요. 실제 사진이 아니라는 표시를 붙여요.${F('원하는 장면 (선택)', inp(`content.${m.key}.aiPrompt`, { ph: '넣고 싶은 장면을 짧게 (분위기·색·대상)', max: 120 }))}</div>` : ''}
 ${c.photoMode === 'stock' ? '<p class="note">저작권 걱정 없는 무료 이미지 중에서 제작 담당이 골라 넣어요.</p>' : ''}
 ${c.photoMode === 'later' ? '<p class="note">신청 뒤 받은 메일에 답장으로 사진을 보내 주시면 돼요.</p>' : ''}</div>`;
   }
@@ -135,14 +136,14 @@ ${c.photoMode === 'later' ? '<p class="note">신청 뒤 받은 메일에 답장�
     }
     if (m.type === 'hours') {
       const days = ['월', '화', '수', '목', '금', '토', '일'];
-      return `<div class="f"><label>요일별 시간</label><div class="hours">${days.map((d) => { const h = c.hours[d] || {}; return `<div class="hr"><b>${d}</b>${inp(`${k}.hours.${d}.o`, { ph: '09:00', max: 5 })}${inp(`${k}.hours.${d}.c`, { ph: '18:00', max: 5 })}<label><input type="checkbox" data-act="hoff" data-m="${m.key}" data-v="${d}"${h.off ? ' checked' : ''}>휴무</label></div>`; }).join('')}</div></div>${F('휴무일·공휴일 안내', inp(`${k}.holiday`, { ph: '예) 매주 일요일, 공휴일 휴무', max: 60 }))}`;
+      return `<div class="f"><label>요일별 시간</label><div class="hours">${days.map((d) => { const h = c.hours[d] || {}; return `<div class="hr"><b>${d}</b>${inp(`${k}.hours.${d}.o`, { ph: '09:00', max: 5 })}${inp(`${k}.hours.${d}.c`, { ph: '18:00', max: 5 })}<label><input type="checkbox" data-act="hoff" data-m="${m.key}" data-v="${d}"${h.off ? ' checked' : ''}>휴무</label></div>`; }).join('')}</div></div>${F('휴무일·공휴일 안내', inp(`${k}.holiday`, { ph: '정기 휴무일과 공휴일 운영 여부', max: 60 }))}`;
     }
     if (m.type === 'faq') {
       if (!c.faqs.length) c.faqs = [...new Set([...(ind()?.faq || []), ...D.COMMON_FAQ])].slice(0, 7).map((q, n) => ({ q, on: n < 5, a: '' }));
       return `<div class="f"><label>자주 묻는 질문 <small style="font-weight:400;color:var(--muted)">넣을 질문을 체크하고 답을 적어 주세요</small></label><div class="faqs">${c.faqs.map((f, n) => `<div class="fq"><label class="fq-q"><input type="checkbox" data-act="fqon" data-m="${m.key}" data-v="${n}"${f.on ? ' checked' : ''}>${esc(f.q)}</label>${f.on ? area(`${k}.faqs.${n}.a`, { ph: '답변', max: 300, rows: 2 }) : ''}</div>`).join('')}</div></div>`;
     }
     if (m.type === 'review') return `<div class="f"><label>후기 출처</label>${chips(`${k}.source`, ['네이버 리뷰', '카카오맵', '구글 리뷰', '직접 받은 후기'], { multi: false })}<p class="note">실제 받은 후기만 실어요. 지어낸 후기는 넣지 않아요.</p></div>`;
-    if (m.type === 'location') return `${F('주소', inp('biz.addr', { ph: '도로명 주소', max: 100, ac: 'street-address' }), '8단계 사업자 정보의 주소와 같이 쓰여요.')}${F('주차', chips(`${k}.park`, ['주차 가능', '주변 유료주차', '주차 불가'], { multi: false }))}${F('대중교통', inp(`${k}.transit`, { ph: '예) 천안역 2번 출구 도보 5분', max: 80 }))}`;
+    if (m.type === 'location') return `${F('주소', inp('biz.addr', { ph: '도로명 주소', max: 100, ac: 'street-address' }), '8단계 사업자 정보의 주소와 같이 쓰여요.')}${F('주차', chips(`${k}.park`, ['주차 가능', '주변 유료주차', '주차 불가'], { multi: false }))}${F('대중교통', inp(`${k}.transit`, { ph: '가까운 역·정류장에서 오는 길', max: 80 }))}`;
     if (S.cat?.key === 'clinic' || S.cat?.key === 'beauty') return m.type === 'cases' || m.key === 'price' ? '<div class="warn">의료·미용 광고는 과장 표현(최고·유일·100%)과 치료 전후 사진 사용이 제한될 수 있어요. 제작 때 규정에 맞게 다듬어 드려요.</div>' : '';
     return '';
   }
@@ -192,7 +193,7 @@ ${Q('문의 알림 받을 곳', '단답', inp('contact.notify', { ph: '이메일
 ${F('사업장 주소', inp('biz.addr', { ph: '도로명 주소', max: 100, ac: 'street-address' }))}
 ${F('이메일', inp('biz.email', { type: 'email', max: 100 }))}
 ${Q('온라인 판매(쇼핑몰)를 하시나요?', '선택', `<div class="chips"><button type="button" class="chip" data-act="shop" data-v="1" aria-pressed="${S.biz.isShop === true}">네, 판매해요</button><button type="button" class="chip" data-act="shop" data-v="0" aria-pressed="${S.biz.isShop === false}">아니요</button></div>`)}
-${S.biz.isShop ? `<div class="row2 stack">${F('통신판매업 신고번호 *', inp('biz.mailorder', { ph: '제2026-충남천안-0000호', max: 40 }))}${F('개인정보 보호책임자 *', inp('biz.privacy', { ph: '이름', max: 30 }))}</div><p class="note">쇼핑몰은 두 항목을 꼭 표기해야 해요.</p>` : ''}
+${S.biz.isShop ? `<div class="row2 stack">${F('통신판매업 신고번호 *', inp('biz.mailorder', { ph: '신고증에 적힌 번호', max: 40 }))}${F('개인정보 보호책임자 *', inp('biz.privacy', { ph: '이름', max: 30 }))}</div><p class="note">쇼핑몰은 두 항목을 꼭 표기해야 해요.</p>` : ''}
 <label class="agree"><input type="checkbox" data-act="showaddr"${S.biz.showAddr ? ' checked' : ''}><span>홈페이지 아래쪽에 주소·전화를 공개할게요.</span></label>
 </div>`;
   }
@@ -200,7 +201,7 @@ ${S.biz.isShop ? `<div class="row2 stack">${F('통신판매업 신고번호 *', 
     const sug = D.keywords(facts()).filter((k) => !S.seo.keywords.includes(k));
     return `<div class="card">${head('9단계', '손님이 어떤 말로 찾을까요?', '검색창에 칠 것 같은 말을 3개쯤 골라 주세요. 제목·설명·구조화 데이터에 넣어요.')}
 ${Q('검색어', '단답', `<div class="chips">${S.seo.keywords.map((k) => `<button type="button" class="chip" data-act="kwdel" data-v="${esc(k)}" aria-pressed="true">${esc(k)} ×</button>`).join('')}</div>
-<div class="f" style="display:flex;gap:6px"><input type="text" id="kw-new" maxlength="30" placeholder="예) 천안 화물운송"><button type="button" class="ghost" data-act="kwadd">추가</button></div>
+<div class="f" style="display:flex;gap:6px"><input type="text" id="kw-new" maxlength="30" placeholder="지역 + 하는 일"><button type="button" class="ghost" data-act="kwadd">추가</button></div>
 ${sug.length ? `<p class="note">추천: 누르면 들어가요</p><div class="chips">${sug.map((k) => `<button type="button" class="chip add" data-act="kwpick" data-v="${esc(k)}">+ ${esc(k)}</button>`).join('')}</div>` : ''}`)}
 ${Q('이미 등록한 곳', '선택 · 복수', chips('seo.registered', D.REGISTERED))}
 ${Q('경쟁·참고 업체', '단답', inp('seo.competitors', { ph: '업체명이나 주소', max: 200 }))}
@@ -208,18 +209,17 @@ ${Q('경쟁·참고 업체', '단답', inp('seo.competitors', { ph: '업체명�
   }
   function stepDomain() {
     const d = S.domain, fee = CFG.domainFee.toLocaleString('ko-KR');
-    if (d.type === 'free' && !d.slug && S.basic.name) { slugSuggest(); }
     return `<div class="card">${head('10단계', '홈페이지 주소는 어떻게 할까요?', '')}
 ${Q('도메인', '선택', `<div class="cards">
 <button type="button" class="opt" data-act="dom" data-v="free" aria-pressed="${d.type === 'free'}"><b>무료 주소 사용</b><span>m.bizhelp.kr/h/상호 · 0원</span></button>
 <button type="button" class="opt" data-act="dom" data-v="connect" aria-pressed="${d.type === 'connect'}"><b>가진 도메인 연결</b><span>작업비 ${fee}원</span></button>
 <button type="button" class="opt" data-act="dom" data-v="buy" aria-pressed="${d.type === 'buy'}"><b>새로 사고 싶어요</b><span>구매 실비 + 연결 ${fee}원 · 상담</span></button></div>`, { req: true })}
-${d.type === 'free' ? F('원하는 주소', `<div class="slug"><span>m.bizhelp.kr/h/</span><input type="text" id="i-slug" data-k="domain.slug" value="${esc(d.slug)}" maxlength="30" autocapitalize="off" spellcheck="false" placeholder="neulgil-logis"></div><p class="note" id="slug-st" aria-live="polite">${d.slug ? (d.slugOk ? `<span class="st-ok">쓸 수 있어요 · https://m.bizhelp.kr/h/${esc(d.slug)}</span>` : '확인 중…') : '영문 소문자·숫자·하이픈으로 4~30자. 상호를 적으셨다면 자동으로 채워져요.'}</p><div class="alts" id="slug-alts"></div>`) : ''}
+${d.type === 'free' ? F('원하는 주소', `<div class="slug"><span>m.bizhelp.kr/h/</span><input type="text" id="i-slug" data-k="domain.slug" value="${esc(d.slug)}" maxlength="30" autocapitalize="off" spellcheck="false" placeholder="영문 주소"></div><p class="note" id="slug-st" aria-live="polite">${d.slug ? (d.slugOk ? `<span class="st-ok">쓸 수 있어요 · https://m.bizhelp.kr/h/${esc(d.slug)}</span>` : '확인 중…') : '영문 소문자·숫자·하이픈으로 4~30자. 상호를 적으셨다면 자동으로 채워져요.'}</p><div class="alts" id="slug-alts"></div>`) : ''}
 ${d.type === 'connect' ? `${F('도메인 주소', inp('domain.domain', { ph: 'mycompany.co.kr', max: 100 }))}
 ${Q('도메인 구매처', '선택', chips('domain.registrar', ['가비아', '카페24', '후이즈', '호스팅KR', '기타', '모름'], { multi: false }))}
 ${Q('DNS 설정', '선택', chips('domain.dns', ['직접 할 수 있어요', '원격으로 도와주세요'], { multi: false }))}
 <div class="warn">연결 작업비 ${fee}원이 추가돼요. 도메인 연장 비용은 사장님 부담이에요.</div>` : ''}
-${d.type === 'buy' ? `${F('원하는 도메인 (있으면)', inp('domain.domain', { ph: '예) neulgil.co.kr', max: 100 }))}<div class="warn">구매 비용은 실비, 연결 작업비 ${fee}원이 추가돼요. 담당자가 사용 가능한 주소를 찾아 연락드려요.</div>` : ''}
+${d.type === 'buy' ? `${F('원하는 도메인 (있으면)', inp('domain.domain', { ph: '원하는 주소', max: 100 }))}<div class="warn">구매 비용은 실비, 연결 작업비 ${fee}원이 추가돼요. 담당자가 사용 가능한 주소를 찾아 연락드려요.</div>` : ''}
 </div>`;
   }
   function stepApplicant() {
@@ -325,7 +325,7 @@ ${!CFG.member ? `<p class="note">이 신청을 내 계정에 연결하려면 <bu
     if (S.done) {
       st.innerHTML = doneView();
       $('.foot').hidden = true; $('#intro').hidden = true;
-      progress(); return;
+      progress(); document.dispatchEvent(new Event('wz:render')); return;
     }
     $('.foot').hidden = false;
     $('#intro').hidden = S.step > 1;
@@ -337,8 +337,9 @@ ${!CFG.member ? `<p class="note">이 신청을 내 계정에 연결하려면 <bu
     nx.classList.toggle('submit', S.step === 12);
     nx.disabled = (S.step === 1 && !S.cat) || (S.step === 12 && required().length > 0);
     progress();
-    if (S.step === 10 && S.domain.type === 'free' && S.domain.slug) checkSlug(S.domain.slug, false);
+    if (S.step === 10 && S.domain.type === 'free') { if (S.domain.slugAuto !== false) slugSuggest(); else if (S.domain.slug) checkSlug(S.domain.slug, false); }
     if (scroll) window.scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' });
+    document.dispatchEvent(new Event('wz:render'));
   }
   function progress() {
     if (S.done) { $('#p-step').textContent = '완료'; $('#p-name').textContent = '신청 접수'; $('#p-pct').textContent = 'PRD 100%'; $('#p-bar').style.width = '100%'; return; }
@@ -402,13 +403,19 @@ ${!CFG.member ? `<p class="note">이 신청을 내 계정에 연결하려면 <bu
 
   /* ---------- 주소 확인 ---------- */
   let slT = 0, slN = 0;
+  // 상호를 소리 나는 대로 영문 주소로(겹치면 서버가 뒤에 2, 3, 4…를 붙여 줌). 직접 고치면 자동 끔.
+  let sgN = 0, sgT;
   function slugSuggest() {
-    fetch('/api/prd/slug?s=' + encodeURIComponent(S.basic.name)).then((r) => r.json()).then((j) => {
-      if (S.domain.slug) return;
-      const s = j.ok ? j.slug : j.alts?.[0] || '';
-      if (!s) return;
-      S.domain.slug = s; S.domain.slugOk = true; save();
-      if (S.step === 10) render(false);
+    const name = (S.basic.name || '').trim(), k = ++sgN;
+    const st = () => $('#slug-st');
+    if (!name) { if (st()) st().textContent = '2단계에서 상호를 적으면 자동으로 채워져요.'; return; }
+    if (st()) st().textContent = '상호로 주소 만드는 중…';
+    fetch('/api/prd/slug?name=1&s=' + encodeURIComponent(name)).then((r) => r.json()).then((j) => {
+      if (k !== sgN || S.domain.slugAuto === false) return;
+      S.domain.slug = j.slug || ''; S.domain.slugOk = !!j.ok; save();
+      const inp = $('#i-slug'); if (inp) inp.value = S.domain.slug;
+      if (st()) st().innerHTML = j.ok ? `<span class="st-ok">상호로 자동 생성 · https://m.bizhelp.kr/h/${esc(j.slug)}</span> <span class="muted">(바꾸려면 직접 고치세요)</span>` : `<span class="st-bad">${esc(j.error || '주소를 직접 적어 주세요.')}</span>`;
+      progress();
     }).catch(() => {});
   }
   function checkSlug(v, debounce = true) {
@@ -440,10 +447,11 @@ ${!CFG.member ? `<p class="note">이 신청을 내 계정에 연결하려면 <bu
     let v = t.value;
     if (k === 'applicant.phone' || k === 'contact.phone') { const n = v.replace(/\D/g, '').slice(0, 11); v = n.length < 4 ? n : n.length < 8 ? `${n.slice(0, 3)}-${n.slice(3)}` : `${n.slice(0, 3)}-${n.slice(3, n.length - 4)}-${n.slice(-4)}`; if (t.value !== v) t.value = v; }
     if (k === 'biz.bizno') { const n = v.replace(/\D/g, '').slice(0, 10); v = n.length <= 3 ? n : n.length <= 5 ? `${n.slice(0, 3)}-${n.slice(3)}` : `${n.slice(0, 3)}-${n.slice(3, 5)}-${n.slice(5)}`; if (t.value !== v) t.value = v; }
-    if (k === 'domain.slug') { v = v.toLowerCase().replace(/[^a-z0-9-]/g, ''); if (t.value !== v) t.value = v; set(k, v); checkSlug(v); return; }
+    if (k === 'domain.slug') { v = v.toLowerCase().replace(/[^a-z0-9-]/g, ''); if (t.value !== v) t.value = v; set(k, v); S.domain.slugAuto = !v; if (v) checkSlug(v); else slugSuggest(); return; }
     if (k.startsWith('applicant.') && S.applicant.auto) { const f = k.split('.')[1]; if (S.applicant.auto[f]) { S.applicant.auto[f] = false; t.classList.remove('auto'); } }
     set(k, v);
     if ((k === 'basic.name' || k === 'basic.region2') && $('#tag-sug')) $('#tag-sug').innerHTML = D.taglines(facts()).map((x) => `<button type="button" data-act="usesug" data-k="basic.tagline" data-v="${esc(x)}">${esc(x)}</button>`).join('');
+    if (k === 'basic.name' && S.domain.slugAuto !== false) { S.domain.slugOk = false; clearTimeout(sgT); sgT = setTimeout(slugSuggest, 500); }
     if (k === 'applicant.note') { const n = $('#note-n'); if (n) n.textContent = v.length; }
     if (k === 'design.color') $$('.sw').forEach((b) => b.setAttribute('aria-pressed', b.dataset.v === v));
   });
@@ -490,8 +498,8 @@ ${!CFG.member ? `<p class="note">이 신청을 내 계정에 연결하려면 <bu
       case 'kwadd': { const x = $('#kw-new').value.trim(); if (x && !S.seo.keywords.includes(x) && S.seo.keywords.length < 10) S.seo.keywords.push(x.slice(0, 30)); rr(); break; }
       case 'kwpick': if (S.seo.keywords.length < 10) S.seo.keywords.push(v); rr(); break;
       case 'kwdel': S.seo.keywords = S.seo.keywords.filter((x) => x !== v); rr(); break;
-      case 'dom': S.domain.type = v; if (v === 'free' && !S.domain.slug) slugSuggest(); rr(); break;
-      case 'alt': S.domain.slug = v; $('#i-slug').value = v; checkSlug(v, false); break;
+      case 'dom': S.domain.type = v; rr(); break;
+      case 'alt': S.domain.slugAuto = false; S.domain.slug = v; $('#i-slug').value = v; checkSlug(v, false); break;
       case 'agree': S.applicant.agree = b.checked; save(); break;
       case 'docdel': S.applicant.files = S.applicant.files.filter((f) => f.id !== v); rr(); break;
       case 'go': go(+v); break;
