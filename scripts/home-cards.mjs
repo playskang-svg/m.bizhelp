@@ -12,7 +12,8 @@ const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<
 const KIND = { one: '한 페이지', multi: '여러 페이지', shop: '쇼핑몰', landing: '랜딩' };
 const CAT_ORDER = ['기업형', '쇼핑몰', '병원·뷰티', '교육', '음식·숙박', '전문직·서비스', '사회복지·돌봄', '인력·용역', '포트폴리오'];
 const free = list.filter((t) => t.tier !== 'pro'), pro = list.filter((t) => t.tier === 'pro');
-const sorted = [...list].sort((a, b) => (CAT_ORDER.indexOf(a.cat) - CAT_ORDER.indexOf(b.cat)) || ((a.tier === 'pro') - (b.tier === 'pro')));
+// 메인은 유료 고급형을 먼저 보여 준다(유료 전부 → 무료), 각 묶음 안에서는 업종 순서
+const sorted = [...list].sort((a, b) => ((b.tier === 'pro') - (a.tier === 'pro')) || (CAT_ORDER.indexOf(a.cat) - CAT_ORDER.indexOf(b.cat)));
 const missing = [];
 const card = (t) => {
   for (const s of ['d', 'm']) if (!fs.existsSync(path.join(ROOT, 'public', 'img', 'shots', `${t.slug}-${s}.webp`))) missing.push(`${t.slug}-${s}`);
@@ -23,10 +24,10 @@ const card = (t) => {
           <span class="ph" aria-hidden="true"><img src="/img/shots/${t.slug}-m.webp" width="300" height="650" alt="" loading="lazy" decoding="async"></span>${isPro ? '\n          <span class="tier-badge">유료 · 영상</span>' : ''}
         </a>
         <div class="card-body">
-          <p class="card-name">예시 업체 · ${esc(t.name)} <span class="kind-tag">${KIND[t.kind] || '한 페이지'}</span></p>
+          <p class="card-name"><span class="code-tag${isPro ? ' p' : ''}">${esc(t.code || '')}</span> 예시 업체 · ${esc(t.name)} <span class="kind-tag">${KIND[t.kind] || '한 페이지'}</span></p>
           <h3>${esc(t.title)}</h3>
           <p class="card-desc">${esc(t.desc)}</p>
-          <p class="card-act"><a class="lk" href="/templates/${t.slug}/" tabindex="-1" aria-hidden="true">미리보기 <span aria-hidden="true">↗</span></a><a class="pill" href="/?tpl=${t.slug}#contact">이 디자인으로 상담</a></p>
+          <p class="card-act"><a class="lk" href="/templates/${t.slug}/" tabindex="-1" aria-hidden="true">미리보기 <span aria-hidden="true">↗</span></a>${isPro ? `<a class="pill" href="/order?plan=tpl&amp;tpl=${t.slug}&amp;from=home">결제하고 이 디자인 쓰기</a>` : `<a class="pill" href="/?tpl=${t.slug}#contact">이 디자인으로 상담</a>`}</p>
         </div>
       </li>`;
 };

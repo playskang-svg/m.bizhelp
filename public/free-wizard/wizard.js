@@ -30,7 +30,7 @@
   /* ---------- 경로로 읽고 쓰기 ---------- */
   const get = (p) => p.split('.').reduce((o, k) => (o == null ? o : o[k]), S);
   const KIND_L = { one: '한 페이지', multi: '여러 페이지', shop: '쇼핑몰', landing: '랜딩' };
-  const proOk = () => S.mode === 'pro' || !!CFG.paid;
+  const proOk = () => !!CFG.paid; // 유료 템플릿은 결제(주문 결제완료) 확인된 회원만
   const isPro = (slug) => CFG.templates.find((t) => t.slug === slug)?.tier === 'pro';
   const set = (p, v) => { const ks = p.split('.'); let o = S; ks.slice(0, -1).forEach((k) => { if (o[k] == null || typeof o[k] !== 'object') o[k] = {}; o = o[k]; }); o[ks.at(-1)] = v; save(); };
   const toggle = (arr, v) => (arr.includes(v) ? arr.filter((x) => x !== v) : [...arr, v]);
@@ -171,12 +171,14 @@ ${typeBlock(m)}${m.type !== 'contact' ? photoBlock(m) : ''}</div></details>`; })
     const pt = S.pageType || 'one';
     // 고른 홈페이지 종류(여러 페이지·쇼핑몰·랜딩)가 이 업종에 없으면 다른 업종의 같은 종류 템플릿도 보여 준다
     for (const k of ['free', 'pro']) if (!list.some((t) => (t.kind || 'one') === pt && (t.tier === 'pro') === (k === 'pro'))) list = list.concat(CFG.templates.filter((t) => (t.kind || 'one') === pt && (t.tier === 'pro') === (k === 'pro') && !list.includes(t)));
-    list = [...list].sort((a, b) => (b.kind === pt) - (a.kind === pt) || (a.tier === 'pro') - (b.tier === 'pro'));
+    list = [...list].sort((a, b) => (b.kind === pt) - (a.kind === pt));
+    // 무료·유료를 한 줄에 번갈아 섞는다(옆으로 넘기며 고르기). 유료는 결제 전이면 누르는 즉시 결제 화면으로 간다
     const free = list.filter((t) => t.tier !== 'pro'), pro = list.filter((t) => t.tier === 'pro');
-    const card = (t) => { const lock = t.tier === 'pro' && !proOk(); return `<div class="tpw${t.tier === 'pro' ? ' pro' : ''}"><button type="button" class="tp${lock ? ' locked' : ''}" data-act="${lock ? 'locked' : 'pick'}" data-k="design.template" data-v="${t.slug}" aria-pressed="${S.design.template === t.slug}"${lock ? ' aria-disabled="true"' : ''}><img src="/img/shots/${t.slug}-m.webp" alt="" loading="lazy" onerror="this.style.visibility='hidden'">${t.tier === 'pro' ? `<span class="tpl-lock">${lock ? '🔒 ' : ''}유료 · 영상</span>` : ''}<div><b>${esc(t.name)}</b>${esc(t.title)}<em class="tpk">${KIND_L[t.kind] || '한 페이지'}</em></div></button><a class="tpv" href="/templates/${t.slug}/" target="_blank" rel="noopener">미리보기</a></div>`; };
-    return `<div class="card">${head('6단계', '디자인', '마음에 드는 템플릿을 고르세요. 색·글꼴·사진·섹션 순서는 업체에 맞게 바꿔 드려요.')}
-${Q('템플릿', '선택', `<div class="tpls">${free.map(card).join('')}</div>${pro.length ? `<h4 class="tpl-h">유료 템플릿 <small>영상·스크롤 연출 포함 · ${proOk() ? '선택할 수 있어요' : '유료형으로 진행하면 열려요'}</small></h4>${proOk() ? '' : '<p class="note">🔒 유료 템플릿은 유료형(템플릿형 39만원부터) 고객만 쓸 수 있어요. <button type="button" class="sug-b" data-act="gopro">유료형으로 진행하기</button></p>'}<div class="tpls">${pro.map(card).join('')}</div>` : ''}`, { note: '골라 두지 않으면 제작 담당이 업종에 맞는 것을 추천해 드려요.' })}
-${Q('분위기', '선택', chips('design.mood', D.MOODS, { multi: false }))}
+    const mixed = []; for (let a = 0, b = 0; a < free.length || b < pro.length;) { if (a < free.length) mixed.push(free[a++]); if (b < pro.length) mixed.push(pro[b++]); }
+    const card = (t) => { const isP = t.tier === 'pro', lock = isP && !proOk(); return `<div class="tpw${isP ? ' pro' : ''}"><button type="button" class="tp${lock ? ' locked' : ''}" data-act="${lock ? 'paypro' : 'pick'}" data-k="design.template" data-v="${t.slug}" aria-pressed="${S.design.template === t.slug}"><img src="/img/shots/${t.slug}-m.webp" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><span class="tpc${isP ? ' p' : ''}">${esc(t.code || '')}</span>${isP ? `<span class="tpl-lock">${lock ? '<svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v7h-9z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg> 결제 후 사용' : '유료 · 영상'}</span>` : ''}<div><b>${esc(t.name)}</b>${esc(t.title)}<em class="tpk">${isP ? '유료 · ' : '무료 · '}${KIND_L[t.kind] || '한 페이지'}</em></div></button><a class="tpv" href="/templates/${t.slug}/" target="_blank" rel="noopener">미리보기</a></div>`; };
+    const chosen = CFG.templates.find((t) => t.slug === S.design.template);
+    return `<div class="card">${head('6단계', '디자인', '옆으로 넘기며 마음에 드는 템플릿을 고르세요. 번호(F 무료, P 유료)로 구분해요. 색·글꼴·사진·섹션 순서는 업체에 맞게 바꿔 드려요.')}
+${Q('템플릿', '선택', `${chosen ? `<p class="tpl-pick">고른 템플릿 <b>${esc(chosen.code)}</b> ${esc(chosen.name)} · ${chosen.tier === 'pro' ? '유료' : '무료'}</p>` : ''}<div class="tpstrip"><button type="button" class="tps-b prev" data-act="tpscroll" data-v="-1" aria-label="앞 템플릿">‹</button><div class="tpls" id="tpls">${mixed.map(card).join('')}</div><button type="button" class="tps-b next" data-act="tpscroll" data-v="1" aria-label="다음 템플릿">›</button></div><p class="note">P로 시작하는 유료 템플릿(영상·스크롤 연출)은 ${proOk() ? '결제가 확인돼 바로 고를 수 있어요.' : '누르면 결제 화면으로 넘어가요. 결제가 확인되면 이 신청서로 돌아와 이어서 쓰면 돼요.'}</p>`, { note: '골라 두지 않으면 제작 담당이 업종에 맞는 것을 추천해 드려요.' })}${Q('분위기', '선택', chips('design.mood', D.MOODS, { multi: false }))}
 ${Q('대표색', '선택', `<div class="colors">${D.COLORS.map((c) => `<button type="button" class="sw" style="background:${c}" data-act="pick" data-k="design.color" data-v="${c}" aria-pressed="${S.design.color === c}" aria-label="색 ${c}"></button>`).join('')}<input type="color" data-k="design.color" value="${S.design.color || '#1f3a5f'}" aria-label="직접 고르기"><span class="note" style="margin:0">로고 색에 맞추고 싶으면 로고를 올려 주세요.</span></div>`)}
 ${Q('로고', '업로드', `${chips('design.logoMode', ['올리기', '상호 글자로 만들어 주세요'].map((x) => x), { multi: false })}${S.design.logoMode !== '상호 글자로 만들어 주세요' ? `<div class="thumbs">${S.design.logo ? `<div class="th"><img src="${PREV[S.design.logo] || `/api/prd/file/${S.design.logo}`}" alt=""><button type="button" data-act="logodel" aria-label="로고 빼기">×</button></div>` : '<label class="drop">+ 로고<input type="file" accept="image/*" hidden data-up="__logo"></label>'}</div>` : ''}`)}
 ${Q('참고하고 싶은 사이트', '단답', inp('design.refUrl', { type: 'url', ph: 'https://', max: 200 }))}
@@ -275,7 +277,7 @@ ${Q('개발자에게 전할 말', '서술', `${area('applicant.note', { ph: '앞
       { h: '1. 개요', rows: [['상호', b.name], ['업종', [S.cat?.label, S.sub?.label === '기타' ? S.subOther : S.sub?.label].filter(Boolean).join(' / ')], ['홈페이지 목적', S.goals], ['한 줄 소개', b.tagline], ['영업 지역', [b.region1, b.region2].filter(Boolean).join(' ')], ['주요 고객', b.customers], ['업력', b.years], ['이미 쓰는 주소', b.links.filter(Boolean)]] },
       { h: '2. 정보 구조', rows: [['페이지 구조', { one: '한 페이지 스크롤형', multi: '메뉴별 여러 페이지', shop: '쇼핑몰형', landing: '랜딩(신청 한 화면)' }[S.pageType] || '한 페이지 스크롤형'], ['메뉴(순서대로)', onMenus().map((m) => m.label)]] },
       { h: '3. 메뉴별 콘텐츠', rows: content },
-      { h: '4. 디자인', rows: [['템플릿', tpl ? `${tpl.name} (${tpl.title})${tpl.tier === 'pro' ? ' · 유료' : ''} · /templates/${tpl.slug}/` : ''], ['분위기', d.mood], ['대표색', d.color], ['로고', d.logoMode === '상호 글자로 만들어 주세요' ? '상호 글자로 만들어 주세요' : { files: d.logo ? [d.logo] : [], note: d.logo ? '' : '없음' }], ['참고 사이트', d.refUrl]] },
+      { h: '4. 디자인', rows: [['템플릿', tpl ? `${tpl.code} ${tpl.name} (${tpl.title})${tpl.tier === 'pro' ? ' · 유료' : ' · 무료'} · /templates/${tpl.slug}/` : ''], ['분위기', d.mood], ['대표색', d.color], ['로고', d.logoMode === '상호 글자로 만들어 주세요' ? '상호 글자로 만들어 주세요' : { files: d.logo ? [d.logo] : [], note: d.logo ? '' : '없음' }], ['참고 사이트', d.refUrl]] },
       { h: '5. 문의 연결', rows: [['연결 수단', ct.channels.map((k) => chL[k])], ['대표 전화', ct.phone], ['카카오톡 채널', ct.kakao], ['네이버 예약', ct.booking], ['문의 이메일', ct.email], ['문의폼 항목', ct.channels.includes('form') ? ct.formFields : []], ['알림 받을 곳', ct.notify]] },
       { h: '6. 사업자 정보(푸터)', rows: [['상호', z.name], ['대표자', z.ceo], ['사업자등록번호', z.bizno], ['사업장 주소', z.addr], ['대표전화', z.tel], ['이메일', z.email], ['온라인 판매', z.isShop ? '예' : '아니요'], ...(z.isShop ? [['통신판매업 신고번호', z.mailorder], ['개인정보 보호책임자', z.privacy]] : []), ['주소·전화 공개', z.showAddr ? '공개' : '비공개']] },
       { h: '7. 검색 노출', rows: [['검색어', S.seo.keywords], ['이미 등록한 곳', S.seo.registered], ['경쟁·참고 업체', S.seo.competitors]] },
@@ -483,10 +485,9 @@ ${!CFG.member ? `<p class="note">이 신청을 내 계정에 연결하려면 <bu
       case 'sub': { const i = ind(); const s = i.subs.map((x) => (Array.isArray(x) ? x : [x, i.freeCat])).find(([l]) => l === v); S.sub = { label: v, tpl: s?.[2] || null }; S.freeCat = s ? s[1] : i.freeCat; rr(); break; }
       case 'tog': set(k, toggle(get(k), v)); render(false); break;
       case 'pick': set(k, get(k) === v && k !== 'mode' && k !== 'pageType' ? '' : v);
-        if (k === 'mode' && v !== 'pro' && !CFG.paid && isPro(S.design.template)) { set('design.template', ''); toast('유료 템플릿은 유료형에서만 쓸 수 있어 선택을 풀었어요.'); }
         render(false); break;
-      case 'locked': toast('🔒 유료 템플릿이에요. 유료형으로 진행하면 고를 수 있어요.'); break;
-      case 'gopro': set('mode', 'pro'); toast('유료형으로 바꿨어요. 이제 유료 템플릿을 고를 수 있어요.'); render(false); break;
+      case 'paypro': { const t = CFG.templates.find((x) => x.slug === v); S.payTpl = v; save(); toast(`유료 템플릿 ${t?.code || ''}은 결제 후 쓸 수 있어요. 결제 화면으로 이동해요.`); setTimeout(() => { location.href = `/order?plan=tpl&tpl=${encodeURIComponent(v)}&from=free`; }, 700); break; }
+      case 'tpscroll': { const el = $('#tpls'); if (el) el.scrollBy({ left: Number(v) * el.clientWidth * 0.85, behavior: 'smooth' }); break; }
       case 'addchip': { const x = prompt('직접 입력'); if (x && x.trim()) { set(k, [...get(k), x.trim().slice(0, 20)]); render(false); } break; }
       case 'usesug': { set(k, v); const i = document.getElementById('i-' + k.replace(/\./g, '-')); if (i) i.value = v; break; }
       case 'sug': {
@@ -548,7 +549,7 @@ ${!CFG.member ? `<p class="note">이 신청을 내 계정에 연결하려면 <bu
       const r = await fetch('/api/prd', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ data: S, prd, website: $('#website').value }) });
       const j = await r.json().catch(() => ({}));
       if (!r.ok || !j.ok) {
-        if (j.step) { if (j.field === 'slug') S.domain.slugOk = false; go(j.step); }
+        if (j.pay) { S.payTpl = S.design.template; save(); setTimeout(() => { location.href = j.pay; }, 1500); } if (j.step) { if (j.field === 'slug') S.domain.slugOk = false; go(j.step); }
         toast(j.error || '접수하지 못했어요. 잠시 뒤 다시 시도해 주세요.');
         const er = $('#sub-err'); if (er) er.textContent = j.error || '';
         return;
@@ -607,6 +608,8 @@ ${!CFG.member ? `<p class="note">이 신청을 내 계정에 연결하려면 <bu
   async function boot() {
     const qs = new URLSearchParams(location.search);
     try { CFG = { ...CFG, ...(await (await fetch('/api/prd/config', { cache: 'no-store' })).json()) }; } catch {}
+  // 결제 뒤 돌아오면(?paid=<slug> 또는 저장된 payTpl) 그 유료 템플릿을 골라 둔다. 결제 확인 전이면 유료 선택을 풀어 둔다
+  { const back = new URLSearchParams(location.search).get('paid') || S.payTpl; if (CFG.paid && back && isPro(back)) { S.design.template = back; S.payTpl = ''; save(); } else if (!CFG.paid && isPro(S.design.template)) { S.design.template = ''; save(); } }
     if (CFG.member) {
       // 다른 기기에서 쓰던 내용: 이 기기에 쓴 게 없으면 서버 것을 가져온다
       const empty = !S.cat && !S.basic.name;

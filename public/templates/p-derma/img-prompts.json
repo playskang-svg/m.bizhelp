@@ -1,79 +1,106 @@
 [
- {
-  "id": "hero",
-  "src": "https://assets.mixkit.co/videos/52152/52152-thumb-720-0.jpg",
-  "ratio": "21:9",
-  "prompt": "Korean woman in her late 20s with eyes closed receiving a gentle facial care in a serene beige dermatology clinic, soft diffused light, calm, photorealistic, natural soft light, shot on full-frame camera, 35mm lens, shallow depth of field, clean modern Korean interior, no text, no letters, no logos, no watermark",
-  "alt": "눈을 감고 부드러운 관리를 받는 여성"
- },
- {
-  "id": "tab-acne",
-  "src": "https://assets.mixkit.co/videos/12843/12843-thumb-720-0.jpg",
-  "ratio": "5:4",
-  "prompt": "Young Korean woman doing a gentle skincare routine in front of a mirror, natural skin texture, beige bathroom, photorealistic, natural soft light, shot on full-frame camera, 35mm lens, shallow depth of field, clean modern Korean interior, no text, no letters, no logos, no watermark",
-  "alt": "피부 관리 중인 여성"
- },
- {
-  "id": "tab-pigment",
-  "src": "https://assets.mixkit.co/videos/52153/52153-thumb-720-0.jpg",
-  "ratio": "5:4",
-  "prompt": "Korean woman wearing protective goggles receiving a facial laser care by a dermatologist in a clean clinic, no before/after, photorealistic, natural soft light, shot on full-frame camera, 35mm lens, shallow depth of field, clean modern Korean interior, no text, no letters, no logos, no watermark",
-  "alt": "얼굴 레이저 관리를 받는 모습"
- },
- {
-  "id": "tab-lifting",
-  "src": "https://assets.mixkit.co/videos/52159/52159-thumb-720-0.jpg",
-  "ratio": "5:4",
-  "prompt": "Korean woman receiving a gentle facial lifting massage in a beige clinic room, hands of a clinician, serene, photorealistic, natural soft light, shot on full-frame camera, 35mm lens, shallow depth of field, clean modern Korean interior, no text, no letters, no logos, no watermark",
-  "alt": "얼굴 리프팅 마사지를 받는 여성"
- },
- {
-  "id": "journey",
-  "src": "https://assets.mixkit.co/videos/33201/33201-thumb-720-0.jpg",
-  "ratio": "16:9",
-  "prompt": "Young Korean woman applying moisturizing cream to her face, close-up, warm blush beige tones, natural skin, photorealistic, natural soft light, shot on full-frame camera, 35mm lens, shallow depth of field, clean modern Korean interior, no text, no letters, no logos, no watermark",
-  "alt": "크림을 바르며 피부를 살피는 여성"
- },
- {
-  "id": "program-1",
-  "src": "https://assets.mixkit.co/videos/52162/52162-thumb-720-0.jpg",
-  "ratio": "1:1",
-  "prompt": "Skilled aesthetician giving a soothing face massage to a Korean woman lying on a clinic bed, top-down angle, photorealistic, natural soft light, shot on full-frame camera, 35mm lens, shallow depth of field, clean modern Korean interior, no text, no letters, no logos, no watermark",
-  "alt": "얼굴 관리를 받는 모습"
- },
- {
-  "id": "program-2",
-  "src": "https://assets.mixkit.co/videos/52165/52165-thumb-720-0.jpg",
-  "ratio": "1:1",
-  "prompt": "Clinic staff gently applying a face mask with a brush to a Korean woman, calm beige room, photorealistic, natural soft light, shot on full-frame camera, 35mm lens, shallow depth of field, clean modern Korean interior, no text, no letters, no logos, no watermark",
-  "alt": "얼굴에 마스크팩을 바르는 모습"
- },
- {
-  "id": "program-3",
-  "src": "https://assets.mixkit.co/videos/52146/52146-thumb-720-0.jpg",
-  "ratio": "1:1",
-  "prompt": "Korean woman receiving a professional face cleansing in a dermatology clinic, soft light, photorealistic, natural soft light, shot on full-frame camera, 35mm lens, shallow depth of field, clean modern Korean interior, no text, no letters, no logos, no watermark",
-  "alt": "피부 클렌징 관리"
- },
- {
-  "id": "program-4",
-  "src": "https://assets.mixkit.co/videos/50426/50426-thumb-720-0.jpg",
-  "ratio": "1:1",
-  "prompt": "Young Korean woman applying moisturizing cream on her cheek, minimal beige background, natural smile, photorealistic, natural soft light, shot on full-frame camera, 35mm lens, shallow depth of field, clean modern Korean interior, no text, no letters, no logos, no watermark",
-  "alt": "보습 크림을 바르는 여성"
- },
- {
-  "id": "hero-video",
-  "type": "video",
-  "src": "https://assets.mixkit.co/videos/52152/52152-720.mp4",
-  "from": "hero",
-  "prompt": "Slow gentle zoom-in on her calm face as hands move softly, 5 seconds, smooth cinematic camera, natural motion, no text"
- },
- {
-  "id": "journey-video",
-  "type": "video",
-  "src": "https://assets.mixkit.co/videos/33201/33201-720.mp4",
-  "from": "journey",
-  "prompt": "Slow orbit around her face as she spreads cream, 5 seconds, smooth cinematic camera, natural motion, no text"
- }
+  {
+    "id": "hero",
+    "src": "https://assets.mixkit.co/videos/52152/52152-thumb-720-0.jpg",
+    "ratio": "21:9",
+    "prompt": "Korean woman in her late 20s with eyes closed receiving a gentle facial care in a serene beige dermatology clinic, soft diffused light, calm, photorealistic, natural soft light, shot on full-frame camera, 35mm lens, shallow depth of field, clean modern Korean interior, no text, no letters, no logos, no watermark",
+    "alt": "눈을 감고 부드러운 관리를 받는 여성",
+    "out": "/templates/p-derma/img/hero.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/a7736bba-8133-493e-b5ab-b34827143146/image-studio-a7736bba-8133-493e-b5ab-b34827143146-1.png",
+    "cost": 98
+  },
+  {
+    "id": "tab-acne",
+    "src": "https://assets.mixkit.co/videos/12843/12843-thumb-720-0.jpg",
+    "ratio": "5:4",
+    "prompt": "Young Korean woman doing a gentle skincare routine in front of a mirror, natural skin texture, beige bathroom, photorealistic, natural soft light, shot on full-frame camera, 35mm lens, shallow depth of field, clean modern Korean interior, no text, no letters, no logos, no watermark",
+    "alt": "피부 관리 중인 여성",
+    "out": "/templates/p-derma/img/tab-acne.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/3e84f9d2-b2e3-4033-8594-3f03ed327cc1/image-studio-3e84f9d2-b2e3-4033-8594-3f03ed327cc1-1.png",
+    "cost": 98
+  },
+  {
+    "id": "tab-pigment",
+    "src": "https://assets.mixkit.co/videos/52153/52153-thumb-720-0.jpg",
+    "ratio": "5:4",
+    "prompt": "Korean woman wearing protective goggles receiving a facial laser care by a dermatologist in a clean clinic, no before/after, photorealistic, natural soft light, shot on full-frame camera, 35mm lens, shallow depth of field, clean modern Korean interior, no text, no letters, no logos, no watermark",
+    "alt": "얼굴 레이저 관리를 받는 모습",
+    "out": "/templates/p-derma/img/tab-pigment.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/18bd242c-4864-4e06-afc8-e3e349ce2dc0/image-studio-18bd242c-4864-4e06-afc8-e3e349ce2dc0-1.png",
+    "cost": 98
+  },
+  {
+    "id": "tab-lifting",
+    "src": "https://assets.mixkit.co/videos/52159/52159-thumb-720-0.jpg",
+    "ratio": "5:4",
+    "prompt": "Korean woman receiving a gentle facial lifting massage in a beige clinic room, hands of a clinician, serene, photorealistic, natural soft light, shot on full-frame camera, 35mm lens, shallow depth of field, clean modern Korean interior, no text, no letters, no logos, no watermark",
+    "alt": "얼굴 리프팅 마사지를 받는 여성",
+    "out": "/templates/p-derma/img/tab-lifting.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/45ccb774-db66-4483-9115-048ad9674b28/image-studio-45ccb774-db66-4483-9115-048ad9674b28-1.png",
+    "cost": 98
+  },
+  {
+    "id": "journey",
+    "src": "https://assets.mixkit.co/videos/33201/33201-thumb-720-0.jpg",
+    "ratio": "16:9",
+    "prompt": "Young Korean woman applying moisturizing cream to her face, close-up, warm blush beige tones, natural skin, photorealistic, natural soft light, shot on full-frame camera, 35mm lens, shallow depth of field, clean modern Korean interior, no text, no letters, no logos, no watermark",
+    "alt": "크림을 바르며 피부를 살피는 여성",
+    "out": "/templates/p-derma/img/journey.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/6ca01c77-6b37-4bd7-91be-1db06cabd0da/image-studio-6ca01c77-6b37-4bd7-91be-1db06cabd0da-1.png",
+    "cost": 98
+  },
+  {
+    "id": "program-1",
+    "src": "https://assets.mixkit.co/videos/52162/52162-thumb-720-0.jpg",
+    "ratio": "1:1",
+    "prompt": "Skilled aesthetician giving a soothing face massage to a Korean woman lying on a clinic bed, top-down angle, photorealistic, natural soft light, shot on full-frame camera, 35mm lens, shallow depth of field, clean modern Korean interior, no text, no letters, no logos, no watermark",
+    "alt": "얼굴 관리를 받는 모습",
+    "out": "/templates/p-derma/img/program-1.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/8a2d9b61-9bcd-435e-bbbd-2c130a7028e3/image-studio-8a2d9b61-9bcd-435e-bbbd-2c130a7028e3-1.png",
+    "cost": 119
+  },
+  {
+    "id": "program-2",
+    "src": "https://assets.mixkit.co/videos/52165/52165-thumb-720-0.jpg",
+    "ratio": "1:1",
+    "prompt": "Clinic staff gently applying a face mask with a brush to a Korean woman, calm beige room, photorealistic, natural soft light, shot on full-frame camera, 35mm lens, shallow depth of field, clean modern Korean interior, no text, no letters, no logos, no watermark",
+    "alt": "얼굴에 마스크팩을 바르는 모습",
+    "out": "/templates/p-derma/img/program-2.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/44f3316f-302f-4eec-b92c-4168b97e09ec/image-studio-44f3316f-302f-4eec-b92c-4168b97e09ec-1.png",
+    "cost": 119
+  },
+  {
+    "id": "program-3",
+    "src": "https://assets.mixkit.co/videos/52146/52146-thumb-720-0.jpg",
+    "ratio": "1:1",
+    "prompt": "Korean woman receiving a professional face cleansing in a dermatology clinic, soft light, photorealistic, natural soft light, shot on full-frame camera, 35mm lens, shallow depth of field, clean modern Korean interior, no text, no letters, no logos, no watermark",
+    "alt": "피부 클렌징 관리",
+    "out": "/templates/p-derma/img/program-3.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/2f5bc540-c1fc-4467-b0b8-933ca7cc008c/image-studio-2f5bc540-c1fc-4467-b0b8-933ca7cc008c-1.png",
+    "cost": 119
+  },
+  {
+    "id": "program-4",
+    "src": "https://assets.mixkit.co/videos/50426/50426-thumb-720-0.jpg",
+    "ratio": "1:1",
+    "prompt": "Young Korean woman applying moisturizing cream on her cheek, minimal beige background, natural smile, photorealistic, natural soft light, shot on full-frame camera, 35mm lens, shallow depth of field, clean modern Korean interior, no text, no letters, no logos, no watermark",
+    "alt": "보습 크림을 바르는 여성",
+    "out": "/templates/p-derma/img/program-4.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/79e1c814-0573-45c8-81fc-4a99e7f48afa/image-studio-79e1c814-0573-45c8-81fc-4a99e7f48afa-1.png",
+    "cost": 119
+  },
+  {
+    "id": "hero-video",
+    "type": "video",
+    "src": "https://assets.mixkit.co/videos/52152/52152-720.mp4",
+    "from": "hero",
+    "prompt": "Slow gentle zoom-in on her calm face as hands move softly, 5 seconds, smooth cinematic camera, natural motion, no text"
+  },
+  {
+    "id": "journey-video",
+    "type": "video",
+    "src": "https://assets.mixkit.co/videos/33201/33201-720.mp4",
+    "from": "journey",
+    "prompt": "Slow orbit around her face as she spreads cream, 5 seconds, smooth cinematic camera, natural motion, no text"
+  }
 ]

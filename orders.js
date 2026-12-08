@@ -4,6 +4,7 @@ import { popbillReady, recentDeposits } from './popbill.js';
 import { briefRoutes } from './brief.js';
 import { partnerRoutes, refFor, addCommission } from './partners.js';
 import sians from './sians.json';
+import TEMPLATES from './templates.json';
 import { MEMBER_COOKIE, cookieOf, pendingOf, socialProviders, PROVIDERS } from './auth.js';
 import { SOC } from './free-ui.js';
 
@@ -52,7 +53,9 @@ const clip = (v, n) => (typeof v === 'string' ? v.trim().slice(0, n) : '');
 const payapp = (env) => ({ userId: env.PAYAPP_USER_ID, linkKey: env.PAYAPP_LINK_KEY, linkVal: env.PAYAPP_LINK_VAL, apiKey: env.PAYAPP_API_KEY });
 const payappReady = (env) => { const p = payapp(env); return !!(p.userId && p.linkKey && p.linkVal); };
 // 의뢰서는 항상 사이트 안(/request/<token>, 결제 확인된 주문만). FORM_URL(Apps Script)은 메일 발송·드라이브 저장에만 쓴다
-const formLink = (env, o) => `/request/${o.token}`;
+// 유료 템플릿(P번호)을 고르고 결제한 주문은 PRD 신청서(/free)로 돌아가 이어서 쓴다. 나머지는 기존 의뢰서.
+const proTplOf = (o) => TEMPLATES.find((t) => t.slug === o.tpl && t.tier === 'pro');
+const formLink = (env, o) => (proTplOf(o) ? `/free?paid=${encodeURIComponent(o.tpl)}` : `/request/${o.token}`);
 
 // 입금 안내 문구(의뢰서 화면에서도 쓴다)
 export const depositNote = () => '입금자명을 위 이름으로 바꿔서 보내 주시고, 금액도 정확히 맞춰 주세요. 영업시간 안에 확인해 드려요.';
@@ -413,13 +416,14 @@ function orderPage(env, url, templates, request) {
   const tplSlug = (url.searchParams.get('tpl') || '').replace(/[^a-z0-9-]/gi, '');
   const tpl = templates.find((t) => t.slug === tplSlug);
   const card = payappReady(env);
-  const opts = Object.entries(PLANS).map(([k, p]) => `<label class="opt"><input type="radio" name="plan" value="${k}" data-price="${p.price}"${k === plan ? ' checked' : ''}>${p.name}<small>제작비 ${won(p.price)}원${p.monthly ? ` · 월 관리비 ${won(p.monthly)}원` : ''}</small></label>`).join('');
+  const isProTpl = tpl?.tier === 'pro';
+  const opts = Object.entries(PLANS).filter(([k]) => !(isProTpl && (k === 'one' || k === 'gw'))).map(([k, p]) => `<label class="opt"><input type="radio" name="plan" value="${k}" data-price="${p.price}"${k === plan ? ' checked' : ''}>${p.name}<small>제작비 ${won(p.price)}원${p.monthly ? ` · 월 관리비 ${won(p.monthly)}원` : ''}</small></label>`).join('');
   return shell('결제하고 시작하기', `
 <h1>결제하고 바로 시작하기</h1>
 <p class="lead">결제하기를 누르면 입금 안내와 함께 제작 의뢰서가 바로 열려요. 착수금(제작비의 절반) 입금이 확인되면 제작을 시작하고, 나머지 절반은 오픈 전에 내시면 돼요.</p>
 <form id="f" novalidate>
 <div class="card"><label>상품</label><div class="opts">${opts}</div>
-${tpl ? `<p class="note">고른 템플릿: <b>${esc(tpl.title)}</b> (${esc(tpl.name)}) · <a href="/templates/${esc(tpl.slug)}/" target="_blank" rel="noopener">미리보기</a></p>` : '<p class="note">템플릿은 의뢰서에서 고르셔도 돼요. <a href="/#templates">템플릿 보기</a></p>'}
+${tpl ? `<p class="note">고른 템플릿: <b>${esc(tpl.code || "")} ${esc(tpl.title)}</b> (${esc(tpl.name)})${isProTpl ? " · 유료 템플릿(영상 포함)은 결제가 확인되면 신청서에서 바로 고를 수 있어요" : ""} · <a href="/templates/${esc(tpl.slug)}/" target="_blank" rel="noopener">미리보기</a></p>` : '<p class="note">템플릿은 의뢰서에서 고르셔도 돼요. <a href="/#templates">템플릿 보기</a></p>'}
 <input type="hidden" name="tpl" value="${esc(tpl ? tpl.slug : '')}"></div>
 <div class="card">
 <div class="f"><label for="name">이름 또는 상호</label><input type="text" id="name" name="name" autocomplete="organization" required></div>
@@ -439,7 +443,7 @@ ${card ? '<label class="opt"><input type="radio" name="method" value="card" chec
 }
 
 function statusPage(env, o) {
-  if (o.status === 'paid') return shell('결제 확인', `<h1>결제가 확인됐어요</h1><p class="lead">이제 제작 의뢰서를 작성해 주세요. 보내 주신 내용으로 초안을 만들어요.</p><a class="btn" href="${esc(formLink(env, o))}">제작 의뢰서 작성하기</a>`);
+  if (o.status === 'paid') return shell('결제 확인', `<h1>결제가 확인됐어요</h1>${proTplOf(o) ? `<p class="lead">유료 템플릿 <b>${esc(proTplOf(o).code)} ${esc(proTplOf(o).name)}</b>을 쓸 수 있어요. 결제할 때 쓴 이메일·휴대폰으로 로그인한 뒤 신청서를 이어서 써 주세요.</p><a class="btn" href="${esc(formLink(env, o))}">신청서 이어서 쓰기</a>` : `<p class="lead">이제 제작 의뢰서를 작성해 주세요. 보내 주신 내용으로 초안을 만들어요.</p><a class="btn" href="${esc(formLink(env, o))}">제작 의뢰서 작성하기</a>`}`);
   if (o.status === 'canceled') return shell('결제 취소', '<h1>결제가 취소됐어요</h1><p class="lead">다시 진행하시려면 <a href="/order">주문 화면</a>에서 새로 신청해 주세요.</p>');
   const bank = o.method === 'bank';
   return shell('결제 확인', `

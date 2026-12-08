@@ -20,7 +20,7 @@ const job = {
   token: pick(/토큰:\s*([a-z0-9]{24})/),
   name: pick(/^\[비즈헬프 PRD 제작지시\] #\d+ (.+)$/m),
   slug: pick(/만들 주소\(slug\):\s*([a-z0-9-]+)/),
-  template: pick(/템플릿:\s*([a-z0-9-]+) ·/),
+  template: pick(/템플릿:\s*([a-z0-9-]+) ·/) || (() => { const c = pick(/템플릿 번호:\s*([FP]\d{2})/); return c ? (JSON.parse(fs.readFileSync(path.join(ROOT, 'templates.json'), 'utf8')).find((t) => t.code === c)?.slug || '') : ''; })(),
   pageType: pick(/페이지 구조:.*\((one|multi|shop|landing)\)/) || 'one',
   mode: pick(/진행 방식:.*\((free|pro|sian)\)/),
   domain: pick(/고객 도메인:\s*([^\s(]+) \(나중에 연결\)/),

@@ -259,3 +259,17 @@ button.wide{width:100%;margin-top:12px}
 @media (max-width:420px){.foot .ghost,.foot .skip{padding-left:12px;padding-right:12px}}
 
 .tp.locked img{filter:grayscale(.55) brightness(.8)}.tp.locked{cursor:not-allowed}.tpl-lock{position:absolute;top:6px;left:6px;background:#18191b;color:#ffd24d;font-size:11px;font-weight:700;border-radius:6px;padding:2px 7px}.tpw.pro .tp{border-color:#e8c45a}.tpk{display:block;font-style:normal;font-size:11px;color:var(--muted);margin-top:2px}.tpl-h{margin:18px 0 6px;font-size:15px}.tpl-h small{font-weight:400;color:var(--muted);font-size:12px}
+
+/* 템플릿 고르기: 무료·유료를 섞은 가로 넘김 줄, 번호(F/P) 배지 */
+.tpstrip{position:relative;margin:0 -4px}
+.tpstrip .tpls{display:grid;grid-auto-flow:column;grid-auto-columns:min(46%,180px);grid-template-columns:none;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:4px;padding:4px 4px 10px;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+.tpstrip .tpw{scroll-snap-align:start}
+.tps-b{position:absolute;top:38%;z-index:3;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:20px;line-height:1;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.tps-b.prev{left:-6px}.tps-b.next{right:-6px}
+@media (hover:none){.tps-b{display:none}}
+.tpc{position:absolute;top:6px;left:6px;z-index:2;background:#fff;color:#18191b;font:700 11px/1 ui-monospace,Menlo,monospace;border:1px solid #18191b;border-radius:4px;padding:3px 5px}
+.tpc.p{background:#18191b;color:#ffd24d}
+.tpw.pro .tpl-lock{top:30px;left:6px}
+.tp.locked img{filter:none}.tp.locked{cursor:pointer}
+.tp .tpl-lock{display:inline-flex;align-items:center;gap:4px}
+.tpl-pick{margin:0 0 8px;font-size:14px}.tpl-pick b{font-family:ui-monospace,Menlo,monospace}

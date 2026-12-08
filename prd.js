@@ -53,7 +53,7 @@ async function config(request, env) {
   const p = m ? null : await pendingOf(request, env).catch(() => null);
   return json({
     providers: socialProviders(env).map((k) => ({ key: k, label: PROVIDERS[k].label })),
-    templates: templates.map(({ slug, cat, name, title, tier, kind, inds }) => ({ slug, cat, name, title, tier: tier || 'free', kind: kind || 'one', inds: inds || [] })),
+    templates: templates.map(({ slug, code, cat, name, title, tier, kind, inds }) => ({ slug, code, cat, name, title, tier: tier || 'free', kind: kind || 'one', inds: inds || [] })),
     paid: m ? await paidMember(env, m) : false,
     member: m ? { name: m.name, phone: m.phone, email: m.email } : null,
     pending: p ? { provider: p.p, label: PROVIDERS[p.p]?.label || p.p, name: p.name, email: p.email, phone: p.phone || '', fixed: !!(p.email && p.v) } : null,
@@ -219,7 +219,7 @@ export function parsePrd(body) {
   const mode = ['free', 'pro', 'sian'].includes(d.mode) ? d.mode : '';
   if (!mode) return { error: '진행 방식을 골라 주세요.', step: 12 };
   const tpl = templates.find((t) => t.slug === d.design?.template);
-  const needPaid = tpl?.tier === 'pro' && mode !== 'pro'; // 결제 회원이 아니면 submit 에서 막는다
+  const needPaid = tpl?.tier === 'pro'; // 유료 템플릿은 결제(주문 결제완료)한 회원만. 진행 방식과 상관없이 submit 에서 막는다
   const prd = Array.isArray(body?.prd) ? body.prd.slice(0, 30).map((s) => ({
     h: clip(s?.h, 60),
     rows: (Array.isArray(s?.rows) ? s.rows.slice(0, 80) : []).map((r) => [clip(r?.[0], 60), cleanVal(r?.[1])]),
@@ -227,7 +227,7 @@ export function parsePrd(body) {
   const fileIds = [...new Set((JSON.stringify(d).match(/"[a-z0-9]{20}"/g) || []).map((s) => s.slice(1, -1)))].slice(0, 80);
   return {
     data: {
-      needPaid, tplName: tpl?.name || '', d, prd, bizName, email, phone, slug, domain, domainType, mode, fileIds,
+      needPaid, tplName: tpl ? `[${tpl.code}] ${tpl.name}` : '', d, prd, bizName, email, phone, slug, domain, domainType, mode, fileIds,
       name: clip(a.name, 50), note: clip(a.note, 2000), cat: `${clip(d.cat?.label, 30)}${d.sub?.label ? ' / ' + clip(d.sub.label, 30) : ''}`,
       extra: domainType === 'free' ? 0 : DOMAIN_FEE, provider: clip(a.provider, 12) || 'guest',
     },
@@ -262,7 +262,7 @@ async function submit(request, env, url, ctx, readBody) {
     if (e) return json({ error: e, step: 10, field: 'slug' }, 409);
   }
   const member = await memberOf(request, env).catch(() => null);
-  if (v.needPaid && !(member && await paidMember(env, member))) return json({ error: `${v.tplName}은 유료 템플릿이에요. 유료형으로 진행하거나 무료 템플릿을 골라 주세요.`, step: 6 }, 400);
+  if (v.needPaid && !(member && await paidMember(env, member))) return json({ error: `${v.tplName}은 유료 템플릿이라 결제 뒤에 쓸 수 있어요. 결제하거나 무료 템플릿을 골라 주세요.`, step: 6, pay: `/order?plan=tpl&tpl=${encodeURIComponent(v.d.design?.template || '')}&from=free` }, 400);
   const token = rnd(24);
   await env.LEADS.prepare(`INSERT INTO prd_requests (token, member_id, provider, name, phone, email, biz_name, cat, mode, domain_type, slug, domain, extra_cost, data, note)
     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`)

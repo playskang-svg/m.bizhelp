@@ -1,65 +1,86 @@
 [
- {
-  "id": "hero",
-  "src": "https://assets.mixkit.co/videos/33328/33328-thumb-720-0.jpg",
-  "ratio": "4:5",
-  "prompt": "Confident Korean female dentist in her 30s in a white coat smiling gently in a bright minimal dental clinic in Seoul, teal accent walls, dental chair softly blurred behind, photorealistic, natural soft light, shot on full-frame camera, 35mm lens, shallow depth of field, clean modern Korean interior, no text, no letters, no logos, no watermark",
-  "alt": "진료실에서 미소 짓는 치과 의사"
- },
- {
-  "id": "care-implant",
-  "src": "https://assets.mixkit.co/videos/12139/12139-thumb-720-0.jpg",
-  "ratio": "4:3",
-  "prompt": "Korean dentist and dental hygienist treating a seated Korean patient in a calm modern treatment room, overhead lamp, masks and gloves, teal and white tones, photorealistic, natural soft light, shot on full-frame camera, 35mm lens, shallow depth of field, clean modern Korean interior, no text, no letters, no logos, no watermark",
-  "alt": "환자를 진료하는 치과 의사와 위생사"
- },
- {
-  "id": "care-whitening",
-  "src": "https://assets.mixkit.co/videos/36537/36537-thumb-720-0.jpg",
-  "ratio": "16:9",
-  "prompt": "Relaxed Korean woman lying on a dental chair during a teeth whitening session, protective glasses, bright clean clinic, calm expression, no before/after, photorealistic, natural soft light, shot on full-frame camera, 35mm lens, shallow depth of field, clean modern Korean interior, no text, no letters, no logos, no watermark",
-  "alt": "치아 미백 시술을 받는 환자"
- },
- {
-  "id": "process",
-  "src": "https://assets.mixkit.co/videos/9027/9027-thumb-720-0.jpg",
-  "ratio": "16:10",
-  "prompt": "Korean dental hygienist showing a panoramic dental x-ray on a tablet to a Korean patient in a consultation room, explaining calmly, photorealistic, natural soft light, shot on full-frame camera, 35mm lens, shallow depth of field, clean modern Korean interior, no text, no letters, no logos, no watermark",
-  "alt": "태블릿으로 엑스레이를 설명하는 치과 위생사"
- },
- {
-  "id": "doctor-1",
-  "src": "https://assets.mixkit.co/videos/4774/4774-thumb-720-0.jpg",
-  "ratio": "4:3",
-  "prompt": "Korean male dentist in his 40s consulting a young Korean man across a desk in a quiet counseling room, pointing to a tooth model, photorealistic, natural soft light, shot on full-frame camera, 35mm lens, shallow depth of field, clean modern Korean interior, no text, no letters, no logos, no watermark",
-  "alt": "환자와 상담하는 치과 의사"
- },
- {
-  "id": "doctor-2",
-  "src": "https://assets.mixkit.co/videos/12344/12344-thumb-720-0.jpg",
-  "ratio": "4:3",
-  "prompt": "Dental panoramic x-ray displayed on a monitor in a modern Korean dental clinic, teal ambient light, shallow focus, photorealistic, natural soft light, shot on full-frame camera, 35mm lens, shallow depth of field, clean modern Korean interior, no text, no letters, no logos, no watermark",
-  "alt": "치과 엑스레이 화면"
- },
- {
-  "id": "doctor-3",
-  "src": "https://assets.mixkit.co/videos/8975/8975-thumb-720-0.jpg",
-  "ratio": "4:3",
-  "prompt": "Korean female orthodontist showing a Korean woman proper toothbrushing technique with a tooth model, friendly, photorealistic, natural soft light, shot on full-frame camera, 35mm lens, shallow depth of field, clean modern Korean interior, no text, no letters, no logos, no watermark",
-  "alt": "올바른 칫솔질을 알려 주는 치과 의사"
- },
- {
-  "id": "hero-video",
-  "type": "video",
-  "src": "https://assets.mixkit.co/videos/33328/33328-720.mp4",
-  "from": "hero",
-  "prompt": "Slow push-in toward the dentist, she turns slightly and smiles, subtle light flicker, 5 seconds, smooth cinematic camera, natural motion, no text"
- },
- {
-  "id": "process-video",
-  "type": "video",
-  "src": "https://assets.mixkit.co/videos/9027/9027-720.mp4",
-  "from": "process",
-  "prompt": "Slow lateral dolly as the hygienist swipes the x-ray on the tablet, 5 seconds, smooth cinematic camera, natural motion, no text"
- }
+  {
+    "id": "hero",
+    "src": "https://assets.mixkit.co/videos/33328/33328-thumb-720-0.jpg",
+    "ratio": "4:5",
+    "prompt": "Confident Korean female dentist in her 30s in a white coat smiling gently in a bright minimal dental clinic in Seoul, teal accent walls, dental chair softly blurred behind, photorealistic, natural soft light, shot on full-frame camera, 35mm lens, shallow depth of field, clean modern Korean interior, no text, no letters, no logos, no watermark",
+    "alt": "진료실에서 미소 짓는 치과 의사",
+    "out": "/templates/p-dental/img/hero.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/497721df-72f0-45b1-bdc0-654e6750059a/image-studio-497721df-72f0-45b1-bdc0-654e6750059a-1.png",
+    "cost": 98
+  },
+  {
+    "id": "care-implant",
+    "src": "https://assets.mixkit.co/videos/12139/12139-thumb-720-0.jpg",
+    "ratio": "4:3",
+    "prompt": "Korean dentist and dental hygienist treating a seated Korean patient in a calm modern treatment room, overhead lamp, masks and gloves, teal and white tones, photorealistic, natural soft light, shot on full-frame camera, 35mm lens, shallow depth of field, clean modern Korean interior, no text, no letters, no logos, no watermark",
+    "alt": "환자를 진료하는 치과 의사와 위생사",
+    "out": "/templates/p-dental/img/care-implant.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/c0907bea-13a2-4dbe-ad04-e2781b7350c1/image-studio-c0907bea-13a2-4dbe-ad04-e2781b7350c1-1.png",
+    "cost": 98
+  },
+  {
+    "id": "care-whitening",
+    "src": "https://assets.mixkit.co/videos/36537/36537-thumb-720-0.jpg",
+    "ratio": "16:9",
+    "prompt": "Relaxed Korean woman lying on a dental chair during a teeth whitening session, protective glasses, bright clean clinic, calm expression, no before/after, photorealistic, natural soft light, shot on full-frame camera, 35mm lens, shallow depth of field, clean modern Korean interior, no text, no letters, no logos, no watermark",
+    "alt": "치아 미백 시술을 받는 환자",
+    "out": "/templates/p-dental/img/care-whitening.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/0d6f397c-5543-42ca-b647-434e23d9bb06/image-studio-0d6f397c-5543-42ca-b647-434e23d9bb06-1.png",
+    "cost": 98
+  },
+  {
+    "id": "process",
+    "src": "https://assets.mixkit.co/videos/9027/9027-thumb-720-0.jpg",
+    "ratio": "16:10",
+    "prompt": "Korean dental hygienist showing a panoramic dental x-ray on a tablet to a Korean patient in a consultation room, explaining calmly, photorealistic, natural soft light, shot on full-frame camera, 35mm lens, shallow depth of field, clean modern Korean interior, no text, no letters, no logos, no watermark",
+    "alt": "태블릿으로 엑스레이를 설명하는 치과 위생사",
+    "out": "/templates/p-dental/img/process.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/610668d4-537c-4639-8704-43ca604e5ce5/image-studio-610668d4-537c-4639-8704-43ca604e5ce5-1.png",
+    "cost": 98
+  },
+  {
+    "id": "doctor-1",
+    "src": "https://assets.mixkit.co/videos/4774/4774-thumb-720-0.jpg",
+    "ratio": "4:3",
+    "prompt": "Korean male dentist in his 40s consulting a young Korean man across a desk in a quiet counseling room, pointing to a tooth model, photorealistic, natural soft light, shot on full-frame camera, 35mm lens, shallow depth of field, clean modern Korean interior, no text, no letters, no logos, no watermark",
+    "alt": "환자와 상담하는 치과 의사",
+    "out": "/templates/p-dental/img/doctor-1.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/d760a059-ccdd-4081-9f21-56d91e3cbcd5/image-studio-d760a059-ccdd-4081-9f21-56d91e3cbcd5-1.png",
+    "cost": 98
+  },
+  {
+    "id": "doctor-2",
+    "src": "https://assets.mixkit.co/videos/12344/12344-thumb-720-0.jpg",
+    "ratio": "4:3",
+    "prompt": "Dental panoramic x-ray displayed on a monitor in a modern Korean dental clinic, teal ambient light, shallow focus, photorealistic, natural soft light, shot on full-frame camera, 35mm lens, shallow depth of field, clean modern Korean interior, no text, no letters, no logos, no watermark",
+    "alt": "치과 엑스레이 화면",
+    "out": "/templates/p-dental/img/doctor-2.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/fae9ad2c-61e0-49f6-8d72-f85ac1349603/image-studio-fae9ad2c-61e0-49f6-8d72-f85ac1349603-1.png",
+    "cost": 98
+  },
+  {
+    "id": "doctor-3",
+    "src": "https://assets.mixkit.co/videos/8975/8975-thumb-720-0.jpg",
+    "ratio": "4:3",
+    "prompt": "Korean female orthodontist showing a Korean woman proper toothbrushing technique with a tooth model, friendly, photorealistic, natural soft light, shot on full-frame camera, 35mm lens, shallow depth of field, clean modern Korean interior, no text, no letters, no logos, no watermark",
+    "alt": "올바른 칫솔질을 알려 주는 치과 의사",
+    "out": "/templates/p-dental/img/doctor-3.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/a706417a-c371-4c44-aa65-8460859ab7ef/image-studio-a706417a-c371-4c44-aa65-8460859ab7ef-1.png",
+    "cost": 98
+  },
+  {
+    "id": "hero-video",
+    "type": "video",
+    "src": "https://assets.mixkit.co/videos/33328/33328-720.mp4",
+    "from": "hero",
+    "prompt": "Slow push-in toward the dentist, she turns slightly and smiles, subtle light flicker, 5 seconds, smooth cinematic camera, natural motion, no text"
+  },
+  {
+    "id": "process-video",
+    "type": "video",
+    "src": "https://assets.mixkit.co/videos/9027/9027-720.mp4",
+    "from": "process",
+    "prompt": "Slow lateral dolly as the hygienist swipes the x-ray on the tablet, 5 seconds, smooth cinematic camera, natural motion, no text"
+  }
 ]

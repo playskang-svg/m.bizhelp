@@ -73,7 +73,7 @@ async function list(env, url) {
     return `<tr><td>${r.id}</td><td>${esc(kst(r.created_at))}</td>
 <td><b>${esc(r.biz_name)}</b><br><small>${esc(r.cat || '')}</small></td>
 <td>${esc(r.name || '-')}<br><small>${esc(r.phone)} · ${esc(r.email)}</small></td>
-<td>${esc(MODE[r.mode] || r.mode)}<br><small>${t ? `${esc(t.name)}${t.tier === 'pro' ? ' 🔒' : ''}` : esc(r.tpl || '템플릿 추천')} · ${r.pt === 'multi' ? '여러 페이지' : r.pt === 'shop' ? '쇼핑몰' : r.pt === 'landing' ? '랜딩' : '한 페이지'}</small></td>
+<td>${esc(MODE[r.mode] || r.mode)}<br><small>${t ? `<b>${esc(t.code)}</b> ${esc(t.name)}${t.tier === 'pro' ? ' · 유료' : ''}` : esc(r.tpl || '템플릿 추천')} · ${r.pt === 'multi' ? '여러 페이지' : r.pt === 'shop' ? '쇼핑몰' : r.pt === 'landing' ? '랜딩' : '한 페이지'}</small></td>
 <td><small>${esc(addr)}</small>${s ? `<br><a class="live" href="/h/${esc(s.slug)}/" target="_blank" rel="noopener">사이트 열기 ↗</a><br><small>배포 ${esc(s.builtAt || '')}</small>` : ''}</td>
 <td><form method="post" action="/admin/prd/status" class="st"><input type="hidden" name="id" value="${r.id}"><select name="status" onchange="this.form.submit()">${Object.entries(STATUS).map(([k, l]) => `<option value="${k}"${k === r.status ? ' selected' : ''}>${l}</option>`).join('')}</select></form>
 ${s && r.status !== 'open' ? `<form method="post" action="/admin/prd/live" onsubmit="return confirm('고객에게 완성 안내 메일을 보낼까요?')"><input type="hidden" name="id" value="${r.id}"><button class="sm">완성 메일 보내기</button></form>` : ''}</td>
@@ -119,7 +119,7 @@ export async function prdText(env, r, origin) {
   const slug = siteSlug(r);
   const pt = { one: '한 페이지 스크롤형', multi: '메뉴별 여러 페이지', shop: '쇼핑몰형', landing: '랜딩(신청 한 화면)' }[a.pageType] || '한 페이지 스크롤형';
   const head = [
-    `[비즈헬프 PRD 제작지시] #${r.id} ${r.biz_name}`,
+    `[비즈헬프 PRD 제작지시] #${r.id} ${r.biz_name} · 템플릿 ${t ? `${t.code} (${t.slug})` : "미선택"}`,
     '',
     '이 PRD대로 홈페이지를 만들어 바로 배포하고 관리자 목록에 주소를 등록해 주세요. 따로 묻지 말고 끝까지 진행합니다. (스킬: bizhelp-prd-site, 저장소 C:\\Window_DEV\\github\\m.bizhelp)',
     '',
@@ -130,6 +130,7 @@ export async function prdText(env, r, origin) {
     `- 고객 도메인: ${r.domain_type === 'free' ? '없음(무료 주소)' : r.domain_type === 'connect' ? `${r.domain} (나중에 연결)` : '새로 구매 상담'}`,
     `- 진행 방식: ${MODE[r.mode] || r.mode} (${r.mode})`,
     `- 템플릿: ${t ? `${t.slug} · ${t.name}${t.tier === 'pro' ? ' · 유료(영상 포함)' : ''}` : '미선택 → 업종에 맞는 템플릿을 골라 쓴다'}`,
+    `- 템플릿 번호: ${t ? `${t.code} (${t.tier === 'pro' ? '유료' : '무료'}) · 미리보기 https://m.bizhelp.kr/templates/${t.slug}/` : '없음'}`,
     `- 페이지 구조: ${pt} (${a.pageType || 'one'})`,
     `- 업종: ${r.cat || ''}`,
     `- 대표색: ${a.design?.color || '템플릿 기본'} / 분위기: ${a.design?.mood || '-'}`,

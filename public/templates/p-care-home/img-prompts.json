@@ -1,114 +1,156 @@
 [
- {
-  "id": "hero",
-  "src": "https://assets.mixkit.co/videos/5798/5798-thumb-720-0.jpg",
-  "ratio": "4:5",
-  "prompt": "Korean caregiver in a soft green uniform standing beside a smiling elderly Korean woman seated on a sofa in a warm bright nursing home lounge, plants, wooden floor, photorealistic, natural soft light, shot on full-frame camera, 35mm lens, shallow depth of field, clean modern Korean interior, no text, no letters, no logos, no watermark",
-  "alt": "소파에 앉은 어르신 곁에 선 요양보호사"
- },
- {
-  "id": "promise-1",
-  "src": "https://assets.mixkit.co/videos/21632/21632-thumb-720-0.jpg",
-  "ratio": "16:11",
-  "prompt": "Elderly Korean couple holding hands at a dining table in a cozy care home, warm afternoon light, photorealistic, natural soft light, shot on full-frame camera, 35mm lens, shallow depth of field, clean modern Korean interior, no text, no letters, no logos, no watermark",
-  "alt": "식탁에서 손을 맞잡은 노부부"
- },
- {
-  "id": "promise-2",
-  "src": "https://assets.mixkit.co/videos/5559/5559-thumb-720-0.jpg",
-  "ratio": "16:11",
-  "prompt": "Korean caregiver helping an elderly Korean woman stand up and walk with support in a bright hallway with handrails, photorealistic, natural soft light, shot on full-frame camera, 35mm lens, shallow depth of field, clean modern Korean interior, no text, no letters, no logos, no watermark",
-  "alt": "어르신이 일어서도록 돕는 요양보호사"
- },
- {
-  "id": "promise-3",
-  "src": "https://assets.mixkit.co/videos/4764/4764-thumb-720-0.jpg",
-  "ratio": "16:11",
-  "prompt": "Elderly Korean couple walking together in a green garden of a care facility, autumn light, photorealistic, natural soft light, shot on full-frame camera, 35mm lens, shallow depth of field, clean modern Korean interior, no text, no letters, no logos, no watermark",
-  "alt": "공원을 함께 걷는 노부부"
- },
- {
-  "id": "more-care",
-  "src": "https://assets.mixkit.co/videos/5820/5820-thumb-720-0.jpg",
-  "ratio": "16:11",
-  "prompt": "Korean nurse sitting beside an elderly patient and talking warmly in a bright room, photorealistic, natural soft light, shot on full-frame camera, 35mm lens, shallow depth of field, clean modern Korean interior, no text, no letters, no logos, no watermark",
-  "alt": "환자 곁에 앉은 간호사"
- },
- {
-  "id": "more-life",
-  "src": "https://assets.mixkit.co/videos/33681/33681-thumb-720-0.jpg",
-  "ratio": "16:11",
-  "prompt": "Elderly Korean woman in a wheelchair looking out a large sunny window in a care home, peaceful, photorealistic, natural soft light, shot on full-frame camera, 35mm lens, shallow depth of field, clean modern Korean interior, no text, no letters, no logos, no watermark",
-  "alt": "창밖을 바라보는 어르신"
- },
- {
-  "id": "more-admission",
-  "src": "https://assets.mixkit.co/videos/5578/5578-thumb-720-0.jpg",
-  "ratio": "16:11",
-  "prompt": "Korean nurse holding the hand of an elderly Korean woman lying in bed, reassuring expression, photorealistic, natural soft light, shot on full-frame camera, 35mm lens, shallow depth of field, clean modern Korean interior, no text, no letters, no logos, no watermark",
-  "alt": "손을 잡아 주는 간호사"
- },
- {
-  "id": "care-nursing",
-  "src": "https://assets.mixkit.co/videos/5414/5414-thumb-720-0.jpg",
-  "ratio": "1:1",
-  "prompt": "Korean home-care nurse checking an elderly Korean man with a stethoscope, photorealistic, natural soft light, shot on full-frame camera, 35mm lens, shallow depth of field, clean modern Korean interior, no text, no letters, no logos, no watermark",
-  "alt": "청진기로 건강을 살피는 간호사"
- },
- {
-  "id": "care-cognitive",
-  "src": "https://assets.mixkit.co/videos/9248/9248-thumb-720-0.jpg",
-  "ratio": "1:1",
-  "prompt": "Elderly Korean man using a tablet in a cognitive activity program, smiling caregiver beside, photorealistic, natural soft light, shot on full-frame camera, 35mm lens, shallow depth of field, clean modern Korean interior, no text, no letters, no logos, no watermark",
-  "alt": "태블릿을 보는 어르신"
- },
- {
-  "id": "care-rehab",
-  "src": "https://assets.mixkit.co/videos/13059/13059-thumb-720-0.jpg",
-  "ratio": "1:1",
-  "prompt": "Korean physical therapist helping an elderly Korean person with gentle joint exercise in a rehab room, photorealistic, natural soft light, shot on full-frame camera, 35mm lens, shallow depth of field, clean modern Korean interior, no text, no letters, no logos, no watermark",
-  "alt": "물리치료 받는 모습"
- },
- {
-  "id": "care-birthday",
-  "src": "https://assets.mixkit.co/videos/4781/4781-thumb-720-0.jpg",
-  "ratio": "1:1",
-  "prompt": "Elderly Korean grandmother smiling at a birthday cake with candles, family and caregivers around, photorealistic, natural soft light, shot on full-frame camera, 35mm lens, shallow depth of field, clean modern Korean interior, no text, no letters, no logos, no watermark",
-  "alt": "생일 케이크 앞의 할머니"
- },
- {
-  "id": "life-room",
-  "src": "https://assets.mixkit.co/videos/33307/33307-thumb-720-0.jpg",
-  "ratio": "4:3",
-  "prompt": "Elderly Korean woman sitting by a sunny window in a tidy two-person room of a nursing home, photorealistic, natural soft light, shot on full-frame camera, 35mm lens, shallow depth of field, clean modern Korean interior, no text, no letters, no logos, no watermark",
-  "alt": "햇빛이 드는 창가 자리"
- },
- {
-  "id": "life-walk",
-  "src": "https://assets.mixkit.co/videos/33686/33686-thumb-720-0.jpg",
-  "ratio": "4:3",
-  "prompt": "Calm elderly Korean woman in a wheelchair on a garden path of a care facility, trees, photorealistic, natural soft light, shot on full-frame camera, 35mm lens, shallow depth of field, clean modern Korean interior, no text, no letters, no logos, no watermark",
-  "alt": "공원의 휠체어 산책길"
- },
- {
-  "id": "life-garden",
-  "src": "https://assets.mixkit.co/videos/4738/4738-thumb-720-0.jpg",
-  "ratio": "4:3",
-  "prompt": "Elderly Korean couple sitting on a bench in a visiting garden of a care home, photorealistic, natural soft light, shot on full-frame camera, 35mm lens, shallow depth of field, clean modern Korean interior, no text, no letters, no logos, no watermark",
-  "alt": "벤치에 앉은 노부부"
- },
- {
-  "id": "hero-video",
-  "type": "video",
-  "src": "https://assets.mixkit.co/videos/5798/5798-720.mp4",
-  "from": "hero",
-  "prompt": "Slow push-in, caregiver kneels and smiles at the elderly woman, 5 seconds, smooth cinematic camera, natural motion, no text"
- },
- {
-  "id": "promise-2-video",
-  "type": "video",
-  "src": "https://assets.mixkit.co/videos/5559/5559-720.mp4",
-  "from": "promise-2",
-  "prompt": "Slow tracking shot as the caregiver helps her take steps, 5 seconds, smooth cinematic camera, natural motion, no text"
- }
+  {
+    "id": "hero",
+    "src": "https://assets.mixkit.co/videos/5798/5798-thumb-720-0.jpg",
+    "ratio": "4:5",
+    "prompt": "Korean caregiver in a soft green uniform standing beside a smiling elderly Korean woman seated on a sofa in a warm bright nursing home lounge, plants, wooden floor, photorealistic, natural soft light, shot on full-frame camera, 35mm lens, shallow depth of field, clean modern Korean interior, no text, no letters, no logos, no watermark",
+    "alt": "소파에 앉은 어르신 곁에 선 요양보호사",
+    "out": "/templates/p-care-home/img/hero.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/78e6d251-763d-442d-8cce-0a9f81557b5d/image-studio-78e6d251-763d-442d-8cce-0a9f81557b5d-1.png",
+    "cost": 98
+  },
+  {
+    "id": "promise-1",
+    "src": "https://assets.mixkit.co/videos/21632/21632-thumb-720-0.jpg",
+    "ratio": "16:11",
+    "prompt": "Elderly Korean couple holding hands at a dining table in a cozy care home, warm afternoon light, photorealistic, natural soft light, shot on full-frame camera, 35mm lens, shallow depth of field, clean modern Korean interior, no text, no letters, no logos, no watermark",
+    "alt": "식탁에서 손을 맞잡은 노부부",
+    "out": "/templates/p-care-home/img/promise-1.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/b8f85cec-d062-4e61-9c47-be0c9047d4a5/image-studio-b8f85cec-d062-4e61-9c47-be0c9047d4a5-1.png",
+    "cost": 98
+  },
+  {
+    "id": "promise-2",
+    "src": "https://assets.mixkit.co/videos/5559/5559-thumb-720-0.jpg",
+    "ratio": "16:11",
+    "prompt": "Korean caregiver helping an elderly Korean woman stand up and walk with support in a bright hallway with handrails, photorealistic, natural soft light, shot on full-frame camera, 35mm lens, shallow depth of field, clean modern Korean interior, no text, no letters, no logos, no watermark",
+    "alt": "어르신이 일어서도록 돕는 요양보호사",
+    "out": "/templates/p-care-home/img/promise-2.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/b230fe12-cd51-420f-aab4-ebe8bcc8a79a/image-studio-b230fe12-cd51-420f-aab4-ebe8bcc8a79a-1.png",
+    "cost": 98
+  },
+  {
+    "id": "promise-3",
+    "src": "https://assets.mixkit.co/videos/4764/4764-thumb-720-0.jpg",
+    "ratio": "16:11",
+    "prompt": "Elderly Korean couple walking together in a green garden of a care facility, autumn light, photorealistic, natural soft light, shot on full-frame camera, 35mm lens, shallow depth of field, clean modern Korean interior, no text, no letters, no logos, no watermark",
+    "alt": "공원을 함께 걷는 노부부",
+    "out": "/templates/p-care-home/img/promise-3.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/4d9a49c0-e759-4037-b644-12c4fe8a50f2/image-studio-4d9a49c0-e759-4037-b644-12c4fe8a50f2-1.png",
+    "cost": 98
+  },
+  {
+    "id": "more-care",
+    "src": "https://assets.mixkit.co/videos/5820/5820-thumb-720-0.jpg",
+    "ratio": "16:11",
+    "prompt": "Korean nurse sitting beside an elderly patient and talking warmly in a bright room, photorealistic, natural soft light, shot on full-frame camera, 35mm lens, shallow depth of field, clean modern Korean interior, no text, no letters, no logos, no watermark",
+    "alt": "환자 곁에 앉은 간호사",
+    "out": "/templates/p-care-home/img/more-care.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/1b0aa40c-ca3b-47b2-9791-761b0542321b/image-studio-1b0aa40c-ca3b-47b2-9791-761b0542321b-1.png",
+    "cost": 97
+  },
+  {
+    "id": "more-life",
+    "src": "https://assets.mixkit.co/videos/33681/33681-thumb-720-0.jpg",
+    "ratio": "16:11",
+    "prompt": "Elderly Korean woman in a wheelchair looking out a large sunny window in a care home, peaceful, photorealistic, natural soft light, shot on full-frame camera, 35mm lens, shallow depth of field, clean modern Korean interior, no text, no letters, no logos, no watermark",
+    "alt": "창밖을 바라보는 어르신",
+    "out": "/templates/p-care-home/img/more-life.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/a9d9982c-cfb2-4fd5-aae8-32ac4b7acc12/image-studio-a9d9982c-cfb2-4fd5-aae8-32ac4b7acc12-1.png",
+    "cost": 98
+  },
+  {
+    "id": "more-admission",
+    "src": "https://assets.mixkit.co/videos/5578/5578-thumb-720-0.jpg",
+    "ratio": "16:11",
+    "prompt": "Korean nurse holding the hand of an elderly Korean woman lying in bed, reassuring expression, photorealistic, natural soft light, shot on full-frame camera, 35mm lens, shallow depth of field, clean modern Korean interior, no text, no letters, no logos, no watermark",
+    "alt": "손을 잡아 주는 간호사",
+    "out": "/templates/p-care-home/img/more-admission.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/46edd3d5-d7bf-47de-a158-505fd291386d/image-studio-46edd3d5-d7bf-47de-a158-505fd291386d-1.png",
+    "cost": 97
+  },
+  {
+    "id": "care-nursing",
+    "src": "https://assets.mixkit.co/videos/5414/5414-thumb-720-0.jpg",
+    "ratio": "1:1",
+    "prompt": "Korean home-care nurse checking an elderly Korean man with a stethoscope, photorealistic, natural soft light, shot on full-frame camera, 35mm lens, shallow depth of field, clean modern Korean interior, no text, no letters, no logos, no watermark",
+    "alt": "청진기로 건강을 살피는 간호사",
+    "out": "/templates/p-care-home/img/care-nursing.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/700f0b26-d039-4ad6-87d0-a56fe69aeffe/image-studio-700f0b26-d039-4ad6-87d0-a56fe69aeffe-1.png",
+    "cost": 119
+  },
+  {
+    "id": "care-cognitive",
+    "src": "https://assets.mixkit.co/videos/9248/9248-thumb-720-0.jpg",
+    "ratio": "1:1",
+    "prompt": "Elderly Korean man using a tablet in a cognitive activity program, smiling caregiver beside, photorealistic, natural soft light, shot on full-frame camera, 35mm lens, shallow depth of field, clean modern Korean interior, no text, no letters, no logos, no watermark",
+    "alt": "태블릿을 보는 어르신",
+    "out": "/templates/p-care-home/img/care-cognitive.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/2e87daf6-caca-44ea-b145-2ab5f9901362/image-studio-2e87daf6-caca-44ea-b145-2ab5f9901362-1.png",
+    "cost": 119
+  },
+  {
+    "id": "care-rehab",
+    "src": "https://assets.mixkit.co/videos/13059/13059-thumb-720-0.jpg",
+    "ratio": "1:1",
+    "prompt": "Korean physical therapist helping an elderly Korean person with gentle joint exercise in a rehab room, photorealistic, natural soft light, shot on full-frame camera, 35mm lens, shallow depth of field, clean modern Korean interior, no text, no letters, no logos, no watermark",
+    "alt": "물리치료 받는 모습",
+    "out": "/templates/p-care-home/img/care-rehab.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/a33c5690-289d-4b52-ac62-ceb37d4f1191/image-studio-a33c5690-289d-4b52-ac62-ceb37d4f1191-1.png",
+    "cost": 119
+  },
+  {
+    "id": "care-birthday",
+    "src": "https://assets.mixkit.co/videos/4781/4781-thumb-720-0.jpg",
+    "ratio": "1:1",
+    "prompt": "Elderly Korean grandmother smiling at a birthday cake with candles, family and caregivers around, photorealistic, natural soft light, shot on full-frame camera, 35mm lens, shallow depth of field, clean modern Korean interior, no text, no letters, no logos, no watermark",
+    "alt": "생일 케이크 앞의 할머니",
+    "out": "/templates/p-care-home/img/care-birthday.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/1a5b1ed3-2764-45d2-81fa-2445e45c0d48/image-studio-1a5b1ed3-2764-45d2-81fa-2445e45c0d48-1.png",
+    "cost": 119
+  },
+  {
+    "id": "life-room",
+    "src": "https://assets.mixkit.co/videos/33307/33307-thumb-720-0.jpg",
+    "ratio": "4:3",
+    "prompt": "Elderly Korean woman sitting by a sunny window in a tidy two-person room of a nursing home, photorealistic, natural soft light, shot on full-frame camera, 35mm lens, shallow depth of field, clean modern Korean interior, no text, no letters, no logos, no watermark",
+    "alt": "햇빛이 드는 창가 자리",
+    "out": "/templates/p-care-home/img/life-room.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/53dd7b9f-53c6-48b0-b3d5-59ccc5d38d1d/image-studio-53dd7b9f-53c6-48b0-b3d5-59ccc5d38d1d-1.png",
+    "cost": 98
+  },
+  {
+    "id": "life-walk",
+    "src": "https://assets.mixkit.co/videos/33686/33686-thumb-720-0.jpg",
+    "ratio": "4:3",
+    "prompt": "Calm elderly Korean woman in a wheelchair on a garden path of a care facility, trees, photorealistic, natural soft light, shot on full-frame camera, 35mm lens, shallow depth of field, clean modern Korean interior, no text, no letters, no logos, no watermark",
+    "alt": "공원의 휠체어 산책길",
+    "out": "/templates/p-care-home/img/life-walk.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/9133d563-6f2e-4c00-9430-54bbf87b17e5/image-studio-9133d563-6f2e-4c00-9430-54bbf87b17e5-1.png",
+    "cost": 98
+  },
+  {
+    "id": "life-garden",
+    "src": "https://assets.mixkit.co/videos/4738/4738-thumb-720-0.jpg",
+    "ratio": "4:3",
+    "prompt": "Elderly Korean couple sitting on a bench in a visiting garden of a care home, photorealistic, natural soft light, shot on full-frame camera, 35mm lens, shallow depth of field, clean modern Korean interior, no text, no letters, no logos, no watermark",
+    "alt": "벤치에 앉은 노부부",
+    "out": "/templates/p-care-home/img/life-garden.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/224a6dbf-0258-440a-acb9-e8dc097bdaf5/image-studio-224a6dbf-0258-440a-acb9-e8dc097bdaf5-1.png",
+    "cost": 97
+  },
+  {
+    "id": "hero-video",
+    "type": "video",
+    "src": "https://assets.mixkit.co/videos/5798/5798-720.mp4",
+    "from": "hero",
+    "prompt": "Slow push-in, caregiver kneels and smiles at the elderly woman, 5 seconds, smooth cinematic camera, natural motion, no text"
+  },
+  {
+    "id": "promise-2-video",
+    "type": "video",
+    "src": "https://assets.mixkit.co/videos/5559/5559-720.mp4",
+    "from": "promise-2",
+    "prompt": "Slow tracking shot as the caregiver helps her take steps, 5 seconds, smooth cinematic camera, natural motion, no text"
+  }
 ]

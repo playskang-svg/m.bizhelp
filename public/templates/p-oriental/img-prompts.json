@@ -1,65 +1,86 @@
 [
- {
-  "id": "hero",
-  "src": "https://assets.mixkit.co/videos/20824/20824-thumb-720-0.jpg",
-  "ratio": "16:9",
-  "prompt": "Close-up of dried herbal tea leaves and traditional Korean medicinal herbs on a dark wooden tray, warm low-key light, steam, calm cinematic mood, hanok interior hint, photorealistic, natural soft light, shot on full-frame camera, 35mm lens, shallow depth of field, clean modern Korean interior, no text, no letters, no logos, no watermark",
-  "alt": "천천히 말라 가는 찻잎"
- },
- {
-  "id": "greet",
-  "src": "https://assets.mixkit.co/videos/46017/46017-thumb-720-0.jpg",
-  "ratio": "3:4",
-  "prompt": "Traditional Korean tea set being prepared on a low wooden table in a hanok-style Korean medicine clinic waiting room, warm amber light, hanji paper window, photorealistic, natural soft light, shot on full-frame camera, 35mm lens, shallow depth of field, clean modern Korean interior, no text, no letters, no logos, no watermark",
-  "alt": "정갈하게 차려진 전통 다기"
- },
- {
-  "id": "process",
-  "src": "https://assets.mixkit.co/videos/20823/20823-thumb-720-0.jpg",
-  "ratio": "16:9",
-  "prompt": "Hands pouring hot water into a ceramic Korean teapot, dark warm background, steam rising, slow cinematic mood, photorealistic, natural soft light, shot on full-frame camera, 35mm lens, shallow depth of field, clean modern Korean interior, no text, no letters, no logos, no watermark",
-  "alt": "찻주전자에 물을 붓는 모습"
- },
- {
-  "id": "care-pain",
-  "src": "https://assets.mixkit.co/videos/49539/49539-thumb-720-0.jpg",
-  "ratio": "4:3",
-  "prompt": "Korean doctor of Korean medicine treating the neck of a Korean patient lying on a treatment bed, warm wood interior, gentle hands, photorealistic, natural soft light, shot on full-frame camera, 35mm lens, shallow depth of field, clean modern Korean interior, no text, no letters, no logos, no watermark",
-  "alt": "목 부위를 치료받는 환자"
- },
- {
-  "id": "care-digest",
-  "src": "https://assets.mixkit.co/videos/36241/36241-thumb-720-0.jpg",
-  "ratio": "4:3",
-  "prompt": "Green medicinal herbs with small purple flowers, macro shot, dark warm background, photorealistic, natural soft light, shot on full-frame camera, 35mm lens, shallow depth of field, clean modern Korean interior, no text, no letters, no logos, no watermark",
-  "alt": "보랏빛 꽃이 핀 초록 약초"
- },
- {
-  "id": "strip-1",
-  "src": "https://assets.mixkit.co/videos/11539/11539-thumb-720-0.jpg",
-  "ratio": "16:10",
-  "prompt": "Calm treatment room of a modern Korean medicine clinic, Korean practitioner giving a therapy session, wooden partitions, linen curtains, photorealistic, natural soft light, shot on full-frame camera, 35mm lens, shallow depth of field, clean modern Korean interior, no text, no letters, no logos, no watermark",
-  "alt": "치료실에서 진료받는 모습"
- },
- {
-  "id": "strip-2",
-  "src": "https://assets.mixkit.co/videos/13059/13059-thumb-720-0.jpg",
-  "ratio": "4:5",
-  "prompt": "Physical therapy on the back of a Korean patient in a Korean medicine clinic, soft warm light, respectful framing, photorealistic, natural soft light, shot on full-frame camera, 35mm lens, shallow depth of field, clean modern Korean interior, no text, no letters, no logos, no watermark",
-  "alt": "등 부위 치료"
- },
- {
-  "id": "hero-video",
-  "type": "video",
-  "src": "https://assets.mixkit.co/videos/20824/20824-720.mp4",
-  "from": "hero",
-  "prompt": "Very slow top-down drift over the drying leaves, light steam rising, 5 seconds, smooth cinematic camera, natural motion, no text"
- },
- {
-  "id": "process-video",
-  "type": "video",
-  "src": "https://assets.mixkit.co/videos/20823/20823-720.mp4",
-  "from": "process",
-  "prompt": "Slow push-in as hot water pours into the teapot, steam swirling, 5 seconds, smooth cinematic camera, natural motion, no text"
- }
+  {
+    "id": "hero",
+    "src": "https://assets.mixkit.co/videos/20824/20824-thumb-720-0.jpg",
+    "ratio": "16:9",
+    "prompt": "Close-up of dried herbal tea leaves and traditional Korean medicinal herbs on a dark wooden tray, warm low-key light, steam, calm cinematic mood, hanok interior hint, photorealistic, natural soft light, shot on full-frame camera, 35mm lens, shallow depth of field, clean modern Korean interior, no text, no letters, no logos, no watermark",
+    "alt": "천천히 말라 가는 찻잎",
+    "out": "/templates/p-oriental/img/hero.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/b386319e-6aa6-41c7-b0bf-851b1e1bc529/image-studio-b386319e-6aa6-41c7-b0bf-851b1e1bc529-1.png",
+    "cost": 98
+  },
+  {
+    "id": "greet",
+    "src": "https://assets.mixkit.co/videos/46017/46017-thumb-720-0.jpg",
+    "ratio": "3:4",
+    "prompt": "Traditional Korean tea set being prepared on a low wooden table in a hanok-style Korean medicine clinic waiting room, warm amber light, hanji paper window, photorealistic, natural soft light, shot on full-frame camera, 35mm lens, shallow depth of field, clean modern Korean interior, no text, no letters, no logos, no watermark",
+    "alt": "정갈하게 차려진 전통 다기",
+    "out": "/templates/p-oriental/img/greet.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/eb0094f3-a281-41d0-9467-e53347091477/image-studio-eb0094f3-a281-41d0-9467-e53347091477-1.png",
+    "cost": 98
+  },
+  {
+    "id": "process",
+    "src": "https://assets.mixkit.co/videos/20823/20823-thumb-720-0.jpg",
+    "ratio": "16:9",
+    "prompt": "Hands pouring hot water into a ceramic Korean teapot, dark warm background, steam rising, slow cinematic mood, photorealistic, natural soft light, shot on full-frame camera, 35mm lens, shallow depth of field, clean modern Korean interior, no text, no letters, no logos, no watermark",
+    "alt": "찻주전자에 물을 붓는 모습",
+    "out": "/templates/p-oriental/img/process.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/756e64b5-ea02-4ad5-bc41-0df0ee50d540/image-studio-756e64b5-ea02-4ad5-bc41-0df0ee50d540-1.png",
+    "cost": 98
+  },
+  {
+    "id": "care-pain",
+    "src": "https://assets.mixkit.co/videos/49539/49539-thumb-720-0.jpg",
+    "ratio": "4:3",
+    "prompt": "Korean doctor of Korean medicine treating the neck of a Korean patient lying on a treatment bed, warm wood interior, gentle hands, photorealistic, natural soft light, shot on full-frame camera, 35mm lens, shallow depth of field, clean modern Korean interior, no text, no letters, no logos, no watermark",
+    "alt": "목 부위를 치료받는 환자",
+    "out": "/templates/p-oriental/img/care-pain.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/467c1d2e-55c4-43f2-b546-b6c14335e7b6/image-studio-467c1d2e-55c4-43f2-b546-b6c14335e7b6-1.png",
+    "cost": 98
+  },
+  {
+    "id": "care-digest",
+    "src": "https://assets.mixkit.co/videos/36241/36241-thumb-720-0.jpg",
+    "ratio": "4:3",
+    "prompt": "Green medicinal herbs with small purple flowers, macro shot, dark warm background, photorealistic, natural soft light, shot on full-frame camera, 35mm lens, shallow depth of field, clean modern Korean interior, no text, no letters, no logos, no watermark",
+    "alt": "보랏빛 꽃이 핀 초록 약초",
+    "out": "/templates/p-oriental/img/care-digest.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/984b519a-1ace-447d-9298-05f10fd9fde5/image-studio-984b519a-1ace-447d-9298-05f10fd9fde5-1.png",
+    "cost": 97
+  },
+  {
+    "id": "strip-1",
+    "src": "https://assets.mixkit.co/videos/11539/11539-thumb-720-0.jpg",
+    "ratio": "16:10",
+    "prompt": "Calm treatment room of a modern Korean medicine clinic, Korean practitioner giving a therapy session, wooden partitions, linen curtains, photorealistic, natural soft light, shot on full-frame camera, 35mm lens, shallow depth of field, clean modern Korean interior, no text, no letters, no logos, no watermark",
+    "alt": "치료실에서 진료받는 모습",
+    "out": "/templates/p-oriental/img/strip-1.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/bed2f483-a2c9-417a-a016-78aacc53209c/image-studio-bed2f483-a2c9-417a-a016-78aacc53209c-1.png",
+    "cost": 98
+  },
+  {
+    "id": "strip-2",
+    "src": "https://assets.mixkit.co/videos/13059/13059-thumb-720-0.jpg",
+    "ratio": "4:5",
+    "prompt": "Physical therapy on the back of a Korean patient in a Korean medicine clinic, soft warm light, respectful framing, photorealistic, natural soft light, shot on full-frame camera, 35mm lens, shallow depth of field, clean modern Korean interior, no text, no letters, no logos, no watermark",
+    "alt": "등 부위 치료",
+    "out": "/templates/p-oriental/img/strip-2.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/39508180-c38d-4193-830e-9ae4222806e8/image-studio-39508180-c38d-4193-830e-9ae4222806e8-1.png",
+    "cost": 98
+  },
+  {
+    "id": "hero-video",
+    "type": "video",
+    "src": "https://assets.mixkit.co/videos/20824/20824-720.mp4",
+    "from": "hero",
+    "prompt": "Very slow top-down drift over the drying leaves, light steam rising, 5 seconds, smooth cinematic camera, natural motion, no text"
+  },
+  {
+    "id": "process-video",
+    "type": "video",
+    "src": "https://assets.mixkit.co/videos/20823/20823-720.mp4",
+    "from": "process",
+    "prompt": "Slow push-in as hot water pours into the teapot, steam swirling, 5 seconds, smooth cinematic camera, natural motion, no text"
+  }
 ]

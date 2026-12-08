@@ -1,58 +1,76 @@
 [
- {
-  "id": "hero",
-  "src": "https://assets.mixkit.co/videos/1478/1478-thumb-720-0.jpg",
-  "ratio": "1:1",
-  "prompt": "Happy small dog being petted by a Korean guardian in a bright cheerful veterinary clinic waiting area, warm sunlight, yellow and mint accents, photorealistic, natural soft light, shot on full-frame camera, 35mm lens, shallow depth of field, clean modern Korean interior, no text, no letters, no logos, no watermark",
-  "alt": "손길에 기분 좋아하는 강아지"
- },
- {
-  "id": "pet-dog",
-  "src": "https://assets.mixkit.co/videos/1552/1552-thumb-720-0.jpg",
-  "ratio": "1:1",
-  "prompt": "Smiling Maltipoo dog looking at camera, bright pastel background, photorealistic, natural soft light, shot on full-frame camera, 35mm lens, shallow depth of field, clean modern Korean interior, no text, no letters, no logos, no watermark",
-  "alt": "웃는 강아지"
- },
- {
-  "id": "pet-cat",
-  "src": "https://assets.mixkit.co/videos/1778/1778-thumb-720-0.jpg",
-  "ratio": "1:1",
-  "prompt": "Cute cat being gently stroked by a Korean woman, close-up, cozy bright room, photorealistic, natural soft light, shot on full-frame camera, 35mm lens, shallow depth of field, clean modern Korean interior, no text, no letters, no logos, no watermark",
-  "alt": "쓰다듬어지는 고양이"
- },
- {
-  "id": "pet-puppy",
-  "src": "https://assets.mixkit.co/videos/1210/1210-thumb-720-0.jpg",
-  "ratio": "1:1",
-  "prompt": "Two puppies sitting side by side on a soft blanket, bright and cheerful, photorealistic, natural soft light, shot on full-frame camera, 35mm lens, shallow depth of field, clean modern Korean interior, no text, no letters, no logos, no watermark",
-  "alt": "나란히 앉은 강아지 두 마리"
- },
- {
-  "id": "pet-senior",
-  "src": "https://assets.mixkit.co/videos/1479/1479-thumb-720-0.jpg",
-  "ratio": "1:1",
-  "prompt": "Senior dog resting peacefully on green grass in a Korean apartment park, golden hour, photorealistic, natural soft light, shot on full-frame camera, 35mm lens, shallow depth of field, clean modern Korean interior, no text, no letters, no logos, no watermark",
-  "alt": "잔디에서 쉬는 개"
- },
- {
-  "id": "visit",
-  "src": "https://assets.mixkit.co/videos/48986/48986-thumb-720-0.jpg",
-  "ratio": "1:1",
-  "prompt": "Korean veterinarian in a navy scrub examining a German shepherd's ear in a bright clinic exam room, guardian beside, calm dog, photorealistic, natural soft light, shot on full-frame camera, 35mm lens, shallow depth of field, clean modern Korean interior, no text, no letters, no logos, no watermark",
-  "alt": "셰퍼드의 귀를 살피는 수의사"
- },
- {
-  "id": "hero-video",
-  "type": "video",
-  "src": "https://assets.mixkit.co/videos/1478/1478-720.mp4",
-  "from": "hero",
-  "prompt": "Handheld gentle push-in as the dog leans into the petting hand and wags, 5 seconds, smooth cinematic camera, natural motion, no text"
- },
- {
-  "id": "visit-video",
-  "type": "video",
-  "src": "https://assets.mixkit.co/videos/48986/48986-720.mp4",
-  "from": "visit",
-  "prompt": "Slow dolly-in as the vet examines the dog ear, dog calm, 5 seconds, smooth cinematic camera, natural motion, no text"
- }
+  {
+    "id": "hero",
+    "src": "https://assets.mixkit.co/videos/1478/1478-thumb-720-0.jpg",
+    "ratio": "1:1",
+    "prompt": "Happy small dog being petted by a Korean guardian in a bright cheerful veterinary clinic waiting area, warm sunlight, yellow and mint accents, photorealistic, natural soft light, shot on full-frame camera, 35mm lens, shallow depth of field, clean modern Korean interior, no text, no letters, no logos, no watermark",
+    "alt": "손길에 기분 좋아하는 강아지",
+    "out": "/templates/p-vet/img/hero.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/50472776-382d-4067-86eb-e3ae7488e964/image-studio-50472776-382d-4067-86eb-e3ae7488e964-1.png",
+    "cost": 119
+  },
+  {
+    "id": "pet-dog",
+    "src": "https://assets.mixkit.co/videos/1552/1552-thumb-720-0.jpg",
+    "ratio": "1:1",
+    "prompt": "Smiling Maltipoo dog looking at camera, bright pastel background, photorealistic, natural soft light, shot on full-frame camera, 35mm lens, shallow depth of field, clean modern Korean interior, no text, no letters, no logos, no watermark",
+    "alt": "웃는 강아지",
+    "out": "/templates/p-vet/img/pet-dog.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/a133259e-3eec-4234-b691-4856956c81f7/image-studio-a133259e-3eec-4234-b691-4856956c81f7-1.png",
+    "cost": 119
+  },
+  {
+    "id": "pet-cat",
+    "src": "https://assets.mixkit.co/videos/1778/1778-thumb-720-0.jpg",
+    "ratio": "1:1",
+    "prompt": "Cute cat being gently stroked by a Korean woman, close-up, cozy bright room, photorealistic, natural soft light, shot on full-frame camera, 35mm lens, shallow depth of field, clean modern Korean interior, no text, no letters, no logos, no watermark",
+    "alt": "쓰다듬어지는 고양이",
+    "out": "/templates/p-vet/img/pet-cat.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/a2325b25-7911-4d88-84ab-f1645724ce53/image-studio-a2325b25-7911-4d88-84ab-f1645724ce53-1.png",
+    "cost": 119
+  },
+  {
+    "id": "pet-puppy",
+    "src": "https://assets.mixkit.co/videos/1210/1210-thumb-720-0.jpg",
+    "ratio": "1:1",
+    "prompt": "Two puppies sitting side by side on a soft blanket, bright and cheerful, photorealistic, natural soft light, shot on full-frame camera, 35mm lens, shallow depth of field, clean modern Korean interior, no text, no letters, no logos, no watermark",
+    "alt": "나란히 앉은 강아지 두 마리",
+    "out": "/templates/p-vet/img/pet-puppy.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/9095803f-ce3c-447e-8cbc-256952ab1c82/image-studio-9095803f-ce3c-447e-8cbc-256952ab1c82-1.png",
+    "cost": 119
+  },
+  {
+    "id": "pet-senior",
+    "src": "https://assets.mixkit.co/videos/1479/1479-thumb-720-0.jpg",
+    "ratio": "1:1",
+    "prompt": "Senior dog resting peacefully on green grass in a Korean apartment park, golden hour, photorealistic, natural soft light, shot on full-frame camera, 35mm lens, shallow depth of field, clean modern Korean interior, no text, no letters, no logos, no watermark",
+    "alt": "잔디에서 쉬는 개",
+    "out": "/templates/p-vet/img/pet-senior.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/c654ce2b-c353-4712-9076-be079632d189/image-studio-c654ce2b-c353-4712-9076-be079632d189-1.png",
+    "cost": 119
+  },
+  {
+    "id": "visit",
+    "src": "https://assets.mixkit.co/videos/48986/48986-thumb-720-0.jpg",
+    "ratio": "1:1",
+    "prompt": "Korean veterinarian in a navy scrub examining a German shepherd's ear in a bright clinic exam room, guardian beside, calm dog, photorealistic, natural soft light, shot on full-frame camera, 35mm lens, shallow depth of field, clean modern Korean interior, no text, no letters, no logos, no watermark",
+    "alt": "셰퍼드의 귀를 살피는 수의사",
+    "out": "/templates/p-vet/img/visit.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/4837c300-4be6-44d1-a37a-ebc83482d2cb/image-studio-4837c300-4be6-44d1-a37a-ebc83482d2cb-1.png",
+    "cost": 119
+  },
+  {
+    "id": "hero-video",
+    "type": "video",
+    "src": "https://assets.mixkit.co/videos/1478/1478-720.mp4",
+    "from": "hero",
+    "prompt": "Handheld gentle push-in as the dog leans into the petting hand and wags, 5 seconds, smooth cinematic camera, natural motion, no text"
+  },
+  {
+    "id": "visit-video",
+    "type": "video",
+    "src": "https://assets.mixkit.co/videos/48986/48986-720.mp4",
+    "from": "visit",
+    "prompt": "Slow dolly-in as the vet examines the dog ear, dog calm, 5 seconds, smooth cinematic camera, natural motion, no text"
+  }
 ]

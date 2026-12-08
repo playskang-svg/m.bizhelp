@@ -112,7 +112,7 @@ p{margin:0}
 .scrub .head{position:relative;z-index:2}
 .scrub .head .h2{color:#fff}
 .track{position:relative;z-index:2;display:flex;gap:20px;padding-left:max(16px,calc((100vw - 1200px)/2));transform:translateX(calc(var(--p,0) * -1 * var(--dx,0px)));will-change:transform}
-.slide{flex:0 0 min(78vw,440px);border-radius:26px;padding:30px;background:rgba(255,255,255,.08);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.16);min-height:300px;display:flex;flex-direction:column;gap:12px;transition:background .4s,transform .4s}
+.slide{flex:0 0 min(78vw,440px);border-radius:14px;padding:30px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.2);min-height:300px;display:flex;flex-direction:column;gap:12px;transition:background .4s,transform .4s}
 .slide.on{background:var(--lime);color:var(--ink);transform:translateY(-8px)}
 .slide .n{font-family:"Instrument Serif",serif;font-size:64px;line-height:1;font-style:italic}
 .slide h3{font-size:26px}
@@ -179,6 +179,15 @@ footer .wrap{display:grid;gap:8px}
 footer b{color:var(--ink);font-size:16px}
 .up{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}.up.on{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.up{opacity:1;transform:none}.ladder .rung{height:var(--h)}}
+</style>
+<style id="tone-fix">
+/* 과정 칸: 둥근 상자 타일 대신 윗선으로 나눈 지면형, 알약 태그는 글자로 */
+.prog .card:not(.img){border:0;border-top:2px solid var(--ink);border-radius:0;background:none;padding:22px 4px 10px}
+.prog .card.lime{background:var(--lime);border-top-color:var(--ink);padding:22px 18px 18px}
+.prog .card.img{border-radius:6px}
+.prog .card .meta{gap:0}
+.prog .card .meta span{background:none;padding:0;border-radius:0;font-weight:600;color:var(--sub)}
+.prog .card .meta span+span::before{content:"·";margin:0 7px}
 </style>
 </head>
 <body>
