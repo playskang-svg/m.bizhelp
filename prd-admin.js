@@ -5,6 +5,7 @@
 //   POST /admin/prd/status        상태 바꾸기
 //   POST /admin/prd/live          완성 안내 메일(고객) + 상태 open
 // 만든 사이트는 public/h/<slug>/ 정적 파일, 목록은 sites.json(scripts/site-publish.mjs 가 채움).
+import { proTotal } from './pricing.js';
 import sites from './sites.json';
 import templates from './templates.json';
 import { esc, html, adminToken } from './orders.js';
@@ -64,8 +65,10 @@ export async function prdAdmin(request, env, url, mailFn) {
 
 async function list(env, url) {
   const st = url.searchParams.get('s') || '';
-  const { results } = await env.LEADS.prepare(`SELECT id, created_at, token, name, phone, email, biz_name, cat, mode, domain_type, slug, domain, status, note, json_extract(data, '$.answers.design.template') tpl, json_extract(data, '$.answers.pageType') pt,
-    (SELECT COUNT(*) FROM prd_files f WHERE f.request_id = prd_requests.id) nfiles FROM prd_requests ${STATUS[st] ? 'WHERE status = ?' : ''} ORDER BY id DESC LIMIT 300`).bind(...(STATUS[st] ? [st] : [])).all();
+  const tier = ['pro', 'free'].includes(url.searchParams.get('t')) ? url.searchParams.get('t') : ''; // 유료(mode=pro)는 기능이 다양해 따로 본다
+  const where = [STATUS[st] ? 'status = ?' : '', tier === 'pro' ? "mode = 'pro'" : tier === 'free' ? "mode != 'pro'" : ''].filter(Boolean);
+  const { results } = await env.LEADS.prepare(`SELECT id, created_at, token, name, phone, email, biz_name, cat, mode, domain_type, slug, domain, status, note, json_extract(data, '$.answers.design.template') tpl, json_extract(data, '$.answers.pageType') pt, json_extract(data, '$.answers.add') addj,
+    (SELECT COUNT(*) FROM prd_files f WHERE f.request_id = prd_requests.id) nfiles FROM prd_requests ${where.length ? 'WHERE ' + where.join(' AND ') : ''} ORDER BY id DESC LIMIT 300`).bind(...(STATUS[st] ? [st] : [])).all();
   const tname = Object.fromEntries(templates.map((t) => [t.slug, t]));
   const rows = results.map((r) => {
     const s = liveSite(r), t = tname[r.tpl];
@@ -73,7 +76,7 @@ async function list(env, url) {
     return `<tr><td>${r.id}</td><td>${esc(kst(r.created_at))}</td>
 <td><b>${esc(r.biz_name)}</b><br><small>${esc(r.cat || '')}</small></td>
 <td>${esc(r.name || '-')}<br><small>${esc(r.phone)} · ${esc(r.email)}</small></td>
-<td>${esc(MODE[r.mode] || r.mode)}<br><small>${t ? `<b>${esc(t.code)}</b> ${esc(t.name)}${t.tier === 'pro' ? ' · 유료' : ''}` : esc(r.tpl || '템플릿 추천')} · ${r.pt === 'multi' ? '여러 페이지' : r.pt === 'shop' ? '쇼핑몰' : r.pt === 'landing' ? '랜딩' : '한 페이지'}</small></td>
+<td>${r.mode === 'pro' ? '<b class="pro">유료</b>' : esc(MODE[r.mode] || r.mode)}${r.mode === 'pro' ? (() => { const t = proTotal((() => { try { return JSON.parse(r.addj || '{}'); } catch { return {}; } })()); return `<br><small>${esc(t.label)} · 총 ${t.total.toLocaleString('ko-KR')}원</small>`; })() : ''}<br><small>${t ? `<b>${esc(t.code)}</b> ${esc(t.name)}${t.tier === 'pro' ? ' · 유료' : ''}` : esc(r.tpl || '템플릿 추천')} · ${r.pt === 'multi' ? '여러 페이지' : r.pt === 'shop' ? '쇼핑몰' : r.pt === 'landing' ? '랜딩' : '한 페이지'}</small></td>
 <td><small>${esc(addr)}</small>${s ? `<br><a class="live" href="/h/${esc(s.slug)}/" target="_blank" rel="noopener">사이트 열기 ↗</a><br><small>배포 ${esc(s.builtAt || '')}</small>` : ''}</td>
 <td><form method="post" action="/admin/prd/status" class="st"><input type="hidden" name="id" value="${r.id}"><select name="status" onchange="this.form.submit()">${Object.entries(STATUS).map(([k, l]) => `<option value="${k}"${k === r.status ? ' selected' : ''}>${l}</option>`).join('')}</select></form>
 ${s && r.status !== 'open' ? `<form method="post" action="/admin/prd/live" onsubmit="return confirm('고객에게 완성 안내 메일을 보낼까요?')"><input type="hidden" name="id" value="${r.id}"><button class="sm">완성 메일 보내기</button></form>` : ''}</td>
@@ -83,7 +86,8 @@ ${s && r.status !== 'open' ? `<form method="post" action="/admin/prd/live" onsub
 <style>body{font:14px/1.5 system-ui,'Malgun Gothic',sans-serif;margin:0;padding:20px;background:#f7f7f8;color:#18191b}table{width:100%;border-collapse:collapse;background:#fff}th,td{padding:8px 10px;border-bottom:1px solid #eee;text-align:left;vertical-align:top}th{background:#18191b;color:#fff;white-space:nowrap}small{color:#666}.wrap{overflow-x:auto}button,.btn{background:#18191b;color:#fff;border:0;border-radius:8px;cursor:pointer;padding:7px 12px;font:inherit;text-decoration:none;display:inline-block;white-space:nowrap}.sm{margin-top:6px;padding:5px 10px;font-size:13px;background:#d23f0a}.act{white-space:nowrap}.act a:not(.btn){margin-left:4px}.live{font-weight:700;color:#0a7d34}nav a{margin-right:10px}nav a.on{font-weight:700;text-decoration:none;color:#18191b}#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#18191b;color:#fff;padding:10px 18px;border-radius:10px;display:none}</style></head>
 <body><p style="float:right"><a href="/admin">주문 관리</a> · <a href="/admin/chat" style="font-weight:700">상담 답하기</a></p><h1 style="font-size:20px">홈페이지 신청(PRD) · ${results.length}건</h1>
 <p>PRD 복사 → 에이전트 대화창에 그대로 붙여넣으면 사이트를 만들어 <b>m.bizhelp.kr/h/주소</b>로 배포하고, 여기 "사이트 열기" 링크가 생겨요. 사진은 PRD 안 주소에서 바로 받아 가요(ZIP은 직접 작업용).</p>
-<nav><a href="/admin/prd" class="${st ? '' : 'on'}">전체</a>${Object.entries(STATUS).map(([k, l]) => `<a href="/admin/prd?s=${k}" class="${st === k ? 'on' : ''}">${l}</a>`).join('')}</nav><br>
+<nav style="margin-bottom:8px"><a href="/admin/prd${st ? '?s=' + st : ''}" class="${tier ? '' : 'on'}">유료·무료 전체</a><a href="/admin/prd?t=pro${st ? '&s=' + st : ''}" class="${tier === 'pro' ? 'on' : ''}">유료만</a><a href="/admin/prd?t=free${st ? '&s=' + st : ''}" class="${tier === 'free' ? 'on' : ''}">무료·시안만</a></nav>
+<nav><a href="/admin/prd${tier ? '?t=' + tier : ''}" class="${st ? '' : 'on'}">전체</a>${Object.entries(STATUS).map(([k, l]) => `<a href="/admin/prd?s=${k}${tier ? '&t=' + tier : ''}" class="${st === k ? 'on' : ''}">${l}</a>`).join('')}</nav><br>
 <div class="wrap"><table><thead><tr><th>번호</th><th>접수(한국시간)</th><th>상호·업종</th><th>신청자</th><th>방식·템플릿</th><th>주소·사이트</th><th>상태</th><th>PRD</th></tr></thead><tbody>${rows || '<tr><td colspan="8">신청이 없어요.</td></tr>'}</tbody></table></div>
 <div id="toast"></div>
 <script>

@@ -7,9 +7,11 @@ import sians from './sians.json';
 import TEMPLATES from './templates.json';
 import { MEMBER_COOKIE, cookieOf, pendingOf, socialProviders, PROVIDERS } from './auth.js';
 import { SOC } from './free-ui.js';
+import { PRO_BASE, PRO_ADDONS, proTotal } from './pricing.js';
 
 // 결제 금액은 제작비의 절반(착수금). 나머지 절반은 오픈 전에 따로 받는다(FAQ).
 export const PLANS = {
+  pro: { name: PRO_BASE.name, price: PRO_BASE.price }, // 2026-12-08~ 유료는 이것 하나 + 옵션(pricing.js). 아래 넷은 예전 주문·시안 기준가로만 남김
   one: { name: '원페이지형', price: 290000 },
   tpl: { name: '템플릿형', price: 390000 },
   biz: { name: '기업형', price: 690000 },
@@ -102,6 +104,7 @@ async function createOrder(request, env, url) {
   if (b?.website) return json({ ok: true });
   let plan = planOf(b?.plan);
   if (!plan || plan.legacy) return json({ error: '상품을 골라 주세요.' }, 400);
+  if (b.plan === 'pro') { const t = proTotal(b?.add); plan = { name: `${t.label} (총 ${won(t.total)}원)`, price: t.total }; }
   if (b.plan === 'sian_pro') { const t = sianProTotal(b?.base, b?.add); plan = { name: `시안 고급 제작: ${t.label} (총 ${won(t.total)}원)`, price: t.total }; }
   if (SIAN_PLANS[b.plan] && !sians.some((s) => `sian-${s.slug}` === b?.tpl && s.status === 'preview')) return json({ error: '시안을 찾지 못했어요. 시안 화면에서 다시 눌러 주세요.' }, 400);
   const name = clip(b?.name, 30);
@@ -230,7 +233,7 @@ label{display:block;font-weight:600;font-size:15px;margin:0 0 6px}.f{margin-bott
 input[type=text],input[type=tel],input[type=email]{width:100%;font:inherit;padding:12px;border:1px solid var(--line);border-radius:10px;background:#fff}
 input:focus{outline:2px solid var(--ink);outline-offset:-1px}
 .opts{display:grid;gap:8px}.opt{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:12px;cursor:pointer;font-weight:500}
-.opt:has(input:checked){border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}.opt small{margin-left:auto;color:var(--sub)}
+.opt:has(input:checked){border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}.opt small{margin-left:auto;color:var(--sub)}.opt.add input[type=number]{width:64px;margin-left:10px;font:inherit;padding:6px;border:1px solid var(--line);border-radius:8px;text-align:center}
 .sum{display:flex;justify-content:space-between;align-items:baseline;font-size:15px}.sum b{font-size:22px}
 .note{font-size:13px;color:var(--sub);margin:6px 0 0}.agree{display:flex;gap:10px;font-size:14px;color:var(--sub)}.agree input{margin-top:5px}
 button,.btn{display:block;width:100%;text-align:center;font:inherit;font-weight:700;font-size:17px;padding:15px;border:0;border-radius:12px;background:var(--ink);color:#fff;cursor:pointer;text-decoration:none}
@@ -412,18 +415,25 @@ location.href=j.payurl||('/request/'+j.token)}catch(x){err.textContent=x.message
 
 function orderPage(env, url, templates, request) {
   if (SIAN_PLANS[url.searchParams.get('plan')]) return sianOrderPage(env, url, request);
-  const plan = PLANS[url.searchParams.get('plan')] ? url.searchParams.get('plan') : 'tpl';
+  if (url.searchParams.get('plan') === 'gw') return gwOrderPage(env, url);
   const tplSlug = (url.searchParams.get('tpl') || '').replace(/[^a-z0-9-]/gi, '');
   const tpl = templates.find((t) => t.slug === tplSlug);
   const card = payappReady(env);
-  const isProTpl = tpl?.tier === 'pro';
-  const opts = Object.entries(PLANS).filter(([k]) => !(isProTpl && (k === 'one' || k === 'gw'))).map(([k, p]) => `<label class="opt"><input type="radio" name="plan" value="${k}" data-price="${p.price}"${k === plan ? ' checked' : ''}>${p.name}<small>제작비 ${won(p.price)}원${p.monthly ? ` · 월 관리비 ${won(p.monthly)}원` : ''}</small></label>`).join('');
+  const q = url.searchParams;
+  const pre = { page: q.get('add_page'), board: q.get('add_board'), login: q.get('add_login'), shop: q.get('add_shop') ?? (q.get('plan') === 'shop' ? 1 : 0), dom: q.get('add_dom') };
+  const adds = Object.entries(PRO_ADDONS).map(([k, a]) => {
+    const v = Math.max(0, Math.min(a.max, Math.floor(Number(pre[k]) || 0)));
+    return a.max > 1
+      ? `<label class="opt add">${a.name}<small>${a.desc} · 개당 ${won(a.unit)}원</small><input type="number" name="add_${k}" data-unit="${a.unit}" min="0" max="${a.max}" value="${v}" inputmode="numeric" aria-label="${a.name} 개수"></label>`
+      : `<label class="opt"><input type="checkbox" name="add_${k}" data-unit="${a.unit}"${v ? ' checked' : ''}>${a.name}<small>${a.desc} · ${won(a.unit)}원</small></label>`;
+  }).join('');
   return shell('결제하고 시작하기', `
 <h1>결제하고 바로 시작하기</h1>
-<p class="lead">결제하기를 누르면 입금 안내와 함께 제작 의뢰서가 바로 열려요. 착수금(제작비의 절반) 입금이 확인되면 제작을 시작하고, 나머지 절반은 오픈 전에 내시면 돼요.</p>
+<p class="lead">유료는 <b>${won(PRO_BASE.price)}원부터</b>예요. 필요한 기능만 골라 더하면 돼요. 결제하기를 누르면 입금 안내와 함께 제작 의뢰서가 열리고, 착수금(제작비의 절반)이 확인되면 제작을 시작해요.</p>
 <form id="f" novalidate>
-<div class="card"><label>상품</label><div class="opts">${opts}</div>
-${tpl ? `<p class="note">고른 템플릿: <b>${esc(tpl.code || "")} ${esc(tpl.title)}</b> (${esc(tpl.name)})${isProTpl ? " · 유료 템플릿은 결제가 확인되면 신청서에서 바로 고를 수 있어요" : ""} · <a href="/templates/${esc(tpl.slug)}/" target="_blank" rel="noopener">미리보기</a></p>` : '<p class="note">템플릿은 의뢰서에서 고르셔도 돼요. <a href="/#templates">템플릿 보기</a></p>'}
+<div class="card"><label>기본</label><div class="opts"><label class="opt"><input type="radio" name="plan" value="pro" checked>${PRO_BASE.name}<small>${won(PRO_BASE.price)}원 · ${PRO_BASE.pages}페이지, 유료 템플릿(P번호) 포함</small></label></div>
+<label style="margin-top:16px">필요한 기능 더하기 <small style="font-weight:400">개수 제한 없이 나중에 더 늘릴 수 있어요</small></label><div class="opts">${adds}</div>
+${tpl ? `<p class="note">고른 템플릿: <b>${esc(tpl.code || '')} ${esc(tpl.title)}</b> (${esc(tpl.name)})${tpl.tier === 'pro' ? ' · 결제가 확인되면 신청서에서 바로 고를 수 있어요' : ''} · <a href="/templates/${esc(tpl.slug)}/" target="_blank" rel="noopener">미리보기</a></p>` : '<p class="note">템플릿은 신청서에서 고르셔도 돼요. <a href="/#templates">템플릿 보기</a></p>'}
 <input type="hidden" name="tpl" value="${esc(tpl ? tpl.slug : '')}"></div>
 <div class="card">
 <div class="f"><label for="name">이름 또는 상호</label><input type="text" id="name" name="name" autocomplete="organization" required></div>
@@ -435,7 +445,49 @@ ${card ? '<label class="opt"><input type="radio" name="method" value="card" chec
 <label class="opt"><input type="radio" name="method" value="bank"${card ? '' : ' checked'}>계좌이체<small>${popbillReady(env) ? '입금하면 몇 분 안에 자동 확인' : '입금 뒤 영업시간 안에 확인해 드려요'}</small></label>
 </div></div>
 <div class="card"><div class="sum"><span>지금 결제할 착수금</span><b><span id="amt"></span>원</b></div>
-<p class="note">제작비 <span id="full"></span>원 중 절반이에요. 부가세 별도 표기 없음.</p></div>
+<p class="note">제작비 총 <b id="full"></b>원(<span id="lbl"></span>) 중 절반이에요. 나머지는 오픈 전에 내시면 돼요.</p></div>
+<div class="card"><label class="agree"><input type="checkbox" name="agree"><span>제작 상담과 진행을 위해 이름·연락처·이메일을 수집·이용하는 데 동의합니다(제작 완료 후 1년 보관). 자료를 보내시기 전에 취소하시면 착수금을 전액 돌려드리고, 제작을 시작한 뒤에는 진행한 만큼을 뺀 금액을 돌려드려요.</span></label></div>
+<input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+<button id="go">결제하기</button><p class="err" id="err" role="alert"></p>
+</form>`, proOrderScript);
+}
+
+// 유료 옵션 주문 스크립트: 기본가 + 옵션 → 착수금(절반). 서버(proTotal)가 같은 계산으로 다시 확인한다
+const proOrderScript = `
+const f=document.getElementById('f'),err=document.getElementById('err'),go=document.getElementById('go'),W=n=>n.toLocaleString('ko-KR');
+const BASE=${PRO_BASE.price},NM=${JSON.stringify(Object.fromEntries(Object.entries(PRO_ADDONS).map(([k,a])=>[k,a.name])))};
+const add=()=>{const o={};f.querySelectorAll('[name^=add_]').forEach(i=>{const k=i.name.slice(4),q=i.type==='checkbox'?(i.checked?1:0):Math.max(0,Math.min(+i.max,Math.floor(+i.value||0)));if(q)o[k]=q});return o};
+const sync=()=>{const a=add();let t=BASE;f.querySelectorAll('[name^=add_]').forEach(i=>{const q=a[i.name.slice(4)]||0;t+=q*(+i.dataset.unit)});
+document.getElementById('amt').textContent=W(t/2);document.getElementById('full').textContent=W(t);
+document.getElementById('lbl').textContent=['기본'].concat(Object.entries(a).map(([k,q])=>NM[k]+(q>1?' '+q:''))).join(' + ');go.textContent='착수금 '+W(t/2)+'원 결제하기'};
+f.addEventListener('input',sync);f.addEventListener('change',sync);sync();
+f.addEventListener('submit',async e=>{e.preventDefault();err.textContent='';
+const d={plan:'pro',add:add(),tpl:f.tpl.value,name:f.name.value,phone:f.phone.value,email:f.email.value,method:f.method.value,agree:f.agree.checked,website:f.website.value};
+if(!d.agree){err.textContent='안내를 확인하고 동의해 주세요.';return}
+go.disabled=true;go.textContent='처리 중...';
+try{const r=await fetch('/api/order',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(d)});const j=await r.json();
+if(!r.ok)throw new Error(j.error||'잠시 뒤 다시 시도해 주세요.');
+location.href=j.payurl||('/request/'+j.token)}catch(x){err.textContent=x.message;go.disabled=false;sync()}});`;
+
+// 맞춤 그룹웨어(별도 상품)는 정액
+function gwOrderPage(env, url) {
+  const card = payappReady(env), p = PLANS.gw;
+  return shell('결제하고 시작하기', `
+<h1>맞춤 그룹웨어 시작하기</h1>
+<p class="lead">결제하기를 누르면 입금 안내와 함께 제작 의뢰서가 열려요. 착수금(제작비의 절반) 입금이 확인되면 제작을 시작해요.</p>
+<form id="f" novalidate>
+<div class="card"><label>상품</label><div class="opts"><label class="opt"><input type="radio" name="plan" value="gw" data-price="${p.price}" checked>${p.name}<small>제작비 ${won(p.price)}원 · 월 관리비 ${won(p.monthly)}원</small></label></div><input type="hidden" name="tpl" value=""></div>
+<div class="card">
+<div class="f"><label for="name">이름 또는 상호</label><input type="text" id="name" name="name" autocomplete="organization" required></div>
+<div class="f"><label for="phone">연락처</label><input type="tel" id="phone" name="phone" autocomplete="tel" inputmode="tel" placeholder="010-0000-0000" required></div>
+<div class="f" style="margin:0"><label for="email">이메일</label><input type="email" id="email" name="email" autocomplete="email" required></div>
+</div>
+<div class="card"><label>결제 방법</label><div class="opts">
+${card ? '<label class="opt"><input type="radio" name="method" value="card" checked>카드 결제<small>결제하면 바로 확인</small></label>' : ''}
+<label class="opt"><input type="radio" name="method" value="bank"${card ? '' : ' checked'}>계좌이체<small>${popbillReady(env) ? '입금하면 몇 분 안에 자동 확인' : '입금 뒤 영업시간 안에 확인해 드려요'}</small></label>
+</div></div>
+<div class="card"><div class="sum"><span>지금 결제할 착수금</span><b><span id="amt"></span>원</b></div>
+<p class="note">제작비 <span id="full"></span>원 중 절반이에요.</p></div>
 <div class="card"><label class="agree"><input type="checkbox" name="agree"><span>제작 상담과 진행을 위해 이름·연락처·이메일을 수집·이용하는 데 동의합니다(제작 완료 후 1년 보관). 자료를 보내시기 전에 취소하시면 착수금을 전액 돌려드리고, 제작을 시작한 뒤에는 진행한 만큼을 뺀 금액을 돌려드려요.</span></label></div>
 <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
 <button id="go">결제하기</button><p class="err" id="err" role="alert"></p>

@@ -24,11 +24,11 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="/home.css?v=8">
+<link rel="stylesheet" href="/home.css?v=9">
 <link rel="stylesheet" href="/sians.css?v=1">
 <link rel="stylesheet" href="/seo-check.css?v=20261208c">
 <script>document.documentElement.classList.add('js');setTimeout(function(){if(!window.APP_OK)document.documentElement.classList.remove('js')},2500)</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Service","name":"비즈헬프 홈페이지 제작","serviceType":"홈페이지 제작, 쇼핑몰 제작, 그룹웨어 제작, 홈페이지 유지관리","provider":{"@type":"Organization","name":"애드블스","url":"https://bizhelp.kr/","email":"playskang@gmail.com"},"areaServed":{"@type":"Country","name":"대한민국"},"url":"https://m.bizhelp.kr/","offers":[{"@type":"Offer","name":"원페이지형","price":"290000","priceCurrency":"KRW"},{"@type":"Offer","name":"템플릿형","price":"390000","priceCurrency":"KRW"},{"@type":"Offer","name":"기업형","price":"690000","priceCurrency":"KRW"},{"@type":"Offer","name":"쇼핑몰형","price":"990000","priceCurrency":"KRW"},{"@type":"Offer","name":"맞춤 그룹웨어","price":"3000000","priceCurrency":"KRW"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Service","name":"비즈헬프 홈페이지 제작","serviceType":"홈페이지 제작, 쇼핑몰 제작, 그룹웨어 제작, 홈페이지 유지관리","provider":{"@type":"Organization","name":"애드블스","url":"https://bizhelp.kr/","email":"playskang@gmail.com"},"areaServed":{"@type":"Country","name":"대한민국"},"url":"https://m.bizhelp.kr/","offers":[{"@type":"Offer","name":"무료 홈페이지(4페이지까지)","price":"0","priceCurrency":"KRW"},{"@type":"Offer","name":"유료 제작(5페이지, 옵션 추가)","price":"290000","priceCurrency":"KRW"},{"@type":"Offer","name":"맞춤 그룹웨어","price":"3000000","priceCurrency":"KRW"}]}</script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -1464,7 +1464,7 @@
     <ol class="sian-steps">
       <li>기본 무료: m.bizhelp.kr/회사이름 주소로 그대로 이용 (서버·SSL 0원)</li>
       <li>내 도메인 연결은 작업비 50,000원 1회, 이후 서버·SSL 평생 무료</li>
-      <li>고급 수정·제작은 유료: 원페이지형 290,000원부터, 회원가입·로그인 100,000원, 게시판 개당 100,000원</li>
+      <li>고급 수정·제작은 유료: 290,000원부터, 회원가입·로그인 100,000원, 게시판 개당 100,000원, 페이지 추가 개당 50,000원</li>
     </ol>
     <p class="fine">시안의 회사 정보는 공개 자료에서 옮겼고, 사진은 AI로 만든 예시예요. 해당 회사에서 내려 달라고 하시면 바로 내려요.</p>
   </div>
@@ -1486,78 +1486,42 @@
     <div class="sec-head rv-group">
       <div>
         <p class="eyebrow rv"><b>04</b><span class="ln" aria-hidden="true"></span>제작 가격</p>
-        <h2 id="h-price" class="rv">필요한 만큼 고르는<br>네 가지 제작 상품</h2>
+        <h2 id="h-price" class="rv">무료로 시작하고,<br>필요한 만큼 더하세요</h2>
       </div>
-      <p class="lead rv">상품마다 3년 동안 드는 돈까지 적어 두었어요. 제작비에 도메인 3년(66,000원)을 더한 금액이고, 서버비와 SSL은 0원이에요. 도메인이 따로 없어도 되면 <b>업체이름.bizhelp.kr</b> 주소를 무료로 드려서 도메인 비용도 0원이에요.</p>
+      <p class="lead rv">4페이지까지는 무료예요. 페이지를 늘리거나 게시판, 회원가입·로그인, 쇼핑몰이 필요하면 유료 290,000원부터 골라서 더하면 돼요. 서버비와 SSL은 어느 쪽이든 0원이에요.</p>
     </div>
-    <div class="plans" id="plans">
-      <article class="plan" data-plan="one" aria-labelledby="pl-one">
-        <h3 id="pl-one">원페이지형</h3>
-        <p class="plan-for">업체 소개·이벤트·개인 프로필을 한 장에</p>
-        <p class="plan-price"><b>290,000</b>원</p>
-        <p class="plan-time"><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg>제작 1주</p>
+    <div class="plans two" id="plans">
+      <article class="plan" data-plan="free" aria-labelledby="pl-free">
+        <h3 id="pl-free">무료</h3>
+        <p class="plan-for">업체 소개와 문의를 받는 작은 홈페이지</p>
+        <p class="plan-price"><b>0</b>원</p>
+        <p class="plan-time"><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg>신청서 접수 뒤 제작</p>
         <ul class="plan-list">
-          <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>섹션 8개까지</li>
-          <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>문의 폼 하나</li>
-          <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>휴대폰 화면 맞춤</li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>4페이지까지 (한 페이지·랜딩·여러 페이지)</li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>무료 템플릿 54종(F번호) 중 선택</li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>문의 폼, 지도, 휴대폰 화면 맞춤</li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>무료 주소 m.bizhelp.kr/h/업체이름</li>
+          <li class="no">게시판, 회원가입·로그인, 쇼핑몰은 없어요</li>
         </ul>
-        <p class="plan-total"><span>3년 동안 드는 돈</span><b>256,000원</b></p>
-        <p class="plan-free">무료 주소로 쓰면 3년 290,000원</p>
         <div class="plan-act">
-          <a class="btn btn-primary" href="/?plan=one#contact">이 상품으로 상담</a>
-          <a class="btn btn-out" href="/order?plan=one">착수금 결제하고 바로 시작</a>
+          <a class="btn btn-primary" href="/free">무료로 신청하기</a>
         </div>
       </article>
-      <article class="plan is-pick" data-plan="tpl" aria-labelledby="pl-tpl">
-        <p class="plan-badge">추천</p>
-        <h3 id="pl-tpl">템플릿형</h3>
-        <p class="plan-for">84종 중 하나를 업체 내용으로</p>
-        <p class="plan-price"><b>390,000</b>원</p>
-        <p class="plan-time"><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg>제작 1주</p>
+      <article class="plan is-pick" data-plan="pro" aria-labelledby="pl-pro">
+        <p class="plan-badge">확장</p>
+        <h3 id="pl-pro">유료</h3>
+        <p class="plan-for">페이지와 기능을 필요한 만큼 늘리는 홈페이지</p>
+        <p class="plan-price"><b>290,000</b>원부터</p>
+        <p class="plan-time"><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg>기본 1주, 기능에 따라 2~4주</p>
         <ul class="plan-list">
-          <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>템플릿 84종 중 선택</li>
-          <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>메뉴 5개, 공지 게시판 하나</li>
-          <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>지도와 문의 폼</li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>기본 5페이지, 유료 템플릿 30종(P번호) 포함</li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>페이지·게시판은 개수 제한 없이 더하기</li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>회원가입·로그인, 쇼핑몰, 내 도메인 골라 넣기</li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>무료로 만든 홈페이지도 그대로 키울 수 있어요</li>
         </ul>
-        <p class="plan-total"><span>3년 동안 드는 돈</span><b>456,000원</b></p>
-        <p class="plan-free">무료 주소로 쓰면 3년 390,000원</p>
         <div class="plan-act">
-          <a class="btn btn-primary" href="/?plan=tpl#contact">이 상품으로 상담</a>
-          <a class="btn btn-out" href="/order?plan=tpl">착수금 결제하고 바로 시작</a>
-        </div>
-      </article>
-      <article class="plan" data-plan="biz" aria-labelledby="pl-biz">
-        <h3 id="pl-biz">기업형</h3>
-        <p class="plan-for">메뉴가 많고 직접 글을 올리는 회사</p>
-        <p class="plan-price"><b>690,000</b>원</p>
-        <p class="plan-time"><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg>제작 2~3주</p>
-        <ul class="plan-list">
-          <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>메뉴 12개, 게시판 3개까지</li>
-          <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>공지와 글을 올리는 관리자 화면</li>
-          <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>영문 페이지는 따로 견적</li>
-        </ul>
-        <p class="plan-total"><span>3년 동안 드는 돈</span><b>756,000원</b></p>
-        <p class="plan-free">무료 주소로 쓰면 3년 690,000원</p>
-        <div class="plan-act">
-          <a class="btn btn-primary" href="/?plan=biz#contact">이 상품으로 상담</a>
-          <a class="btn btn-out" href="/order?plan=biz">착수금 결제하고 바로 시작</a>
-        </div>
-      </article>
-      <article class="plan" data-plan="shop" aria-labelledby="pl-shop">
-        <h3 id="pl-shop">쇼핑몰형</h3>
-        <p class="plan-for">상품을 팔고 주문을 받는 온라인 매장</p>
-        <p class="plan-price"><b>990,000</b>원</p>
-        <p class="plan-time"><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg>제작 3~4주</p>
-        <ul class="plan-list">
-          <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>상품 50개 등록</li>
-          <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>장바구니, 주문 관리, 회원 기능</li>
-          <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>고객님 명의 결제 대행사(PG) 연결</li>
-        </ul>
-        <p class="plan-total"><span>3년 동안 드는 돈</span><b>1,056,000원</b></p>
-        <p class="plan-free">무료 주소로 쓰면 3년 990,000원</p>
-        <div class="plan-act">
-          <a class="btn btn-primary" href="/?plan=shop#contact">이 상품으로 상담</a>
-          <a class="btn btn-out" href="/order?plan=shop">착수금 결제하고 바로 시작</a>
+          <a class="btn btn-primary" href="/order?plan=pro">기능 골라 결제하기</a>
+          <a class="btn btn-out" href="/?plan=pro#contact">먼저 상담하기</a>
         </div>
       </article>
     </div>
@@ -1586,35 +1550,38 @@
     </article>
 
     <div class="addons rv" id="addons" aria-labelledby="h-addons">
-      <h3 id="h-addons" class="addons-t">필요한 것만 더하는 추가 옵션</h3>
+      <h3 id="h-addons" class="addons-t">유료에 골라 넣는 기능</h3>
       <ul class="addons-list">
-        <li><b>도메인 연결</b><span>내 도메인(회사이름.co.kr 등) 연결 작업비. 도메인 없이 쓰면 무료 주소를 드려요</span><em>50,000원</em></li>
-        <li><b>게시판 추가</b><span>공지, 자료실, 시공 사례, 후기 등 게시판 하나당</span><em>개당 100,000원</em></li>
-        <li><b>회원가입·회원 관리</b><span>가입, 로그인, 회원 목록과 등급 관리 화면</span><em>100,000원</em></li>
-        <li class="is-ask"><b>사내레터 · 회사 이메일 내장 · 챗봇 · 그룹웨어 · 상담 기능</b><span>회사 일에 맞춰 범위를 정한 뒤 견적을 드려요. 그룹웨어 전체는 위 별도 상품으로도 할 수 있어요</span><em>상담 후 견적</em></li>
+        <li><b>페이지 추가</b><span>기본 5페이지에 더하는 한 페이지당. 개수 제한 없어요</span><em>개당 50,000원</em></li>
+        <li><b>게시판</b><span>공지, 자료실, 시공 사례, 후기 등 게시판 하나당</span><em>개당 100,000원</em></li>
+        <li><b>회원가입·로그인</b><span>가입, 로그인, 회원 목록과 등급 관리 화면</span><em>100,000원</em></li>
+        <li><b>쇼핑몰</b><span>상품 목록·상세·장바구니·주문 관리, 고객님 명의 결제 대행사(PG) 연결</span><em>700,000원</em></li>
+        <li><b>내 도메인 연결</b><span>회사이름.co.kr 같은 내 주소로 열기. 무료 주소를 쓰면 0원</span><em>50,000원</em></li>
+        <li class="is-ask"><b>사내레터 · 회사 이메일 내장 · 챗봇 · 상담 기능</b><span>회사 일에 맞춰 범위를 정한 뒤 견적을 드려요. 그룹웨어 전체는 위 별도 상품으로도 할 수 있어요</span><em>상담 후 견적</em></li>
       </ul>
       <p class="addons-note">무료 주소: 도메인이 없으면 m.bizhelp.kr/회사이름 또는 회사이름.bizhelp.kr 로 바로 열 수 있어요.</p>
     </div>
 
-    <div class="calc rv">
+    <div class="calc rv" id="calc">
       <div class="calc-l">
-        <h3 class="calc-t">3년 동안 드는 돈, 미리 계산해 보세요</h3>
-        <div class="seg" role="tablist" aria-label="상품 고르기">
-          <button type="button" role="tab" id="tab-one" data-plan="one" data-price="290000" data-name="원페이지형" aria-selected="false" aria-controls="calc-out" tabindex="-1">원페이지형</button>
-          <button type="button" role="tab" id="tab-tpl" data-plan="tpl" data-price="390000" data-name="템플릿형" aria-selected="true" aria-controls="calc-out">템플릿형</button>
-          <button type="button" role="tab" id="tab-biz" data-plan="biz" data-price="690000" data-name="기업형" aria-selected="false" aria-controls="calc-out" tabindex="-1">기업형</button>
-          <button type="button" role="tab" id="tab-shop" data-plan="shop" data-price="990000" data-name="쇼핑몰형" aria-selected="false" aria-controls="calc-out" tabindex="-1">쇼핑몰형</button>
+        <h3 class="calc-t">필요한 기능을 골라 금액을 바로 확인하세요</h3>
+        <div class="calc-opts">
+          <label class="co"><span>페이지 추가</span><input type="number" min="0" max="100" value="0" data-unit="50000" data-k="page" inputmode="numeric" aria-label="추가 페이지 수"></label>
+          <label class="co"><span>게시판</span><input type="number" min="0" max="30" value="1" data-unit="100000" data-k="board" inputmode="numeric" aria-label="게시판 수"></label>
+          <label class="co"><input type="checkbox" data-unit="100000" data-k="login"><span>회원가입·로그인</span></label>
+          <label class="co"><input type="checkbox" data-unit="700000" data-k="shop"><span>쇼핑몰</span></label>
+          <label class="co"><input type="checkbox" data-unit="50000" data-k="dom"><span>내 도메인 연결</span></label>
         </div>
-        <p class="calc-free">도메인 없이 무료 주소 <b>업체이름.bizhelp.kr</b>로 쓰면<br>3년 합계 <b id="c-free">390,000원</b> (도메인 0원)</p>
       </div>
-      <div class="eqs" id="calc-out" role="tabpanel" aria-labelledby="tab-tpl" aria-live="polite">
-        <p class="eq"><small>제작비 · <span id="c-name">템플릿형</span></small><b id="c-price">390,000원</b></p>
+      <div class="eqs" id="calc-out" aria-live="polite">
+        <p class="eq"><small>유료 기본 (5페이지)</small><b>290,000원</b></p>
         <span class="op" aria-hidden="true">+</span>
-        <p class="eq"><small>도메인 3년</small><b>66,000원</b></p>
+        <p class="eq"><small>고른 기능</small><b id="c-add">100,000원</b></p>
         <span class="op" aria-hidden="true">+</span>
         <p class="eq"><small>서버 · SSL</small><b>0원</b></p>
         <span class="op" aria-hidden="true">=</span>
-        <p class="eq eq-total"><small>3년 합계</small><b id="c-total">456,000원</b></p>
+        <p class="eq eq-total"><small>제작비 합계</small><b id="c-total">390,000원</b></p>
+        <a class="btn btn-primary calc-go" id="c-go" href="/order?plan=pro&amp;add_board=1">이대로 결제하기</a>
       </div>
     </div>
   </div>
@@ -1721,7 +1688,7 @@
         <p class="eyebrow rv"><b>08</b><span class="ln" aria-hidden="true"></span>진행 과정</p>
         <h2 id="h-steps" class="rv">상담부터 오픈까지,<br>여섯 단계로 끝나요</h2>
       </div>
-      <p class="lead rv">템플릿형 기준으로 상담부터 오픈까지 1주일 이내에 끝나요. 그사이 고객님은 자료를 보내 주시고, 초안에서 고칠 곳만 알려 주시면 돼요.</p>
+      <p class="lead rv">유료 기본(5페이지) 기준으로 상담부터 오픈까지 1주일 이내에 끝나요. 그사이 고객님은 자료를 보내 주시고, 초안에서 고칠 곳만 알려 주시면 돼요.</p>
     </div>
     <ol class="step-list rv-group">
       <li class="step rv"><figure class="step-pic"><img src="/img/brand/step-1.webp" width="1200" height="900" alt="카페 테이블에서 휴대폰으로 상담 신청서를 적는 모습" loading="lazy" decoding="async"></figure><div class="step-body"><p class="step-no">01</p><p class="step-tag">상담</p><h3>상담을 남기는 날</h3><p>업종과 마음에 드는 템플릿, 원하는 오픈 시기만 적어 주세요. 평일 기준 하루 안에 연락드려요.</p></div></li>
@@ -1753,7 +1720,7 @@
         <details><summary>수정은 몇 번까지 되나요?<svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>초안을 보신 뒤 두 번까지는 비용 없이 고쳐요. 오픈 뒤에는 유지관리를 맡기시거나 건별로 요청하시면 돼요.</p></details>
       </div>
       <div class="qa-col">
-        <details><summary>제가 직접 글을 올릴 수 있나요?<svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>기업형과 쇼핑몰형에는 공지와 상품을 직접 올리는 관리자 화면이 들어가요. 원페이지형과 템플릿형은 바꿀 내용을 보내 주시면 저희가 고쳐요.</p></details>
+        <details><summary>제가 직접 글을 올릴 수 있나요?<svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>게시판이나 쇼핑몰을 넣으면 공지와 상품을 직접 올리는 관리자 화면이 함께 들어가요. 그 밖의 내용은 바꿀 내용을 보내 주시면 저희가 고쳐요.</p></details>
         <details><summary>그룹웨어 월 관리비 55,000원에는 뭐가 들어가나요?<svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>그룹웨어 서버와 회사 메일 운영, 자료 백업, 보안 업데이트, 오류 수정이 들어가요. 게시판을 새로 만들거나 기능을 더하는 일은 따로 견적을 드려요. 제작비 300만원은 착수금 절반을 먼저 받고 나머지는 오픈 전에 받아요.</p></details>
         <details><summary>네이버나 구글 검색에 나오나요?<svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>검색 등록과 사이트맵 제출, 페이지마다 제목과 설명 넣기까지 기본으로 해 드려요. 다만 검색 순위는 누구도 약속할 수 없어서 상위 노출을 보장하지는 않아요.</p></details>
         <details><summary>쇼핑몰 카드 결제는 어떻게 붙이나요?<svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>결제 대행사(PG)에 고객님 명의로 가입하시면 그 계정을 쇼핑몰에 연결해요. 가입 서류와 심사 과정도 옆에서 안내해 드려요.</p></details>
@@ -1811,10 +1778,9 @@
               <label for="f-plan">상품</label>
               <div class="select"><select id="f-plan" name="plan">
                 <option value="아직 모름">아직 모르겠어요</option>
-                <option value="원페이지형">원페이지형 29만원</option>
-                <option value="템플릿형">템플릿형 39만원</option>
-                <option value="기업형">기업형 69만원</option>
-                <option value="쇼핑몰형">쇼핑몰형 99만원</option>
+                <option value="무료">무료 (4페이지까지)</option>
+                <option value="유료 제작">유료 29만원부터 (기능 골라 더하기)</option>
+                <option value="쇼핑몰">쇼핑몰 (유료 + 쇼핑몰 70만원)</option>
                 <option value="맞춤 그룹웨어">맞춤 그룹웨어 300만원 + 월 5.5만원</option>
                 <option value="기타 상담(게시판,유지보수 등)">기타 상담(게시판,유지보수 등)</option>
               </select></div>
@@ -1932,7 +1898,7 @@
   </div>
 </div>
 
-<script src="/home.js?v=7" defer></script>
+<script src="/home.js?v=8" defer></script>
 <script src="/sians.js?v=1" defer></script>
 <script src="/seo-check.js?v=20261208d" defer></script>
 <dialog id="sc-dlg" aria-labelledby="sc-title"><button type="button" class="sc-x" data-sc-close aria-label="닫기">×</button><div id="sc-body"></div></dialog>

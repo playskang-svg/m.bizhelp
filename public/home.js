@@ -299,37 +299,26 @@
     openViewer(cards.find((c) => slugOf(c) === chapterSlug(i)), b);
   }));
 
-  // 3년 동안 드는 돈 계산 (도메인 3년 66,000원, 서버·SSL 0원)
-  const DOMAIN3 = 66000;
+  // 유료 옵션 계산기: 기본 290,000원 + 고른 기능 (서버 pricing.js 와 같은 값)
   const won = (n) => `${n.toLocaleString('ko-KR')}원`;
-  const tabs = $$('.seg [role="tab"]');
-  const out = $('#calc-out');
-  const pickPlan = (b, focus) => {
-    tabs.forEach((t) => { const on = t === b; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; });
-    out.setAttribute('aria-labelledby', b.id);
-    const price = Number(b.dataset.price);
-    $('#c-name').textContent = b.dataset.name;
-    [['#c-price', price], ['#c-total', price + DOMAIN3], ['#c-free', price]].forEach(([s, v]) => { // c-free: 무료 주소(bizhelp 하위)면 도메인 0원
-      const el = $(s);
-      el.textContent = won(v);
-      if (!reduce) { el.classList.remove('tick'); void el.offsetWidth; el.classList.add('tick'); }
-    });
-    if (focus) b.focus();
-  };
-  tabs.forEach((b, i) => {
-    b.addEventListener('click', () => pickPlan(b));
-    b.addEventListener('keydown', (e) => {
-      const k = { ArrowRight: 1, ArrowLeft: -1, Home: -i, End: tabs.length - 1 - i }[e.key];
-      if (k === undefined) return;
-      e.preventDefault();
-      pickPlan(tabs[(i + k + tabs.length) % tabs.length], true);
-    });
-  });
+  const calcBox = $('#calc');
+  if (calcBox) {
+    const BASE = 290000;
+    const ins = $$('[data-k]', calcBox);
+    const tickEl = (el, v) => { el.textContent = won(v); if (!reduce) { el.classList.remove('tick'); void el.offsetWidth; el.classList.add('tick'); } };
+    const calc = () => {
+      let add = 0; const q = [];
+      ins.forEach((i) => { const n = i.type === 'checkbox' ? (i.checked ? 1 : 0) : Math.max(0, Math.min(+i.max, Math.floor(+i.value || 0))); add += n * +i.dataset.unit; if (n) q.push(`add_${i.dataset.k}=${n}`); });
+      tickEl($('#c-add'), add); tickEl($('#c-total'), BASE + add);
+      $('#c-go').href = `/order?plan=pro${q.length ? '&' + q.join('&') : ''}`;
+    };
+    calcBox.addEventListener('input', calc); calcBox.addEventListener('change', calc); calc();
+  }
 
   // 주소에 담긴 상품·템플릿을 폼에 미리 넣기 (?plan= / ?tpl=)
   const form = $('#lead-form');
   const f = form.elements;
-  const PLAN = { one: '원페이지형', tpl: '템플릿형', biz: '기업형', shop: '쇼핑몰형', gw: '맞춤 그룹웨어', etc: '기타 상담(게시판,유지보수 등)', other: '기타 상담(게시판,유지보수 등)' };
+  const PLAN = { free: '무료', pro: '유료 제작', one: '유료 제작', tpl: '유료 제작', biz: '유료 제작', shop: '쇼핑몰', gw: '맞춤 그룹웨어', etc: '기타 상담(게시판,유지보수 등)', other: '기타 상담(게시판,유지보수 등)' };
   const applyParams = (qs) => {
     const p = qs.get('plan');
     if (PLAN[p]) f.plan.value = PLAN[p];
