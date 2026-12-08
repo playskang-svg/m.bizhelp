@@ -82,6 +82,9 @@
     "ratio": "16:10",
     "prompt": "Warm Korean community care office counseling corner with sofa and tea table, family members talking with a social worker, no text, no letters, no logos, no signage, photorealistic photo, natural light",
     "alt": "소파에 둘러앉아 이야기하는 어르신들",
-    "page": "contact"
+    "page": "contact",
+    "out": "/templates/care-multi/img/office.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/16040a9a-068a-407e-8be8-b893cbc21aac/image-studio-16040a9a-068a-407e-8be8-b893cbc21aac-1.png",
+    "cost": 97
   }
 ]
