@@ -121,8 +121,11 @@
     }).join('') + '</ol>' : '<p class="sc-good">자동으로 볼 수 있는 항목은 모두 통과했어요. 다음은 글 내용과 검색어 전략이에요.</p>';
     h += '<section class="sc-g" id="sc-g" aria-live="polite"></section>';
     h += '<details class="sc-pass"><summary>통과한 항목 ' + ok.length + '개</summary><ul>' + ok.map(function (c) { return '<li>' + esc(c.label) + ' · ' + esc(c.now) + '</li>'; }).join('') + '</ul></details>';
-    h += '<div class="sc-cta"><button type="button" class="btn btn-primary" data-sc="apply" data-pkg="' + rec + '">수정 신청하기 <span aria-hidden="true">→</span></button>' +
-      '<button type="button" class="btn btn-line-dark" data-sc="again">다른 주소 진단</button></div>' +
+    // 수정 신청(지금 사이트 고치기) / 새로 만들기(m.bizhelp.kr 홈페이지 제작으로 이동). 플랫폼 주소면 새로 만들기를 앞에.
+    var fixBtn = '<button type="button" class="btn ' + (rec === 'rebuild' ? 'btn-line-dark' : 'btn-primary') + '" data-sc="apply" data-pkg="' + (rec === 'rebuild' ? 'plus' : rec) + '">수정 신청 <span aria-hidden="true">→</span></button>';
+    var newBtn = '<a class="btn ' + (rec === 'rebuild' ? 'btn-primary' : 'btn-line-dark') + '" href="https://m.bizhelp.kr/?utm_source=seo_check&amp;utm_medium=result&amp;utm_campaign=rebuild" data-sc-new>새로 만들기 <span aria-hidden="true">→</span></a>';
+    h += '<div class="sc-cta">' + (rec === 'rebuild' ? newBtn + fixBtn : fixBtn + newBtn) +
+      '<button type="button" class="sc-link sc-again" data-sc="again">다른 주소 진단</button></div>' +
       '<p class="sc-fine">공개된 첫 화면 1장과 robots.txt·사이트맵·llms.txt를 자동으로 읽은 참고 점수예요. 검색 순위나 AI 인용을 보장하지 않아요. ' + new Date(R.checkedAt).toLocaleString('ko-KR') + ' 기준</p>';
     body.innerHTML = h;
     open();
@@ -195,6 +198,7 @@
   }
 
   body.addEventListener('click', function (e) {
+    if (e.target.closest('[data-sc-new]') && window.gtag) window.gtag('event', 'seo_check_new', { score: R && R.scores.total });
     var t = e.target.closest('[data-sc]');
     if (!t) return;
     if (t.dataset.sc === 'apply') showApply(t.dataset.pkg);

@@ -99,3 +99,6 @@
 .sc-g-issues em { font-style: normal; color: #6b717b; font-size: 12.5px; }
 .sc-g .sc-fine a { color: #14161a; font-weight: 700; }
 .sc-link { border: 0; background: none; padding: 0; color: var(--accent, #ff5a1f); font: inherit; font-weight: 800; text-decoration: underline; cursor: pointer; }
+
+.sc-cta .sc-again { align-self: center; margin-left: 6px; color: #5a606a; font-weight: 700; }
+
