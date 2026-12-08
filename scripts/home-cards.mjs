@@ -31,7 +31,7 @@ const card = (t) => {
           <span class="ph" aria-hidden="true"><img src="/img/shots/${t.slug}-m.webp" width="300" height="650" alt="" loading="lazy" decoding="async"></span>${isPro ? '\n          <span class="tier-badge">유료</span>' : ''}
         </a>
         <div class="card-body">
-          <p class="card-name"><span class="code-tag${isPro ? ' p' : ''}">${esc(t.code || '')}</span> 예시 업체 · ${esc(t.name)} <span class="kind-tag">${KIND[t.kind] || '한 페이지'}</span></p>
+          <p class="card-name">예시 업체 · ${esc(t.name)} <span class="kind-tag">${KIND[t.kind] || '한 페이지'}</span></p>
           <h3>${esc(t.title)}</h3>
           <p class="card-desc">${esc(t.desc)}</p>
           <p class="card-act"><a class="lk" href="/templates/${t.slug}/" tabindex="-1" aria-hidden="true">미리보기 <span aria-hidden="true">↗</span></a>${isPro ? `<a class="pill" href="/order?plan=tpl&amp;tpl=${t.slug}&amp;from=home">결제하고 이 디자인 쓰기</a>` : `<a class="pill" href="/?tpl=${t.slug}#contact">이 디자인으로 상담</a>`}</p>

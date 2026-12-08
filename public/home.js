@@ -256,6 +256,45 @@
     });
   }
 
+  // 템플릿 카드 실화면: 화면에 보이는 카드에 실제 템플릿을 띄워 영상·연출이 그대로 움직이게 한다.
+  // 동시에 PC 6개, 휴대폰 2개까지만. 화면 밖으로 나가면 내려서 가볍게 유지. 데이터 절약·움직임 줄이기면 사진 그대로.
+  if (!reduce && !(navigator.connection && navigator.connection.saveData) && 'IntersectionObserver' in window) {
+    const MAX = matchMedia('(min-width: 768px)').matches ? 6 : 2;
+    const seen = new Set(), off = new Map();
+    const unmount = (card) => { const fr = $('iframe.live', card); if (fr) { fr.classList.remove('is-on'); setTimeout(() => fr.remove(), 500); } };
+    const mount = (card) => {
+      const box = $('.bw-img', card); if (!box || $('iframe.live', box)) return;
+      const W = 1280, H = 800, slug = slugOf(card);
+      const fr = document.createElement('iframe');
+      fr.className = 'live'; fr.tabIndex = -1; fr.title = ''; fr.setAttribute('aria-hidden', 'true');
+      fr.style.width = W + 'px'; fr.style.height = H + 'px';
+      const fit = () => { fr.style.transform = `scale(${box.clientWidth / W})`; };
+      fit(); if ('ResizeObserver' in window) new ResizeObserver(fit).observe(box);
+      fr.addEventListener('load', () => {
+        try { const st = fr.contentDocument.createElement('style'); st.textContent = 'html{scrollbar-width:none;scroll-behavior:auto!important}html::-webkit-scrollbar{display:none}'; fr.contentDocument.head.append(st); } catch {}
+        setTimeout(() => fr.classList.add('is-on'), 200);
+        let y = 0, t0 = 0;
+        const step = (ts) => {
+          if (!fr.isConnected) return;
+          const win = fr.contentWindow; if (!win) return;
+          if (!t0) t0 = ts;
+          if (ts - t0 > 2500) { const max = Math.min(2400, (win.document.documentElement.scrollHeight || 0) - H); y += 1.4; if (y > max) { y = 0; t0 = ts; } win.scrollTo({ top: y, behavior: 'instant' }); }
+          requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+      }, { once: true });
+      fr.src = `/templates/${slug}/?embed=1`;
+      box.appendChild(fr);
+    };
+    const sync = () => {
+      const vis = cards.filter((c) => seen.has(c) && !c.hidden && c.offsetParent).slice(0, MAX);
+      cards.forEach((c) => { if (vis.includes(c)) { clearTimeout(off.get(c)); mount(c); } else if ($('iframe.live', c)) { if (!off.has(c) || !off.get(c)) off.set(c, setTimeout(() => { off.set(c, 0); if (!vis.includes(c)) unmount(c); }, 800)); } });
+    };
+    let st = 0; const later = () => { clearTimeout(st); st = setTimeout(sync, 250); };
+    const io = new IntersectionObserver((ents) => { ents.forEach((en) => (en.isIntersecting ? seen.add(en.target) : seen.delete(en.target))); later(); }, { threshold: 0.4 });
+    cards.forEach((c) => io.observe(c));
+  }
+
   // 가격 카드와 템플릿 카드의 입체감. 마우스: 위치를 따라 기울어진다 (6° 이하). 터치: 화면에 들어오며 스크롤에 따라 살짝 기울었다 펴진다
   const tiltEls = [...$$('.plan'), ...cards.map((c) => $('.bw', c))];
   const tilt = (hover, target, max = 6) => {

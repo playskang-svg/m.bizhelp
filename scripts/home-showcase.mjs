@@ -51,8 +51,8 @@ const chs = CH.map((c, i) => {
           <p class="ch-no"><span class="n">0${i + 1}</span><span>${list.length}종</span></p>
           <h3>${c.name}</h3>
           <p class="ch-text">${c.text}</p>
-          <ul class="ch-names">${list.slice(0, 8).map((t) => `<li>${esc(t.code)} ${esc(t.title)}</li>`).join('')}</ul>
-          <button type="button" class="ch-go" data-go="${esc(f.cat)}">${esc(f.code)} ${esc(f.title)} 미리보기<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+          <ul class="ch-names">${list.slice(0, 8).map((t) => `<li>${esc(t.title)}</li>`).join('')}</ul>
+          <button type="button" class="ch-go" data-go="${esc(f.cat)}">${esc(f.title)} 미리보기<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button>
         </li>`;
 }).join('\n        ');
 sec = sec.replace(/(<ol class="chapters"[^>]*>)[\s\S]*?(<\/ol>)/, `$1\n        ${chs}\n      $2`);
