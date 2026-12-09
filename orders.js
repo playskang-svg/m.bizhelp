@@ -237,7 +237,7 @@ label{display:block;font-weight:600;font-size:15px;margin:0 0 6px}.f{margin-bott
 input[type=text],input[type=tel],input[type=email]{width:100%;font:inherit;padding:12px;border:1px solid var(--line);border-radius:10px;background:#fff}
 input:focus{outline:2px solid var(--ink);outline-offset:-1px}
 .opts{display:grid;gap:8px}.opt{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:12px;cursor:pointer;font-weight:500}
-.opt:has(input:checked){border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}.opt small{margin-left:auto;color:var(--sub)}.opt.add .an{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.opt.add .an b{font-weight:700}.opt.add .an small{margin-left:0;font-size:13px}.opt.add input[type=number]{flex:none;width:64px;margin-left:10px;font:inherit;padding:6px;border:1px solid var(--line);border-radius:8px;text-align:center}
+.opt:has(input:checked){border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}.opt small{margin-left:auto;color:var(--sub);text-align:right;line-height:1.5}.opt.add .an{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.opt.add .an b{font-weight:700}.opt.add .an small{margin-left:0;font-size:13px}.opt.add input[type=number]{flex:none;width:64px;margin-left:10px;font:inherit;padding:6px;border:1px solid var(--line);border-radius:8px;text-align:center}
 .sum{display:flex;justify-content:space-between;align-items:baseline;font-size:15px}.sum b{font-size:22px}
 .note{font-size:13px;color:var(--sub);margin:6px 0 0}.agree{display:flex;gap:10px;font-size:14px;color:var(--sub)}.agree input{margin-top:5px}
 button,.btn{display:block;width:100%;text-align:center;font:inherit;font-weight:700;font-size:17px;padding:15px;border:0;border-radius:12px;background:var(--ink);color:#fff;cursor:pointer;text-decoration:none}
@@ -374,7 +374,7 @@ ${loginBox}${lock ? '' : cmp}
 </div>
 <div class="card paid"><label>결제 방법</label><div class="opts">
 ${card ? '<label class="opt"><input type="radio" name="method" value="card" checked>카드 결제<small>결제하면 바로 확인</small></label>' : ''}
-<label class="opt"><input type="radio" name="method" value="bank"${card ? '' : ' checked'}>계좌이체<small>${BANK.name} ${BANK.number} (예금주 ${BANK.holder}) · ${popbillReady(env) ? '입금하면 몇 분 안에 자동 확인' : '입금 뒤 영업시간 안에 확인해 드려요'}</small></label>
+<label class="opt"><input type="radio" name="method" value="bank"${card ? '' : ' checked'}><span style="white-space:nowrap;flex:none">계좌이체</span><small>${BANK.name} ${BANK.number} (예금주 ${BANK.holder})<br>${popbillReady(env) ? '입금하면 몇 분 안에 자동 확인' : '입금 뒤 영업시간 안에 확인해 드려요'}</small></label>
 </div></div>
 <div class="card"><div class="sum"><span id="sumL"></span><b><span id="amt"></span>원</b></div><p class="note" id="sumN"></p></div>
 <div class="card"><label class="agree"><input type="checkbox" name="agree"><span id="agT"></span></label></div>
@@ -443,7 +443,7 @@ ${tpl ? `<p class="note">고른 템플릿: <b>${esc(tpl.title)}</b> (${esc(tpl.n
 </div>
 <div class="card"><label>결제 방법</label><div class="opts">
 ${card ? '<label class="opt"><input type="radio" name="method" value="card" checked>카드 결제<small>결제하면 바로 확인</small></label>' : ''}
-<label class="opt"><input type="radio" name="method" value="bank"${card ? '' : ' checked'}>계좌이체<small>${BANK.name} ${BANK.number} (예금주 ${BANK.holder}) · ${popbillReady(env) ? '입금하면 몇 분 안에 자동 확인' : '입금 뒤 영업시간 안에 확인해 드려요'}</small></label>
+<label class="opt"><input type="radio" name="method" value="bank"${card ? '' : ' checked'}><span style="white-space:nowrap;flex:none">계좌이체</span><small>${BANK.name} ${BANK.number} (예금주 ${BANK.holder})<br>${popbillReady(env) ? '입금하면 몇 분 안에 자동 확인' : '입금 뒤 영업시간 안에 확인해 드려요'}</small></label>
 </div></div>
 <div class="card"><div class="sum"><span>지금 결제할 금액</span><b><span id="amt"></span>원</b></div>
 <p class="note">기본형 1년 서버유지비 ${won(PRO_BASE.price)}원(월 ${won(PRO_BASE.monthly)}원 × ${PRO_BASE.months}개월)<span id="once"></span>. 개발비는 0원이에요. (<span id="lbl"></span>)<b id="full" hidden></b></p></div>
@@ -490,7 +490,7 @@ ${tpl ? `<p class="note">고른 템플릿: <b>${esc(tpl.title)}</b> (${esc(tpl.n
 </div>
 <div class="card"><label>결제 방법</label><div class="opts">
 ${card ? '<label class="opt"><input type="radio" name="method" value="card" checked>카드 결제<small>결제하면 바로 확인</small></label>' : ''}
-<label class="opt"><input type="radio" name="method" value="bank"${card ? '' : ' checked'}>계좌이체<small>${BANK.name} ${BANK.number} (예금주 ${BANK.holder}) · ${popbillReady(env) ? '입금하면 몇 분 안에 자동 확인' : '입금 뒤 영업시간 안에 확인해 드려요'}</small></label>
+<label class="opt"><input type="radio" name="method" value="bank"${card ? '' : ' checked'}><span style="white-space:nowrap;flex:none">계좌이체</span><small>${BANK.name} ${BANK.number} (예금주 ${BANK.holder})<br>${popbillReady(env) ? '입금하면 몇 분 안에 자동 확인' : '입금 뒤 영업시간 안에 확인해 드려요'}</small></label>
 </div></div>
 <div class="card"><div class="sum"><span>지금 결제할 금액</span><b><span id="amt"></span>원</b></div><p class="note">제작비 1회만 내시면 돼요. 서버유지비는 0원이에요.</p></div>
 <div class="card"><label class="agree"><input type="checkbox" name="agree"><span>제작 진행을 위해 이름·연락처·이메일을 수집·이용하는 데 동의합니다(제작 완료 후 1년 보관). 자료를 보내시기 전에 취소하시면 전액 돌려드리고, 오픈 뒤에는 환불되지 않아요.</span></label></div>
@@ -524,7 +524,7 @@ function gwOrderPage(env, url) {
 </div>
 <div class="card"><label>결제 방법</label><div class="opts">
 ${card ? '<label class="opt"><input type="radio" name="method" value="card" checked>카드 결제<small>결제하면 바로 확인</small></label>' : ''}
-<label class="opt"><input type="radio" name="method" value="bank"${card ? '' : ' checked'}>계좌이체<small>${BANK.name} ${BANK.number} (예금주 ${BANK.holder}) · ${popbillReady(env) ? '입금하면 몇 분 안에 자동 확인' : '입금 뒤 영업시간 안에 확인해 드려요'}</small></label>
+<label class="opt"><input type="radio" name="method" value="bank"${card ? '' : ' checked'}><span style="white-space:nowrap;flex:none">계좌이체</span><small>${BANK.name} ${BANK.number} (예금주 ${BANK.holder})<br>${popbillReady(env) ? '입금하면 몇 분 안에 자동 확인' : '입금 뒤 영업시간 안에 확인해 드려요'}</small></label>
 </div></div>
 <div class="card"><div class="sum"><span>지금 결제할 착수금</span><b><span id="amt"></span>원</b></div>
 <p class="note">제작비 <span id="full"></span>원 중 절반이에요.</p></div>
