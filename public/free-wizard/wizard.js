@@ -42,7 +42,7 @@
   const proOk = () => true; // 2026-12-09~ 템플릿 잠금 없음: 모든 템플릿을 기본형에서 고른다
   const isPro = (slug) => CFG.templates.find((t) => t.slug === slug)?.tier === 'pro';
   // 요금(서버 pricing.js 를 /api/prd/config 로 받음). 무료: 4페이지까지·게시판·로그인·쇼핑몰 없음 / 유료: 기본 + 옵션
-  const PRICE = () => CFG.price || { freeMax: 6, base: { name: '기본형', price: 120000, pages: 6, boards: 1, monthly: 10000, months: 12, dev: 0 }, addons: {} };
+  const PRICE = () => CFG.price || { freeMax: 6, base: { name: '기본형', price: 118800, pages: 6, boards: 1, monthly: 9900, months: 12, dev: 0 }, addons: {} };
   const won = (n) => `${Number(n).toLocaleString('ko-KR')}원`;
   const AD = () => (S.add && typeof S.add === 'object' ? S.add : (S.add = {}));
   const pageCount = () => (S.pageType === 'multi' ? S.menus.filter((m) => m.on).length || 1 : 1);

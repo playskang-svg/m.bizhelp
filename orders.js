@@ -254,7 +254,7 @@ async function sianOrderPage(env, url, request) {
   const s = sians.find((x) => x.slug === (url.searchParams.get('sian') || '').replace(/[^a-z0-9-]/gi, '') && x.status === 'preview');
   if (!s) return shell('시안 없음', '<h1>시안을 찾지 못했어요</h1><p class="lead">이미 열렸거나 내려간 시안이에요. <a href="/#sians">다른 시안 보기</a></p>');
   const pk = url.searchParams.get('pick');
-  // 2026-12-09~: 세 가지 모두 기본형(개발비 0원·월 1만원, 1년 계약). free=기본형 그대로, dom=기본형+내 도메인 연결, pro=기본형+추가 개발
+  // 2026-12-09~: 세 가지 모두 기본형(개발비 0원·월 9,900원, 1년 계약). free=기본형 그대로, dom=기본형+내 도메인 연결, pro=기본형+추가 개발
   const pick0 = ['free', 'dom', 'pro'].includes(pk) ? pk : ({ sian_dom: 'dom', sian_pro: 'pro' }[url.searchParams.get('plan')] || 'free');
   const social = request ? socialProviders(env) : [];
   const tok = request ? cookieOf(request, MEMBER_COOKIE) : '';
@@ -273,7 +273,7 @@ async function sianOrderPage(env, url, request) {
 <button id="cs-go">동의하고 계속</button><p class="err" id="cs-err" role="alert"></p></form></div>
 <script>(()=>{const f=document.getElementById('cs'),e=document.getElementById('cs-err'),b=document.getElementById('cs-go');f.addEventListener('submit',async(ev)=>{ev.preventDefault();e.textContent='';if(!document.getElementById('cs-terms').checked){e.textContent='필수 약관에 동의해 주세요.';return}b.disabled=true;b.textContent='처리 중...';try{const r=await fetch('/api/free/signup',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({social:true,name:document.getElementById('cs-name').value,email:document.getElementById('cs-email').value,terms:true,marketing:document.getElementById('cs-mk').checked})});const j=await r.json().catch(()=>({}));if(!r.ok||j.error)throw new Error(j.error||'잠시 뒤 다시 시도해 주세요.');location.replace(${JSON.stringify(next)})}catch(x){e.textContent=x.message;b.disabled=false;b.textContent='동의하고 계속'}})})();</script>` : `
 <div class="card lg"><h2>로그인하고 신청하기</h2>
-<p class="lg-p">개발비는 <b>0원</b>, 서버 유지비만 <b>월 1만원</b>(1년 계약)이에요. 로그인하시면 바로 신청하거나, 회원가입·로그인·쇼핑몰 같은 <b>추가 개발</b>을 골라 함께 맡기실 수 있어요.</p>
+<p class="lg-p">개발비는 <b>0원</b>, 서버 유지비만 <b>월 9,900원</b>(1년 계약)이에요. 로그인하시면 바로 신청하거나, 회원가입·로그인·쇼핑몰 같은 <b>추가 개발</b>을 골라 함께 맡기실 수 있어요.</p>
 <div class="soc">${social.map((p) => `<a class="sb ${p}" href="/auth/${p}/start?next=${encodeURIComponent(next)}" rel="nofollow">${SOC[p]?.[1] || ''}<span>${SOC[p]?.[0] || p}</span></a>`).join('')}</div>
 <p class="note" style="text-align:center">버튼 하나로 가입돼요. 이미 가입하셨다면 바로 로그인돼요.</p>${why ? `<p class="err">${why}</p>` : ''}</div>`;
   const cmp = `<div class="card"><p class="who">${mem ? `✓ <b>${esc(mem.name)}</b> (${esc(mem.email)})로 로그인됐어요` : '기본형에 이만큼 들어가요'}</p>
@@ -353,7 +353,7 @@ async function sianOrderPage(env, url, request) {
 <li><b>휴대폰에서 빠른 화면</b>모바일 손님을 기준으로 가볍게 만들었어요</li>
 <li><b>문의로 이어지는 구성</b>견적 폼과 원터치 전화로 새 손님이 들어오고 광고비는 줄어요</li>
 </ul>
-<div class="anchor"><span>보통 기업형 홈페이지 <s>100만원 이상</s></span><b>개발비 0원 · 월 1만원</b></div></div>
+<div class="anchor"><span>보통 기업형 홈페이지 <s>100만원 이상</s></span><b>개발비 0원 · 월 9,900원</b></div></div>
 ${loginBox}${lock ? '' : cmp}
 <form id="f" novalidate${lock ? ' hidden' : ''}>
 <div class="card"><label>어떻게 쓰실래요?</label><div class="pick">

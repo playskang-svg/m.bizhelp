@@ -218,7 +218,7 @@ export function parsePrd(body) {
     domain = clip(dm.domain, 100).toLowerCase().replace(/^https?:\/\//, '').replace(/^www\./, '').replace(/\/.*$/, '');
     if (!DOMAIN_RE.test(domain)) return { error: '연결할 도메인 주소를 확인해 주세요. 예) mycompany.co.kr', step: 10, field: 'domain' };
   }
-  // 2026-12-09~: 무료/유료 구분 없이 기본형(개발비 0원·월 1만원) 하나. 예전 'free' 답은 기본형(pro)으로 받는다
+  // 2026-12-09~: 무료/유료 구분 없이 기본형(개발비 0원·월 9,900원) 하나. 예전 'free' 답은 기본형(pro)으로 받는다
   const mode = d.mode === 'free' ? 'pro' : ['pro', 'sian'].includes(d.mode) ? d.mode : '';
   if (!mode) return { error: '진행 방식을 골라 주세요.', step: 12 };
   const tpl = templates.find((t) => t.slug === d.design?.template);
@@ -305,7 +305,7 @@ async function sendPrdMails(env, o) {
   const btn = (href, label) => `<p style="margin:0 0 8px"><a href="${esc(href)}" style="display:inline-block;background:#d23f0a;color:#fff;text-decoration:none;font-weight:700;padding:14px 26px;border-radius:10px">${esc(label)}</a></p>`;
   const wrap = (s) => `<div style="font:16px/1.7 -apple-system,'Malgun Gothic',sans-serif;color:#18191b;max-width:560px;margin:0 auto;padding:24px 16px">${s}</div>`;
   const addr = o.domainType === 'free' ? `m.bizhelp.kr/h/${o.slug}` : o.domain || '도메인 구매 상담';
-  const next = o.pro ? `기본형(개발비 0원, 유지비 월 1만원·1년 계약) 총 ${o.pro.total.toLocaleString('ko-KR')}원(${o.pro.label})으로 접수했어요. 결제하시면 바로 만들기 시작해요: ${o.origin}${o.pay}` : o.mode === 'free' ? '담당자가 신청서대로 홈페이지를 만들어, 완성되면 주소를 이 메일로 보내 드려요.'
+  const next = o.pro ? `기본형(개발비 0원, 유지비 월 9,900원·1년 계약) 총 ${o.pro.total.toLocaleString('ko-KR')}원(${o.pro.label})으로 접수했어요. 결제하시면 바로 만들기 시작해요: ${o.origin}${o.pay}` : o.mode === 'free' ? '담당자가 신청서대로 홈페이지를 만들어, 완성되면 주소를 이 메일로 보내 드려요.'
     : o.mode === 'sian' ? '담당자가 첫 화면 시안을 만들어 이 메일로 보내 드려요.' : '담당자가 1영업일 안에 연락드려요.';
   let err = '';
   try {

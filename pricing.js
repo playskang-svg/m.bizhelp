@@ -1,8 +1,8 @@
 // 제작 요금(2026-12-09 사용자 지시): 한곳에서만 정한다. orders.js(결제)·prd.js(신청서 검사·PRD 비용)·/api/prd/config(신청서 화면)가 함께 쓴다.
-// 기본형: 사이트 제작 개발비 0원, 서버 유지비 월 10,000원(최소 1년 계약 → 첫 결제 1년치 120,000원).
+// 기본형: 사이트 제작 개발비 0원, 서버 유지비 월 9,900원(최소 1년 계약 → 첫 결제 1년치 118,800원).
 // 기본형에 페이지 6개, 게시판 1개, 템플릿 전부(무료·유료 구분 없음)가 들어간다.
 // 그 밖의 추가 개발(페이지 7개째부터, 게시판 2개째부터, 회원가입·로그인, 쇼핑몰)과 내 도메인 연결 작업비는 1회 비용으로 함께 결제한다.
-export const MONTHLY = 10000, MIN_MONTHS = 12;
+export const MONTHLY = 9900, MIN_MONTHS = 12;
 export const BASE_PAGES = 6, BASE_BOARDS = 1;
 export const FREE_MAX_PAGES = BASE_PAGES; // 예전 이름(호환)
 export const PRO_BASE = { name: '기본형', price: MONTHLY * MIN_MONTHS, pages: BASE_PAGES, boards: BASE_BOARDS, monthly: MONTHLY, months: MIN_MONTHS, dev: 0 };
