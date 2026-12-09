@@ -433,7 +433,7 @@ function orderPage(env, url, templates, request) {
 <form id="f" novalidate>
 <div class="card"><label>기본</label><div class="opts"><label class="opt add"><input type="radio" name="plan" value="pro" checked><span class="an"><b>${PRO_BASE.name} ${won(PRO_BASE.price)}원</b><small>${PRO_BASE.pages}페이지, 유료 템플릿(P번호) 포함</small></span></label></div>
 <label style="margin-top:16px">필요한 기능 더하기 <small style="font-weight:400">개수 제한 없이 나중에 더 늘릴 수 있어요</small></label><div class="opts">${adds}</div>
-${tpl ? `<p class="note">고른 템플릿: <b>${esc(tpl.code || '')} ${esc(tpl.title)}</b> (${esc(tpl.name)})${tpl.tier === 'pro' ? ' · 결제가 확인되면 신청서에서 바로 고를 수 있어요' : ''} · <a href="/templates/${esc(tpl.slug)}/" target="_blank" rel="noopener">미리보기</a></p>` : '<p class="note">템플릿은 신청서에서 고르셔도 돼요. <a href="/#templates">템플릿 보기</a></p>'}
+${tpl ? `<p class="note">고른 템플릿: <b>${esc(tpl.title)}</b> (${esc(tpl.name)})${tpl.tier === 'pro' ? ' · 결제가 확인되면 신청서에서 바로 고를 수 있어요' : ''} · <a href="/templates/${esc(tpl.slug)}/" target="_blank" rel="noopener">미리보기</a></p>` : '<p class="note">템플릿은 신청서에서 고르셔도 돼요. <a href="/#templates">템플릿 보기</a></p>'}
 <input type="hidden" name="tpl" value="${esc(tpl ? tpl.slug : '')}"></div>
 <div class="card">
 <div class="f"><label for="name">이름 또는 상호</label><input type="text" id="name" name="name" autocomplete="organization" required></div>
@@ -495,7 +495,7 @@ ${card ? '<label class="opt"><input type="radio" name="method" value="card" chec
 }
 
 function statusPage(env, o) {
-  if (o.status === 'paid') return shell('결제 확인', `<h1>결제가 확인됐어요</h1>${proTplOf(o) ? `<p class="lead">유료 템플릿 <b>${esc(proTplOf(o).code)} ${esc(proTplOf(o).name)}</b>을 쓸 수 있어요. 결제할 때 쓴 이메일·휴대폰으로 로그인한 뒤 신청서를 이어서 써 주세요.</p><a class="btn" href="${esc(formLink(env, o))}">신청서 이어서 쓰기</a>` : `<p class="lead">이제 제작 의뢰서를 작성해 주세요. 보내 주신 내용으로 초안을 만들어요.</p><a class="btn" href="${esc(formLink(env, o))}">제작 의뢰서 작성하기</a>`}`);
+  if (o.status === 'paid') return shell('결제 확인', `<h1>결제가 확인됐어요</h1>${proTplOf(o) ? `<p class="lead">유료 템플릿 <b>${esc(proTplOf(o).name)}</b>을 쓸 수 있어요. 결제할 때 쓴 이메일·휴대폰으로 로그인한 뒤 신청서를 이어서 써 주세요.</p><a class="btn" href="${esc(formLink(env, o))}">신청서 이어서 쓰기</a>` : `<p class="lead">이제 제작 의뢰서를 작성해 주세요. 보내 주신 내용으로 초안을 만들어요.</p><a class="btn" href="${esc(formLink(env, o))}">제작 의뢰서 작성하기</a>`}`);
   if (o.status === 'canceled') return shell('결제 취소', '<h1>결제가 취소됐어요</h1><p class="lead">다시 진행하시려면 <a href="/order">주문 화면</a>에서 새로 신청해 주세요.</p>');
   const bank = o.method === 'bank';
   return shell('결제 확인', `

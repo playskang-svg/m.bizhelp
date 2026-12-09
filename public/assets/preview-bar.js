@@ -8,7 +8,7 @@
   bar.setAttribute('role', 'region');
   bar.setAttribute('aria-label', '템플릿 미리보기 안내');
   bar.innerHTML = `
-    <span class="pb-n" hidden></span><span class="pb-t"><b>미리보기</b> ${name.replace(/[<>&]/g, '')}</span>
+    <span class="pb-t"><b>미리보기</b> ${name.replace(/[<>&]/g, '')}</span>
     <a class="pb-l" href="/#templates">다른 템플릿</a>
     <a class="pb-c" href="/?tpl=${encodeURIComponent(slug)}#contact">이 디자인으로 상담</a>`;
   const css = document.createElement('style');
@@ -30,10 +30,9 @@
   document.head.appendChild(css);
   const mount = () => document.body.appendChild(bar);
   document.body ? mount() : addEventListener('DOMContentLoaded', mount);
-  // 템플릿 번호(F 무료 · P 유료). 유료는 '결제하고 이 디자인 쓰기'로 바로 결제 화면에 간다
+  // 유료 템플릿은 (번호는 화면에 안 보임) '결제하고 이 디자인 쓰기'로 바로 결제 화면에 간다
   fetch('/templates/codes.json').then((r) => r.json()).then((m) => {
     const c = m[slug]; if (!c) return;
-    const n = bar.querySelector('.pb-n'); n.textContent = c.code; n.hidden = false; n.classList.toggle('p', c.tier === 'pro');
-    if (c.tier === 'pro') { const a = bar.querySelector('.pb-c'); a.textContent = '결제하고 이 디자인 쓰기'; a.href = `/order?plan=tpl&tpl=${encodeURIComponent(slug)}&from=preview`; }
+        if (c.tier === 'pro') { const a = bar.querySelector('.pb-c'); a.textContent = '결제하고 이 디자인 쓰기'; a.href = `/order?plan=tpl&tpl=${encodeURIComponent(slug)}&from=preview`; }
   }).catch(() => {});
 })();

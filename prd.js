@@ -241,7 +241,7 @@ export function parsePrd(body) {
   const fileIds = [...new Set((JSON.stringify(d).match(/"[a-z0-9]{20}"/g) || []).map((s) => s.slice(1, -1)))].slice(0, 80);
   return {
     data: {
-      pro, needPaid, tplName: tpl ? `[${tpl.code}] ${tpl.name}` : '', d, prd, bizName, email, phone, slug, domain, domainType, mode, fileIds,
+      pro, needPaid, tplName: tpl ? tpl.name : '', d, prd, bizName, email, phone, slug, domain, domainType, mode, fileIds,
       name: clip(a.name, 50), note: clip(a.note, 2000), cat: `${clip(d.cat?.label, 30)}${d.sub?.label ? ' / ' + clip(d.sub.label, 30) : ''}`,
       extra: domainType === 'free' ? 0 : DOMAIN_FEE, provider: clip(a.provider, 12) || 'guest',
     },
