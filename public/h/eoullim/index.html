@@ -60,7 +60,7 @@ p{margin:0}
 .hero{position:relative;min-height:min(100svh,920px);display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:var(--plum)}
 .hero .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:82% center;transform:scale(1.06);animation:kb 22s ease-in-out infinite alternate}
 @keyframes kb{to{transform:scale(1.14) translate(-1.5%,-1%)}}
-.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(42,20,48,.55) 0%,rgba(42,20,48,.15) 35%,rgba(42,20,48,.82) 100%);z-index:1}
+.hero .vbg{animation:none;transform:none}@media (prefers-reduced-motion:reduce){.hero .vbg{display:none}}.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(42,20,48,.55) 0%,rgba(42,20,48,.15) 35%,rgba(42,20,48,.82) 100%);z-index:1}
 .hero .wrap{position:relative;z-index:2;padding:150px 0 90px}
 .hero .kicker{display:inline-flex;gap:8px;align-items:center;background:var(--sun);color:var(--plum);font-weight:800;padding:8px 16px;border-radius:999px;font-size:.95rem}
 .hero h1{font-family:Jua,sans-serif;font-weight:400;font-size:clamp(2.5rem,7vw,5rem);line-height:1.12;margin:22px 0 20px;text-shadow:0 4px 30px rgba(0,0,0,.25)}
@@ -262,6 +262,7 @@ p{margin:0}
 <main id="main">
 <section class="hero" id="top">
   <img class="bg" src="img/hero.webp" width="1600" height="1067" alt="강사가 어르신들과 리듬 악기를 흔들며 함께 웃는 수업 장면" fetchpriority="high">
+<video class="bg vbg" autoplay muted loop playsinline preload="auto" poster="vid/hero-poster.jpg" aria-hidden="true"><source src="vid/hero.mp4" type="video/mp4"></video>
   <span class="ex" style="z-index:3">AI 생성 이미지</span>
   <div class="wrap">
     <span class="kicker">주간보호센터 · 요양원 · 노인복지시설 출강</span>
