@@ -15,7 +15,7 @@ const card = (s) => `      <li class="sian" data-slug="${esc(s.slug)}">
           <span class="ph" aria-hidden="true"><img src="${esc(s.shotM)}" width="300" height="650" alt="" loading="lazy" decoding="async"></span>
         </button>
         <div class="sian-body">
-          <p class="sian-tag"><span>${esc(s.reason)}</span><span>${esc(s.source)} 기반</span></p>
+          <p class="sian-tag"><span>개발 레퍼런스</span><span>시연</span></p>
           <h3>${esc(s.name)}</h3>
           <p class="sian-ind">${esc(s.industry)} · ${esc(s.region)}</p>
           <p class="sian-price"><b>개발비 0원</b> · 유지비 월 9,900원</p>
