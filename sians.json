@@ -18,7 +18,8 @@
   "shotD2x": "/img/sian/kmudeuri/shot-d2x.webp",
   "shotM": "/img/sian/kmudeuri/shot-m.webp",
   "status": "work",
-  "source": "제작 사례"
+  "source": "제작 사례",
+  "category": "단체·봉사"
  },
  {
   "slug": "chairman",
@@ -39,7 +40,8 @@
   "shotD2x": "/img/sian/chairman/shot-d2x.webp",
   "shotM": "/img/sian/chairman/shot-m.webp",
   "status": "work",
-  "source": "제작 사례"
+  "source": "제작 사례",
+  "category": "회원 커뮤니티"
  },
  {
   "slug": "jeakyung",
@@ -67,7 +69,8 @@
   "shotD2x": "/img/sian/jeakyung/shot-d2x.webp",
   "shotM": "/img/sian/jeakyung/shot-m.webp",
   "status": "work",
-  "source": "제작 사례"
+  "source": "제작 사례",
+  "category": "기업·인트라넷"
  },
  {
   "slug": "eoullim",
@@ -87,6 +90,117 @@
   "shotD": "/img/sian/eoullim/shot-d.webp",
   "shotD2x": "/img/sian/eoullim/shot-d2x.webp",
   "shotM": "/img/sian/eoullim/shot-m.webp",
+  "status": "work",
+  "source": "제작 사례",
+  "category": "강사·교육"
+ },
+ {
+  "slug": "cheonan-fest",
+  "name": "천안놀러가 · 축제·행사",
+  "category": "지역·축제",
+  "industry": "지역 축제·행사 일정 가이드",
+  "region": "충남 천안",
+  "url": "https://cheonan.noluga.com/events",
+  "note": "지역 축제·행사 페이지",
+  "summary": "천안 흥타령춤축제부터 계절별 문화 공연까지, 지역 축제와 행사 일정을 한눈에 모은 지역 가이드 페이지예요.",
+  "highlights": [
+   "대표 축제·계절 행사 카드",
+   "동네별 보기(동남구·서북구)",
+   "가볼만한 곳 모아보기",
+   "검색과 태그로 찾기"
+  ],
+  "shot": "/img/sian/cheonan-fest/shot-d2x.webp",
+  "shotD": "/img/sian/cheonan-fest/shot-d.webp",
+  "shotD2x": "/img/sian/cheonan-fest/shot-d2x.webp",
+  "shotM": "/img/sian/cheonan-fest/shot-m.webp",
+  "status": "work",
+  "source": "제작 사례"
+ },
+ {
+  "slug": "localbridge",
+  "name": "로컬브릿지AI · 천안",
+  "category": "지역 플랫폼",
+  "industry": "집수리·생활 업체 동네별 연결",
+  "region": "충남 천안",
+  "url": "https://local.bizhelp.kr/cheonan",
+  "note": "동네별 검색 · 업체 연결",
+  "summary": "무엇을 고칠지, 어느 동네인지 고르면 그 지역에 맞춘 안내가 나오고 가까운 업체와 이어 주는 지역 플랫폼이에요.",
+  "highlights": [
+   "작업·동네 두 단계 검색",
+   "구·읍면동별 안내 페이지",
+   "우리 동네 업체 소개",
+   "업체 홍보페이지 신청"
+  ],
+  "shot": "/img/sian/localbridge/shot-d2x.webp",
+  "shotD": "/img/sian/localbridge/shot-d.webp",
+  "shotD2x": "/img/sian/localbridge/shot-d2x.webp",
+  "shotM": "/img/sian/localbridge/shot-m.webp",
+  "status": "work",
+  "source": "제작 사례"
+ },
+ {
+  "slug": "bizhelpon",
+  "name": "비즈헬프온",
+  "category": "기업·마케팅",
+  "industry": "소상공인·중소기업 마케팅 파트너",
+  "region": "온라인",
+  "url": "https://on.bizhelp.kr/",
+  "note": "서비스 회사 홈페이지 · 상담봇",
+  "summary": "검색·SNS 마케팅, 브랜드 디자인, 홈페이지, 상담 자동화를 소개하는 회사 홈페이지예요. 상담 신청과 상담봇을 붙였어요.",
+  "highlights": [
+   "서비스별 소개·시작 가격",
+   "진행 과정·자주 묻는 질문",
+   "상담 신청 폼",
+   "상담봇(실시간 상담 연결)"
+  ],
+  "shot": "/img/sian/bizhelpon/shot-d2x.webp",
+  "shotD": "/img/sian/bizhelpon/shot-d.webp",
+  "shotD2x": "/img/sian/bizhelpon/shot-d2x.webp",
+  "shotM": "/img/sian/bizhelpon/shot-m.webp",
+  "status": "work",
+  "source": "제작 사례"
+ },
+ {
+  "slug": "saju",
+  "name": "사주핀다AI",
+  "category": "콘텐츠·AI 서비스",
+  "industry": "AI 사주 풀이·오늘의 운세",
+  "region": "온라인 서비스",
+  "url": "https://saju.pinda.kr/",
+  "note": "AI 풀이 서비스 · 회원 기능",
+  "summary": "생년월일로 사주를 풀어 주는 AI 서비스예요. 오늘의 운세, 일주 도감, 궁합 초대, 내 풀이 저장까지 서비스형으로 만들었어요.",
+  "highlights": [
+   "AI 사주 풀이",
+   "띠별 오늘의 운세",
+   "일주 도감·궁합 초대",
+   "블로그·검색 노출 구조"
+  ],
+  "shot": "/img/sian/saju/shot-d2x.webp",
+  "shotD": "/img/sian/saju/shot-d.webp",
+  "shotD2x": "/img/sian/saju/shot-d2x.webp",
+  "shotM": "/img/sian/saju/shot-m.webp",
+  "status": "work",
+  "source": "제작 사례"
+ },
+ {
+  "slug": "taro",
+  "name": "타로핀다",
+  "category": "콘텐츠·AI 서비스",
+  "industry": "인터랙티브 타로",
+  "region": "온라인 서비스",
+  "url": "https://taro.pinda.kr/",
+  "note": "카드 선택형 인터랙티브 페이지",
+  "summary": "고민 주제를 고르고 카드를 직접 섞고 뽑는 인터랙티브 타로 서비스예요. 78장 카드 뜻 사전도 함께 있어요.",
+  "highlights": [
+   "주제별 스프레드(1~10장)",
+   "카드 섞기·뽑기 애니메이션",
+   "78장 카드 사전",
+   "소리 효과"
+  ],
+  "shot": "/img/sian/taro/shot-d2x.webp",
+  "shotD": "/img/sian/taro/shot-d.webp",
+  "shotD2x": "/img/sian/taro/shot-d2x.webp",
+  "shotM": "/img/sian/taro/shot-m.webp",
   "status": "work",
   "source": "제작 사례"
  },

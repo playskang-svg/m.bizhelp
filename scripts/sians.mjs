@@ -15,7 +15,7 @@ const card = (s) => `      <li class="sian" data-slug="${esc(s.slug)}">
           <span class="ph" aria-hidden="true"><img src="${esc(s.shotM)}" width="300" height="650" alt="" loading="lazy" decoding="async"></span>
         </button>
         <div class="sian-body">
-          <p class="sian-tag"><span>개발 레퍼런스</span><span>${s.status === 'work' ? '운영 중' : '시연'}</span></p>
+          <p class="sian-tag">${s.status === 'work' ? `<span>${esc(s.category || '개발')}</span><span>운영 중</span>` : '<span>제작 검토</span><span>시안 제안</span>'}</p>
           <h3>${esc(s.name)}</h3>
           <p class="sian-ind">${esc(s.industry)} · ${esc(s.region)}</p>
           ${s.status === 'work' ? `<p class="sian-price"><b>${esc(s.note || '실제 운영 사이트')}</b></p>` : '<p class="sian-price"><b>개발비 0원</b> · 서버유지비 월 9,900원</p>'}
@@ -24,7 +24,7 @@ const card = (s) => `      <li class="sian" data-slug="${esc(s.slug)}">
         <template class="sian-more">
           <p class="sm-sum">${esc(s.summary)}</p>
           <ul class="sm-hl">${(s.highlights || []).map((h) => `<li>${esc(h)}</li>`).join('')}</ul>
-          <div class="sm-shots"><img src="${esc(s.shotD2x || s.shotD)}" width="1280" height="800" alt="${esc(s.name)} 홈페이지 시안 PC 첫 화면"><img src="${esc(s.shotM)}" width="300" height="650" alt="${esc(s.name)} 홈페이지 시안 휴대폰 첫 화면"></div>${(s.extraShots || []).map((x) => `<figure class="sm-extra"><img src="${esc(x.src)}" width="1280" height="800" alt="${esc(x.alt)}" loading="lazy"><figcaption>${esc(x.cap || '')}</figcaption></figure>`).join('')}
+          <div class="sm-shots"><img src="${esc(s.shotD2x || s.shotD)}" width="1280" height="800" alt="${esc(s.name)} ${s.status === 'work' ? '홈페이지' : '홈페이지 시안'} PC 첫 화면"><img src="${esc(s.shotM)}" width="300" height="650" alt="${esc(s.name)} ${s.status === 'work' ? '홈페이지' : '홈페이지 시안'} 휴대폰 첫 화면"></div>${(s.extraShots || []).map((x) => `<figure class="sm-extra"><img src="${esc(x.src)}" width="1280" height="800" alt="${esc(x.alt)}" loading="lazy"><figcaption>${esc(x.cap || '')}</figcaption></figure>`).join('')}
         </template>
       </li>
 `;
@@ -36,6 +36,8 @@ const s = raw.replace(/\r\n/g, '\n');
 const A = '      <!-- sians:start -->\n', B = '      <!-- sians:end -->';
 const a = s.indexOf(A), b = s.indexOf(B);
 if (a < 0 || b < 0) throw new Error('index.html에 sians:start/end 표시가 없어요');
-const out = s.slice(0, a + A.length) + list.map(card).join('') + s.slice(b);
+const works = list.filter((x) => x.status === 'work'), previews = list.filter((x) => x.status === 'preview');
+const group = (id, title, sub, items) => `      <div class="sians-group" id="${id}"><h3>${title}</h3><p>${sub}</p></div>\n      <ul class="sians-list">\n${items.map(card).join('')}      </ul>\n`;
+const out = s.slice(0, a + A.length) + group('sians-work', '개발 및 운영 중', '직접 개발해 지금 운영 중인 사이트예요. 카테고리별로 최근 작업부터 보여 드려요.', works) + group('sians-preview', '제작 검토 및 시안 제안', '공개된 회사 정보를 바탕으로 제작을 검토하며 만든 시안이에요.', previews) + s.slice(b);
 await fs.writeFile(p, out.replace(/\n/g, nl));
-console.log(`시안 카드 ${list.length}장 → public/index.html`);
+console.log(`운영 ${works.length} · 시안 ${previews.length} → public/index.html`);
