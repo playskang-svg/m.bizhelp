@@ -202,9 +202,9 @@ export function parsePrd(body) {
   if (!bizName) return { error: '상호(업체명)를 적어 주세요.', step: 3 };
   const a = d.applicant || {};
   const email = clip(a.email, 100).toLowerCase();
-  if (!EMAIL_RE.test(email)) return { error: '이메일을 정확히 적어 주세요.', step: 11, field: 'a-email' };
+  if (!EMAIL_RE.test(email)) return { error: '이메일을 정확히 적어 주세요.', step: 7, field: 'contact-email' };
   const phone = clip(a.phone, 20);
-  if (!PHONE_RE.test(phone.replace(/\s/g, ''))) return { error: '연락처를 정확히 적어 주세요.', step: 11, field: 'a-phone' };
+  if (!PHONE_RE.test(phone.replace(/\s/g, ''))) return { error: '연락처를 정확히 적어 주세요.', step: 7, field: 'contact-phone' };
   if (a.agree !== true) return { error: '개인정보 수집·이용에 동의해 주세요.', step: 11, field: 'a-agree' };
   const dm = d.domain || {};
   const domainType = ['free', 'connect', 'buy'].includes(dm.type) ? dm.type : '';
@@ -242,7 +242,7 @@ export function parsePrd(body) {
   return {
     data: {
       pro, needPaid, tplName: tpl ? tpl.name : '', d, prd, bizName, email, phone, slug, domain, domainType, mode, fileIds,
-      name: clip(a.name, 50), note: clip(a.note, 2000), cat: `${clip(d.cat?.label, 30)}${d.sub?.label ? ' / ' + clip(d.sub.label, 30) : ''}`,
+      name: clip(a.name, 50), note: clip(a.note, 2000), cat: `${clip(d.cat?.label, 30)}${d.cat?.key === 'etc' && d.catOther ? ' / ' + clip(d.catOther, 30) : ''}${d.sub?.label ? ' / ' + clip(d.sub.label, 30) : ''}`,
       extra: domainType === 'free' ? 0 : DOMAIN_FEE, provider: clip(a.provider, 12) || 'guest',
     },
   };

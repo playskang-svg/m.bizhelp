@@ -277,3 +277,16 @@ button.wide{width:100%;margin-top:12px}
 
 .tpw.pro .tpl-lock{top:6px;left:6px;width:30px;height:30px;padding:0;display:grid;place-items:center;color:#fff}
 .tpw.pro .tp:not(.locked){border-color:inherit}
+
+/* 추천 문구 콤보박스 · SNS 아이콘 · 무료 표시 · 연락처 요약 */
+.sug-sel{width:100%;margin:0 0 8px;padding:11px 12px;border:1.5px dashed var(--btn,#d23f0a);border-radius:10px;background:var(--tint,#fff6f1);font-size:15px;font-weight:600;color:var(--ink,#222);cursor:pointer}
+.sns{display:grid;gap:8px}
+.sns-r{display:grid;grid-template-columns:28px 92px 1fr;align-items:center;gap:8px;margin:0}
+.sns-i{display:flex}
+.sns-l{font-size:14px;font-weight:700}
+.sns-r input{width:100%}
+@media (max-width:520px){.sns-r{grid-template-columns:28px 1fr}.sns-r input{grid-column:1/-1}}
+.free-tag{display:inline-block;margin-left:6px;padding:2px 8px;border-radius:999px;background:#e7f7ee;color:#0b7a3e;font-size:12px;font-weight:800;vertical-align:middle}
+.me-box{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;background:#f6f7f9;border-radius:12px;padding:12px 14px;margin:0 0 12px}
+.me-box span{font-size:13px;color:var(--muted,#666);width:100%}
+.hr select{padding:8px;font-size:15px;min-width:0}
