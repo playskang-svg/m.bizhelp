@@ -420,7 +420,7 @@ function orderPage(env, url, templates, request) {
   const tpl = templates.find((t) => t.slug === tplSlug);
   const card = payappReady(env);
   const q = url.searchParams;
-  const pre = { page: q.get('add_page'), board: q.get('add_board'), login: q.get('add_login'), shop: q.get('add_shop') ?? (q.get('plan') === 'shop' ? 1 : 0), dom: q.get('add_dom') };
+  const pre = { ...Object.fromEntries(Object.keys(PRO_ADDONS).map((k) => [k, q.get(`add_${k}`)])), shop: q.get('add_shop') ?? (q.get('plan') === 'shop' ? 1 : 0) };
   const adds = Object.entries(PRO_ADDONS).map(([k, a]) => {
     const v = Math.max(0, Math.min(a.max, Math.floor(Number(pre[k]) || 0)));
     return a.max > 1
