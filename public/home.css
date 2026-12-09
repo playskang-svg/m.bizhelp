@@ -989,3 +989,5 @@ img.is-broken { visibility: hidden; }
 .laptop-glass iframe.live,.phone-glass iframe.live{position:absolute;left:0;top:0;z-index:1;border:0;transform-origin:0 0;background:#fff;opacity:0;transition:opacity .6s ease;pointer-events:none}.laptop-glass iframe.live.is-on,.phone-glass iframe.live.is-on{opacity:1}
 .bw-img iframe.live{position:absolute;left:0;top:0;z-index:2;border:0;transform-origin:0 0;background:#fff;opacity:0;transition:opacity .5s ease;pointer-events:none}.bw-img iframe.live.is-on{opacity:1}
 .card-dev .ph{z-index:3}
+
+@media (min-width:1080px){.plans.three{grid-template-columns:repeat(3,minmax(0,1fr))}}

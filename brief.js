@@ -193,7 +193,7 @@ export function buildBrief(o, data) {
 /* ---------- 의뢰서 작성 화면 ---------- */
 function depositCard(o) {
   if (o.status === 'paid' || o.method !== 'bank') return '';
-  return `<div class="card pay"><b>${o.plan === 'sian' || o.plan === 'sian_dom' || o.plan === 'pro' ? '결제 금액 입금 안내' : '착수금 입금 안내'}</b><p class="hint" style="margin:2px 0 8px">입금 확인 전이어도 의뢰서를 먼저 보내 주세요. 입금이 확인되면 바로 제작을 시작해요.</p>
+  return `<div class="card pay"><b>${o.plan === 'sian' || o.plan === 'sian_dom' || o.plan === 'pro' || o.plan === 'landing' ? '결제 금액 입금 안내' : '착수금 입금 안내'}</b><p class="hint" style="margin:2px 0 8px">입금 확인 전이어도 의뢰서를 먼저 보내 주세요. 입금이 확인되면 바로 제작을 시작해요.</p>
 <div class="row"><span>계좌</span><b>${BANK.name} ${BANK.number}<button type="button" class="copy" data-c="${BANK.number.replace(/-/g, '')}">복사</button></b></div>
 <div class="row"><span>예금주</span><b>${BANK.holder}</b></div>
 <div class="row"><span>입금액</span><b>${won(o.amount)}원</b></div>
