@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>어울림마당 | 실버인지교육 전문기관 · 대표강사 박서희 출강 수업</title>
-<meta name="description" content="주간보호센터·요양원·노인복지시설로 찾아가는 실버 레크리에이션, 인지활동, 미술 수업. 어울림마당 대표강사 박서희가 교보재를 가득 챙겨 한 시간 수업을 진행합니다.">
+<title>어울림마당 | 실버인지교육 전문기관 · 전문 인기상 강사 박서희 출강 수업</title>
+<meta name="description" content="주간보호센터·요양원·노인복지시설로 찾아가는 실버 레크리에이션, 인지활동, 미술 수업. 어울림마당 전문 강사가 교보재를 가득 챙겨 한 시간 수업을 진행합니다.">
 <link rel="canonical" href="https://m.bizhelp.kr/h/eoullim/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="어울림마당 | 어르신의 하루에 웃음 한 시간을 배달합니다">
@@ -195,6 +195,20 @@ p{margin:0}
 .ft .logo{color:var(--ink)}
 .ft nav{display:flex;gap:16px;flex-wrap:wrap}.ft nav a{text-decoration:none;font-weight:700}
 .mcta{display:none}
+/* profile card */
+.pf{display:grid;grid-template-columns:auto 1fr;gap:44px;align-items:center;background:#fff;border-radius:36px;padding:40px 48px;border:2px solid var(--line);box-shadow:0 24px 50px rgba(58,35,64,.08);position:relative;overflow:hidden}
+.pf::after{content:"";position:absolute;right:-80px;top:-80px;width:240px;height:240px;border-radius:50%;background:var(--peach);z-index:0}
+.pf>*{position:relative;z-index:1}
+.pf-ph{width:230px;border-radius:26px;overflow:hidden;border:6px solid #fff;box-shadow:0 14px 34px rgba(58,35,64,.18);background:#fff}
+.pf-ph img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:center 20%}
+.pf .role{display:inline-block;background:var(--co);color:#fff;font-weight:800;font-size:.92rem;padding:6px 14px;border-radius:999px}
+.pf .nm{font-family:Jua,sans-serif;font-weight:400;font-size:clamp(2.4rem,5vw,3.4rem);line-height:1.1;margin:14px 0 4px;color:var(--plum)}
+.pf .org{color:var(--sub);font-weight:700}
+.pf .intro{margin-top:16px;font-size:1.08rem;max-width:560px}
+.pf .sk{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.pf .sk span{background:var(--cream);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:700;font-size:.92rem}
+.pf .btn{margin-top:22px}
+@media (max-width:760px){.pf{grid-template-columns:1fr;padding:30px 22px;text-align:center;gap:22px}.pf-ph{width:190px;margin:0 auto}.pf .intro{margin-inline:auto}.pf .sk{justify-content:center}}
 /* reveal */
 .rv{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease}
 .rv.in{opacity:1;transform:none}
@@ -235,7 +249,7 @@ p{margin:0}
     </a>
     <button class="mb" id="mb" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="nav"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
     <nav class="nav" id="nav" aria-label="주 메뉴">
-      <a href="#teacher">박서희 강사</a>
+      <a href="#profile">강사 소개</a>
       <a href="#program">프로그램</a>
       <a href="#hour">한 시간 수업</a>
       <a href="#props">교보재</a>
@@ -252,7 +266,7 @@ p{margin:0}
   <div class="wrap">
     <span class="kicker">주간보호센터 · 요양원 · 노인복지시설 출강</span>
     <h1>어르신의 하루에<br><span class="hl">웃음 한 시간</span>을<br>배달합니다</h1>
-    <p class="sub">어울림마당 대표강사 박서희가 교보재를 가방 가득 챙겨 기관으로 찾아갑니다. 레크리에이션, 인지활동, 미술까지 한 시간 동안 어르신들이 손뼉 치고, 생각하고, 웃게 만드는 수업이에요.</p>
+    <p class="sub">어울림마당 전문 강사가 교보재를 가방 가득 챙겨 기관으로 찾아갑니다. 레크리에이션, 인지활동, 미술까지 한 시간 동안 어르신들이 손뼉 치고, 생각하고, 웃게 만드는 수업이에요.</p>
     <div class="acts">
       <a class="btn btn-p" href="#contact">출강 일정 문의하기</a>
       <a class="btn btn-o" href="#hour">한 시간 수업 미리 보기</a>
@@ -299,6 +313,22 @@ p{margin:0}
   </div>
 </section>
 
+<section class="sec" id="profile" style="padding-top:10px">
+  <div class="wrap">
+    <article class="pf rv" aria-label="강사 프로필">
+      <div class="pf-ph"><img src="img/profile.jpg" width="474" height="640" loading="lazy" alt="박서희 강사 프로필 사진"></div>
+      <div>
+        <span class="role">전문 인기상 강사</span>
+        <h2 class="nm">박서희</h2>
+        <p class="org">어울림마당 · 실버인지교육</p>
+        <p class="intro">주간보호센터와 요양원, 노인복지시설을 찾아가 레크리에이션, 인지활동, 미술 수업을 진행합니다. 어르신 한 분 한 분과 눈을 맞추며, 한 시간 동안 웃음과 박수가 끊이지 않는 교실을 만듭니다.</p>
+        <div class="sk"><span>레크리에이션</span><span>인지활동</span><span>미술·만들기</span><span>음악·율동</span><span>회상·이야기</span></div>
+        <a class="btn btn-p" href="#contact">박서희 강사 출강 문의</a>
+      </div>
+    </article>
+  </div>
+</section>
+
 <section class="sec" id="teacher" style="padding-top:20px">
   <div class="wrap tch">
     <div class="ph-wrap rv">
@@ -307,10 +337,9 @@ p{margin:0}
       <div class="badge"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#ffc43d"/><path d="M13 22c1.5 3 4 4.5 7 4.5s5.5-1.5 7-4.5" fill="none" stroke="#3a2340" stroke-width="2.6" stroke-linecap="round"/><circle cx="15" cy="16" r="2" fill="#3a2340"/><circle cx="25" cy="16" r="2" fill="#3a2340"/></svg><span><b>오늘도 웃음 한 시간</b><small>어울림마당 수업 현장</small></span></div>
     </div>
     <div class="rv">
-      <span class="tag">대표강사 소개</span>
+      <span class="tag">수업 철학</span>
       <h2 class="h2">교실 문을 열면<br>먼저 <em>웃음</em>부터 챙깁니다</h2>
       <p class="quote">“어르신이 오늘 한 번 더 웃고,<br>한 번 더 손을 움직이시면<br>그 수업은 성공이에요.”</p>
-      <p class="name">박서희 <span>어울림마당 대표강사</span></p>
       <ul>
         <li><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#f25c3b"/><path d="M7 12.5l3.2 3L17 9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>어르신 눈높이 진행</b> 큰 목소리, 천천히 또박또박, 한 분 한 분 이름을 불러 드리며 수업을 끌어갑니다.</span></li>
         <li><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#f25c3b"/><path d="M7 12.5l3.2 3L17 9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>그날 분위기에 맞춰 바꾸는 수업</b> 반응이 좋으면 한 번 더, 힘들어하시면 쉬운 동작으로. 정해진 순서보다 어르신 표정을 먼저 봅니다.</span></li>
@@ -490,9 +519,9 @@ p{margin:0}
   <div class="wrap">
     <div class="top">
       <a class="logo" href="#top"><svg width="38" height="38" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="22" fill="#f25c3b"/><circle cx="14" cy="17" r="4.2" fill="#ffc43d"/><circle cx="30" cy="17" r="4.2" fill="#fff"/><circle cx="22" cy="13" r="4.2" fill="#fff"/><path d="M9 30c3-5 7-6.5 13-6.5S32 25 35 30" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/></svg><span><b>어울림마당</b><small>실버인지교육 전문기관</small></span></a>
-      <nav aria-label="하단 메뉴"><a href="#teacher">박서희 강사</a><a href="#program">프로그램</a><a href="#hour">한 시간 수업</a><a href="#contact">출강 문의</a></nav>
+      <nav aria-label="하단 메뉴"><a href="#profile">강사 소개</a><a href="#program">프로그램</a><a href="#hour">한 시간 수업</a><a href="#contact">출강 문의</a></nav>
     </div>
-    <p>어울림마당 · 대표강사 박서희</p>
+    <p>어울림마당 · 전문 인기상 강사 박서희</p>
     <p style="margin-top:6px">사이트의 사진은 수업 분위기를 보여 주는 AI 생성 이미지입니다.</p>
     <p style="margin-top:6px">© 어울림마당. 홈페이지 제작 <a href="https://m.bizhelp.kr/" rel="noopener">비즈헬프</a></p>
   </div>
