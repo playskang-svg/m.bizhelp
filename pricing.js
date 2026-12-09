@@ -6,8 +6,8 @@ export const MONTHLY = 9900, MIN_MONTHS = 12;
 export const BASE_PAGES = 5, BASE_BOARDS = 1;
 export const FREE_MAX_PAGES = BASE_PAGES; // 예전 이름(호환)
 export const PRO_BASE = { name: '기본형', price: MONTHLY * MIN_MONTHS, pages: BASE_PAGES, boards: BASE_BOARDS, monthly: MONTHLY, months: MIN_MONTHS, dev: 0 };
-// 랜딩페이지(원페이지) 기본형(2026-12-10 사용자 지시): 제작비·유지비 무료. 내 도메인 연결만 기술료 1회. 고급형(디자인·기능 추가)은 별도 상담
-export const LANDING = { name: '랜딩페이지(원페이지) 기본형', price: 0, monthly: 0 };
+// 랜딩페이지(원페이지) 기본형(2026-12-09 사용자 지시): 제작비 50,000원 1회, 유지비 0원. 내 도메인 연결은 기술료 1회 추가. 고급형(디자인·기능 추가)은 별도 상담
+export const LANDING = { name: '랜딩페이지(원페이지) 기본형', price: 50000, monthly: 0 };
 export const PRO_ADDONS = {
   page: { name: '페이지 추가', unit: 50000, max: 100, desc: `기본 ${BASE_PAGES}페이지 다음부터 한 페이지당 개발비` },
   board: { name: '게시판 추가', unit: 100000, max: 30, desc: `기본 ${BASE_BOARDS}개 다음부터 하나당 개발비` },

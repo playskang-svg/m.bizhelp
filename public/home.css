@@ -993,3 +993,8 @@ img.is-broken { visibility: hidden; }
 .card-dev .ph{z-index:3}
 
 @media (min-width:1080px){.plans.three{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+.plan-wide { margin-top: 18px; gap: 18px; }
+.plan-wide .plan-badge { position: static; align-self: flex-start; margin-bottom: 10px; }
+.plan-wide .plan-list { margin: 0; }
+@media (min-width: 900px) { .plan-wide { display: grid; grid-template-columns: 1.1fr 1fr .8fr; align-items: center; gap: 28px; } .plan-wide .plan-act { align-self: center; } }
