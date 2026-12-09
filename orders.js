@@ -431,7 +431,7 @@ function orderPage(env, url, templates, request) {
 <h1>결제하고 바로 시작하기</h1>
 <p class="lead">사이트 제작 개발비는 <b>0원</b>, 서버 유지비는 <b>월 ${won(PRO_BASE.monthly)}원</b>(최소 1년 계약)이에요. 기본형에 페이지 ${PRO_BASE.pages}개와 게시판 ${PRO_BASE.boards}개가 들어 있고, 그 밖의 추가 개발과 내 도메인 연결만 1회 비용으로 더해요. 결제가 확인되면 제작 의뢰서가 열리고 바로 시작해요.</p>
 <form id="f" novalidate>
-<div class="card"><label>기본</label><div class="opts"><label class="opt add"><input type="radio" name="plan" value="pro" checked><span class="an"><b>${PRO_BASE.name} · 개발비 0원 · 월 ${won(PRO_BASE.monthly)}원</b><small>페이지 ${PRO_BASE.pages}개, 게시판 ${PRO_BASE.boards}개, 템플릿 전부 선택 가능 · 1년 계약(${won(PRO_BASE.price)}원)</small></span></label></div>
+<div class="card"><label>기본</label><div class="opts"><label class="opt add"><input type="radio" name="plan" value="pro" checked><span class="an"><b>${PRO_BASE.name} · 개발비 0원 · 월 ${won(PRO_BASE.monthly)}원</b><small>페이지 ${PRO_BASE.pages}개, 게시판 ${PRO_BASE.boards}개, HTTPS 보안인증서(SSL), 템플릿 전부 선택 가능 · 1년 계약(${won(PRO_BASE.price)}원)</small></span></label></div>
 <label style="margin-top:16px">추가 개발·도메인 연결 <small style="font-weight:400">필요할 때만, 1회 비용</small></label><div class="opts">${adds}</div>
 ${tpl ? `<p class="note">고른 템플릿: <b>${esc(tpl.title)}</b> (${esc(tpl.name)}) · <a href="/templates/${esc(tpl.slug)}/" target="_blank" rel="noopener">미리보기</a></p>` : '<p class="note">템플릿은 신청서에서 고르셔도 돼요. <a href="/#templates">템플릿 보기</a></p>'}
 <input type="hidden" name="tpl" value="${esc(tpl ? tpl.slug : '')}"></div>
@@ -477,7 +477,7 @@ function landingOrderPage(env, url, templates) {
 <h1>랜딩페이지 바로 시작하기</h1>
 <p class="lead">한 화면짜리 랜딩페이지(원페이지)는 <b>유지비 없이 제작비 ${won(LANDING.price)}원</b>만 받아요. 결제가 확인되면 제작 의뢰서가 열리고 바로 시작해요.</p>
 <form id="f" novalidate>
-<div class="card"><label>상품</label><div class="opts"><label class="opt add"><input type="radio" name="plan" value="landing" checked><span class="an"><b>${LANDING.name} ${won(LANDING.price)}원</b><small>한 페이지, 문의·신청 폼, 휴대폰 화면 맞춤, 무료 주소(m.bizhelp.kr/h/상호) · 월 유지비 없음</small></span></label>
+<div class="card"><label>상품</label><div class="opts"><label class="opt add"><input type="radio" name="plan" value="landing" checked><span class="an"><b>${LANDING.name} ${won(LANDING.price)}원</b><small>한 페이지, 문의·신청 폼, 휴대폰 화면 맞춤, HTTPS 보안인증서(SSL), 무료 주소(m.bizhelp.kr/h/상호) · 월 유지비 없음</small></span></label>
 <label class="opt add"><input type="checkbox" name="add_dom" data-unit="${PRO_ADDONS.dom.unit}"${q.get('add_dom') ? ' checked' : ''}><span class="an"><b>내 도메인 연결</b><small>${PRO_ADDONS.dom.desc} · ${won(PRO_ADDONS.dom.unit)}원</small></span></label></div>
 ${tpl ? `<p class="note">고른 템플릿: <b>${esc(tpl.title)}</b> (${esc(tpl.name)}) · <a href="/templates/${esc(tpl.slug)}/" target="_blank" rel="noopener">미리보기</a></p>` : ''}
 <p class="note">게시판·여러 페이지·회원 기능이 필요하면 <a href="/order?plan=pro">기본형(월 ${won(PRO_BASE.monthly)}원)</a>으로 진행해요.</p>
