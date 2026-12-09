@@ -1,1 +1,11 @@
-{}
+{
+  "eoullim": {
+    "id": null,
+    "token": "",
+    "name": "어울림마당",
+    "builtAt": "2026-12-09 15:01",
+    "template": "custom (care-silver 참고)",
+    "kind": "one",
+    "domain": ""
+  }
+}
