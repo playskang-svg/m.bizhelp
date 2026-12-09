@@ -6,25 +6,25 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
-const list = JSON.parse(await fs.readFile(path.join(ROOT, 'sians.json'), 'utf8')).filter((s) => s.status === 'preview');
+const list = JSON.parse(await fs.readFile(path.join(ROOT, 'sians.json'), 'utf8')).filter((s) => s.status === 'preview' || s.status === 'work');
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 
 const card = (s) => `      <li class="sian" data-slug="${esc(s.slug)}">
         <button type="button" class="sian-dev" data-open="${esc(s.slug)}" aria-label="${esc(s.name)} 시안 크게 보기">
-          <span class="bw"><span class="bw-bar" aria-hidden="true"><i></i><i></i><i></i><span class="bw-url">m.bizhelp.kr/${esc(s.slug)}</span></span><span class="bw-img"><img src="${esc(s.shotD)}" width="640" height="400" alt="" loading="lazy" decoding="async"></span></span>
+          <span class="bw"><span class="bw-bar" aria-hidden="true"><i></i><i></i><i></i><span class="bw-url">${esc(s.url ? s.url.replace(/^https?:\/\//, '').replace(/\/$/, '') : 'm.bizhelp.kr/' + s.slug)}</span></span><span class="bw-img"><img src="${esc(s.shotD)}" width="640" height="400" alt="" loading="lazy" decoding="async"></span></span>
           <span class="ph" aria-hidden="true"><img src="${esc(s.shotM)}" width="300" height="650" alt="" loading="lazy" decoding="async"></span>
         </button>
         <div class="sian-body">
-          <p class="sian-tag"><span>개발 레퍼런스</span><span>시연</span></p>
+          <p class="sian-tag"><span>개발 레퍼런스</span><span>${s.status === 'work' ? '운영 중' : '시연'}</span></p>
           <h3>${esc(s.name)}</h3>
           <p class="sian-ind">${esc(s.industry)} · ${esc(s.region)}</p>
-          <p class="sian-price"><b>개발비 0원</b> · 유지비 월 9,900원</p>
-          <p class="sian-act"><button type="button" class="lk" data-open="${esc(s.slug)}">크게 보기</button><a class="pill" href="/sian/${esc(s.slug)}/?req=1">제작 의뢰</a></p>
+          ${s.status === 'work' ? `<p class="sian-price"><b>${esc(s.note || '실제 운영 사이트')}</b></p>` : '<p class="sian-price"><b>개발비 0원</b> · 서버유지비 월 9,900원</p>'}
+          <p class="sian-act"><button type="button" class="lk" data-open="${esc(s.slug)}">크게 보기</button>${s.status === 'work' ? `<a class="pill" href="${esc(s.url)}" target="_blank" rel="noopener">사이트 보기 ↗</a>` : `<a class="pill" href="/sian/${esc(s.slug)}/?req=1">제작 의뢰</a>`}</p>
         </div>
         <template class="sian-more">
           <p class="sm-sum">${esc(s.summary)}</p>
           <ul class="sm-hl">${(s.highlights || []).map((h) => `<li>${esc(h)}</li>`).join('')}</ul>
-          <div class="sm-shots"><img src="${esc(s.shotD2x || s.shotD)}" width="1280" height="800" alt="${esc(s.name)} 홈페이지 시안 PC 첫 화면"><img src="${esc(s.shotM)}" width="300" height="650" alt="${esc(s.name)} 홈페이지 시안 휴대폰 첫 화면"></div>
+          <div class="sm-shots"><img src="${esc(s.shotD2x || s.shotD)}" width="1280" height="800" alt="${esc(s.name)} 홈페이지 시안 PC 첫 화면"><img src="${esc(s.shotM)}" width="300" height="650" alt="${esc(s.name)} 홈페이지 시안 휴대폰 첫 화면"></div>${(s.extraShots || []).map((x) => `<figure class="sm-extra"><img src="${esc(x.src)}" width="1280" height="800" alt="${esc(x.alt)}" loading="lazy"><figcaption>${esc(x.cap || '')}</figcaption></figure>`).join('')}
         </template>
       </li>
 `;

@@ -998,3 +998,7 @@ img.is-broken { visibility: hidden; }
 .plan-wide .plan-badge { position: static; align-self: flex-start; margin-bottom: 10px; }
 .plan-wide .plan-list { margin: 0; }
 @media (min-width: 900px) { .plan-wide { display: grid; grid-template-columns: 1.1fr 1fr .8fr; align-items: center; gap: 28px; } .plan-wide .plan-act { align-self: center; } }
+
+.sm-extra { margin: 14px 0 0; }
+.sm-extra img { display: block; width: 100%; height: auto; border-radius: 12px; box-shadow: 0 0 0 1px rgba(0,0,0,.08); }
+.sm-extra figcaption { margin-top: 6px; font-size: 13px; color: #6b7280; }

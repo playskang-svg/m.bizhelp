@@ -1,266 +1,357 @@
 [
-  {
-    "slug": "dongyoung",
-    "name": "㈜동영티엘에스",
-    "industry": "신차·중고차·수출 차량 탁송",
-    "region": "인천 부평",
-    "source": "공개 홈페이지",
-    "reason": "보안 접속(https) 안 됨",
-    "summary": "1992년 영동특수운수로 시작해 30년 넘게 신차·중고차·수출 차량을 운송해 온 탁송 전문 회사. 소형·중형·대형 카캐리어로 3~10대 상차, ISO 9001:2015 인증.",
-    "highlights": [
-      "1992년부터 이어 온 운송 연혁 타임라인",
-      "카캐리어 차종별 상차 대수 표",
-      "탁송 견적 문의 폼",
-      "허가·인증 한눈에"
+ {
+  "slug": "kmudeuri",
+  "name": "광주 무드리 라이온스클럽",
+  "industry": "봉사단체 홈페이지",
+  "region": "광주 서구",
+  "url": "https://kmudeuri.jeakyung.com/",
+  "note": "봉사단체 · 회원 전용 기능",
+  "summary": "연탄·쌀 나눔, 김장 나눔, 형제클럽 합동봉사를 이어 온 라이온스클럽 홈페이지. 봉사 갤러리와 연중 일정, 회원 전용 메뉴를 한곳에 담았어요.",
+  "highlights": [
+   "봉사 현장 사진 갤러리",
+   "연중 일정·공지사항",
+   "회원 로그인과 회원 전용 메뉴",
+   "관리자 모드로 직접 글·사진 관리"
+  ],
+  "shot": "/img/sian/kmudeuri/shot-d2x.webp",
+  "shotD": "/img/sian/kmudeuri/shot-d.webp",
+  "shotD2x": "/img/sian/kmudeuri/shot-d2x.webp",
+  "shotM": "/img/sian/kmudeuri/shot-m.webp",
+  "status": "work",
+  "source": "제작 사례"
+ },
+ {
+  "slug": "chairman",
+  "name": "355-B1지구 회장단 커뮤니티",
+  "industry": "회원 커뮤니티",
+  "region": "국제라이온스 355-B1지구",
+  "url": "https://chairman.jeakyung.com/",
+  "note": "회원 커뮤니티 · 카카오·구글 로그인",
+  "summary": "2025-2026 국제라이온스 355-B1지구 회장단이 소식과 사진, 자료를 나누는 회원 커뮤니티예요.",
+  "highlights": [
+   "회장단 소개",
+   "갤러리·공유자료실",
+   "골프분과 갤러리",
+   "카카오·구글 간편 로그인 회원 전용"
+  ],
+  "shot": "/img/sian/chairman/shot-d2x.webp",
+  "shotD": "/img/sian/chairman/shot-d.webp",
+  "shotD2x": "/img/sian/chairman/shot-d2x.webp",
+  "shotM": "/img/sian/chairman/shot-m.webp",
+  "status": "work",
+  "source": "제작 사례"
+ },
+ {
+  "slug": "jeakyung",
+  "name": "재경로지스",
+  "industry": "3PL 물류대행·신선식품 풀필먼트",
+  "region": "광주 광산구",
+  "url": "https://jeakyung.com/",
+  "note": "회사 홈페이지 + 사내 인트라넷",
+  "summary": "회사 홈페이지와 함께 직원이 쓰는 사내 인트라넷(그룹웨어)을 만들었어요. 전자결재, 사내 메일, 재경톡, 사내레터, 일정, 증명서 발급까지 한곳에서 해요. 인트라넷 화면은 개인정보를 가리고 보여 드려요.",
+  "highlights": [
+   "회사 홈페이지(서비스·상담 신청·소식)",
+   "사내 인트라넷: 전자결재·조직도·사내일정",
+   "회사 메일·쪽지·재경톡 메신저",
+   "증명서 발급·공유폴더·게시판"
+  ],
+  "extraShots": [
+   {
+    "src": "/img/sian/jeakyung/intranet-d2x.webp",
+    "alt": "재경로지스 사내 인트라넷 첫 화면(개인정보 가림)",
+    "cap": "사내 인트라넷 첫 화면 · 개인정보는 가렸어요"
+   }
+  ],
+  "shot": "/img/sian/jeakyung/shot-d2x.webp",
+  "shotD": "/img/sian/jeakyung/shot-d.webp",
+  "shotD2x": "/img/sian/jeakyung/shot-d2x.webp",
+  "shotM": "/img/sian/jeakyung/shot-m.webp",
+  "status": "work",
+  "source": "제작 사례"
+ },
+ {
+  "slug": "eoullim",
+  "name": "어울림마당 · 박서희 강사",
+  "industry": "실버인지교육 출강",
+  "region": "주간보호센터·요양원 출강",
+  "url": "https://m.bizhelp.kr/h/eoullim/",
+  "note": "강사 소개 · 출강 문의",
+  "summary": "주간보호센터·요양원·노인복지시설로 출강하는 실버인지교육 강사 홈페이지. 레크리에이션·인지활동·미술·음악 수업을 소개하고 출강 문의를 받아요.",
+  "highlights": [
+   "강사 프로필 카드",
+   "한 시간 수업 미리 보기",
+   "프로그램·교보재 소개",
+   "출강 일정 문의 폼(메일 알림)"
+  ],
+  "shot": "/img/sian/eoullim/shot-d2x.webp",
+  "shotD": "/img/sian/eoullim/shot-d.webp",
+  "shotD2x": "/img/sian/eoullim/shot-d2x.webp",
+  "shotM": "/img/sian/eoullim/shot-m.webp",
+  "status": "work",
+  "source": "제작 사례"
+ },
+ {
+  "slug": "dongyoung",
+  "name": "㈜동영티엘에스",
+  "industry": "신차·중고차·수출 차량 탁송",
+  "region": "인천 부평",
+  "source": "공개 홈페이지",
+  "reason": "보안 접속(https) 안 됨",
+  "summary": "1992년 영동특수운수로 시작해 30년 넘게 신차·중고차·수출 차량을 운송해 온 탁송 전문 회사. 소형·중형·대형 카캐리어로 3~10대 상차, ISO 9001:2015 인증.",
+  "highlights": [
+   "1992년부터 이어 온 운송 연혁 타임라인",
+   "카캐리어 차종별 상차 대수 표",
+   "탁송 견적 문의 폼",
+   "허가·인증 한눈에"
+  ],
+  "shot": "/img/sian/dongyoung/hero.webp",
+  "shotD": "/img/sian/dongyoung/shot-d.webp",
+  "shotD2x": "/img/sian/dongyoung/shot-d2x.webp",
+  "shotM": "/img/sian/dongyoung/shot-m.webp",
+  "status": "preview",
+  "domain": "",
+  "compare": {
+   "ssl": "보안 인증서 만료(2025-05-31)",
+   "rows": [
+    [
+     "첫 화면 뜨는 시간",
+     "20.5 초",
+     "2.0 초"
     ],
-    "shot": "/img/sian/dongyoung/hero.webp",
-    "shotD": "/img/sian/dongyoung/shot-d.webp",
-    "shotD2x": "/img/sian/dongyoung/shot-d2x.webp",
-    "shotM": "/img/sian/dongyoung/shot-m.webp",
-    "status": "preview",
-    "domain": "",
-    "compare": {
-      "ssl": "보안 인증서 만료(2025-05-31)",
-      "rows": [
-        [
-          "첫 화면 뜨는 시간",
-          "20.5 초",
-          "2.0 초"
-        ],
-        [
-          "모바일 속도",
-          "70점",
-          "96점"
-        ]
-      ],
-      "date": "2026-12-08"
-    }
-  },
-  {
-    "slug": "daehanlogis",
-    "name": "㈜대한종합물류",
-    "industry": "전국화물운송·3PL·창고물류대행·포워딩",
-    "region": "충남 천안 성환",
-    "source": "공개 홈페이지",
-    "reason": "보안 인증서 오류(자체 서명 인증서, https 경고)",
-    "summary": "2011년 설립, 천안 본사(약 900평)와 아산·울산 거점에서 화물운송·특수중량물·창고물류대행·3PL·포워딩을 맡는 종합 물류 회사. 80여 고객사, ISO 14001·45001 인증.",
-    "highlights": [
-      "실제 특수·중량물 운송 사진 슬라이더",
-      "사업분야 6개 필터",
-      "2011~2025 연혁·주요 고객사",
-      "본사·아산·울산 거점 안내와 견적 문의 폼"
-    ],
-    "shot": "/img/sian/daehanlogis/hero.webp",
-    "shotD": "/img/sian/daehanlogis/shot-d.webp",
-    "shotD2x": "/img/sian/daehanlogis/shot-d2x.webp",
-    "shotM": "/img/sian/daehanlogis/shot-m.webp",
-    "status": "preview",
-    "domain": "",
-    "compare": {
-      "ssl": "공인 인증서 아님(보안 경고)",
-      "rows": [
-        [
-          "첫 화면 뜨는 시간",
-          "19.1 초",
-          "2.0 초"
-        ],
-        [
-          "모바일 속도",
-          "55점",
-          "95점"
-        ]
-      ],
-      "date": "2026-12-08"
-    }
-  },
-  {
-    "slug": "chungchunsign",
-    "name": "청춘간판",
-    "industry": "간판 기획·디자인·제작·시공",
-    "region": "성남 복정동",
-    "source": "홈페이지·네이버 블로그",
-    "reason": "보안 인증서 2024-02-25 만료로 https 접속 시 경고",
-    "summary": "기획·디자인·제작·시공을 한곳에서 하는 성남 간판 회사. 업종별 8개 분류 시공 사례와 플렉스·채널·스카시·타공 간판, 무료 현장 방문, 시공 후 1년 무상 A/S.",
-    "highlights": [
-      "업종별·종류별 시공 사례 슬라이드",
-      "네이버 블로그 최근 글 '새 소식'",
-      "휴대폰 원터치 전화 + 견적 문의 폼",
-      "진행 과정 5단계 안내"
-    ],
-    "shot": "/img/sian/chungchunsign/hero.webp",
-    "shotD": "/img/sian/chungchunsign/shot-d.webp",
-    "shotD2x": "/img/sian/chungchunsign/shot-d2x.webp",
-    "shotM": "/img/sian/chungchunsign/shot-m.webp",
-    "status": "preview",
-    "domain": "",
-    "compare": {
-      "ssl": "보안 인증서 만료(2024-02-25)",
-      "rows": [
-        [
-          "첫 화면 뜨는 시간",
-          "14.9 초",
-          "2.0 초"
-        ],
-        [
-          "모바일 속도",
-          "36점",
-          "97점"
-        ]
-      ],
-      "date": "2026-12-08"
-    }
-  },
-  {
-    "slug": "goodmorningexp",
-    "name": "굿모닝익스프레스",
-    "industry": "포장이사·보관이사·사무실 이전",
-    "region": "충북 청주",
-    "source": "기존 홈페이지",
-    "reason": "보안 인증서 2014년 만료, 주소창에 '안전하지 않음' 경고",
-    "summary": "2010년 화물자동차 운송사업 허가. 포장·일반·보관·원룸·용달·사무실·기업·공장 이사를 하고, 포장이사는 전문패커 3명+도우미 1명+5톤으로 들어감. 계룡시청·충남도청 여성정책개발원 등 사무실 이전 실적.",
-    "highlights": [
-      "이사 종류별 인원·차량 구성표",
-      "보관이사 안내(전용 컨테이너·보험)",
-      "사무실·기업 이전 절차와 실적",
-      "D-20부터 이사 체크리스트·FAQ"
-    ],
-    "shot": "/img/sian/goodmorningexp/hero.webp",
-    "shotD": "/img/sian/goodmorningexp/shot-d.webp",
-    "shotD2x": "/img/sian/goodmorningexp/shot-d2x.webp",
-    "shotM": "/img/sian/goodmorningexp/shot-m.webp",
-    "status": "preview",
-    "domain": "",
-    "compare": {
-      "ssl": "보안 인증서 만료(2014-01-16)",
-      "rows": [
-        [
-          "첫 화면 뜨는 시간",
-          "4.1 초",
-          "2.6 초"
-        ],
-        [
-          "모바일 속도",
-          "74점",
-          "94점"
-        ],
-        [
-          "보안·권장사항",
-          "67점",
-          "100점"
-        ]
-      ],
-      "date": "2026-12-08"
-    }
-  },
-  {
-    "slug": "borngallery",
-    "name": "본갤러리",
-    "industry": "국내 수제작 맞춤 가구 (소파·침대·식탁)",
-    "region": "경기 화성 동탄 · 남양주 마석",
-    "source": "공개 홈페이지",
-    "reason": "보안 인증서 주소 불일치(https 경고)",
-    "summary": "1986년부터 국내 자체공장에서 소파·침대·식탁을 1:1 맞춤 제작하는 가구 브랜드. E0·E1 등급 자재, KC 안전인증마크, 전문 기사 직접 배송·설치, 동탄점·마석점 쇼룸 운영.",
-    "highlights": [
-      "상담→실측→맞춤 제작→배송·설치→A/S 5단계",
-      "소파·침대·식탁 분류 제품 갤러리",
-      "동탄·마석 쇼룸 주소·지도",
-      "맞춤 제작 FAQ와 업체 구조화 데이터"
-    ],
-    "shot": "/img/sian/borngallery/hero.webp",
-    "shotD": "/img/sian/borngallery/shot-d.webp",
-    "shotD2x": "/img/sian/borngallery/shot-d2x.webp",
-    "shotM": "/img/sian/borngallery/shot-m.webp",
-    "status": "preview",
-    "domain": "",
-    "compare": {
-      "ssl": "인증서 주소 불일치(보안 경고)",
-      "rows": [
-        [
-          "첫 화면 뜨는 시간",
-          "6.0 초",
-          "2.1 초"
-        ],
-        [
-          "모바일 속도",
-          "39점",
-          "97점"
-        ]
-      ],
-      "date": "2026-12-08"
-    }
-  },
-  {
-    "slug": "hanabangyeok",
-    "name": "㈜하나방역",
-    "industry": "해충 방제·살균소독·법정 의무소독",
-    "region": "부산 동래 (전국 지사)",
-    "source": "공개 홈페이지",
-    "reason": "보안 인증서가 기본(test.com) 인증서이고 2026-04-15 만료",
-    "summary": "부산 동래 본사에 전국 지사를 둔 소독허가 방역 전문업체. 직원별 전문 해충 분야를 두고 야간·긴급 출동, 2025년 KBS·SBS 해충 전문가 출연.",
-    "highlights": [
-      "하방맨 현장 사진 슬라이더",
-      "사업장별 방역 표(식당·숙박·학교·공장)",
-      "2019~2025 연혁과 공공기관 이력",
-      "장소·해충 선택형 방역 견적 폼"
-    ],
-    "shot": "/img/sian/hanabangyeok/hero.webp",
-    "shotD": "/img/sian/hanabangyeok/shot-d.webp",
-    "shotD2x": "/img/sian/hanabangyeok/shot-d2x.webp",
-    "shotM": "/img/sian/hanabangyeok/shot-m.webp",
-    "status": "preview",
-    "domain": "",
-    "compare": {
-      "ssl": "임시 인증서·만료(2026-04-15)",
-      "rows": [
-        [
-          "보안·권장사항",
-          "70점",
-          "100점"
-        ],
-        [
-          "누구나 보기 쉬움(접근성)",
-          "73점",
-          "100점"
-        ]
-      ],
-      "date": "2026-12-08"
-    }
-  },
-  {
-    "slug": "hyupjin",
-    "name": "협진글로벌(주)",
-    "industry": "플랜트·프로젝트 물류 포워딩",
-    "region": "서울 강남",
-    "source": "공개 홈페이지",
-    "reason": "https 접속 시 보안 경고(인증서 주소 불일치)",
-    "summary": "1987년 협진해운으로 시작한 프로젝트 물류 전문 포워더. 플랜트 기자재 해상·항공 운송, 통관·면세, 초중량물 내륙 운송. 해외 지사 4곳(방콕·아부다비·담맘·쿠웨이트).",
-    "highlights": [
-      "실제 현장 사진 첫 화면",
-      "해외 거점 표(지사 4곳·개설 연도)",
-      "수행 경력 연표와 고객사",
-      "화물 종류·지역별 물류 문의 폼"
-    ],
-    "shot": "/img/sian/hyupjin/hero.webp",
-    "shotD": "/img/sian/hyupjin/shot-d.webp",
-    "shotD2x": "/img/sian/hyupjin/shot-d2x.webp",
-    "shotM": "/img/sian/hyupjin/shot-m.webp",
-    "status": "preview",
-    "domain": "",
-    "compare": {
-      "ssl": "인증서 주소 불일치(보안 경고)",
-      "rows": [
-        [
-          "첫 화면 뜨는 시간",
-          "17.0 초",
-          "2.0 초"
-        ],
-        [
-          "모바일 속도",
-          "57점",
-          "98점"
-        ]
-      ],
-      "date": "2026-12-08"
-    }
+    [
+     "모바일 속도",
+     "70점",
+     "96점"
+    ]
+   ],
+   "date": "2026-12-08"
   }
+ },
+ {
+  "slug": "daehanlogis",
+  "name": "㈜대한종합물류",
+  "industry": "전국화물운송·3PL·창고물류대행·포워딩",
+  "region": "충남 천안 성환",
+  "source": "공개 홈페이지",
+  "reason": "보안 인증서 오류(자체 서명 인증서, https 경고)",
+  "summary": "2011년 설립, 천안 본사(약 900평)와 아산·울산 거점에서 화물운송·특수중량물·창고물류대행·3PL·포워딩을 맡는 종합 물류 회사. 80여 고객사, ISO 14001·45001 인증.",
+  "highlights": [
+   "실제 특수·중량물 운송 사진 슬라이더",
+   "사업분야 6개 필터",
+   "2011~2025 연혁·주요 고객사",
+   "본사·아산·울산 거점 안내와 견적 문의 폼"
+  ],
+  "shot": "/img/sian/daehanlogis/hero.webp",
+  "shotD": "/img/sian/daehanlogis/shot-d.webp",
+  "shotD2x": "/img/sian/daehanlogis/shot-d2x.webp",
+  "shotM": "/img/sian/daehanlogis/shot-m.webp",
+  "status": "preview",
+  "domain": "",
+  "compare": {
+   "ssl": "공인 인증서 아님(보안 경고)",
+   "rows": [
+    [
+     "첫 화면 뜨는 시간",
+     "19.1 초",
+     "2.0 초"
+    ],
+    [
+     "모바일 속도",
+     "55점",
+     "95점"
+    ]
+   ],
+   "date": "2026-12-08"
+  }
+ },
+ {
+  "slug": "chungchunsign",
+  "name": "청춘간판",
+  "industry": "간판 기획·디자인·제작·시공",
+  "region": "성남 복정동",
+  "source": "홈페이지·네이버 블로그",
+  "reason": "보안 인증서 2024-02-25 만료로 https 접속 시 경고",
+  "summary": "기획·디자인·제작·시공을 한곳에서 하는 성남 간판 회사. 업종별 8개 분류 시공 사례와 플렉스·채널·스카시·타공 간판, 무료 현장 방문, 시공 후 1년 무상 A/S.",
+  "highlights": [
+   "업종별·종류별 시공 사례 슬라이드",
+   "네이버 블로그 최근 글 '새 소식'",
+   "휴대폰 원터치 전화 + 견적 문의 폼",
+   "진행 과정 5단계 안내"
+  ],
+  "shot": "/img/sian/chungchunsign/hero.webp",
+  "shotD": "/img/sian/chungchunsign/shot-d.webp",
+  "shotD2x": "/img/sian/chungchunsign/shot-d2x.webp",
+  "shotM": "/img/sian/chungchunsign/shot-m.webp",
+  "status": "preview",
+  "domain": "",
+  "compare": {
+   "ssl": "보안 인증서 만료(2024-02-25)",
+   "rows": [
+    [
+     "첫 화면 뜨는 시간",
+     "14.9 초",
+     "2.0 초"
+    ],
+    [
+     "모바일 속도",
+     "36점",
+     "97점"
+    ]
+   ],
+   "date": "2026-12-08"
+  }
+ },
+ {
+  "slug": "goodmorningexp",
+  "name": "굿모닝익스프레스",
+  "industry": "포장이사·보관이사·사무실 이전",
+  "region": "충북 청주",
+  "source": "기존 홈페이지",
+  "reason": "보안 인증서 2014년 만료, 주소창에 '안전하지 않음' 경고",
+  "summary": "2010년 화물자동차 운송사업 허가. 포장·일반·보관·원룸·용달·사무실·기업·공장 이사를 하고, 포장이사는 전문패커 3명+도우미 1명+5톤으로 들어감. 계룡시청·충남도청 여성정책개발원 등 사무실 이전 실적.",
+  "highlights": [
+   "이사 종류별 인원·차량 구성표",
+   "보관이사 안내(전용 컨테이너·보험)",
+   "사무실·기업 이전 절차와 실적",
+   "D-20부터 이사 체크리스트·FAQ"
+  ],
+  "shot": "/img/sian/goodmorningexp/hero.webp",
+  "shotD": "/img/sian/goodmorningexp/shot-d.webp",
+  "shotD2x": "/img/sian/goodmorningexp/shot-d2x.webp",
+  "shotM": "/img/sian/goodmorningexp/shot-m.webp",
+  "status": "preview",
+  "domain": "",
+  "compare": {
+   "ssl": "보안 인증서 만료(2014-01-16)",
+   "rows": [
+    [
+     "첫 화면 뜨는 시간",
+     "4.1 초",
+     "2.6 초"
+    ],
+    [
+     "모바일 속도",
+     "74점",
+     "94점"
+    ],
+    [
+     "보안·권장사항",
+     "67점",
+     "100점"
+    ]
+   ],
+   "date": "2026-12-08"
+  }
+ },
+ {
+  "slug": "borngallery",
+  "name": "본갤러리",
+  "industry": "국내 수제작 맞춤 가구 (소파·침대·식탁)",
+  "region": "경기 화성 동탄 · 남양주 마석",
+  "source": "공개 홈페이지",
+  "reason": "보안 인증서 주소 불일치(https 경고)",
+  "summary": "1986년부터 국내 자체공장에서 소파·침대·식탁을 1:1 맞춤 제작하는 가구 브랜드. E0·E1 등급 자재, KC 안전인증마크, 전문 기사 직접 배송·설치, 동탄점·마석점 쇼룸 운영.",
+  "highlights": [
+   "상담→실측→맞춤 제작→배송·설치→A/S 5단계",
+   "소파·침대·식탁 분류 제품 갤러리",
+   "동탄·마석 쇼룸 주소·지도",
+   "맞춤 제작 FAQ와 업체 구조화 데이터"
+  ],
+  "shot": "/img/sian/borngallery/hero.webp",
+  "shotD": "/img/sian/borngallery/shot-d.webp",
+  "shotD2x": "/img/sian/borngallery/shot-d2x.webp",
+  "shotM": "/img/sian/borngallery/shot-m.webp",
+  "status": "preview",
+  "domain": "",
+  "compare": {
+   "ssl": "인증서 주소 불일치(보안 경고)",
+   "rows": [
+    [
+     "첫 화면 뜨는 시간",
+     "6.0 초",
+     "2.1 초"
+    ],
+    [
+     "모바일 속도",
+     "39점",
+     "97점"
+    ]
+   ],
+   "date": "2026-12-08"
+  }
+ },
+ {
+  "slug": "hanabangyeok",
+  "name": "㈜하나방역",
+  "industry": "해충 방제·살균소독·법정 의무소독",
+  "region": "부산 동래 (전국 지사)",
+  "source": "공개 홈페이지",
+  "reason": "보안 인증서가 기본(test.com) 인증서이고 2026-04-15 만료",
+  "summary": "부산 동래 본사에 전국 지사를 둔 소독허가 방역 전문업체. 직원별 전문 해충 분야를 두고 야간·긴급 출동, 2025년 KBS·SBS 해충 전문가 출연.",
+  "highlights": [
+   "하방맨 현장 사진 슬라이더",
+   "사업장별 방역 표(식당·숙박·학교·공장)",
+   "2019~2025 연혁과 공공기관 이력",
+   "장소·해충 선택형 방역 견적 폼"
+  ],
+  "shot": "/img/sian/hanabangyeok/hero.webp",
+  "shotD": "/img/sian/hanabangyeok/shot-d.webp",
+  "shotD2x": "/img/sian/hanabangyeok/shot-d2x.webp",
+  "shotM": "/img/sian/hanabangyeok/shot-m.webp",
+  "status": "preview",
+  "domain": "",
+  "compare": {
+   "ssl": "임시 인증서·만료(2026-04-15)",
+   "rows": [
+    [
+     "보안·권장사항",
+     "70점",
+     "100점"
+    ],
+    [
+     "누구나 보기 쉬움(접근성)",
+     "73점",
+     "100점"
+    ]
+   ],
+   "date": "2026-12-08"
+  }
+ },
+ {
+  "slug": "hyupjin",
+  "name": "협진글로벌(주)",
+  "industry": "플랜트·프로젝트 물류 포워딩",
+  "region": "서울 강남",
+  "source": "공개 홈페이지",
+  "reason": "https 접속 시 보안 경고(인증서 주소 불일치)",
+  "summary": "1987년 협진해운으로 시작한 프로젝트 물류 전문 포워더. 플랜트 기자재 해상·항공 운송, 통관·면세, 초중량물 내륙 운송. 해외 지사 4곳(방콕·아부다비·담맘·쿠웨이트).",
+  "highlights": [
+   "실제 현장 사진 첫 화면",
+   "해외 거점 표(지사 4곳·개설 연도)",
+   "수행 경력 연표와 고객사",
+   "화물 종류·지역별 물류 문의 폼"
+  ],
+  "shot": "/img/sian/hyupjin/hero.webp",
+  "shotD": "/img/sian/hyupjin/shot-d.webp",
+  "shotD2x": "/img/sian/hyupjin/shot-d2x.webp",
+  "shotM": "/img/sian/hyupjin/shot-m.webp",
+  "status": "preview",
+  "domain": "",
+  "compare": {
+   "ssl": "인증서 주소 불일치(보안 경고)",
+   "rows": [
+    [
+     "첫 화면 뜨는 시간",
+     "17.0 초",
+     "2.0 초"
+    ],
+    [
+     "모바일 속도",
+     "57점",
+     "98점"
+    ]
+   ],
+   "date": "2026-12-08"
+  }
+ }
 ]
