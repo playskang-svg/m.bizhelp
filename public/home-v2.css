@@ -36,7 +36,7 @@ main { background: var(--bg2); }
 .hv-media, .hv-scrim { position: absolute; inset: 0; z-index: -2; }
 .hv-media img, .hv-media video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 60% 30%; }
 .hv-media video { opacity: 0; transition: opacity 1s; }
-.hv.is-playing .hv-media video { opacity: 1; }
+.hv.is-playing .hv-media video.is-on { opacity: 1; }
 html.is-still .hv-media video { opacity: 0; }
 .hv-scrim { z-index: -1; background: linear-gradient(90deg, rgba(12, 16, 14, .62) 0%, rgba(12, 16, 14, .34) 38%, rgba(12, 16, 14, 0) 62%), linear-gradient(0deg, rgba(12, 16, 14, .55) 0%, rgba(12, 16, 14, 0) 38%); }
 .hv-in { padding: calc(var(--nav-h) + 40px) 0 40px; display: grid; gap: 40px; }
@@ -77,7 +77,7 @@ html.is-still .hv-media video { opacity: 0; }
 .svc-card { display: flex; flex-direction: column; height: 100%; border-radius: 26px; overflow: hidden; background: #fff; box-shadow: 0 1px 0 rgba(0, 0, 0, .03); transition: transform .35s var(--ease), box-shadow .35s; }
 .svc-card:hover { transform: translateY(-4px); box-shadow: 0 24px 40px -24px rgba(20, 22, 26, .28); }
 .svc-card figure { aspect-ratio: 4 / 3; overflow: hidden; background: #eee; }
-.svc-card img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s var(--ease); }
+.svc-card img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; transition: transform .6s var(--ease); }
 .svc-card:hover img { transform: scale(1.04); }
 .svc-body { display: flex; flex-direction: column; gap: 8px; padding: 24px 26px 28px; flex: 1; }
 .svc-tag { font-size: 13px; font-weight: 700; color: var(--accent-ink); }

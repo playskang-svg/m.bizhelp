@@ -26,7 +26,18 @@ const whenReady = (fr, cb) => { let done = false; const go = () => { if (!done) 
 
   // 히어로 영상: 모든 화면에서 재생을 시도하고, 실제로 재생될 때만 사진 위로 서서히 올린다. 움직임 줄이기·데이터 절약·재생 거부(iOS 저전력)면 사진만.
   const hero = $('#top');
-  const video = $('#top video');
+  const vids = $$('#top .hv-v');
+  let video = vids[0] || $('#top video');
+  // 영상 여러 개면 차례로 이어 재생(끝나면 다음 영상으로 서서히 바뀜, 마지막 뒤엔 처음으로)
+  if (vids.length > 1) vids.forEach((v, i) => v.addEventListener('ended', () => {
+    const nx = vids[(i + 1) % vids.length];
+    if (nx.preload === 'none') nx.preload = 'auto';
+    nx.currentTime = 0;
+    const p = nx.play(); if (p && p.catch) p.catch(() => {});
+    nx.classList.add('is-on'); v.classList.remove('is-on'); video = nx;
+  }));
+  if (vids.length > 1) vids[0].addEventListener('timeupdate', function pre() { if (this.duration && this.currentTime > this.duration - 3) { vids[1].preload = 'auto'; vids[1].load(); this.removeEventListener('timeupdate', pre); } });
+  if (vids.length === 1) vids[0].loop = true;
   const tryPlay = () => { const p = video.play(); if (p && p.catch) p.catch(() => {}); };
   if (video) {
     if (reduce || (navigator.connection && navigator.connection.saveData)) { video.removeAttribute('autoplay'); video.preload = 'none'; video.pause(); }

@@ -33,7 +33,7 @@
   const root = document.createElement('div');
   root.className = `bhc bhc-${SITE}`;
   root.style.setProperty('--bhc-c', CFG.color);
-  root.innerHTML = `<button type="button" class="bhc-fab" aria-label="상담하기" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 016.5 3h11A2.5 2.5 0 0120 5.5v8a2.5 2.5 0 01-2.5 2.5H10l-4.2 3.6c-.5.4-1.3.1-1.3-.6V16A2.5 2.5 0 014 13.5z"/></svg><span class="bhc-fl">상담하기</span><i class="bhc-badge" hidden></i></button>
+  root.innerHTML = `<button type="button" class="bhc-fab" aria-label="상담봇 열기" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 016.5 3h11A2.5 2.5 0 0120 5.5v8a2.5 2.5 0 01-2.5 2.5H10l-4.2 3.6c-.5.4-1.3.1-1.3-.6V16A2.5 2.5 0 014 13.5z"/></svg><span class="bhc-fl">상담봇</span><i class="bhc-badge" hidden></i></button>
 <section class="bhc-panel" role="dialog" aria-label="${esc(CFG.title)}" hidden>
   <header class="bhc-head"><div class="bhc-av" aria-hidden="true">${esc(CFG.av)}</div><div class="bhc-ht"><b>${esc(CFG.title)}</b><span class="bhc-st"></span></div>
     <button type="button" class="bhc-new" title="새 상담">새 상담</button><button type="button" class="bhc-x" aria-label="닫기">×</button></header>
