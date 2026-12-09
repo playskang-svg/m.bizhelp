@@ -504,7 +504,9 @@ html:not(.js) .chapter h3 { color: var(--text); }
 .plan h3 { font-size: 20px; font-weight: 700; letter-spacing: -.02em; }
 .plan-for { margin-top: 6px; font-size: 14px; line-height: 1.55; color: rgba(255, 255, 255, .64); }
 .plan-price { margin-top: 20px; font-size: 16px; color: rgba(255, 255, 255, .72); }
+.plan-price.two { display: flex; flex-direction: column; gap: 4px; }
 .plan-price b { margin-right: 3px; font-size: 38px; font-weight: 700; letter-spacing: -.035em; color: #fff; font-variant-numeric: tabular-nums; }
+.plan-price.two b { font-size: 32px; }
 .plan-time { display: flex; align-items: center; gap: 7px; margin-top: 4px; font-size: 14px; color: rgba(255, 255, 255, .72); }
 .plan-time .ic { width: 16px; height: 16px; color: var(--accent); }
 .plan-list { flex: 1; display: grid; align-content: start; gap: 10px; margin-top: 18px; padding-top: 18px; border-top: 1px solid rgba(255, 255, 255, .1); font-size: 16px; line-height: 1.55; color: rgba(255, 255, 255, .88); }
