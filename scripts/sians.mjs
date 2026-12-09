@@ -9,7 +9,7 @@ const ROOT = path.resolve(import.meta.dirname, '..');
 const list = JSON.parse(await fs.readFile(path.join(ROOT, 'sians.json'), 'utf8')).filter((s) => s.status === 'preview' || s.status === 'work');
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 
-const card = (s) => `      <li class="sian" data-slug="${esc(s.slug)}">
+const card = (s) => `      <li class="sian" data-slug="${esc(s.slug)}"${s.status === 'work' ? ` data-url="${esc(s.url)}"` : ''}>
         <button type="button" class="sian-dev" data-open="${esc(s.slug)}" aria-label="${esc(s.name)} 시안 크게 보기">
           <span class="bw"><span class="bw-bar" aria-hidden="true"><i></i><i></i><i></i><span class="bw-url">${esc(s.url ? s.url.replace(/^https?:\/\//, '').replace(/\/$/, '') : 'm.bizhelp.kr/' + s.slug)}</span></span><span class="bw-img"><img src="${esc(s.shotD)}" width="640" height="400" alt="" loading="lazy" decoding="async"></span></span>
           <span class="ph" aria-hidden="true"><img src="${esc(s.shotM)}" width="300" height="650" alt="" loading="lazy" decoding="async"></span>
