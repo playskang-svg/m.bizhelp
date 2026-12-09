@@ -66,3 +66,12 @@ img { max-width: 100%; height: auto; display: block; }
 @media (min-width: 760px) { .plist { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .ph-foot { border-top: 1px solid var(--line); padding: 26px 0 40px; font-size: 13px; color: var(--muted); }
 .ph-foot p { margin: 4px 0; }
+
+.cats { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 4px; }
+.cats a { padding: 7px 14px; border-radius: 999px; font-size: 14px; font-weight: 700; text-decoration: none; color: var(--body); box-shadow: inset 0 0 0 1px rgba(15, 17, 19, .14); }
+.cats a[aria-current] { background: var(--ink); color: #fff; box-shadow: none; }
+.plist .l-c { font-size: 13px; font-weight: 700; color: var(--muted); }
+.post ol { padding-left: 1.3em; margin: 0 0 18px; }
+.post ol li { margin: 6px 0; }
+.src { font-size: 13px !important; line-height: 1.7; color: var(--muted); margin-top: 28px !important; }
+

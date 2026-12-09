@@ -18,6 +18,9 @@ for (const f of (await fs.readdir(SRC)).filter((f) => f.endsWith('.html')).sort(
   posts.push({ ...JSON.parse(m[1]), body: raw.slice(m[0].length) });
 }
 posts.sort((a, b) => (a.date < b.date ? 1 : -1));
+// 카테고리: 글 정보의 cats(배열). 없으면 '홈페이지'.
+const CATS = ['마케팅', 'SEO', 'AEO', 'GEO', '홈페이지'];
+for (const p of posts) p.cats = (p.cats?.length ? p.cats : ['홈페이지']).filter((c) => CATS.includes(c));
 
 const head = (o) => `<!doctype html>
 <html lang="ko">
@@ -36,7 +39,7 @@ const head = (o) => `<!doctype html>
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="/posts.css?v=1">
+<link rel="stylesheet" href="/posts.css?v=2">
 ${o.ld || ''}
 </head>
 <body>
@@ -62,7 +65,7 @@ for (const p of posts) {
   const html = `${head({ ...p, path: url, og: p.cover, ld })}
 <main class="post">
 <article>
-<p class="crumb"><a href="/posts/">블로그</a> · <time datetime="${p.date}">${ymd(p.date)}</time></p>
+<p class="crumb"><a href="/posts/">블로그</a> · ${p.cats.map((c) => `<a href="/posts/?cat=${encodeURIComponent(c)}">${esc(c)}</a>`).join('·')} · <time datetime="${p.date}">${ymd(p.date)}</time></p>
 <h1>${p.h1 || esc(p.title)}</h1>
 <figure class="cover"><img src="${esc(p.cover)}" width="1280" height="800" alt="${esc(p.coverAlt)}" fetchpriority="high"></figure>
 ${p.body}
@@ -76,14 +79,16 @@ ${FOOT}`;
   await fs.writeFile(path.join(OUT, p.slug, 'index.html'), html);
 }
 
-const list = posts.map((p) => `<li><a href="/posts/${p.slug}/"><img src="${esc(p.cover)}" width="640" height="400" alt="" loading="lazy"><span class="l-t">${esc(p.title)}</span><span class="l-d">${esc(p.desc)}</span><time datetime="${p.date}">${ymd(p.date)}</time></a></li>`).join('\n');
-await fs.writeFile(path.join(OUT, 'index.html'), `${head({ title: '블로그 · 회사 홈페이지 제작과 검색 노출 이야기', desc: '회사 홈페이지 제작비용, SSL 경고 해결, SEO·AEO·GEO 검색 노출까지. 홈페이지가 없거나 오래된 회사를 위한 비즈헬프 블로그.', path: '/posts/', type: 'website' })}
+const list = posts.map((p) => `<li data-cat="${esc(p.cats.join(' '))}"><a href="/posts/${p.slug}/"><img src="${esc(p.cover)}" width="640" height="400" alt="" loading="lazy"><span class="l-c">${p.cats.map(esc).join(' · ')}</span><span class="l-t">${esc(p.title)}</span><span class="l-d">${esc(p.desc)}</span><time datetime="${p.date}">${ymd(p.date)}</time></a></li>`).join('\n');
+await fs.writeFile(path.join(OUT, 'index.html'), `${head({ title: '블로그 · 마케팅, SEO·AEO·GEO 검색 노출 이야기', desc: '마케팅과 SEO·AEO·GEO 최신 흐름을 공식 자료로 확인해 사장님 눈높이로 정리해요. 홈페이지 제작비용, 네이버·구글 AI 검색 노출까지.', path: '/posts/', type: 'website' })}
 <main class="post list">
 <h1>블로그</h1>
-<p class="lede">홈페이지가 없거나 오래돼 고민인 회사를 위해, 제작비용과 검색 노출 이야기를 쉽게 풀어 써요.</p>
+<p class="lede">마케팅, SEO, AEO, GEO. 요즘 많이 찾는 검색 노출 이야기를 공식 자료로 확인해서 쉽게 풀어 써요.</p>
+<nav class="cats" aria-label="분류"><a href="/posts/" data-c="">전체</a>${CATS.filter((c) => posts.some((p) => p.cats.includes(c))).map((c) => `<a href="/posts/?cat=${encodeURIComponent(c)}" data-c="${esc(c)}">${esc(c)}</a>`).join('')}</nav>
 <ul class="plist">
 ${list}
 </ul>
+<script>(()=>{const c=new URLSearchParams(location.search).get('cat')||'';document.querySelectorAll('.cats a').forEach(a=>{if(a.dataset.c===c)a.setAttribute('aria-current','page')});if(c)document.querySelectorAll('.plist li').forEach(li=>{li.hidden=!li.dataset.cat.split(' ').includes(c)})})()</script>
 ${FREE}
 </main>
 ${FOOT}`);
