@@ -395,11 +395,11 @@ const whenReady = (fr, cb) => { let done = false; const go = () => { if (!done) 
     openViewer(cards.find((c) => slugOf(c) === chapterSlug(i)), b);
   }));
 
-  // 유료 옵션 계산기: 기본 290,000원 + 고른 기능 (서버 pricing.js 와 같은 값)
+  // 금액 계산기: 기본형 1년 유지비 120,000원(월 1만원×12, 개발비 0원) + 추가 개발·도메인 1회 비용 (서버 pricing.js 와 같은 값)
   const won = (n) => `${n.toLocaleString('ko-KR')}원`;
   const calcBox = $('#calc');
   if (calcBox) {
-    const BASE = 290000;
+    const BASE = 120000;
     const ins = $$('[data-k]', calcBox);
     const tickEl = (el, v) => { el.textContent = won(v); if (!reduce) { el.classList.remove('tick'); void el.offsetWidth; el.classList.add('tick'); } };
     const calc = () => {
@@ -414,7 +414,7 @@ const whenReady = (fr, cb) => { let done = false; const go = () => { if (!done) 
   // 주소에 담긴 상품·템플릿을 폼에 미리 넣기 (?plan= / ?tpl=)
   const form = $('#lead-form');
   const f = form.elements;
-  const PLAN = { free: '무료', pro: '유료 제작', one: '유료 제작', tpl: '유료 제작', biz: '유료 제작', shop: '쇼핑몰', gw: '맞춤 그룹웨어', etc: '기타 상담(게시판,유지보수 등)', other: '기타 상담(게시판,유지보수 등)' };
+  const PLAN = { free: '유료 제작', pro: '유료 제작', one: '유료 제작', tpl: '유료 제작', biz: '유료 제작', shop: '쇼핑몰', gw: '맞춤 그룹웨어', etc: '기타 상담(게시판,유지보수 등)', other: '기타 상담(게시판,유지보수 등)' };
   const applyParams = (qs) => {
     const p = qs.get('plan');
     if (PLAN[p]) f.plan.value = PLAN[p];

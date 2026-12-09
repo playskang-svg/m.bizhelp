@@ -40,7 +40,8 @@ export function sianProTotal(base, add) {
 }
 export const planOf = (k) => PLANS[k] || SIAN_PLANS[k];
 const DEPOSIT_RATE = 0.5;
-const rateOf = (k) => (k === 'sian_dom' || k === 'sian' ? 1 : DEPOSIT_RATE);
+// 기본형(pro, 2026-12-09~)은 1년 유지비 + 1회 비용 전액을 한 번에 받는다
+const rateOf = (k) => (k === 'sian_dom' || k === 'sian' || k === 'pro' ? 1 : DEPOSIT_RATE);
 export const BANK = { name: '하나은행', number: '676-910744-19007', holder: '박서희' };
 const PAYAPP_ENDPOINT = 'https://api.payapp.kr/oapi/v2';
 const BANK_WATCH_DAYS = 3; // 이 기간이 지난 계좌이체 주문은 자동 확인을 멈추고 관리 화면에서 처리
@@ -138,7 +139,7 @@ async function createOrder(request, env, url) {
       headers: { 'content-type': 'application/x-www-form-urlencoded; charset=utf-8' },
       body: new URLSearchParams({
         cmd: 'payrequest', userid: P.userId,
-        goodname: b.plan === 'sian_dom' ? '홈페이지 시안 내 도메인 연결' : `홈페이지 제작 착수금 (${plan.name})`.slice(0, 60), price: String(amount), recvphone: phone,
+        goodname: b.plan === 'sian_dom' ? '홈페이지 시안 내 도메인 연결' : b.plan === 'pro' ? `홈페이지 ${plan.name}`.slice(0, 60) : `홈페이지 제작 착수금 (${plan.name})`.slice(0, 60), price: String(amount), recvphone: phone,
         memo: `비즈헬프 홈페이지 제작 주문 ${id}`, smsuse: 'n',
         feedbackurl: `${url.origin}/api/pay/feedback`, returnurl: `${url.origin}/request/${token}`,
         var1: String(id), checkretry: 'y',
@@ -253,6 +254,7 @@ async function sianOrderPage(env, url, request) {
   const s = sians.find((x) => x.slug === (url.searchParams.get('sian') || '').replace(/[^a-z0-9-]/gi, '') && x.status === 'preview');
   if (!s) return shell('시안 없음', '<h1>시안을 찾지 못했어요</h1><p class="lead">이미 열렸거나 내려간 시안이에요. <a href="/#sians">다른 시안 보기</a></p>');
   const pk = url.searchParams.get('pick');
+  // 2026-12-09~: 세 가지 모두 기본형(개발비 0원·월 1만원, 1년 계약). free=기본형 그대로, dom=기본형+내 도메인 연결, pro=기본형+추가 개발
   const pick0 = ['free', 'dom', 'pro'].includes(pk) ? pk : ({ sian_dom: 'dom', sian_pro: 'pro' }[url.searchParams.get('plan')] || 'free');
   const social = request ? socialProviders(env) : [];
   const tok = request ? cookieOf(request, MEMBER_COOKIE) : '';
@@ -271,19 +273,18 @@ async function sianOrderPage(env, url, request) {
 <button id="cs-go">동의하고 계속</button><p class="err" id="cs-err" role="alert"></p></form></div>
 <script>(()=>{const f=document.getElementById('cs'),e=document.getElementById('cs-err'),b=document.getElementById('cs-go');f.addEventListener('submit',async(ev)=>{ev.preventDefault();e.textContent='';if(!document.getElementById('cs-terms').checked){e.textContent='필수 약관에 동의해 주세요.';return}b.disabled=true;b.textContent='처리 중...';try{const r=await fetch('/api/free/signup',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({social:true,name:document.getElementById('cs-name').value,email:document.getElementById('cs-email').value,terms:true,marketing:document.getElementById('cs-mk').checked})});const j=await r.json().catch(()=>({}));if(!r.ok||j.error)throw new Error(j.error||'잠시 뒤 다시 시도해 주세요.');location.replace(${JSON.stringify(next)})}catch(x){e.textContent=x.message;b.disabled=false;b.textContent='동의하고 계속'}})})();</script>` : `
 <div class="card lg"><h2>로그인하고 신청하기</h2>
-<p class="lg-p">기본 페이지는 <b>무료</b>예요. 로그인하시면 무료로 바로 신청하거나, 회원가입·로그인·게시판 같은 <b>확장 기능</b>을 골라 유료로 맡기실 수 있어요.</p>
+<p class="lg-p">개발비는 <b>0원</b>, 서버 유지비만 <b>월 1만원</b>(1년 계약)이에요. 로그인하시면 바로 신청하거나, 회원가입·로그인·쇼핑몰 같은 <b>추가 개발</b>을 골라 함께 맡기실 수 있어요.</p>
 <div class="soc">${social.map((p) => `<a class="sb ${p}" href="/auth/${p}/start?next=${encodeURIComponent(next)}" rel="nofollow">${SOC[p]?.[1] || ''}<span>${SOC[p]?.[0] || p}</span></a>`).join('')}</div>
 <p class="note" style="text-align:center">버튼 하나로 가입돼요. 이미 가입하셨다면 바로 로그인돼요.</p>${why ? `<p class="err">${why}</p>` : ''}</div>`;
-  const cmp = `<div class="card"><p class="who">${mem ? `✓ <b>${esc(mem.name)}</b> (${esc(mem.email)})로 로그인됐어요` : '무료와 유료, 이렇게 달라요'}</p>
-<table class="cmp"><thead><tr><th></th><th>무료<small>기본 페이지</small></th><th class="pd">유료<small>확장</small></th></tr></thead><tbody>
-<tr><td>지금 보신 새 홈페이지</td><td>✓</td><td class="pd">✓</td></tr>
-<tr><td>보안 접속(SSL)·서버</td><td>✓ 0원</td><td class="pd">✓ 10년 무료</td></tr>
-<tr><td>주소</td><td class="ad">m.bizhelp.kr/<br>${esc(s.slug)}</td><td class="pd">회사 도메인 연결</td></tr>
-<tr><td>회원가입·로그인 기능</td><td class="no">-</td><td class="pd">✓</td></tr>
-<tr><td>게시판·페이지 추가</td><td class="no">-</td><td class="pd">✓</td></tr>
-<tr><td>회사 사진·영상 채우기, 문구 맞춤</td><td class="no">-</td><td class="pd">✓</td></tr>
-<tr><td>검색·AI 노출(SEO·AEO·GEO)</td><td>기본</td><td class="pd">맞춤 설정</td></tr>
-<tr class="pr"><td>비용</td><td><b>0원</b></td><td class="pd"><b>5만원부터</b></td></tr>
+  const cmp = `<div class="card"><p class="who">${mem ? `✓ <b>${esc(mem.name)}</b> (${esc(mem.email)})로 로그인됐어요` : '기본형에 이만큼 들어가요'}</p>
+<table class="cmp"><thead><tr><th></th><th class="pd">기본형<small>개발비 0원</small></th><th>추가 개발<small>필요할 때만</small></th></tr></thead><tbody>
+<tr><td>지금 보신 새 홈페이지</td><td class="pd">✓</td><td>-</td></tr>
+<tr><td>페이지</td><td class="pd">✓ ${PRO_BASE.pages}개까지</td><td>7개째부터 개당 ${won(PRO_ADDONS.page.unit)}원</td></tr>
+<tr><td>게시판</td><td class="pd">✓ ${PRO_BASE.boards}개</td><td>2개째부터 개당 ${won(PRO_ADDONS.board.unit)}원</td></tr>
+<tr><td>보안 접속(SSL)·서버</td><td class="pd">✓ 유지비 포함</td><td>-</td></tr>
+<tr><td>주소</td><td class="pd ad">m.bizhelp.kr/<br>${esc(s.slug)}</td><td>내 도메인 연결 ${won(PRO_ADDONS.dom.unit)}원(1회)</td></tr>
+<tr><td>회원가입·로그인 · 쇼핑몰</td><td class="pd no">-</td><td>${won(PRO_ADDONS.login.unit)}원 · ${won(PRO_ADDONS.shop.unit)}원</td></tr>
+<tr class="pr"><td>비용</td><td class="pd"><b>월 ${won(PRO_BASE.monthly)}원</b><small style="display:block;font-size:11.5px">1년 계약 · 첫 결제 ${won(PRO_BASE.price)}원</small></td><td><b>1회 결제</b></td></tr>
 </tbody></table></div>`;
   const card = payappReady(env);
   const c = s.compare || {};
@@ -292,10 +293,9 @@ async function sianOrderPage(env, url, request) {
 <div class="vs"><div class="now"><small>지금 홈페이지</small><b>${esc(c.ssl)}</b>${rows.map(([l, a]) => `<span>${esc(l)} ${esc(a)}</span>`).join('')}</div>
 <div class="new"><small>새 홈페이지</small><b>보안 접속 정상</b>${rows.map(([l, , b]) => `<span>${esc(l)} ${esc(b)}</span>`).join('')}</div></div>
 <p class="note" style="text-align:center;margin:8px 0 0">구글 PageSpeed Insights 모바일 측정${c.date ? ` · ${esc(c.date)}` : ''}</p>` : '';
-  const bases = SIAN_BASES.map((k, i) => `<label class="opt"><input type="radio" name="base" value="${k}" data-price="${PLANS[k].price}"${i === 0 ? ' checked' : ''}>${PLANS[k].name}<small>${won(PLANS[k].price)}원</small></label>`).join('');
-  const adds = Object.entries(SIAN_ADDONS).map(([k, [n, unit, max]]) => max > 1
-    ? `<label class="opt">${n}<small>개당 ${won(unit)}원</small><input type="number" name="add_${k}" data-unit="${unit}" min="0" max="${max}" value="0" inputmode="numeric" aria-label="${n} 개수"></label>`
-    : `<label class="opt"><input type="checkbox" name="add_${k}" data-unit="${unit}">${n}<small>${won(unit)}원</small></label>`).join('');
+  const adds = Object.entries(PRO_ADDONS).map(([k, a]) => a.max > 1
+    ? `<label class="opt">${a.name}<small>${a.desc} · 개당 ${won(a.unit)}원</small><input type="number" name="add_${k}" data-unit="${a.unit}" min="0" max="${a.max}" value="0" inputmode="numeric" aria-label="${a.name} 개수"></label>`
+    : `<label class="opt"><input type="checkbox" name="add_${k}" data-unit="${a.unit}">${a.name}<small>${a.desc} · ${won(a.unit)}원</small></label>`).join('');
   return shell(`${s.name} 새 홈페이지`, `
 <style>
 .hero{position:relative;overflow:hidden;isolation:isolate;background:#0c0e12;color:#fff;border-radius:22px;padding:24px 18px 20px;margin-bottom:14px;box-shadow:0 20px 50px -20px rgba(12,14,18,.6)}
@@ -353,15 +353,15 @@ async function sianOrderPage(env, url, request) {
 <li><b>휴대폰에서 빠른 화면</b>모바일 손님을 기준으로 가볍게 만들었어요</li>
 <li><b>문의로 이어지는 구성</b>견적 폼과 원터치 전화로 새 손님이 들어오고 광고비는 줄어요</li>
 </ul>
-<div class="anchor"><span>보통 기업형 홈페이지 <s>100만원 이상</s></span><b>기본 무료부터</b></div></div>
+<div class="anchor"><span>보통 기업형 홈페이지 <s>100만원 이상</s></span><b>개발비 0원 · 월 1만원</b></div></div>
 ${loginBox}${lock ? '' : cmp}
 <form id="f" novalidate${lock ? ' hidden' : ''}>
 <div class="card"><label>어떻게 쓰실래요?</label><div class="pick">
-<label class="pk"><span class="t"><input type="radio" name="pick" value="free"${pick0 === 'free' ? ' checked' : ''}>지금 이대로 무료로 쓰기<em>0원</em></span><p>m.bizhelp.kr/${esc(s.slug)} 주소로 열어 두어요. 서버·SSL 비용 없음</p></label>
-<label class="pk"><span class="t"><input type="radio" name="pick" value="dom"${pick0 === 'dom' ? ' checked' : ''}>회사 주소(도메인)에 연결<em>50,000원</em></span><p>작업비 1회로 끝. 이후 서버·SSL 10년 무료, 만료 경고를 다시 볼 일이 없어요</p></label>
-<label class="pk"><span class="t"><input type="radio" name="pick" value="pro"${pick0 === 'pro' ? ' checked' : ''}>확장 기능·고급 제작<span class="badge">추천</span><em>290,000원부터</em></span><p>회원가입·로그인, 게시판·페이지 추가, 회사 사진·영상 채우기와 문구 맞춤, 검색·AI 노출 설정까지</p></label>
+<label class="pk"><span class="t"><input type="radio" name="pick" value="free"${pick0 === 'free' ? ' checked' : ''}>기본형 그대로 쓰기<em>월 ${won(PRO_BASE.monthly)}원</em></span><p>개발비 0원. m.bizhelp.kr/${esc(s.slug)} 주소로 열어요. 페이지 ${PRO_BASE.pages}개·게시판 ${PRO_BASE.boards}개 포함, 1년 계약</p></label>
+<label class="pk"><span class="t"><input type="radio" name="pick" value="dom"${pick0 === 'dom' ? ' checked' : ''}>기본형 + 회사 도메인 연결<em>+${won(PRO_ADDONS.dom.unit)}원</em></span><p>도메인 연결 작업비는 1회만. 보안 접속(SSL)은 유지비에 들어 있어요</p></label>
+<label class="pk"><span class="t"><input type="radio" name="pick" value="pro"${pick0 === 'pro' ? ' checked' : ''}>기본형 + 추가 개발<span class="badge">추천</span><em>필요한 것만</em></span><p>페이지·게시판 더하기, 회원가입·로그인, 쇼핑몰, 내 도메인을 골라 1회 개발비로 함께 결제해요</p></label>
 </div>
-<div id="pro"><p class="sub">제작 상품</p><div class="opts">${bases}</div><p class="sub">추가 옵션</p><div class="opts">${adds}</div></div>
+<div id="pro"><p class="sub">추가 개발 고르기</p><div class="opts">${adds}</div></div>
 <input type="hidden" name="tpl" value="sian-${esc(s.slug)}"></div>
 <div class="card">
 <div class="f"><label for="name">회사명 또는 이름</label><input type="text" id="name" name="name" autocomplete="organization" value="${esc(s.name)}" required></div>
@@ -379,22 +379,18 @@ ${card ? '<label class="opt"><input type="radio" name="method" value="card" chec
 <p class="note" style="text-align:center;margin-top:12px">이 시안의 게시를 원치 않으시면 <a href="mailto:psaksg@gmail.com?subject=${encodeURIComponent('[시안 삭제 요청] ' + s.name)}">메일 한 줄</a>만 주세요. 바로 내립니다.</p>
 </form>`, `
 const f=document.getElementById('f'),err=document.getElementById('err'),go=document.getElementById('go'),$=(i)=>document.getElementById(i),W=(n)=>n.toLocaleString('ko-KR');
-const AG={free:'무료 이용 안내를 위해 회사명·이메일을 수집·이용하는 데 동의합니다(1년 보관).',dom:'도메인 연결 진행을 위해 이름·연락처·이메일을 수집·이용하는 데 동의합니다(완료 후 1년 보관). 연결 작업 전에 취소하시면 전액 돌려드리고, 연결을 마친 뒤에는 환불되지 않아요.',pro:'제작 진행을 위해 이름·연락처·이메일을 수집·이용하는 데 동의합니다(완료 후 1년 보관). 자료를 보내시기 전에 취소하시면 착수금을 전액 돌려드리고, 제작을 시작한 뒤에는 진행한 만큼을 뺀 금액을 돌려드려요. 오픈 뒤에는 환불되지 않아요.'};
-const total=()=>{let t=+f.querySelector('[name=base]:checked').dataset.price;f.querySelectorAll('[name^=add_]').forEach(i=>{t+=(+i.dataset.unit)*(i.type==='checkbox'?(i.checked?1:0):Math.max(0,Math.min(+i.max,Math.floor(+i.value||0))))});return t};
-const sync=()=>{const p=f.pick.value;$('pro').hidden=p!=='pro';document.querySelectorAll('.paid').forEach(e=>e.hidden=p==='free');$('agT').textContent=AG[p];
-if(p==='free'){$('sumL').textContent='이용 금액';$('amt').textContent='0';$('sumN').textContent='서버·SSL 비용 없이 지금 주소로 계속 열어 두어요.';go.textContent='무료로 쓰기 신청'}
-else if(p==='dom'){$('sumL').textContent='결제 금액(1회)';$('amt').textContent='50,000';$('sumN').textContent='이후 서버·SSL 10년 무료. 도메인 구입비가 따로 들면 실비만 받아요.';go.textContent='50,000원 결제하기'}
-else{const t=total();$('sumL').textContent='지금 결제할 착수금';$('amt').textContent=W(t/2);$('sumN').textContent='제작비 총 '+W(t)+'원 중 절반이에요. 나머지는 오픈 전에 내시면 돼요. 게시판·페이지 개수는 상담 때 바꿀 수 있어요.';go.textContent='착수금 '+W(t/2)+'원 결제하기'}};
+const AGT='진행을 위해 이름·연락처·이메일을 수집·이용하는 데 동의합니다(계약 종료 후 1년 보관). 유지비는 월 ${won(PRO_BASE.monthly)}원, 최소 1년 계약이에요. 자료를 보내시기 전에 취소하시면 전액 돌려드리고, 오픈 뒤에는 남은 기간 유지비와 1회 비용을 돌려드리지 않아요.';
+const BASE=${PRO_BASE.price},DOM=${PRO_ADDONS.dom.unit};
+const addOf=(p)=>{if(p==='free')return{};if(p==='dom')return{dom:1};const o={};f.querySelectorAll('[name^=add_]').forEach(i=>{const q=i.type==='checkbox'?(i.checked?1:0):Math.max(0,Math.min(+i.max,Math.floor(+i.value||0)));if(q)o[i.name.slice(4)]=q});return o};
+const total=(p)=>{let t=BASE;const a=addOf(p);f.querySelectorAll('[name^=add_]').forEach(i=>{t+=(+i.dataset.unit)*(a[i.name.slice(4)]||0)});return t};
+const sync=()=>{const p=f.pick.value;$('pro').hidden=p!=='pro';$('agT').textContent=AGT;const t=total(p);
+$('sumL').textContent='지금 결제할 금액';$('amt').textContent=W(t);$('sumN').textContent='기본형 1년 유지비 '+W(BASE)+'원(월 '+W(BASE/12)+'원 × 12개월)'+(t>BASE?' + 1회 비용 '+W(t-BASE)+'원':'')+'. 개발비는 0원이에요.';go.textContent=W(t)+'원 결제하기'};
 f.addEventListener('change',sync);f.addEventListener('input',sync);sync();
 f.addEventListener('submit',async e=>{e.preventDefault();err.textContent='';const p=f.pick.value;
 if(!f.agree.checked){err.textContent='안내를 확인하고 동의해 주세요.';return}
 const label=go.textContent;go.disabled=true;go.textContent='처리 중...';
 try{let r,j;
-if(p==='free'){r=await fetch('/api/lead',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({name:f.name.value,email:f.email.value,message:'[시안 무료 이용 신청] '+f.name.value+' (${esc(s.slug)})',page:'m.bizhelp.kr/sian/${esc(s.slug)}/',website:f.website.value})});j=await r.json().catch(()=>({}));
-if(!r.ok||j.error)throw new Error(j.error||'잠시 뒤 다시 시도해 주세요.');
-f.innerHTML='<div class="card"><h2 style="margin:0 0 6px;font-size:20px">무료 이용 신청이 접수됐어요</h2><p class="lead" style="margin:0">평일 하루 안에 '+f.email.value.replace(/[<>&"]/g,'')+'로 안내 메일을 드릴게요.</p></div>';if(window.gtag)gtag('event','generate_lead',{method:'sian_free'});return}
-const add={};f.querySelectorAll('[name^=add_]').forEach(i=>add[i.name.slice(4)]=i.type==='checkbox'?(i.checked?1:0):+i.value||0);
-const d={plan:p==='dom'?'sian_dom':'sian_pro',base:f.base.value,add,tpl:f.tpl.value,name:f.name.value,phone:f.phone.value,email:f.email.value,method:f.method.value,agree:true,website:f.website.value};
+const d={plan:'pro',add:addOf(p),tpl:f.tpl.value,name:f.name.value,phone:f.phone.value,email:f.email.value,method:f.method.value,agree:true,website:f.website.value};
 r=await fetch('/api/order',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(d)});j=await r.json();
 if(!r.ok)throw new Error(j.error||'잠시 뒤 다시 시도해 주세요.');location.href=j.payurl||('/request/'+j.token)}
 catch(x){err.textContent=x.message;go.disabled=false;go.textContent=label}});`);
@@ -429,11 +425,11 @@ function orderPage(env, url, templates, request) {
   }).join('');
   return shell('결제하고 시작하기', `
 <h1>결제하고 바로 시작하기</h1>
-<p class="lead">유료는 <b>${won(PRO_BASE.price)}원부터</b>예요. 필요한 기능만 골라 더하면 돼요. 결제하기를 누르면 입금 안내와 함께 제작 의뢰서가 열리고, 착수금(제작비의 절반)이 확인되면 제작을 시작해요.</p>
+<p class="lead">사이트 제작 개발비는 <b>0원</b>, 서버 유지비는 <b>월 ${won(PRO_BASE.monthly)}원</b>(최소 1년 계약)이에요. 기본형에 페이지 ${PRO_BASE.pages}개와 게시판 ${PRO_BASE.boards}개가 들어 있고, 그 밖의 추가 개발과 내 도메인 연결만 1회 비용으로 더해요. 결제가 확인되면 제작 의뢰서가 열리고 바로 시작해요.</p>
 <form id="f" novalidate>
-<div class="card"><label>기본</label><div class="opts"><label class="opt add"><input type="radio" name="plan" value="pro" checked><span class="an"><b>${PRO_BASE.name} ${won(PRO_BASE.price)}원</b><small>${PRO_BASE.pages}페이지, 유료 템플릿(P번호) 포함</small></span></label></div>
-<label style="margin-top:16px">필요한 기능 더하기 <small style="font-weight:400">개수 제한 없이 나중에 더 늘릴 수 있어요</small></label><div class="opts">${adds}</div>
-${tpl ? `<p class="note">고른 템플릿: <b>${esc(tpl.title)}</b> (${esc(tpl.name)})${tpl.tier === 'pro' ? ' · 결제가 확인되면 신청서에서 바로 고를 수 있어요' : ''} · <a href="/templates/${esc(tpl.slug)}/" target="_blank" rel="noopener">미리보기</a></p>` : '<p class="note">템플릿은 신청서에서 고르셔도 돼요. <a href="/#templates">템플릿 보기</a></p>'}
+<div class="card"><label>기본</label><div class="opts"><label class="opt add"><input type="radio" name="plan" value="pro" checked><span class="an"><b>${PRO_BASE.name} · 개발비 0원 · 월 ${won(PRO_BASE.monthly)}원</b><small>페이지 ${PRO_BASE.pages}개, 게시판 ${PRO_BASE.boards}개, 템플릿 전부 선택 가능 · 1년 계약(${won(PRO_BASE.price)}원)</small></span></label></div>
+<label style="margin-top:16px">추가 개발·도메인 연결 <small style="font-weight:400">필요할 때만, 1회 비용</small></label><div class="opts">${adds}</div>
+${tpl ? `<p class="note">고른 템플릿: <b>${esc(tpl.title)}</b> (${esc(tpl.name)}) · <a href="/templates/${esc(tpl.slug)}/" target="_blank" rel="noopener">미리보기</a></p>` : '<p class="note">템플릿은 신청서에서 고르셔도 돼요. <a href="/#templates">템플릿 보기</a></p>'}
 <input type="hidden" name="tpl" value="${esc(tpl ? tpl.slug : '')}"></div>
 <div class="card">
 <div class="f"><label for="name">이름 또는 상호</label><input type="text" id="name" name="name" autocomplete="organization" required></div>
@@ -444,9 +440,9 @@ ${tpl ? `<p class="note">고른 템플릿: <b>${esc(tpl.title)}</b> (${esc(tpl.n
 ${card ? '<label class="opt"><input type="radio" name="method" value="card" checked>카드 결제<small>결제하면 바로 확인</small></label>' : ''}
 <label class="opt"><input type="radio" name="method" value="bank"${card ? '' : ' checked'}>계좌이체<small>${popbillReady(env) ? '입금하면 몇 분 안에 자동 확인' : '입금 뒤 영업시간 안에 확인해 드려요'}</small></label>
 </div></div>
-<div class="card"><div class="sum"><span>지금 결제할 착수금</span><b><span id="amt"></span>원</b></div>
-<p class="note">제작비 총 <b id="full"></b>원(<span id="lbl"></span>) 중 절반이에요. 나머지는 오픈 전에 내시면 돼요.</p></div>
-<div class="card"><label class="agree"><input type="checkbox" name="agree"><span>제작 상담과 진행을 위해 이름·연락처·이메일을 수집·이용하는 데 동의합니다(제작 완료 후 1년 보관). 자료를 보내시기 전에 취소하시면 착수금을 전액 돌려드리고, 제작을 시작한 뒤에는 진행한 만큼을 뺀 금액을 돌려드려요.</span></label></div>
+<div class="card"><div class="sum"><span>지금 결제할 금액</span><b><span id="amt"></span>원</b></div>
+<p class="note">기본형 1년 유지비 ${won(PRO_BASE.price)}원(월 ${won(PRO_BASE.monthly)}원 × ${PRO_BASE.months}개월)<span id="once"></span>. 개발비는 0원이에요. (<span id="lbl"></span>)<b id="full" hidden></b></p></div>
+<div class="card"><label class="agree"><input type="checkbox" name="agree"><span>제작과 운영을 위해 이름·연락처·이메일을 수집·이용하는 데 동의합니다(계약 종료 후 1년 보관). 유지비는 월 ${won(PRO_BASE.monthly)}원, 최소 1년 계약이에요. 자료를 보내시기 전에 취소하시면 전액 돌려드리고, 오픈 뒤에는 남은 기간 유지비와 1회 비용을 돌려드리지 않아요.</span></label></div>
 <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
 <button id="go">결제하기</button><p class="err" id="err" role="alert"></p>
 </form>`, proOrderScript);
@@ -458,8 +454,8 @@ const f=document.getElementById('f'),err=document.getElementById('err'),go=docum
 const BASE=${PRO_BASE.price},NM=${JSON.stringify(Object.fromEntries(Object.entries(PRO_ADDONS).map(([k,a])=>[k,a.name])))};
 const add=()=>{const o={};f.querySelectorAll('[name^=add_]').forEach(i=>{const k=i.name.slice(4),q=i.type==='checkbox'?(i.checked?1:0):Math.max(0,Math.min(+i.max,Math.floor(+i.value||0)));if(q)o[k]=q});return o};
 const sync=()=>{const a=add();let t=BASE;f.querySelectorAll('[name^=add_]').forEach(i=>{const q=a[i.name.slice(4)]||0;t+=q*(+i.dataset.unit)});
-document.getElementById('amt').textContent=W(t/2);document.getElementById('full').textContent=W(t);
-document.getElementById('lbl').textContent=['기본'].concat(Object.entries(a).map(([k,q])=>NM[k]+(q>1?' '+q:''))).join(' + ');go.textContent='착수금 '+W(t/2)+'원 결제하기'};
+document.getElementById('amt').textContent=W(t);document.getElementById('full').textContent=W(t);document.getElementById('once').textContent=t>BASE?' + 1회 비용 '+W(t-BASE)+'원':'';
+document.getElementById('lbl').textContent=['기본형'].concat(Object.entries(a).map(([k,q])=>NM[k]+(q>1?' '+q:''))).join(' + ');go.textContent=W(t)+'원 결제하기'};
 f.addEventListener('input',sync);f.addEventListener('change',sync);sync();
 f.addEventListener('submit',async e=>{e.preventDefault();err.textContent='';
 const d={plan:'pro',add:add(),tpl:f.tpl.value,name:f.name.value,phone:f.phone.value,email:f.email.value,method:f.method.value,agree:f.agree.checked,website:f.website.value};

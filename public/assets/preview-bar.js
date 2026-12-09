@@ -33,6 +33,6 @@
   // 유료 템플릿은 (번호는 화면에 안 보임) '결제하고 이 디자인 쓰기'로 바로 결제 화면에 간다
   fetch('/templates/codes.json').then((r) => r.json()).then((m) => {
     const c = m[slug]; if (!c) return;
-        if (c.tier === 'pro') { const a = bar.querySelector('.pb-c'); a.textContent = '결제하고 이 디자인 쓰기'; a.href = `/order?plan=tpl&tpl=${encodeURIComponent(slug)}&from=preview`; }
+        /* 2026-12-09~ 템플릿 잠금 없음: 유료 템플릿도 같은 버튼 */
   }).catch(() => {});
 })();

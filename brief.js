@@ -154,7 +154,7 @@ footer{font-size:12px;color:var(--sub);margin-top:28px;line-height:1.7}
 </style></head><body><main id="app"><div class="top"><b><a href="/" style="text-decoration:none">비즈헬프 웹솔루션</a></b><a href="/#faq">자주 묻는 질문</a></div>${body}
 <footer>운영 애드블스 · 대표 박서희 · 사업자등록번호 479-93-02093<br><a href="/terms">이용약관</a> · <a href="/privacy">개인정보처리방침</a></footer></main><script>${script}</script></body></html>`, { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'x-robots-tag': 'noindex' } });
 
-const payState = (o) => (o.status === 'paid' ? `착수금 ${won(o.amount)}원 확인(${o.paid_at || ''})` : `입금 확인 전 · 착수금 ${won(o.amount)}원 · 입금자명 ${o.depositor || '-'}`);
+const payState = (o) => (o.status === 'paid' ? `결제 ${won(o.amount)}원 확인(${o.paid_at || ''})` : `입금 확인 전 · 결제 금액 ${won(o.amount)}원 · 입금자명 ${o.depositor || '-'}`);
 const dataLines = (plan, data) => fieldsOf(plan).filter(([k]) => clean(data[k])).map(([k, label]) => `- ${label}: ${clean(data[k]).replace(/\n/g, '\n  ')}`);
 const fileLines = (files) => (files || []).map((f) => `- ${f.name}: ${f.url}`);
 
@@ -193,7 +193,7 @@ export function buildBrief(o, data) {
 /* ---------- 의뢰서 작성 화면 ---------- */
 function depositCard(o) {
   if (o.status === 'paid' || o.method !== 'bank') return '';
-  return `<div class="card pay"><b>${o.plan === 'sian' || o.plan === 'sian_dom' ? '결제 금액 입금 안내' : '착수금 입금 안내'}</b><p class="hint" style="margin:2px 0 8px">입금 확인 전이어도 의뢰서를 먼저 보내 주세요. 입금이 확인되면 바로 제작을 시작해요.</p>
+  return `<div class="card pay"><b>${o.plan === 'sian' || o.plan === 'sian_dom' || o.plan === 'pro' ? '결제 금액 입금 안내' : '착수금 입금 안내'}</b><p class="hint" style="margin:2px 0 8px">입금 확인 전이어도 의뢰서를 먼저 보내 주세요. 입금이 확인되면 바로 제작을 시작해요.</p>
 <div class="row"><span>계좌</span><b>${BANK.name} ${BANK.number}<button type="button" class="copy" data-c="${BANK.number.replace(/-/g, '')}">복사</button></b></div>
 <div class="row"><span>예금주</span><b>${BANK.holder}</b></div>
 <div class="row"><span>입금액</span><b>${won(o.amount)}원</b></div>

@@ -1,6 +1,6 @@
 // templates.json → 홈(public/index.html) 템플릿 카드·업종 칩·개수 문구를 다시 쓴다.
 //   node scripts/home-cards.mjs
-// 카드: <ul id="tpl-grid"> 안의 li.card 전부. 결제 전 선택이 제한되는 템플릿에는 자물쇠 표시.
+// 카드: <ul id="tpl-grid"> 안의 li.card 전부. 2026-12-09~ 잠금 없음(모든 템플릿 기본형에서 선택).
 // 썸네일 /img/shots/<slug>-d.webp(PC) · -m.webp(휴대폰)이 없으면 경고만 한다.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -28,7 +28,7 @@ const card = (t) => {
   return `      <li class="card${isPro ? ' is-pro' : ''}" data-cat="${esc(t.cat)}" data-kind="${esc(t.kind || 'one')}"${isPro ? ' data-tier="pro"' : ''}>
         <a class="card-dev" href="/templates/${t.slug}/" aria-label="${esc(t.name)} 템플릿 미리보기">
           <span class="bw"><span class="bw-bar" aria-hidden="true"><i></i><i></i><i></i><span class="bw-url">m.bizhelp.kr/templates/${t.slug}</span></span><span class="bw-img"><img src="/img/shots/${t.slug}-d.webp" width="640" height="400" alt="" loading="lazy" decoding="async"></span></span>
-          <span class="ph" aria-hidden="true"><img src="/img/shots/${t.slug}-m.webp" width="300" height="650" alt="" loading="lazy" decoding="async"></span>${isPro ? '\n          <span class="tier-badge tier-lock" role="img" aria-label="결제 후 선택 가능"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg></span>' : ''}
+          <span class="ph" aria-hidden="true"><img src="/img/shots/${t.slug}-m.webp" width="300" height="650" alt="" loading="lazy" decoding="async"></span>
         </a>
         <div class="card-body">
           <p class="card-name">예시 업체 · ${esc(t.name)} <span class="kind-tag">${KIND[t.kind] || '한 페이지'}</span></p>
@@ -49,7 +49,7 @@ h = h.slice(0, start) + '<ul class="cards" id="tpl-grid">\n' + sorted.map(card).
 const cats = CAT_ORDER.filter((c) => list.some((t) => t.cat === c));
 const chips = [`<button type="button" class="chip is-on" data-cat="all" aria-pressed="true">전체<span>${list.length}</span></button>`,
   ...cats.map((c) => `<button type="button" class="chip" data-cat="${esc(c)}" aria-pressed="false">${esc(c)}<span>${list.filter((t) => t.cat === c).length}</span></button>`),
-  `<button type="button" class="chip" data-cat="pro" aria-pressed="false" aria-label="결제 후 선택 가능한 템플릿 ${pro.length}종"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg><span>${pro.length}</span></button>`];
+  `<button type="button" class="chip" data-cat="pro" aria-pressed="false">프리미엄 <span>${pro.length}</span></button>`];
 h = h.replace(/(<div class="chips" role="group" aria-label="업종 고르기">)[\s\S]*?(\n\s*<\/div>)/, (m, a, b) => `${a}\n        ${chips.join('\n        ')}${b}`);
 
 // 개수 문구: '템플릿 N종' 류

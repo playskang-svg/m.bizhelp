@@ -39,14 +39,14 @@
   /* ---------- 경로로 읽고 쓰기 ---------- */
   const get = (p) => p.split('.').reduce((o, k) => (o == null ? o : o[k]), S);
   const KIND_L = { one: '한 페이지', multi: '여러 페이지', shop: '쇼핑몰', landing: '랜딩' };
-  const proOk = () => !!CFG.paid; // 유료 템플릿은 결제(주문 결제완료) 확인된 회원만
+  const proOk = () => true; // 2026-12-09~ 템플릿 잠금 없음: 모든 템플릿을 기본형에서 고른다
   const isPro = (slug) => CFG.templates.find((t) => t.slug === slug)?.tier === 'pro';
   // 요금(서버 pricing.js 를 /api/prd/config 로 받음). 무료: 4페이지까지·게시판·로그인·쇼핑몰 없음 / 유료: 기본 + 옵션
-  const PRICE = () => CFG.price || { freeMax: 4, base: { name: '유료 제작', price: 290000, pages: 5 }, addons: {} };
+  const PRICE = () => CFG.price || { freeMax: 6, base: { name: '기본형', price: 120000, pages: 6, boards: 1, monthly: 10000, months: 12, dev: 0 }, addons: {} };
   const won = (n) => `${Number(n).toLocaleString('ko-KR')}원`;
   const AD = () => (S.add && typeof S.add === 'object' ? S.add : (S.add = {}));
   const pageCount = () => (S.pageType === 'multi' ? S.menus.filter((m) => m.on).length || 1 : 1);
-  const freeBlocks = () => { const P = PRICE(), n = pageCount(), o = []; if (S.pageType === 'shop') o.push(['쇼핑몰은 유료예요', 4]); if (n > P.freeMax) o.push([`무료는 ${P.freeMax}페이지까지예요(지금 ${n}페이지)`, 4]); if (isPro(S.design.template)) o.push(['고른 템플릿이 유료(P번호)예요', 6]); return o; };
+  const freeBlocks = () => []; // 기본형 하나로 바뀌어 막는 것이 없다(추가분은 비용으로 더함)
   const proCalc = () => { const P = PRICE(), a = AD(), n = pageCount(), minPage = Math.max(0, n - P.base.pages);
     const q = { page: Math.max(+a.page || 0, minPage), board: Math.max(0, +a.board || 0), login: a.login ? 1 : 0, shop: S.pageType === 'shop' ? 1 : 0, dom: S.domain.type && S.domain.type !== 'free' ? 1 : 0 };
     let total = P.base.price; const items = [];
@@ -144,7 +144,7 @@ ${Q('SNS·쓰고 있는 주소', '있는 것만', `<div class="sns">${D.SNS.map(
     return `<div class="card">${head('4단계', '어떤 메뉴를 넣을까요?', `${esc(S.cat.label)} 업종에 맞는 메뉴를 미리 골라 두었어요. 빼거나 더하고, 화살표로 순서를 바꾸세요.`)}
 ${Q('메뉴', '선택', `<div class="menus">${S.menus.map((m, n) => `<div class="mi${m.on ? '' : ' off'}"><input type="checkbox" id="mn-${n}" data-act="mon" data-v="${n}"${m.on ? ' checked' : ''}><label class="ml" for="mn-${n}">${esc(m.label)}</label>${m.custom ? `<button type="button" class="ghost" style="padding:4px 10px" data-act="mdel" data-v="${n}">삭제</button>` : ''}<span class="mv"><button type="button" data-act="mup" data-v="${n}" aria-label="위로"${n ? '' : ' disabled'}>↑</button><button type="button" data-act="mdown" data-v="${n}" aria-label="아래로"${n < S.menus.length - 1 ? '' : ' disabled'}>↓</button></span></div>`).join('')}</div>
 <div class="f" style="display:flex;gap:6px"><input type="text" id="m-new" maxlength="20" placeholder="메뉴 이름 직접 추가"><button type="button" class="ghost" data-act="madd">추가</button></div>`)}
-${Q('페이지 구조', '선택', `<div class="cards"><button type="button" class="opt" data-act="pick" data-k="pageType" data-v="one" aria-pressed="${S.pageType === 'one'}"><b>한 페이지 스크롤형</b><span>무료 가능 · 메뉴가 한 화면에 차례로</span></button><button type="button" class="opt" data-act="pick" data-k="pageType" data-v="multi" aria-pressed="${S.pageType === 'multi'}"><b>메뉴별 여러 페이지</b><span>무료는 ${PRICE().freeMax}페이지까지 · 메뉴마다 한 페이지</span></button><button type="button" class="opt" data-act="pick" data-k="pageType" data-v="shop" aria-pressed="${S.pageType === 'shop'}"><b>쇼핑몰형</b><span>유료 · 상품 목록·상세·주문까지</span></button><button type="button" class="opt" data-act="pick" data-k="pageType" data-v="landing" aria-pressed="${S.pageType === 'landing'}"><b>랜딩(신청 한 화면)</b><span>무료 가능 · 이벤트·상담 신청에 집중</span></button></div>${S.pageType === 'multi' ? `<p class="note">켠 메뉴 하나가 한 페이지예요. 지금 <b>${pageCount()}페이지</b>${pageCount() > PRICE().freeMax ? ` · 무료는 ${PRICE().freeMax}페이지까지라 유료로 진행돼요` : ' · 무료로 만들 수 있어요'}.</p>` : S.pageType === 'shop' ? '<p class="note">쇼핑몰은 유료로 진행돼요.</p>' : ''}`)}
+${Q('페이지 구조', '선택', `<div class="cards"><button type="button" class="opt" data-act="pick" data-k="pageType" data-v="one" aria-pressed="${S.pageType === 'one'}"><b>한 페이지 스크롤형</b><span>기본형 · 메뉴가 한 화면에 차례로</span></button><button type="button" class="opt" data-act="pick" data-k="pageType" data-v="multi" aria-pressed="${S.pageType === 'multi'}"><b>메뉴별 여러 페이지</b><span>기본 ${PRICE().base.pages}페이지까지 · 메뉴마다 한 페이지</span></button><button type="button" class="opt" data-act="pick" data-k="pageType" data-v="shop" aria-pressed="${S.pageType === 'shop'}"><b>쇼핑몰형</b><span>추가 개발 · 상품 목록·상세·주문까지</span></button><button type="button" class="opt" data-act="pick" data-k="pageType" data-v="landing" aria-pressed="${S.pageType === 'landing'}"><b>랜딩(신청 한 화면)</b><span>기본형 · 이벤트·상담 신청에 집중</span></button></div>${S.pageType === 'multi' ? `<p class="note">켠 메뉴 하나가 한 페이지예요. 지금 <b>${pageCount()}페이지</b>${pageCount() > PRICE().base.pages ? ` · 기본 ${PRICE().base.pages}페이지를 넘는 ${pageCount() - PRICE().base.pages}페이지는 추가 개발비가 붙어요` : ' · 기본형에 들어가요'}.</p>` : S.pageType === 'shop' ? '<p class="note">쇼핑몰은 추가 개발(1회 비용)로 진행돼요.</p>' : ''}`)}
 </div>`;
   }
 
@@ -156,7 +156,7 @@ ${Q('페이지 구조', '선택', `<div class="cards"><button type="button" clas
       const dis = v === 'ai' && (m.real || aiFull);
       return `<button type="button" class="chip" data-act="pmode" data-m="${m.key}" data-v="${v}" aria-pressed="${c.photoMode === v}"${dis ? ' disabled' : ''}>${l}</button>`;
     }).join('')}</div>
-${m.real ? '<p class="note">이 메뉴는 실제 모습을 보여 줘야 해서 AI 이미지를 쓰지 않아요. 실제 사진을 올리거나 나중에 보내 주세요.</p>' : aiFull ? `<p class="note">AI 이미지는 무료로 메뉴 ${AI_MAX}곳까지 요청할 수 있어요. 유료형 상담 고객은 제한이 없어요.</p>` : ''}
+${m.real ? '<p class="note">이 메뉴는 실제 모습을 보여 줘야 해서 AI 이미지를 쓰지 않아요. 실제 사진을 올리거나 나중에 보내 주세요.</p>' : aiFull ? `<p class="note">AI 이미지는 메뉴 ${AI_MAX}곳까지 요청할 수 있어요. 더 필요하면 메일로 알려 주세요.</p>` : ''}
 ${c.photoMode === 'upload' ? `<div class="thumbs">${c.photos.map((id) => `<div class="th"><img src="${PREV[id] || `/api/prd/file/${id}`}" alt=""><button type="button" data-act="phdel" data-m="${m.key}" data-v="${id}" aria-label="사진 빼기">×</button></div>`).join('')}${c.photos.length < 6 ? `<label class="drop">+ 사진<br>(최대 6장)<input type="file" accept="image/*" multiple hidden data-up="${m.key}"></label>` : ''}</div>` : ''}
 ${c.photoMode === 'ai' ? `<div class="ai-box">제작할 때 <b>${esc(m.label)}</b>에 어울리는 AI 예시 이미지를 만들어 넣어요. 실제 사진이 아니라는 표시를 붙여요.${F('원하는 장면 (선택)', inp(`content.${m.key}.aiPrompt`, { ph: '넣고 싶은 장면을 짧게 (분위기·색·대상)', max: 120 }))}</div>` : ''}
 ${c.photoMode === 'stock' ? '<p class="note">저작권 걱정 없는 무료 이미지 중에서 제작 담당이 골라 넣어요.</p>' : ''}
@@ -181,7 +181,7 @@ ${c.photoMode === 'later' ? '<p class="note">신청 뒤 받은 메일에 답장�
     if (m.type === 'location') {
       if (c.map === undefined) c.map = '네이버 지도';
       return `${F('주소', inp('biz.addr', { ph: '도로명 주소', max: 100, ac: 'street-address' }), '8단계 사업자 정보의 주소와 같이 쓰여요.')}
-${F('지도 넣기 <span class="free-tag">무료 포함</span>', `${chips(`${k}.map`, ['네이버 지도', '카카오맵', '지도 없이'], { multi: false })}${c.map && c.map !== '지도 없이' ? inp(`${k}.mapUrl`, { type: 'url', ph: c.map === '카카오맵' ? '카카오맵 공유 링크 (선택)' : '네이버 지도 공유 링크 naver.me/... (선택)', max: 200 }) : ''}`, '링크가 없어도 주소로 찾아 지도와 길찾기 버튼을 넣어 드려요.')}
+${F('지도 넣기 <span class="free-tag">기본 포함</span>', `${chips(`${k}.map`, ['네이버 지도', '카카오맵', '지도 없이'], { multi: false })}${c.map && c.map !== '지도 없이' ? inp(`${k}.mapUrl`, { type: 'url', ph: c.map === '카카오맵' ? '카카오맵 공유 링크 (선택)' : '네이버 지도 공유 링크 naver.me/... (선택)', max: 200 }) : ''}`, '링크가 없어도 주소로 찾아 지도와 길찾기 버튼을 넣어 드려요.')}
 ${F('주차', chips(`${k}.park`, ['주차 가능', '주변 유료주차', '주차 불가'], { multi: false }))}${F('대중교통', inp(`${k}.transit`, { ph: '가까운 역·정류장에서 오는 길', max: 80 }))}`;
     }
     if (S.cat?.key === 'estate' && (m.key === 'listings' || m.key === 'agent')) return '<div class="warn">매물을 광고할 때는 중개사무소 이름·주소·연락처·등록번호와 대표 중개사 이름을 함께 적어야 해요(공인중개사법). 사업자 정보 단계에 적어 주시면 제작 때 넣어 드려요.</div>';
@@ -215,7 +215,7 @@ ${typeBlock(m)}${m.type !== 'contact' ? photoBlock(m) : ''}</div></details>`; })
     const card = (t) => { const isP = t.tier === 'pro', lock = isP && !proOk(); return `<div class="tpw${isP ? ' pro' : ''}"><button type="button" class="tp${lock ? ' locked' : ''}" data-act="${lock ? 'paypro' : 'pick'}" data-k="design.template" data-v="${t.slug}" aria-pressed="${S.design.template === t.slug}" aria-label="${esc(t.name)} 템플릿${lock ? ' · 결제 후 선택 가능' : ''}"><img src="/img/shots/${t.slug}-m.webp" alt="" loading="lazy" onerror="this.style.visibility='hidden'">${lock ? `<span class="tpl-lock" aria-hidden="true"><svg viewBox="0 0 16 16" width="15" height="15"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v7h-9z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span>` : ''}<div><b>${esc(t.name)}</b>${esc(t.title)}<em class="tpk">${KIND_L[t.kind] || '한 페이지'}</em></div></button><a class="tpv" href="/templates/${t.slug}/" target="_blank" rel="noopener">미리보기</a></div>`; };
     const chosen = CFG.templates.find((t) => t.slug === S.design.template);
     return `<div class="card">${head('6단계', '디자인', '옆으로 넘기며 마음에 드는 템플릿을 고르세요. 색·글꼴·사진·섹션 순서는 업체에 맞게 바꿔 드려요.')}
-${Q('템플릿', '선택', `${chosen ? `<p class="tpl-pick">고른 템플릿 <b>${esc(chosen.name)}</b></p>` : ''}<div class="tpstrip"><button type="button" class="tps-b prev" data-act="tpscroll" data-v="-1" aria-label="앞 템플릿">‹</button><div class="tpls" id="tpls">${mixed.map(card).join('')}</div><button type="button" class="tps-b next" data-act="tpscroll" data-v="1" aria-label="다음 템플릿">›</button></div><p class="note">${proOk() ? '결제가 확인돼 잠긴 템플릿도 고를 수 있어요.' : '자물쇠가 있는 템플릿은 결제 후 선택할 수 있어요. 누르면 결제 화면으로 이동해요.'}</p>`, { note: '골라 두지 않으면 제작 담당이 업종에 맞는 것을 추천해 드려요.' })}${Q('분위기', '선택', chips('design.mood', D.MOODS, { multi: false }))}
+${Q('템플릿', '선택', `${chosen ? `<p class="tpl-pick">고른 템플릿 <b>${esc(chosen.name)}</b></p>` : ''}<div class="tpstrip"><button type="button" class="tps-b prev" data-act="tpscroll" data-v="-1" aria-label="앞 템플릿">‹</button><div class="tpls" id="tpls">${mixed.map(card).join('')}</div><button type="button" class="tps-b next" data-act="tpscroll" data-v="1" aria-label="다음 템플릿">›</button></div><p class="note">모든 템플릿을 기본형에서 고를 수 있어요.</p>`, { note: '골라 두지 않으면 제작 담당이 업종에 맞는 것을 추천해 드려요.' })}${Q('분위기', '선택', chips('design.mood', D.MOODS, { multi: false }))}
 ${Q('대표색', '선택', `<div class="colors">${D.COLORS.map((c) => `<button type="button" class="sw" style="background:${c}" data-act="pick" data-k="design.color" data-v="${c}" aria-pressed="${S.design.color === c}" aria-label="색 ${c}"></button>`).join('')}<input type="color" data-k="design.color" value="${S.design.color || '#1f3a5f'}" aria-label="직접 고르기"><span class="note" style="margin:0">로고 색에 맞추고 싶으면 로고를 올려 주세요.</span></div>`)}
 ${Q('로고', '업로드', `${chips('design.logoMode', ['올리기', '상호 글자로 만들어 주세요'].map((x) => x), { multi: false })}${S.design.logoMode !== '상호 글자로 만들어 주세요' ? `<div class="thumbs">${S.design.logo ? `<div class="th"><img src="${PREV[S.design.logo] || `/api/prd/file/${S.design.logo}`}" alt=""><button type="button" data-act="logodel" aria-label="로고 빼기">×</button></div>` : '<label class="drop">+ 로고<input type="file" accept="image/*" hidden data-up="__logo"></label>'}</div>` : ''}`)}
 ${Q('참고하고 싶은 사이트', '단답', inp('design.refUrl', { type: 'url', ph: 'https://', max: 200 }))}
@@ -230,7 +230,7 @@ ${Q('참고하고 싶은 사이트', '단답', inp('design.refUrl', { type: 'url
     return `<div class="card">${head('7단계', '연락처와 문의 방법', '휴대폰과 이메일은 여기서 한 번만 적으면 돼요.')}
 ${Q('연락처', '한 번만 입력', `<div class="row2 stack">${F(`휴대폰 *${au.phone ? '<span class="auto-tag">자동 입력됨</span>' : ''}`, inp('contact.phone', { type: 'tel', ph: '010-0000-0000', max: 13, ac: 'tel', mode: 'tel', auto: au.phone }))}${F(`이메일 *${au.email ? '<span class="auto-tag">자동 입력됨</span>' : ''}`, inp('contact.email', { type: 'email', ph: 'name@example.com', max: 100, ac: 'email', mode: 'email', auto: au.email }))}</div>${!CFG.member ? '<button type="button" class="ghost wide" data-act="join" style="margin:4px 0 0">카카오·네이버·Google로 가입하고 자동 입력</button>' : ''}`, { req: true, note: '홈페이지 대표 연락처, 맨 아래 사업자 정보, 신청자 연락처, 문의 알림에 모두 이 값이 들어가요.' })}
 ${Q('손님이 연락할 방법', '선택 · 복수', `<div class="chips">${D.CHANNELS.map(([k, l]) => `<button type="button" class="chip" data-act="tog" data-k="contact.channels" data-v="${k}" aria-pressed="${has(k)}">${l}</button>`).join('')}</div>`)}
-${Q('홈페이지에 넣을 기능 <span class="free-tag">무료 포함</span>', '선택 · 복수', chips('contact.widgets', D.WIDGETS), { note: '무료로 신청해도 들어가요. 네이버 지도는 사업장 주소로 넣어 드려요.' })}
+${Q('홈페이지에 넣을 기능 <span class="free-tag">기본 포함</span>', '선택 · 복수', chips('contact.widgets', D.WIDGETS), { note: '기본형에 들어가요. 네이버 지도는 사업장 주소로 넣어 드려요.' })}
 ${has('kakao') ? F('카카오톡 채널 주소', inp('contact.kakao', { type: 'url', ph: 'https://pf.kakao.com/...', max: 200 })) : ''}
 ${has('booking') ? F('네이버 예약 주소', inp('contact.booking', { type: 'url', ph: 'https://booking.naver.com/...', max: 200 })) : ''}
 ${has('form') ? Q('문의폼 항목', '선택 · 복수', chips('contact.formFields', D.FORM_FIELDS)) : ''}
@@ -307,20 +307,20 @@ ${Q('개발자에게 전할 말', '서술', `${area('applicant.note', { ph: '앞
       if (m.type !== 'contact') rows.push([`${m.label} · 사진`, { files: c.photoMode === 'upload' ? c.photos : [], note: c.photoMode === 'upload' ? (c.photos.length ? '' : '사진 없음') : `${PM_L[c.photoMode]}${c.photoMode === 'ai' ? ' (AI 예시 표시)' + (c.aiPrompt ? ' · ' + c.aiPrompt : '') : ''}` }]);
       return rows;
     });
-    const modeL = { free: '무료로 신청', pro: '유료로 신청', sian: '시안 먼저 받기' }[S.mode] || '';
+    const modeL = { free: '기본형으로 신청', pro: '기본형으로 신청', sian: '시안 먼저 받기' }[S.mode] || '';
     const domL = { free: '무료 주소', connect: '가진 도메인 연결', buy: '도메인 새로 구매 상담' }[dm.type] || '';
     const prd = [
       { h: '1. 개요', rows: [['상호', b.name], ['업종', S.cat?.key === 'etc' ? `기타 / ${S.catOther || '미입력'}` : [S.cat?.label, S.sub?.label === '기타' ? S.subOther : S.sub?.label].filter(Boolean).join(' / ')], ['홈페이지 목적', S.goals], ['한 줄 소개', b.tagline], ['영업 지역', [b.region1, b.region2].filter(Boolean).join(' ')], ['주요 고객', b.customers], ['업력', b.years], ['SNS·쓰고 있는 주소', D.SNS.map(([k, l]) => (b.sns?.[k] ? `${l}: ${snsUrl(k, b.sns[k])}` : '')).filter(Boolean)]] },
       { h: '2. 정보 구조', rows: [['페이지 구조', { one: '한 페이지 스크롤형', multi: '메뉴별 여러 페이지', shop: '쇼핑몰형', landing: '랜딩(신청 한 화면)' }[S.pageType] || '한 페이지 스크롤형'], ['메뉴(순서대로)', onMenus().map((m) => m.label)]] },
       { h: '3. 메뉴별 콘텐츠', rows: content },
-      { h: '4. 디자인', rows: [['템플릿', tpl ? `${tpl.name} (${tpl.title})${tpl.tier === 'pro' ? ' · 유료' : ' · 무료'} · /templates/${tpl.slug}/` : ''], ['분위기', d.mood], ['대표색', d.color], ['로고', d.logoMode === '상호 글자로 만들어 주세요' ? '상호 글자로 만들어 주세요' : { files: d.logo ? [d.logo] : [], note: d.logo ? '' : '없음' }], ['참고 사이트', d.refUrl]] },
-      { h: '5. 문의 연결', rows: [['연결 수단', ct.channels.map((k) => chL[k])], ['대표 전화', ct.phone], ['카카오톡 채널', ct.kakao], ['네이버 예약', ct.booking], ['문의 이메일', ct.email], ['문의폼 항목', ct.channels.includes('form') ? ct.formFields : []], ['홈페이지 기능(무료)', ct.widgets || ['네이버 지도', '전화 바로 걸기 버튼']], ['지도', onMenus().filter((m) => m.type === 'location').map((m) => { const c = C(m.key); return `${c.map || '네이버 지도'}${c.mapUrl ? ' · ' + c.mapUrl : ''}`; })], ['알림 받을 곳', ct.notify]] },
+      { h: '4. 디자인', rows: [['템플릿', tpl ? `${tpl.name} (${tpl.title}) · /templates/${tpl.slug}/` : ''], ['분위기', d.mood], ['대표색', d.color], ['로고', d.logoMode === '상호 글자로 만들어 주세요' ? '상호 글자로 만들어 주세요' : { files: d.logo ? [d.logo] : [], note: d.logo ? '' : '없음' }], ['참고 사이트', d.refUrl]] },
+      { h: '5. 문의 연결', rows: [['연결 수단', ct.channels.map((k) => chL[k])], ['대표 전화', ct.phone], ['카카오톡 채널', ct.kakao], ['네이버 예약', ct.booking], ['문의 이메일', ct.email], ['문의폼 항목', ct.channels.includes('form') ? ct.formFields : []], ['홈페이지 기능(기본 포함)', ct.widgets || ['네이버 지도', '전화 바로 걸기 버튼']], ['지도', onMenus().filter((m) => m.type === 'location').map((m) => { const c = C(m.key); return `${c.map || '네이버 지도'}${c.mapUrl ? ' · ' + c.mapUrl : ''}`; })], ['알림 받을 곳', ct.notify]] },
       { h: '6. 사업자 정보(푸터)', rows: [['상호', z.name], ['대표자', z.ceo], ['사업자등록번호', z.bizno], ['사업장 주소', z.addr], ['대표전화', z.tel], ['이메일', z.email], ['온라인 판매', z.isShop ? '예' : '아니요'], ...(z.isShop ? [['통신판매업 신고번호', z.mailorder], ['개인정보 보호책임자', z.privacy]] : []), ['주소·전화 공개', z.showAddr ? '공개' : '비공개']] },
       { h: '7. 검색 노출', rows: [['검색어', S.seo.keywords], ['이미 등록한 곳', S.seo.registered], ['경쟁·참고 업체', S.seo.competitors]] },
       { h: '8. 도메인', rows: [['방식', domL], ['주소', dm.type === 'free' ? (dm.slug ? `https://m.bizhelp.kr/h/${dm.slug}` : '') : dm.domain], ...(dm.type === 'connect' ? [['구매처', dm.registrar], ['DNS 설정', dm.dns]] : []), ['추가 비용', extra ? `${extra.toLocaleString('ko-KR')}원` : '0원']] },
       { h: '9. 신청자', rows: [['이름', a.name], ['이메일', a.email], ['연락처', a.phone], ['연락 받기 편한 시간', a.time], ['가입 경로', a.provider ? { kakao: '카카오', naver: '네이버', google: 'Google', apple: 'Apple', email: '이메일' }[a.provider] || a.provider : '비회원'], ['자동 입력', Object.keys(a.auto || {}).filter((k) => a.auto[k]).map((k) => ({ email: '이메일', phone: '연락처', name: '이름' })[k])]] },
       { h: '10. 개발자에게 전할 말', rows: [['메모', a.note], ['첨부', { files: a.files.map((f) => f.id), note: a.files.length ? a.files.map((f) => f.name).join(', ') : '없음' }]] },
-      { h: '11. 진행 방식·비용', rows: [['진행 방식', modeL], ...(S.mode === 'pro' ? (() => { const c = proCalc(); return [['유료 기본', `${PRICE().base.name} ${won(PRICE().base.price)} (${PRICE().base.pages}페이지·유료 템플릿 포함)`], ['더한 기능', c.items.map(([, ad, v]) => `${ad.name}${ad.max > 1 ? ` ${v}개` : ''} ${won(ad.unit * v)}`)], ['비용', `총 ${won(c.total)} (착수금 절반 결제 후 제작)`]]; })() : [['비용', ['0원', extra ? `도메인 ${extra.toLocaleString('ko-KR')}원` : ''].filter(Boolean).join(' + ')]])] },
+      { h: '11. 진행 방식·비용', rows: [['진행 방식', modeL], ...(S.mode === 'pro' ? (() => { const c = proCalc(); return [['기본형', `개발비 0원 · 유지비 월 ${won(PRICE().base.monthly)} × ${PRICE().base.months}개월 = ${won(PRICE().base.price)} (${PRICE().base.pages}페이지·게시판 ${PRICE().base.boards}개 포함)`], ['추가 개발·도메인(1회)', c.items.map(([, ad, v]) => `${ad.name}${ad.max > 1 ? ` ${v}개` : ''} ${won(ad.unit * v)}`)], ['비용', `총 ${won(c.total)} (결제 후 제작)`]]; })() : [['비용', ['0원', extra ? `도메인 ${extra.toLocaleString('ko-KR')}원` : ''].filter(Boolean).join(' + ')]])] },
     ];
     const missing = prd.flatMap((s) => s.rows.filter(([, v]) => (Array.isArray(v) ? !v.length : typeof v === 'string' ? !v : false)).map(([k]) => `${s.h.replace(/^\d+\.\s*/, '')} · ${k}`));
     prd.push({ h: '12. 추후 확인할 항목', rows: [['목록', missing.slice(0, 40)]] });
@@ -339,7 +339,6 @@ ${Q('개발자에게 전할 말', '서술', `${area('applicant.note', { ph: '앞
     else if (d.type === 'free' && !d.slugOk) miss.push(['무료 주소 확인', 10]);
     else if (d.type === 'connect' && !/\.[a-z]{2,}$/i.test(d.domain.trim())) miss.push(['연결할 도메인', 10]);
     if (!S.mode) miss.push(['진행 방식', 12]);
-    if (S.mode === 'free') freeBlocks().filter(([, st]) => st !== 6).forEach(([l, st]) => miss.push([l, st]));
     return miss;
   }
   function dd(v) {
@@ -351,12 +350,12 @@ ${Q('개발자에게 전할 말', '서술', `${area('applicant.note', { ph: '앞
     const P = PRICE(), c = proCalc(), ads = P.addons;
     const stp = (k, v, min) => `<span class="stp"><button type="button" data-act="addq" data-k="${k}" data-v="-1" aria-label="${esc(ads[k].name)} 줄이기"${v <= min ? ' disabled' : ''}>−</button><output>${v}</output><button type="button" data-act="addq" data-k="${k}" data-v="1" aria-label="${esc(ads[k].name)} 늘리기">+</button></span>`;
     const row = (k, ctl, note) => ads[k] ? `<div class="ad"><div><b>${esc(ads[k].name)}</b><small>${esc(note || ads[k].desc)} · ${ads[k].max > 1 ? '개당 ' : ''}${won(ads[k].unit)}</small></div>${ctl}</div>` : '';
-    return `<div class="adds"><p class="adds-h">필요한 기능 더하기 <small>기본 ${P.base.pages}페이지·유료 템플릿 포함, 개수 제한 없이 늘릴 수 있어요</small></p>
+    return `<div class="adds"><p class="adds-h">추가 개발 더하기 <small>기본 ${P.base.pages}페이지·게시판 ${P.base.boards}개는 포함, 그 밖에 필요한 것만 1회 비용으로</small></p>
 ${row('page', stp('page', c.q.page, c.minPage), c.minPage ? `지금 ${c.n}페이지라 ${c.minPage}페이지는 자동으로 더했어요` : '')}
 ${row('board', stp('board', c.q.board, 0))}
 ${row('login', `<button type="button" class="tg" data-act="addtog" data-k="login" aria-pressed="${!!c.q.login}">${c.q.login ? '넣음' : '넣기'}</button>`)}
 ${row('shop', S.pageType === 'shop' ? '<span class="auto">포함</span>' : '<button type="button" class="tg" data-act="go" data-v="4">쇼핑몰형 고르기</button>', S.pageType === 'shop' ? '쇼핑몰형을 골라 포함됐어요' : '')}
-${row('dom', c.q.dom ? '<span class="auto">포함</span>' : '<button type="button" class="tg" data-act="go" data-v="10">주소 고르기</button>', c.q.dom ? '10단계에서 내 도메인을 골라 포함됐어요' : '무료 주소를 쓰면 0원, 내 도메인이면 더해져요')}
+${row('dom', c.q.dom ? '<span class="auto">포함</span>' : '<button type="button" class="tg" data-act="go" data-v="10">주소 고르기</button>', c.q.dom ? '10단계에서 내 도메인을 골라 포함됐어요' : '무료 주소(m.bizhelp.kr/h/상호)를 쓰면 0원, 내 도메인이면 연결 작업비가 1회 더해져요')}
 </div>`;
   }
   function stepReview() {
@@ -365,13 +364,11 @@ ${row('dom', c.q.dom ? '<span class="auto">포함</span>' : '<button type="butto
     const fee = (n) => `${n.toLocaleString('ko-KR')}원`;
     return `<div class="card">${head('12단계', '확인하고 신청하세요', '아래가 제작 담당에게 그대로 전달되는 신청서(PRD)예요. ‘고치기’를 누르면 그 단계로 바로 가요.')}
 ${Q('진행 방식', '선택', `<div class="cards">
-<button type="button" class="opt" data-act="pick" data-k="mode" data-v="free" aria-pressed="${S.mode === 'free'}"><b>무료로 신청</b><span>0원 · ${PRICE().freeMax}페이지까지, 게시판·로그인 없음</span></button>
-<button type="button" class="opt" data-act="pick" data-k="mode" data-v="pro" aria-pressed="${S.mode === 'pro'}"><b>유료로 신청</b><span>${won(PRICE().base.price)}부터 · 필요한 기능을 골라 더해요</span></button>
+<button type="button" class="opt" data-act="pick" data-k="mode" data-v="pro" aria-pressed="${S.mode === 'pro'}"><b>기본형으로 신청</b><span>개발비 0원 · 월 ${won(PRICE().base.monthly)}(1년 계약) · ${PRICE().base.pages}페이지·게시판 ${PRICE().base.boards}개 포함</span></button>
 <button type="button" class="opt" data-act="pick" data-k="mode" data-v="sian" aria-pressed="${S.mode === 'sian'}"><b>시안만 먼저 받기</b><span>첫 화면을 보고 결정</span></button></div>`, { req: true })}
-${S.mode === 'free' && freeBlocks().length ? `<div class="miss"><b>무료로는 안 되는 것이 있어요:</b> ${freeBlocks().map(([l, st]) => `<button type="button" data-act="go" data-v="${st}">${esc(l)}</button>`).join(', ')} · <button type="button" data-act="pick" data-k="mode" data-v="pro">유료로 바꾸기</button></div>` : ''}
 ${S.mode === 'pro' ? addView() : ''}
-<div class="cost">${S.mode === 'pro' ? (() => { const c = proCalc(); return `<div><span>${esc(PRICE().base.name)} (${PRICE().base.pages}페이지)</span><b>${won(PRICE().base.price)}</b></div>${c.items.map(([, ad, v]) => `<div><span>${esc(ad.name)}${ad.max > 1 ? ` ${v}개` : ''}</span><b>+ ${won(ad.unit * v)}</b></div>`).join('')}<div class="sum"><span>제작비 총</span><span>${won(c.total)}</span></div><div><span>신청 뒤 착수금(절반)</span><b>${won(c.total / 2)}</b></div>`; })()
-  : `<div><span>${S.mode === 'sian' ? '시안' : '무료'}</span><b>0원</b></div>${extra ? `<div><span>도메인 연결</span><b>+ ${fee(extra)}</b></div>` : ''}<div class="sum"><span>지금 확정 금액</span><span>${fee(extra)}</span></div>`}</div>
+<div class="cost">${S.mode === 'pro' ? (() => { const c = proCalc(); return `<div><span>개발비</span><b>0원</b></div><div><span>${esc(PRICE().base.name)} 유지비 월 ${won(PRICE().base.monthly)} × ${PRICE().base.months}개월</span><b>${won(PRICE().base.price)}</b></div>${c.items.map(([, ad, v]) => `<div><span>${esc(ad.name)}${ad.max > 1 ? ` ${v}개` : ''}</span><b>+ ${won(ad.unit * v)}</b></div>`).join('')}<div class="sum"><span>신청 뒤 결제 금액</span><span>${won(c.total)}</span></div>`; })()
+  : `<div><span>시안</span><b>0원</b></div>${extra ? `<div><span>도메인 연결</span><b>+ ${fee(extra)}</b></div>` : ''}<div class="sum"><span>지금 확정 금액</span><span>${fee(extra)}</span></div>`}</div>
 ${miss.length ? `<div class="miss"><b>신청하려면 ${miss.length}가지가 더 필요해요:</b> ${miss.map(([l, s]) => `<button type="button" data-act="go" data-v="${s}">${l}</button>`).join(', ')}</div>` : ''}
 ${S.applicant.auto?.phone || S.applicant.auto?.email ? `<p class="note">가입한 계정에서 가져온 연락처예요: <b>${esc(S.applicant.phone)}</b> · ${esc(S.applicant.email)}. 이 연락처로 연락드려요.</p>` : ''}
 <div class="prd">${prd.map((s, n) => `<h3>${esc(s.h)}${STEP_OF_SECTION[n] && n < 10 ? `<button type="button" data-act="go" data-v="${n === 0 ? 3 : STEP_OF_SECTION[n]}">고치기</button>` : ''}</h3><dl>${s.rows.map(([k, v]) => `<dt>${esc(k)}</dt>${dd(v)}`).join('')}</dl>`).join('')}</div>
@@ -380,8 +377,8 @@ ${S.applicant.auto?.phone || S.applicant.auto?.email ? `<p class="note">가입�
   function doneView() {
     const r = S.done;
     return `<div class="card done"><div class="ck">✓</div><h2 class="st-h">신청이 접수됐어요</h2>
-<p>${esc(r.email)} 로 접수 확인과 신청서 사본을 보냈어요.<br>${r.mode === 'free' ? '담당자가 신청서대로 홈페이지를 만들어, 완성되면 주소를 메일로 보내 드려요.' : r.mode === 'sian' ? '담당자가 첫 화면 시안을 만들어 메일로 보내 드려요.' : '결제가 확인되면 바로 만들기 시작하고, 궁금한 점은 메일로 연락드려요.'}</p>
-${r.pay ? `<p>제작비 총 <b>${won(r.total)}</b>이에요. 착수금 <b>${won(r.total / 2)}</b>을 결제하시면 바로 만들기 시작해요.</p><p><a class="btn" href="${esc(r.pay)}">착수금 결제하기</a></p>` : ''}
+<p>${esc(r.email)} 로 접수 확인과 신청서 사본을 보냈어요.<br>${false ? '담당자가 신청서대로 홈페이지를 만들어, 완성되면 주소를 메일로 보내 드려요.' : r.mode === 'sian' ? '담당자가 첫 화면 시안을 만들어 메일로 보내 드려요.' : '결제가 확인되면 바로 만들기 시작하고, 궁금한 점은 메일로 연락드려요.'}</p>
+${r.pay ? `<p>결제 금액은 <b>${won(r.total)}</b>이에요(개발비 0원, 기본형 1년 유지비${r.total > PRICE().base.price ? ' + 추가 개발·도메인 1회 비용' : ''}). 결제하시면 바로 만들기 시작해요.</p><p><a class="btn" href="${esc(r.pay)}">결제하기</a></p>` : ''}
 <p><a class="${r.pay ? 'ghost' : 'btn'}" href="${esc(r.view)}" target="_blank">신청서 보기 · PDF 저장</a></p>
 ${!CFG.member ? `<p class="note">이 신청을 내 계정에 연결하려면 <button type="button" class="sug-b" data-act="join" style="padding:0">간편가입</button> 하세요. 다음 신청 때 연락처가 자동으로 들어가요.</p>` : ''}
 <p><button type="button" class="ghost" data-act="restart">새 신청서 쓰기</button></p></div>`;
@@ -665,7 +662,7 @@ ${!CFG.member ? `<p class="note">이 신청을 내 계정에 연결하려면 <bu
     const qs = new URLSearchParams(location.search);
     try { CFG = { ...CFG, ...(await (await fetch('/api/prd/config', { cache: 'no-store' })).json()) }; } catch {}
   // 결제 뒤 돌아오면(?paid=<slug> 또는 저장된 payTpl) 그 유료 템플릿을 골라 둔다. 결제 확인 전이면 유료 선택을 풀어 둔다
-  { const back = new URLSearchParams(location.search).get('paid') || S.payTpl; if (CFG.paid && back && isPro(back)) { S.design.template = back; S.payTpl = ''; save(); } else if (!CFG.paid && isPro(S.design.template)) { S.design.template = ''; save(); } }
+  { const back = new URLSearchParams(location.search).get('paid') || S.payTpl; if (CFG.paid && back && isPro(back)) { S.design.template = back; S.payTpl = ''; save(); } if (S.mode === 'free') { S.mode = 'pro'; save(); } }
     if (CFG.member) {
       // 다른 기기에서 쓰던 내용: 이 기기에 쓴 게 없으면 서버 것을 가져온다
       const empty = !S.cat && !S.basic.name;
