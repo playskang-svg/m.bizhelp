@@ -8,6 +8,7 @@ import { freeRoutes } from './free.js';
 import { prdRoutes } from './prd.js';
 import { chatRoutes } from './chat.js';
 import { seoCheckRoutes } from './seo-check.js';
+import { trafficRoutes, injectTracker } from './traffic.js';
 export { FreeMailer } from './free.js'; // Durable Object(wrangler.jsonc FREE_MAILER)
 
 const MAX_BODY_BYTES = 12_000;
@@ -121,7 +122,7 @@ export default {
       url.protocol = 'https:';
       return new Response(null, { status: 301, headers: { location: url.toString(), 'strict-transport-security': HSTS } });
     }
-    const res = await route(request, env, ctx, url);
+    const res = injectTracker(request, url, await route(request, env, ctx, url)); // 유입 분석 수집 스크립트(/traffic)
     const out = new Response(res.body, res);
     out.headers.set('strict-transport-security', HSTS);
     return out;
@@ -134,6 +135,8 @@ async function route(request, env, ctx, url) {
       const rest = url.pathname.replace(/^\/+|\/+$/g, '');
       return Response.redirect(`https://m.bizhelp.kr/partner${rest ? '/' + rest : ''}${url.search}`, 301);
     }
+    const tr = await trafficRoutes(request, env, url, ctx); // 유입 분석(/t.js, /t, /traffic)
+    if (tr) return tr;
     if (url.pathname === '/api/lead') {
       return request.method === 'POST' ? lead(request, env, url, ctx) : json({ error: '허용되지 않은 요청이에요.' }, 405);
     }
