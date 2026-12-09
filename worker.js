@@ -75,7 +75,7 @@ async function lead(request, env, url, ctx) {
   if (tos && env.FORM_URL && env.FORM_SECRET) {
     const name = clip(body?.name, 50), msg = clip(body?.message, 1000);
     const text = [msg, '', `담당자: ${name || '-'}`, `이메일: ${email}`, `전화: ${phone || '-'}`, `페이지: https://m.bizhelp.kr${page.replace(/^https?:\/\/[^/]+/, '')}`].join('\n');
-    const send = Promise.all(tos.map((to) => fetch(env.FORM_URL, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ secret: env.FORM_SECRET, action: 'mail', to, replyTo: email, name: '어울림마당 홈페이지', subject: `[출강 문의] ${name || email}`, text, html: `<div style="font:15px/1.7 sans-serif">${text.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]).replace(/\n/g, '<br>')}</div>` }) }).then((r) => r.json()).catch((e) => ({ ok: false, error: String(e) }))))
+    const send = Promise.all(tos.map((to) => fetch(env.FORM_URL, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ secret: env.FORM_SECRET, action: 'mail', to, replyTo: email, name: '어울림마당 홈페이지', subject: `[비즈헬프] 어울림마당 출강 문의 · ${name || email}`, text, html: `<div style="font:15px/1.7 sans-serif">${text.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]).replace(/\n/g, '<br>')}</div>` }) }).then((r) => r.json()).catch((e) => ({ ok: false, error: String(e) }))))
       .then((rs) => rs.forEach((r, i) => { if (!r?.ok) console.error('lead mail', tos[i], r?.error); }));
     if (ctx) ctx.waitUntil(send); else await send;
   }
