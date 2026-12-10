@@ -9,7 +9,7 @@
 //   GET  /prd/<token>             PRD 문서 보기·인쇄(PDF 저장)
 //   GET  /h/<slug>/               PRD로 만든 사이트(public/h/<slug>/, sites.json) → 없으면 예전 무료형 페이지(free_pages)
 // 테이블 sql/prd.sql. 운영 D1에 먼저 실행한다.
-import { FREE_MAX_PAGES, PRO_BASE, PRO_ADDONS, proTotal, freeBlocks, pageCountOf, LANDING } from './pricing.js';
+import { FREE_MAX_PAGES, PRO_BASE, PRO_ADDONS, proTotal, freeBlocks, pageCountOf, LANDING, LANDINGS, landingOf } from './pricing.js';
 import templates from './templates.json';
 import { esc, json, html } from './orders.js';
 import { toSlug, romanize, SLUG_RE, DEMOS, memberOf, servePage } from './free.js';
@@ -59,7 +59,7 @@ async function config(request, env) {
     member: m ? { name: m.name, phone: m.phone, email: m.email } : null,
     pending: p ? { provider: p.p, label: PROVIDERS[p.p]?.label || p.p, name: p.name, email: p.email, phone: p.phone || '', fixed: !!(p.email && p.v) } : null,
     domainFee: DOMAIN_FEE,
-    price: { freeMax: FREE_MAX_PAGES, base: PRO_BASE, addons: PRO_ADDONS, landing: LANDING },
+    price: { freeMax: FREE_MAX_PAGES, base: PRO_BASE, addons: PRO_ADDONS, landing: LANDING, landings: LANDINGS },
   });
 }
 
@@ -218,10 +218,10 @@ export function parsePrd(body) {
     domain = clip(dm.domain, 100).toLowerCase().replace(/^https?:\/\//, '').replace(/^www\./, '').replace(/\/.*$/, '');
     if (!DOMAIN_RE.test(domain)) return { error: '연결할 도메인 주소를 확인해 주세요. 예) mycompany.co.kr', step: 10, field: 'domain' };
   }
-  // 2026-12-09~: 무료/유료 구분 없이 기본형(개발비 0원·월 9,900원) 하나. 예전 'free' 답은 기본형(pro)으로 받는다
-  const mode = d.mode === 'free' ? 'pro' : ['pro', 'sian', 'landing'].includes(d.mode) ? d.mode : '';
-  if (mode === 'landing' && !['one', 'landing'].includes(d.pageType)) return { error: '랜딩페이지 기본형은 한 페이지형(한 페이지 스크롤·랜딩)만 돼요. 페이지 구조를 바꾸거나 기본형으로 신청해 주세요.', step: 4 };
-  if (mode === 'landing') d.add = { dom: domainType === 'free' ? 0 : 1 };
+  // 2026-12-10~: 홈페이지 기본형(개발비 0원·월 29,900원) + 랜딩 기본형·고급형(개발비 1회). 예전 'free' 답은 기본형(pro)으로 받는다
+  const mode = d.mode === 'free' ? 'pro' : ['pro', 'sian', 'landing', 'landing_pro'].includes(d.mode) ? d.mode : '';
+  if ((mode === 'landing' || mode === 'landing_pro') && !['one', 'landing'].includes(d.pageType)) return { error: '랜딩페이지는 한 페이지형(한 페이지 스크롤·랜딩)만 돼요. 페이지 구조를 바꾸거나 기본형으로 신청해 주세요.', step: 4 };
+  if (mode === 'landing' || mode === 'landing_pro') d.add = { dom: domainType === 'free' ? 0 : 1 };
   if (!mode) return { error: '진행 방식을 골라 주세요.', step: 12 };
   const tpl = templates.find((t) => t.slug === d.design?.template);
   const needPaid = false; // 템플릿 잠금 없음(2026-12-09): 모든 템플릿을 기본형에서 고를 수 있다
@@ -288,10 +288,11 @@ async function submit(request, env, url, ctx, readBody) {
   if (member && !member.phone) ctx.waitUntil(env.LEADS.prepare("UPDATE free_members SET phone = ?, updated_at = datetime('now') WHERE id = ? AND phone = ''").bind(v.phone, member.id).run().catch(() => {}));
 
   const view = `${url.origin}/prd/${token}`;
-  const isLand = v.mode === 'landing';
-  const land = isLand ? LANDING.price + (v.domainType === 'free' ? 0 : PRO_ADDONS.dom.unit) : 0;
-  const costs = isLand ? `${LANDING.name} 총 ${land.toLocaleString('ko-KR')}원(유지비 0원)` : v.pro ? `${v.pro.label} · 총 ${v.pro.total.toLocaleString('ko-KR')}원` : [v.mode === 'sian' ? '시안 먼저(무료)' : '무료 0원', v.extra ? `도메인 연결 ${v.extra.toLocaleString('ko-KR')}원` : ''].filter(Boolean).join(' + ');
-  const pay = isLand ? (land ? `/order?plan=landing${v.domainType === 'free' ? '' : '&add_dom=1'}${v.d.design?.template ? `&tpl=${encodeURIComponent(v.d.design.template)}` : ''}&from=prd` : '') : v.pro ? `/order?plan=pro${Object.entries(v.pro.add).map(([k, q]) => `&add_${k}=${q}`).join('')}${v.d.design?.template ? `&tpl=${encodeURIComponent(v.d.design.template)}` : ''}&from=prd` : '';
+  const isLand = v.mode === 'landing' || v.mode === 'landing_pro';
+  const LD = landingOf(v.mode);
+  const land = isLand ? LD.price + (v.domainType === 'free' ? 0 : PRO_ADDONS.dom.unit) : 0;
+  const costs = isLand ? `${LD.name} 총 ${land.toLocaleString('ko-KR')}원(개발비 1회, 유지비 0원)` : v.pro ? `${v.pro.label} · 총 ${v.pro.total.toLocaleString('ko-KR')}원` : [v.mode === 'sian' ? '시안 먼저(무료)' : '무료 0원', v.extra ? `도메인 연결 ${v.extra.toLocaleString('ko-KR')}원` : ''].filter(Boolean).join(' + ');
+  const pay = isLand ? (land ? `/order?plan=landing${v.mode === 'landing_pro' ? '&tier=premium' : ''}${v.domainType === 'free' ? '' : '&add_dom=1'}${v.d.design?.template ? `&tpl=${encodeURIComponent(v.d.design.template)}` : ''}&from=prd` : '') : v.pro ? `/order?plan=pro${Object.entries(v.pro.add).map(([k, q]) => `&add_${k}=${q}`).join('')}${v.d.design?.template ? `&tpl=${encodeURIComponent(v.d.design.template)}` : ''}&from=prd` : '';
   ctx.waitUntil(env.LEADS.prepare('INSERT INTO leads (name, phone, email, message, page) VALUES (?, ?, ?, ?, ?)')
     .bind(v.name || v.bizName, v.phone, v.email, `홈페이지 PRD 신청 · ${v.bizName}(${v.cat}) · ${costs} · ${v.domainType === 'free' ? `m.bizhelp.kr/h/${v.slug}` : v.domain || '도메인 구매 상담'} · ${view}${v.note ? ` · 메모: ${v.note.slice(0, 300)}` : ''}`, `${url.origin}/free`).run().catch(() => {}));
   ctx.waitUntil(sendPrdMails(env, { ...v, view, costs, pay, origin: url.origin, id: row.id }).catch(() => {}));
@@ -309,7 +310,7 @@ async function sendPrdMails(env, o) {
   const btn = (href, label) => `<p style="margin:0 0 8px"><a href="${esc(href)}" style="display:inline-block;background:#d23f0a;color:#fff;text-decoration:none;font-weight:700;padding:14px 26px;border-radius:10px">${esc(label)}</a></p>`;
   const wrap = (s) => `<div style="font:16px/1.7 -apple-system,'Malgun Gothic',sans-serif;color:#18191b;max-width:560px;margin:0 auto;padding:24px 16px">${s}</div>`;
   const addr = o.domainType === 'free' ? `m.bizhelp.kr/h/${o.slug}` : o.domain || '도메인 구매 상담';
-  const next = o.mode === 'landing' ? (o.pay ? `${o.costs}으로 접수했어요. 결제하시면 바로 만들기 시작해요: ${o.origin}${o.pay}` : `${o.costs}으로 접수했어요. 담당자가 신청서대로 랜딩페이지를 만들어, 완성되면 주소를 이 메일로 보내 드려요.`) : o.pro ? `기본형(개발비 0원, 유지비 월 9,900원·1년 계약) 총 ${o.pro.total.toLocaleString('ko-KR')}원(${o.pro.label})으로 접수했어요. 결제하시면 바로 만들기 시작해요: ${o.origin}${o.pay}` : o.mode === 'free' ? '담당자가 신청서대로 홈페이지를 만들어, 완성되면 주소를 이 메일로 보내 드려요.'
+  const next = (o.mode === 'landing' || o.mode === 'landing_pro') ? (o.pay ? `${o.costs}으로 접수했어요. 결제하시면 바로 만들기 시작해요: ${o.origin}${o.pay}` : `${o.costs}으로 접수했어요. 담당자가 신청서대로 랜딩페이지를 만들어, 완성되면 주소를 이 메일로 보내 드려요.`) : o.pro ? `기본형(개발비 0원, 서버유지비 월 ${PRO_BASE.monthly.toLocaleString('ko-KR')}원·1년 계약) 총 ${o.pro.total.toLocaleString('ko-KR')}원(${o.pro.label})으로 접수했어요. 결제하시면 바로 만들기 시작해요: ${o.origin}${o.pay}` : o.mode === 'free' ? '담당자가 신청서대로 홈페이지를 만들어, 완성되면 주소를 이 메일로 보내 드려요.'
     : o.mode === 'sian' ? '담당자가 첫 화면 시안을 만들어 이 메일로 보내 드려요.' : '담당자가 1영업일 안에 연락드려요.';
   let err = '';
   try {

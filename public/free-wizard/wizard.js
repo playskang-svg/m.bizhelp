@@ -42,7 +42,9 @@
   const proOk = () => true; // 2026-12-09~ 템플릿 잠금 없음: 모든 템플릿을 기본형에서 고른다
   const isPro = (slug) => CFG.templates.find((t) => t.slug === slug)?.tier === 'pro';
   // 요금(서버 pricing.js 를 /api/prd/config 로 받음). 무료: 4페이지까지·게시판·로그인·쇼핑몰 없음 / 유료: 기본 + 옵션
-  const PRICE = () => CFG.price || { freeMax: 6, base: { name: '기본형', price: 118800, pages: 5, boards: 1, monthly: 9900, months: 12, dev: 0 }, addons: {} };
+  const PRICE = () => CFG.price || { freeMax: 6, base: { name: '기본형', price: 358800, pages: 5, boards: 1, monthly: 29900, months: 12, dev: 0 }, addons: {} };
+  const isLandM = (m) => m === 'landing' || m === 'landing_pro';
+  const LANDP = (m) => (PRICE().landings || {})[m === 'landing_pro' ? 'premium' : 'basic'] || (m === 'landing_pro' ? { name: '랜딩페이지 고급형', list: 100000, price: 80000 } : { name: '랜딩페이지 기본형', list: 60000, price: 30000 });
   const won = (n) => `${Number(n).toLocaleString('ko-KR')}원`;
   const AD = () => (S.add && typeof S.add === 'object' ? S.add : (S.add = {}));
   const pageCount = () => (S.pageType === 'multi' ? S.menus.filter((m) => m.on).length || 1 : 1);
@@ -307,8 +309,8 @@ ${Q('개발자에게 전할 말', '서술', `${area('applicant.note', { ph: '앞
       if (m.type !== 'contact') rows.push([`${m.label} · 사진`, { files: c.photoMode === 'upload' ? c.photos : [], note: c.photoMode === 'upload' ? (c.photos.length ? '' : '사진 없음') : `${PM_L[c.photoMode]}${c.photoMode === 'ai' ? ' (AI 예시 표시)' + (c.aiPrompt ? ' · ' + c.aiPrompt : '') : ''}` }]);
       return rows;
     });
-    const modeL = { free: '기본형으로 신청', pro: '기본형으로 신청', landing: '랜딩페이지 기본형', sian: '시안 먼저 받기' }[S.mode] || '';
-    const LD = PRICE().landing || { name: '랜딩페이지(원페이지) 기본형', price: 50000 };
+    const modeL = { free: '기본형으로 신청', pro: '기본형으로 신청', landing: '랜딩페이지 기본형', landing_pro: '랜딩페이지 고급형', sian: '시안 먼저 받기' }[S.mode] || '';
+    const LD = LANDP(S.mode);
     const domL = { free: '무료 주소', connect: '가진 도메인 연결', buy: '도메인 새로 구매 상담' }[dm.type] || '';
     const prd = [
       { h: '1. 개요', rows: [['상호', b.name], ['업종', S.cat?.key === 'etc' ? `기타 / ${S.catOther || '미입력'}` : [S.cat?.label, S.sub?.label === '기타' ? S.subOther : S.sub?.label].filter(Boolean).join(' / ')], ['홈페이지 목적', S.goals], ['한 줄 소개', b.tagline], ['영업 지역', [b.region1, b.region2].filter(Boolean).join(' ')], ['주요 고객', b.customers], ['업력', b.years], ['SNS·쓰고 있는 주소', D.SNS.map(([k, l]) => (b.sns?.[k] ? `${l}: ${snsUrl(k, b.sns[k])}` : '')).filter(Boolean)]] },
@@ -321,7 +323,7 @@ ${Q('개발자에게 전할 말', '서술', `${area('applicant.note', { ph: '앞
       { h: '8. 도메인', rows: [['방식', domL], ['주소', dm.type === 'free' ? (dm.slug ? `https://m.bizhelp.kr/h/${dm.slug}` : '') : dm.domain], ...(dm.type === 'connect' ? [['구매처', dm.registrar], ['DNS 설정', dm.dns]] : []), ['추가 비용', extra ? `${extra.toLocaleString('ko-KR')}원` : '0원']] },
       { h: '9. 신청자', rows: [['이름', a.name], ['이메일', a.email], ['연락처', a.phone], ['연락 받기 편한 시간', a.time], ['가입 경로', a.provider ? { kakao: '카카오', naver: '네이버', google: 'Google', apple: 'Apple', email: '이메일' }[a.provider] || a.provider : '비회원'], ['자동 입력', Object.keys(a.auto || {}).filter((k) => a.auto[k]).map((k) => ({ email: '이메일', phone: '연락처', name: '이름' })[k])]] },
       { h: '10. 개발자에게 전할 말', rows: [['메모', a.note], ['첨부', { files: a.files.map((f) => f.id), note: a.files.length ? a.files.map((f) => f.name).join(', ') : '없음' }]] },
-      { h: '11. 진행 방식·비용', rows: [['진행 방식', modeL], ...(S.mode === 'landing' ? [['비용', `제작비 ${won(LD.price)}${extra ? ` + 도메인 연결 ${won(extra)}` : ''} (유지비 0원)`]] : S.mode === 'pro' ? (() => { const c = proCalc(); return [['기본형', `개발비 0원 · 유지비 월 ${won(PRICE().base.monthly)} × ${PRICE().base.months}개월 = ${won(PRICE().base.price)} (${PRICE().base.pages}페이지·게시판 ${PRICE().base.boards}개 포함)`], ['추가 개발·도메인(1회)', c.items.map(([, ad, v]) => `${ad.name}${ad.max > 1 ? ` ${v}개` : ''} ${won(ad.unit * v)}`)], ['비용', `총 ${won(c.total)} (결제 후 제작)`]]; })() : [['비용', ['0원', extra ? `도메인 ${extra.toLocaleString('ko-KR')}원` : ''].filter(Boolean).join(' + ')]])] },
+      { h: '11. 진행 방식·비용', rows: [['진행 방식', modeL], ...(isLandM(S.mode) ? [['비용', `개발비 ${won(LD.price)}${extra ? ` + 도메인 연결 ${won(extra)}` : ''} (유지비 0원)`]] : S.mode === 'pro' ? (() => { const c = proCalc(); return [['기본형', `개발비 0원 · 유지비 월 ${won(PRICE().base.monthly)} × ${PRICE().base.months}개월 = ${won(PRICE().base.price)} (${PRICE().base.pages}페이지·게시판 ${PRICE().base.boards}개 포함)`], ['추가 개발·도메인(1회)', c.items.map(([, ad, v]) => `${ad.name}${ad.max > 1 ? ` ${v}개` : ''} ${won(ad.unit * v)}`)], ['비용', `총 ${won(c.total)} (결제 후 제작)`]]; })() : [['비용', ['0원', extra ? `도메인 ${extra.toLocaleString('ko-KR')}원` : ''].filter(Boolean).join(' + ')]])] },
     ];
     const missing = prd.flatMap((s) => s.rows.filter(([, v]) => (Array.isArray(v) ? !v.length : typeof v === 'string' ? !v : false)).map(([k]) => `${s.h.replace(/^\d+\.\s*/, '')} · ${k}`));
     prd.push({ h: '12. 추후 확인할 항목', rows: [['목록', missing.slice(0, 40)]] });
@@ -366,10 +368,10 @@ ${row('dom', c.q.dom ? '<span class="auto">포함</span>' : '<button type="butto
     return `<div class="card">${head('12단계', '확인하고 신청하세요', '아래가 제작 담당에게 그대로 전달되는 신청서(PRD)예요. ‘고치기’를 누르면 그 단계로 바로 가요.')}
 ${Q('진행 방식', '선택', `<div class="cards">
 <button type="button" class="opt" data-act="pick" data-k="mode" data-v="pro" aria-pressed="${S.mode === 'pro'}"><b>기본형으로 신청</b><span>개발비 0원 · 월 ${won(PRICE().base.monthly)}(1년 계약) · ${PRICE().base.pages}페이지·게시판 ${PRICE().base.boards}개 포함</span></button>
-${['one', 'landing'].includes(S.pageType) ? `<button type="button" class="opt" data-act="pick" data-k="mode" data-v="landing" aria-pressed="${S.mode === 'landing'}"><b>랜딩페이지 기본형</b><span>한 페이지 · 제작비 ${won((PRICE().landing || {}).price || 50000)} 1회 · 유지비 0원</span></button>` : ''}
+${['one', 'landing'].includes(S.pageType) ? ['landing_pro', 'landing'].map((m) => { const L = LANDP(m); return `<button type="button" class="opt" data-act="pick" data-k="mode" data-v="${m}" aria-pressed="${S.mode === m}"><b>${esc(L.name)}${m === 'landing_pro' ? ' · 추천' : ''}</b><span>한 페이지 · 개발비 <s>${won(L.list)}</s> ${won(L.price)} · 유지비 0원</span></button>`; }).join('') : ''}
 <button type="button" class="opt" data-act="pick" data-k="mode" data-v="sian" aria-pressed="${S.mode === 'sian'}"><b>시안만 먼저 받기</b><span>첫 화면을 보고 결정</span></button></div>`, { req: true })}
 ${S.mode === 'pro' ? addView() : ''}
-<div class="cost">${S.mode === 'landing' ? `<div><span>${esc((PRICE().landing || {}).name || '랜딩페이지 기본형')}</span><b>${won((PRICE().landing || {}).price || 50000)}</b></div>${extra ? `<div><span>도메인 연결 기술료</span><b>+ ${fee(extra)}</b></div>` : ''}<div><span>월 유지비</span><b>0원</b></div><div class="sum"><span>신청 뒤 결제 금액</span><span>${won(((PRICE().landing || {}).price || 50000) + extra)}</span></div>` : S.mode === 'pro' ? (() => { const c = proCalc(); return `<div><span>개발비</span><b>0원</b></div><div><span>${esc(PRICE().base.name)} 유지비 월 ${won(PRICE().base.monthly)} × ${PRICE().base.months}개월</span><b>${won(PRICE().base.price)}</b></div>${c.items.map(([, ad, v]) => `<div><span>${esc(ad.name)}${ad.max > 1 ? ` ${v}개` : ''}</span><b>+ ${won(ad.unit * v)}</b></div>`).join('')}<div class="sum"><span>신청 뒤 결제 금액</span><span>${won(c.total)}</span></div>`; })()
+<div class="cost">${isLandM(S.mode) ? `<div><span>${esc(LANDP(S.mode).name)} 개발비 <s>${won(LANDP(S.mode).list)}</s></span><b>${won(LANDP(S.mode).price)}</b></div>${extra ? `<div><span>도메인 연결 기술료</span><b>+ ${fee(extra)}</b></div>` : ''}<div><span>월 유지비</span><b>0원</b></div><div class="sum"><span>신청 뒤 결제 금액</span><span>${won(LANDP(S.mode).price + extra)}</span></div>` : S.mode === 'pro' ? (() => { const c = proCalc(); return `<div><span>개발비</span><b>0원</b></div><div><span>${esc(PRICE().base.name)} 유지비 월 ${won(PRICE().base.monthly)} × ${PRICE().base.months}개월</span><b>${won(PRICE().base.price)}</b></div>${c.items.map(([, ad, v]) => `<div><span>${esc(ad.name)}${ad.max > 1 ? ` ${v}개` : ''}</span><b>+ ${won(ad.unit * v)}</b></div>`).join('')}<div class="sum"><span>신청 뒤 결제 금액</span><span>${won(c.total)}</span></div>`; })()
   : `<div><span>시안</span><b>0원</b></div>${extra ? `<div><span>도메인 연결</span><b>+ ${fee(extra)}</b></div>` : ''}<div class="sum"><span>지금 확정 금액</span><span>${fee(extra)}</span></div>`}</div>
 ${miss.length ? `<div class="miss"><b>신청하려면 ${miss.length}가지가 더 필요해요:</b> ${miss.map(([l, s]) => `<button type="button" data-act="go" data-v="${s}">${l}</button>`).join(', ')}</div>` : ''}
 ${S.applicant.auto?.phone || S.applicant.auto?.email ? `<p class="note">가입한 계정에서 가져온 연락처예요: <b>${esc(S.applicant.phone)}</b> · ${esc(S.applicant.email)}. 이 연락처로 연락드려요.</p>` : ''}
@@ -380,7 +382,7 @@ ${S.applicant.auto?.phone || S.applicant.auto?.email ? `<p class="note">가입�
     const r = S.done;
     return `<div class="card done"><div class="ck">✓</div><h2 class="st-h">신청이 접수됐어요</h2>
 <p>${esc(r.email)} 로 접수 확인과 신청서 사본을 보냈어요.<br>${false ? '담당자가 신청서대로 홈페이지를 만들어, 완성되면 주소를 메일로 보내 드려요.' : r.mode === 'sian' ? '담당자가 첫 화면 시안을 만들어 메일로 보내 드려요.' : '결제가 확인되면 바로 만들기 시작하고, 궁금한 점은 메일로 연락드려요.'}</p>
-${r.pay ? `<p>결제 금액은 <b>${won(r.total)}</b>이에요(${r.mode === 'landing' ? '랜딩페이지 제작비 1회, 유지비 0원' : `개발비 0원, 기본형 1년 유지비${r.total > PRICE().base.price ? ' + 추가 개발·도메인 1회 비용' : ''}`}). 결제하시면 바로 만들기 시작해요.</p><p><a class="btn" href="${esc(r.pay)}">결제하기</a></p>` : ''}
+${r.pay ? `<p>결제 금액은 <b>${won(r.total)}</b>이에요(${isLandM(r.mode) ? '랜딩페이지 개발비 1회, 유지비 0원' : `개발비 0원, 기본형 1년 유지비${r.total > PRICE().base.price ? ' + 추가 개발·도메인 1회 비용' : ''}`}). 결제하시면 바로 만들기 시작해요.</p><p><a class="btn" href="${esc(r.pay)}">결제하기</a></p>` : ''}
 <p><a class="${r.pay ? 'ghost' : 'btn'}" href="${esc(r.view)}" target="_blank">신청서 보기 · PDF 저장</a></p>
 ${!CFG.member ? `<p class="note">이 신청을 내 계정에 연결하려면 <button type="button" class="sug-b" data-act="join" style="padding:0">간편가입</button> 하세요. 다음 신청 때 연락처가 자동으로 들어가요.</p>` : ''}
 <p><button type="button" class="ghost" data-act="restart">새 신청서 쓰기</button></p></div>`;
