@@ -9,6 +9,7 @@ import { prdRoutes } from './prd.js';
 import { chatRoutes } from './chat.js';
 import { seoCheckRoutes } from './seo-check.js';
 import { trafficRoutes, injectTracker } from './traffic.js';
+import { gaTag } from './ga4.js';
 export { FreeMailer } from './free.js'; // Durable Object(wrangler.jsonc FREE_MAILER)
 
 const MAX_BODY_BYTES = 12_000;
@@ -122,7 +123,7 @@ export default {
       url.protocol = 'https:';
       return new Response(null, { status: 301, headers: { location: url.toString(), 'strict-transport-security': HSTS } });
     }
-    const res = injectTracker(request, url, await route(request, env, ctx, url)); // 유입 분석 수집 스크립트(/traffic)
+    const res = gaTag(request, url, injectTracker(request, url, await route(request, env, ctx, url))); // GA4 태그(ga4.js) + 자체 수집 // 유입 분석 수집 스크립트(/traffic)
     const out = new Response(res.body, res);
     out.headers.set('strict-transport-security', HSTS);
     return out;

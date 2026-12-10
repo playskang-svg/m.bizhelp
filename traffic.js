@@ -1,7 +1,8 @@
 // 유입 분석: 방문 수집(/t.js → POST /t)과 분석 화면(/traffic, 관리 비밀번호).
-// 표: sql/traffic.sql (D1 bizhelp-leads). 외부 분석 도구 없이 자체 수집한다.
+// 표: sql/traffic.sql (D1 bizhelp-leads). 자체 수집 탭 + GA4 분석 탭(ga4.js, 서비스계정으로 GA4 Data API 조회).
 // 수집 대상: 이 워커가 내보내는 HTML 페이지 전부(관리 화면 제외). 봇·관리자 본인 방문은 뺀다.
 import { adminToken } from './orders.js';
+import { ga4Report, GA_UI, GA_JS } from './ga4.js';
 
 const SKIP_PATH = /^\/(admin|traffic|prd\/|api\/|t$|t\.js)/;
 const BOT = /bot|crawl|spider|slurp|yeti|daumoa|headless|lighthouse|pagespeed|preview|facebookexternalhit|kakaotalk-scrap|curl|wget|python|axios|node-fetch|go-http/i;
@@ -161,12 +162,15 @@ const page = (body) => new Response(`<!doctype html><html lang="ko"><head><meta 
 table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:6px 4px;border-bottom:1px solid #f0f0f2;text-align:left;vertical-align:top}th{font-size:12px;color:var(--sub);font-weight:600}td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}td .bg{height:4px;background:#ffe2d6;border-radius:4px;margin-top:3px}td .bg i{display:block;height:4px;background:var(--ac);border-radius:4px}
 .chart{display:flex;align-items:flex-end;gap:3px;height:160px;padding-top:6px}.chart div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;min-width:0}.chart i{display:block;width:100%;background:var(--ac);border-radius:4px 4px 0 0;min-height:1px}.chart s{display:block;width:100%;background:#ffd2bf;border-radius:4px 4px 0 0;text-decoration:none}.chart small{font-size:10px;color:var(--sub);margin-top:3px;white-space:nowrap}
 ul.ins{margin:0;padding-left:18px}ul.ins li{margin:3px 0}.live{display:inline-flex;align-items:center;gap:6px;font-size:13px}.live:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 3px #d9f5e5}
-.empty{color:var(--sub);font-size:13px}.mt{margin-top:12px}code{background:#f1f1f4;padding:1px 5px;border-radius:5px;font-size:13px}
+.empty{color:var(--sub);font-size:13px}.tabs{display:flex;gap:6px;margin:0 0 12px}.tabs button{font:inherit;font-size:15px;font-weight:700;border:0;background:transparent;padding:8px 14px;border-radius:10px;cursor:pointer;color:var(--sub)}.tabs button.on{background:#fff;color:var(--ink);box-shadow:0 0 0 1px var(--line)}section[hidden]{display:none}.mt{margin-top:12px}code{background:#f1f1f4;padding:1px 5px;border-radius:5px;font-size:13px}
 </style></head><body><div class="wrap">${body}</div></body></html>`, { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'x-robots-tag': 'noindex' } });
 
 const APP = `<header><h1>유입 분석 <small>m.bizhelp.kr</small></h1>
 <div class="bar" id="rng"><button data-d="1">오늘</button><button data-d="7" class="on">7일</button><button data-d="30">30일</button><button data-d="90">90일</button>
 <select id="scope"><option value="site">본 사이트만</option><option value="all">고객 사이트(/h) 포함</option></select><button class="up" id="up">업데이트</button></div></header>
+<nav class="tabs" id="tabs"><button data-t="ga" class="on">GA4 분석</button><button data-t="own">자체 수집</button></nav>
+${GA_UI}
+<section id="own" hidden>
 <p class="meta"><span class="live" id="live">지금 0명</span> · <span id="at">불러오는 중…</span> · 1분마다 자동 업데이트 · 이 브라우저의 방문은 집계에서 빠져요</p>
 <div class="grid k" id="kpi"></div>
 <div class="card mt"><h2>분석 요약</h2><ul class="ins" id="ins"></ul></div>
@@ -177,6 +181,7 @@ const APP = `<header><h1>유입 분석 <small>m.bizhelp.kr</small></h1>
 <div class="card"><h2>검색어 (네이버·다음에서 알 수 있을 때)</h2><div id="terms"></div></div><div class="card"><h2>캠페인 (utm)</h2><div id="camps"></div><p class="meta">링크 끝에 <code>?utm_source=instagram&amp;utm_medium=sns&amp;utm_campaign=12월이벤트</code>를 붙이면 여기서 나눠 보여요.</p></div>
 <div class="card"><h2>기기 · 앱</h2><div id="devs"></div></div><div class="card"><h2>시간대</h2><div class="chart" id="hours" style="height:110px"></div></div></div>
 <div class="card mt"><h2>최근 방문</h2><div id="recent"></div></div>
+</section>
 <script>
 localStorage.setItem('mb_notrack','1');
 let D=7,S='site',T;const $=id=>document.getElementById(id),E=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]),N=n=>(n||0).toLocaleString('ko-KR');
@@ -200,8 +205,10 @@ $('camps').innerHTML=tbl(d.camps,[{h:'캠페인',k:'campaign'},{h:'출처',f:r=>
 $('devs').innerHTML=tbl(d.devs.concat(d.apps.map(a=>({device:'앱: '+a.app,n:a.n}))),[{h:'구분',k:'device'},{h:'방문자',k:'n',n:1}],'n');
 const hm=Object.fromEntries(d.hours.map(x=>[x.hour,x.n])),hx=Math.max(1,...d.hours.map(x=>x.n));$('hours').innerHTML=Array.from({length:24},(_,h)=>'<div title="'+h+'시 '+(hm[h]||0)+'"><i style="height:'+((hm[h]||0)/hx*90)+'px"></i><small>'+(h%3?'':h)+'</small></div>').join('');
 $('recent').innerHTML=tbl(d.recent,[{h:'시각(한국)',f:r=>{const x=new Date(r.ts.replace(' ','T')+'Z');return new Date(x.getTime()+9*36e5).toISOString().slice(5,16).replace('T',' ')}},{h:'페이지',k:'path'},{h:'경로',k:'source'},{h:'기기',f:r=>r.device+(r.app?' · '+r.app:'')}])}
-$('rng').addEventListener('click',e=>{const b=e.target.closest('button[data-d]');if(!b)return;D=+b.dataset.d;document.querySelectorAll('#rng button[data-d]').forEach(x=>x.classList.toggle('on',x===b));load()});
-$('scope').onchange=e=>{S=e.target.value;load()};$('up').onclick=load;load();T=setInterval(()=>{if(!document.hidden)load()},60000);
+$('rng').addEventListener('click',e=>{const b=e.target.closest('button[data-d]');if(!b)return;D=+b.dataset.d;document.querySelectorAll('#rng button[data-d]').forEach(x=>x.classList.toggle('on',x===b));load();gaLoad()});
+$('scope').onchange=e=>{S=e.target.value;load()};$('up').onclick=()=>{load();gaLoad()};load();gaLoad();T=setInterval(()=>{if(!document.hidden){load();gaLoad()}},60000);
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button[data-t]');if(!b)return;document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x===b));$('ga').hidden=b.dataset.t!=='ga';$('own').hidden=b.dataset.t!=='own';$('scope').style.display=b.dataset.t==='own'?'':'none'});$('scope').style.display='none';
+${GA_JS}
 </script>`;
 
 async function authed(request, env) {
@@ -226,6 +233,11 @@ export async function trafficRoutes(request, env, url, ctx) {
   if (p === '/traffic/api') {
     if (!ok) return new Response(JSON.stringify({ error: 'login' }), { status: 401, headers: { 'content-type': 'application/json' } });
     try { return new Response(JSON.stringify(await analyze(env, url.searchParams)), { headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' } }); }
+    catch (e) { return new Response(JSON.stringify({ error: String(e.message || e) }), { status: 500, headers: { 'content-type': 'application/json' } }); }
+  }
+  if (p === '/traffic/ga') {
+    if (!ok) return new Response(JSON.stringify({ error: 'login' }), { status: 401, headers: { 'content-type': 'application/json' } });
+    try { return new Response(JSON.stringify(await ga4Report(env, url.searchParams)), { headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' } }); }
     catch (e) { return new Response(JSON.stringify({ error: String(e.message || e) }), { status: 500, headers: { 'content-type': 'application/json' } }); }
   }
   if (!ok) return page('<h1 style="font-size:22px">유입 분석</h1><form method="post" action="/traffic/login" class="card" style="max-width:420px"><label for="pw">관리 비밀번호</label><input type="password" id="pw" name="password" autocomplete="current-password" style="width:100%;font:inherit;padding:12px;border:1px solid #e4e6ea;border-radius:10px;margin:8px 0 12px"><button style="font:inherit;padding:10px 18px;border:0;border-radius:10px;background:#14161a;color:#fff">들어가기</button></form>');
