@@ -13,7 +13,12 @@ const FUNNEL = [
 /* ---------- 태그 ---------- */
 // 고객 사이트(/h/, /p/)와 관리 화면에는 붙이지 않는다. 관리자 본인(localStorage mb_notrack)은 보내지 않는다.
 const SKIP = /^\/(admin|traffic|api\/|h\/|p\/|prd\/|t$|t\.js)/;
-const SNIPPET = `<script>(function(){try{if(navigator.webdriver||localStorage.getItem('mb_notrack'))return}catch(e){}
+// 검색엔진 소유확인(2026-12-11): 구글 서치콘솔(psaksg, URL 접두어 https://m.bizhelp.kr/)·네이버 서치어드바이저(stillsk)·빙(계정 공통 토큰)
+const VERIFY = '<meta name="google-site-verification" content="ebbsPBVf8YPzzbfOeK6E3tkf5au44bfbmEaxtvdBU90"><meta name="naver-site-verification" content="5228d53c42a22f4ebd7b59f1259e68b893b4586d"><meta name="msvalidate.01" content="86415BFFA0E8468FBD1D2BF2EEAB94C2">';
+// Microsoft Clarity 프로젝트 zra5i8l5pm (psaksg, 2026-12-11)
+export const CLARITY_ID = 'zra5i8l5pm';
+const SNIPPET = VERIFY + `<script>(function(){try{if(navigator.webdriver||localStorage.getItem('mb_notrack'))return}catch(e){}
+(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src='https://www.clarity.ms/tag/'+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)})(window,document,'clarity','script','${CLARITY_ID}');
 var s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id=${GA_ID}';document.head.appendChild(s);
 window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config','${GA_ID}');
 var ev=function(n,p){try{gtag('event',n,p||{})}catch(e){}};

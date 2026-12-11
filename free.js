@@ -77,6 +77,7 @@ const pingIndex = (u) => Promise.all(['https://searchadvisor.naver.com/indexnow'
 
 // 사이트맵: 고정 화면 + 공개된 소개 페이지(demo 제외). 유료형(pro)은 우선순위를 높이고 대표 사진을 함께 싣는다
 const STATIC_URLS = ['/', '/blog', '/detail', '/free', '/privacy', '/terms', '/posts/', ...postsIndex.map((p) => `/posts/${p.slug}/`)];
+const POST_DATES = Object.fromEntries(postsIndex.map((p) => [`/posts/${p.slug}/`, p.date]));
 async function sitemap(env, url) {
   let rows = [];
   try {
@@ -85,7 +86,7 @@ async function sitemap(env, url) {
   const day = (s) => String(s).slice(0, 10);
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
-${STATIC_URLS.map((p) => `<url><loc>${url.origin}${p}</loc></url>`).join('\n')}
+${STATIC_URLS.map((p) => { const d = POST_DATES[p]; return `<url><loc>${url.origin}${p}</loc>${d ? `<lastmod>${d}</lastmod>` : ''}</url>`; }).join('\n')}
 ${rows.map((r) => { const loc = `${url.origin}/p/${r.slug}`; return `<url><loc>${loc}</loc><lastmod>${day(r.created_at)}</lastmod><priority>${r.plan === 'pro' ? '0.9' : '0.5'}</priority>${r.plan === 'pro' && r.i1 ? `<image:image><image:loc>${loc}/img/1</image:loc></image:image>` : ''}</url>`; }).join('\n')}
 </urlset>`;
   return new Response(xml, { headers: { 'content-type': 'application/xml; charset=utf-8', 'cache-control': 'public, max-age=3600' } });

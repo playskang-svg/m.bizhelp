@@ -38,6 +38,7 @@ const head = (o) => `<!doctype html>
 <meta property="og:image" content="${ORIGIN}${esc(o.og || '/img/og-home.jpg')}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="비즈헬프 웹솔루션 블로그" href="${ORIGIN}/posts/rss.xml">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="/posts.css?v=2">
 ${o.ld || ''}
@@ -61,7 +62,12 @@ for (const p of posts) {
     ...(p.faq?.length ? [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: p.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }] : []),
   ]).replace(/</g, '\\u003c')}</script>`;
   const faq = p.faq?.length ? `<section class="faq"><h2>자주 묻는 질문</h2>${p.faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</section>` : '';
-  const others = posts.filter((x) => x !== p).slice(0, 3).map((x) => `<li><a href="/posts/${x.slug}/">${esc(x.title)}</a></li>`).join('');
+  // 함께 볼 글: 같은 분류에서 먼저 고르고(slug 순서로 고정된 자리부터 돌아가며), 모자라면 최신 글
+  const same = posts.filter((x) => x !== p && x.cats.some((c) => p.cats.includes(c)));
+  const start = same.length ? [...p.slug].reduce((a, ch) => a + ch.charCodeAt(0), 0) % same.length : 0;
+  const picks = [...same.slice(start), ...same.slice(0, start)].slice(0, 4);
+  for (const x of posts) if (picks.length < 4 && x !== p && !picks.includes(x)) picks.push(x);
+  const others = picks.map((x) => `<li><a href="/posts/${x.slug}/">${esc(x.title)}</a></li>`).join('');
   const html = `${head({ ...p, path: url, og: p.cover, ld })}
 <main class="post">
 <article>
@@ -92,6 +98,22 @@ ${list}
 ${FREE}
 </main>
 ${FOOT}`);
+
+// RSS(네이버 서치어드바이저 제출용): 최신 50편
+const rfc = (d) => new Date(d + 'T09:00:00+09:00').toUTCString();
+const x = (s) => esc(s).replace(/'/g, '&apos;');
+await fs.writeFile(path.join(OUT, 'rss.xml'), `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+<channel>
+<title>비즈헬프 웹솔루션 블로그</title>
+<link>${ORIGIN}/posts/</link>
+<description>홈페이지 문제와 해결 방법, SEO·AEO·GEO 검색 노출 정보</description>
+<language>ko</language>
+<lastBuildDate>${rfc(posts[0]?.date || '2026-12-11')}</lastBuildDate>
+${posts.slice(0, 50).map((p) => `<item><title>${x(p.title)}</title><link>${ORIGIN}/posts/${p.slug}/</link><guid>${ORIGIN}/posts/${p.slug}/</guid><description>${x(p.desc)}</description>${p.cats.map((c) => `<category>${x(c)}</category>`).join('')}<pubDate>${rfc(p.date)}</pubDate></item>`).join('\n')}
+</channel>
+</rss>
+`);
 
 await fs.writeFile(path.join(ROOT, 'posts-index.json'), JSON.stringify(posts.map((p) => ({ slug: p.slug, date: p.date })), null, 2) + '\n');
 console.log(`글 ${posts.length}편 → public/posts/`);
