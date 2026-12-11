@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>http https 차이 비용, https로 바꾸는 데 실제로 드는 돈은 어디서 생길까? | 비즈헬프 웹솔루션</title>
+<meta name="description" content="http https 차이 비용을 인증서값, 설치 작업비, 갱신 관리 세 갈래로 나눠 봤어요. 무료 인증서와 유료 인증서가 실제로 무엇이 다른지도 정리했어요.">
+<link rel="canonical" href="https://m.bizhelp.kr/posts/http-https-difference-cost/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="비즈헬프 웹솔루션">
+<meta property="og:title" content="http https 차이 비용, https로 바꾸는 데 실제로 드는 돈은 어디서 생길까?">
+<meta property="og:description" content="http https 차이 비용을 인증서값, 설치 작업비, 갱신 관리 세 갈래로 나눠 봤어요. 무료 인증서와 유료 인증서가 실제로 무엇이 다른지도 정리했어요.">
+<meta property="og:url" content="https://m.bizhelp.kr/posts/http-https-difference-cost/">
+<meta property="og:image" content="https://m.bizhelp.kr/img/posts/http-https-difference-cost.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="비즈헬프 웹솔루션 블로그" href="https://m.bizhelp.kr/posts/rss.xml">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/posts.css?v=2">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"BlogPosting","headline":"http https 차이 비용, https로 바꾸는 데 실제로 드는 돈은 어디서 생길까?","description":"http https 차이 비용을 인증서값, 설치 작업비, 갱신 관리 세 갈래로 나눠 봤어요. 무료 인증서와 유료 인증서가 실제로 무엇이 다른지도 정리했어요.","datePublished":"2026-12-11","dateModified":"2026-12-11","image":"https://m.bizhelp.kr/img/posts/http-https-difference-cost.jpg","mainEntityOfPage":"https://m.bizhelp.kr/posts/http-https-difference-cost/","keywords":"http https 차이 비용, https 전환 비용, ssl 인증서 비용, 무료 ssl 유료 ssl 차이, https 적용 비용","author":{"@type":"Organization","name":"비즈헬프 웹솔루션"},"publisher":{"@type":"Organization","name":"애드블스","url":"https://bizhelp.kr/"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"무료 인증서를 쓰면 방문자에게 티가 나나요?","acceptedAnswer":{"@type":"Answer","text":"주소창 표시는 무료 DV 인증서와 유료 DV 인증서가 같아요. 인증서 상세 정보를 열어 발급기관 이름을 봐야 차이를 알 수 있어요."}},{"@type":"Question","name":"호스팅에서 무료 SSL이라는데 따로 돈을 내라고 해요.","acceptedAnswer":{"@type":"Answer","text":"Let's Encrypt도 호스팅 같은 중간 업체가 관리 비용을 소액 받을 수 있다고 안내해요. 무엇에 대한 비용인지, 자동 갱신이 포함되는지 물어보세요."}},{"@type":"Question","name":"인증서 비용을 아끼려고 http로 두면 안 되나요?","acceptedAnswer":{"@type":"Answer","text":"크롬이 http 사이트에 들어가기 전에 경고를 띄우기 때문에, 방문자를 잃는 손해가 인증서 비용보다 클 수 있어요."}}]}]</script>
+</head>
+<body>
+<header class="ph-top"><div class="ph-in"><a class="ph-brand" href="/"><span class="ph-mark" aria-hidden="true"></span>비즈헬프 <span>웹솔루션</span></a>
+<nav aria-label="주요 메뉴"><a href="/posts/">블로그</a><a href="/#templates">템플릿</a><a href="/#sians">업체 시안</a><a href="/#price">가격</a><a class="ph-cta" href="/#contact">상담 신청</a></nav></div></header>
+<main class="post">
+<article>
+<p class="crumb"><a href="/posts/">블로그</a> · <a href="/posts/?cat=%ED%99%88%ED%8E%98%EC%9D%B4%EC%A7%80">홈페이지</a> · <time datetime="2026-12-11">2026.12.11</time></p>
+<h1>https로 바꾸는 비용, 어디서 생길까?</h1>
+<figure class="cover"><img src="/img/posts/http-https-difference-cost.jpg" width="1280" height="800" alt="https 전환 비용을 인증서, 설치, 갱신 관리 세 덩어리로 나눈 계산서 그림" fetchpriority="high"></figure>
+<p class="lede">"https로 바꾸려면 얼마 드나요?"라고 물으면 업체마다 0원부터 꽤 큰 금액까지 답이 제각각이에요. 이유는 간단해요. 비용이 한 덩어리가 아니라 인증서값, 설치 작업, 갱신 관리 세 군데에서 따로 생기기 때문이에요.</p>
+
+<h2>비용이 생기는 세 군데</h2>
+
+<h3>1. 인증서 자체</h3>
+<p>인증서를 만들어 주는 곳을 인증기관이라고 해요. 비영리 인증기관인 Let's Encrypt는 인증서 발급에 돈을 받지 않는다고 공식 FAQ에서 밝히고 있어요.</p>
+<p>유료 인증서는 상업 인증기관이 팔아요. 가격은 종류(DV·OV·EV)와 담는 도메인 수에 따라 달라서, 각 판매처의 공식 가격표로 확인하셔야 해요.</p>
+
+<h3>2. 설치와 설정 작업</h3>
+<p>인증서를 서버에 올리고, http로 들어온 방문자를 https로 넘기고, 페이지 안의 http 이미지 주소를 고치는 일이에요. 호스팅 관리 화면에 버튼 하나로 되는 곳도 있고, 개발자 작업이 필요한 곳도 있어요.</p>
+<p>오래된 사이트일수록 이 작업비가 커져요. 이미지와 스크립트 주소가 http로 박혀 있는 곳이 많기 때문이에요.</p>
+
+<h3>3. 갱신 관리</h3>
+<p>눈에 잘 안 보이지만 계속 드는 비용이에요. 인증서는 기간이 끝나면 다시 받아야 하는데, 그 주기가 점점 짧아지고 있어요.</p>
+<ul>
+<li>2026년 3월 15일 이후 발급 인증서: 최대 200일</li>
+<li>2027년 3월 15일 이후: 최대 100일</li>
+<li>2029년 3월 15일 이후: 최대 47일</li>
+</ul>
+<p>이 기준은 인증기관들이 따르는 CA/브라우저 포럼 규칙이에요. 사람이 손으로 갱신하는 구조라면 챙겨야 하는 횟수가 늘어나니, 자동 갱신이 되는지가 실제 비용을 가르게 돼요.</p>
+
+<h2>무료 인증서와 유료 인증서, 무엇이 다를까</h2>
+<div class="tbl"><table>
+<thead><tr><th>구분</th><th>무료(Let's Encrypt 등)</th><th>유료</th></tr></thead>
+<tbody>
+<tr><td>확인 범위</td><td>도메인 관리 권한(DV)만</td><td>DV 외에 회사 실체 확인(OV·EV) 상품도 있음</td></tr>
+<tr><td>암호화 수준</td><td>주소창 표시와 암호화 방식은 같음</td><td>같음</td></tr>
+<tr><td>유효 기간</td><td>기본 90일, 2027년 2월 10일부터 64일</td><td>업계 기준 최대치 안에서 판매처마다 다름</td></tr>
+<tr><td>지원</td><td>직접 상담 없음, 커뮤니티 포럼 중심</td><td>판매처 고객센터</td></tr>
+<tr><td>잘 맞는 곳</td><td>자동 갱신이 되는 호스팅·서비스</td><td>회사 실체 확인 정보가 꼭 필요한 곳</td></tr>
+</tbody></table></div>
+
+<p>무료와 유료의 차이는 "보안이 더 세다"가 아니에요. 확인해 주는 범위와 지원 방식의 차이예요. 무료 인증서 구조는 <a href="/posts/free-ssl-certificate/">무료 SSL 인증서 정리 글</a>에 더 자세히 있어요.</p>
+
+<h2>견적 받을 때 물어볼 것</h2>
+<ol>
+<li>인증서 비용과 설치 작업비가 나뉘어 있나요?</li>
+<li>갱신은 자동인가요, 해마다 따로 결제하나요?</li>
+<li>www가 붙은 주소와 안 붙은 주소 모두 포함되나요?</li>
+<li>http에서 https로 넘기는 설정까지 해 주나요?</li>
+<li>페이지 안 http 이미지(혼합 콘텐츠) 정리도 포함인가요?</li>
+</ol>
+
+<div class="callout"><b>비즈헬프는</b> 홈페이지 개발비 0원(월 29,900원) 구조로 운영해요. 새로 만드는 쪽이 나을지, 지금 사이트에 인증서만 붙이는 쪽이 나을지 상황을 먼저 봐 드려요.</div>
+
+<h2>인증서만 붙이기보다 새로 만드는 게 나은 경우</h2>
+<p>https 전환 견적을 받아 보면 인증서값보다 기존 사이트를 고치는 작업비가 더 크게 나오는 경우가 있어요. 이럴 때는 고치는 것과 새로 만드는 것을 나란히 놓고 비교해 보세요.</p>
+<ul>
+<li>휴대폰에서 글자가 깨지거나 화면이 옆으로 밀리는 사이트</li>
+<li>관리자 화면에 들어갈 방법을 아무도 모르는 사이트</li>
+<li>만든 업체와 연락이 끊겨 수정할 사람이 없는 사이트</li>
+<li>이미지와 게시글 주소가 모두 http로 박혀 있어 정리할 양이 많은 사이트</li>
+</ul>
+<p>이런 사이트는 인증서를 붙여도 다른 문제가 곧 이어서 터지기 쉬워요. 반대로 사이트가 멀쩡하고 관리자도 있다면 인증서와 리디렉션만 정리하는 쪽이 훨씬 가벼워요.</p>
+
+<h2>결론</h2>
+<div class="sumbox">✅ https 전환 비용은 인증서값보다 설치와 갱신 관리에서 더 갈려요. 견적을 받을 때는 자동 갱신 여부와 포함 범위를 꼭 나눠서 물어보세요.</div>
+
+<p class="cta"><a class="btn" href="/#contact">제작 상담 신청</a><a class="btn line" href="/posts/homepage-security-cost/">홈페이지 보안인증서 비용 보기</a></p>
+
+<h2>참고 자료</h2>
+<ul class="src">
+<li><a href="https://letsencrypt.org/docs/faq/" rel="noopener" target="_blank">Let's Encrypt FAQ</a></li>
+<li><a href="https://letsencrypt.org/2026/10/07/64-day-certs.html" rel="noopener" target="_blank">Let's Encrypt: 64-Day Certificate Lifetimes Coming Feb 2027</a></li>
+<li><a href="https://cabforum.org/working-groups/server/baseline-requirements/requirements/" rel="noopener" target="_blank">CA/Browser Forum: TLS Baseline Requirements</a></li>
+</ul>
+
+<section class="faq"><h2>자주 묻는 질문</h2><details><summary>무료 인증서를 쓰면 방문자에게 티가 나나요?</summary><p>주소창 표시는 무료 DV 인증서와 유료 DV 인증서가 같아요. 인증서 상세 정보를 열어 발급기관 이름을 봐야 차이를 알 수 있어요.</p></details><details><summary>호스팅에서 무료 SSL이라는데 따로 돈을 내라고 해요.</summary><p>Let's Encrypt도 호스팅 같은 중간 업체가 관리 비용을 소액 받을 수 있다고 안내해요. 무엇에 대한 비용인지, 자동 갱신이 포함되는지 물어보세요.</p></details><details><summary>인증서 비용을 아끼려고 http로 두면 안 되나요?</summary><p>크롬이 http 사이트에 들어가기 전에 경고를 띄우기 때문에, 방문자를 잃는 손해가 인증서 비용보다 클 수 있어요.</p></details></section>
+<aside class="free-box"><p class="free-k">SEO 최적화 웹사이트, 무료 제작</p><p>검색에 잘 걸리게 짜인 우리 업체 소개 페이지를 무료로 먼저 만들어 보세요. 업체 정보와 사진만 넣으면 돼요.</p><a class="btn" href="/free">무료로 만들기</a></aside>
+<nav class="more" aria-label="다른 글"><h2>함께 보면 좋은 글</h2><ul><li><a href="/posts/404-error-meaning/">404 에러 뜻: 'Not Found' 화면은 왜 뜨고, 방문자에게는 어떻게 보일까?</a></li><li><a href="/posts/ssl-certificate-warning-company-site/">회사 홈페이지에 '안전하지 않음' 경고가 뜬다면? SSL 인증서 문제, 고치는 방법과 비용</a></li><li><a href="/posts/company-homepage-cost/">홈페이지 없는 중소기업, 기업 홈페이지 제작비용은 얼마면 될까? 개발비 0원부터</a></li><li><a href="/posts/wordpress-plugin-security/">워드프레스 보안, 플러그인·테마 업데이트를 미루면 생기는 일과 안전하게 올리는 순서</a></li></ul></nav>
+</article>
+</main>
+<footer class="ph-foot"><div class="ph-in"><p>운영 애드블스 · 대표 박서희 · 사업자등록번호 479-93-02093</p><p><a href="/terms">이용약관</a> · <a href="/privacy">개인정보처리방침</a> · <a href="https://bizhelp.kr/">bizhelp.kr</a></p></div></footer>
+</body>
+</html>

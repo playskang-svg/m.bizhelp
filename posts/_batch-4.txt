@@ -1,0 +1,30 @@
+E|homepage-renewal-timing|홈페이지리뉴얼|홈페이지 리뉴얼이 필요한 신호 8가지|홈페이지
+E|homepage-renewal-seo|홈페이지 리뉴얼 검색 노출|리뉴얼 후 검색 노출이 떨어지는 이유와 막는 법|SEO,홈페이지
+E|homepage-maintenance-cost|홈페이지유지보수|홈페이지 유지보수에 들어가는 것과 비용 구조|홈페이지
+E|homepage-management-tips|홈페이지관리|직원 없이 홈페이지 관리하는 한 달 루틴|홈페이지
+E|homepage-design-trends|홈페이지디자인|회사 홈페이지 디자인에서 신뢰를 주는 요소|홈페이지
+E|homepage-template-vs-custom|홈페이지 템플릿|템플릿 홈페이지와 맞춤 제작 차이, 언제 무엇을|홈페이지
+E|homepage-builder-compare|아임웹 윅스 비교|홈페이지 빌더(아임웹·윅스·워드프레스) 고를 때 기준|홈페이지
+E|wordpress-homepage|워드프레스 홈페이지|워드프레스 홈페이지 장단점과 관리 부담|홈페이지
+E|homepage-content-prepare|홈페이지 제작 준비물|제작 맡기기 전에 준비할 자료 목록(로고·사진·소개 문구)|홈페이지
+E|homepage-photos-tips|홈페이지 사진|홈페이지 사진 직접 찍을 때 팁과 무료 이미지 주의점|홈페이지
+E|homepage-copywriting|홈페이지 문구|홈페이지 첫 화면 문구 쓰는 법: 누구에게 무엇을|마케팅
+E|homepage-source-ownership|홈페이지 소유권|홈페이지 원본(소스)·관리자 계정을 회사가 갖고 있어야 하는 이유|홈페이지
+E|homepage-monthly-fee|홈페이지 월 관리비|월 관리비형 홈페이지와 일시불 제작 비교|홈페이지
+E|small-business-homepage-support|소상공인 홈페이지 제작 지원|소상공인 홈페이지·디지털 전환 지원사업 찾는 법(공고 원문 확인)|홈페이지,마케팅
+E|homepage-launch-checklist|홈페이지 오픈 체크리스트|홈페이지 오픈 전 마지막 점검 20가지|홈페이지,SEO
+F|seo-meaning|seo 뜻|SEO 뜻, 사장님 버전: 검색엔진이 우리 페이지를 찾고 이해하고 보여주게 하는 일|SEO
+F|seo-how-to|검색 엔진 최적화 방법|검색 엔진 최적화 방법, 처음 할 것 10가지|SEO
+F|seo-marketing|SEO마케팅|SEO 마케팅과 광고 차이, 시간이 걸리는 이유|SEO,마케팅
+F|title-tag-tips|title 태그|페이지 제목(title) 쓰는 법과 흔한 실수(모든 페이지 같은 제목)|SEO
+F|meta-description-tips|메타디스크립션|메타 디스크립션 뜻과 클릭을 부르는 설명 쓰는 법|SEO
+F|meta-tag-meaning|메타태그 뜻|메타태그 뜻과 꼭 필요한 것·필요 없는 것(keywords 태그)|SEO
+F|h1-heading-tips|H1 태그|대표 제목(H1) 하나만 쓰는 이유와 소제목 H2·H3 구조|SEO,AEO
+F|canonical-meaning|canonical 태그|canonical(대표 주소) 태그 뜻과 중복 주소 문제 해결|SEO
+F|duplicate-content|중복 콘텐츠|같은 내용이 여러 주소에 있을 때 생기는 문제와 정리법|SEO
+F|og-tag-meaning|og 태그|og 태그 뜻: 카톡·페이스북 공유 미리보기 만들기|SEO,마케팅
+F|kakao-share-preview-fix|카카오톡 미리보기 안뜸|카톡 공유 미리보기 이미지가 안 바뀔 때 캐시 초기화|마케팅
+F|alt-tag-tips|alt 태그|이미지 alt 태그 쓰는 법: 검색과 화면낭독기 둘 다|SEO
+F|favicon-setup|파비콘 설정|파비콘 뜻·사이즈·설정 방법과 검색 결과에 안 뜰 때|SEO,홈페이지
+F|lang-attribute|html lang 속성|html lang="ko" 표시가 왜 필요한지|SEO
+F|url-structure-tips|URL 구조|검색에 좋은 주소(URL) 만드는 법: 짧고 읽히게|SEO

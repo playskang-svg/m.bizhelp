@@ -1,0 +1,30 @@
+D|homepage-role|홈페이지 역할|회사 홈페이지의 역할 6가지: 홍보·신뢰·문의 접수·검색 노출·채용·거래처 확인|홈페이지,마케팅
+D|homepage-necessity-small-business|소상공인 홈페이지 필요성|SNS와 스마트플레이스가 있는데 홈페이지가 또 필요한지|홈페이지,마케팅
+D|homepage-promotion-effect|홈페이지 홍보 효과|홈페이지 홍보 효과를 숫자로 확인하는 법(방문·문의·전화 클릭)|마케팅
+D|homepage-trust|홈페이지 신뢰도|거래처가 회사 홈페이지에서 확인하는 것들|홈페이지,마케팅
+D|homepage-vs-blog|홈페이지 블로그 차이|홈페이지와 블로그 차이, 둘 다 운영해야 하는지|홈페이지,마케팅
+D|homepage-vs-sns|홈페이지 SNS 차이|인스타그램만으로 부족한 이유, 홈페이지와 역할 나누기|마케팅
+D|landing-page-meaning|랜딩페이지란|랜딩페이지란 무엇이고 홈페이지와 무엇이 다른지|마케팅,홈페이지
+D|onepage-homepage|원페이지 홈페이지|원페이지 홈페이지가 맞는 업종과 맞지 않는 업종|홈페이지
+D|company-intro-page|회사소개 페이지|회사소개 페이지에 꼭 들어가야 할 7가지|홈페이지
+D|homepage-menu-structure|홈페이지 메뉴 구성|홈페이지 메뉴 구성하는 법: 방문자가 찾는 순서대로|홈페이지
+D|corporate-homepage|기업홈페이지|중소기업 홈페이지가 갖춰야 할 페이지와 흔한 실수|홈페이지
+D|shopping-mall-vs-homepage|쇼핑몰 홈페이지 차이|쇼핑몰과 소개형 홈페이지 차이, 우리 회사에 필요한 것|홈페이지
+D|homepage-recruitment|홈페이지 채용 페이지|채용 페이지가 지원자 수에 주는 영향과 넣을 내용|홈페이지,마케팅
+D|homepage-for-b2b|B2B 홈페이지|거래처 영업용 홈페이지: 회사소개서 PDF보다 나은 점|홈페이지,마케팅
+D|homepage-for-clinic|병원 홈페이지|병의원 홈페이지에서 지켜야 할 것(의료광고 기준 확인 포함)|홈페이지
+D|homepage-for-restaurant|식당 홈페이지|식당·카페가 홈페이지로 얻는 것: 메뉴·위치·예약|홈페이지,마케팅
+D|homepage-for-academy|학원 홈페이지|학원 홈페이지에 학부모가 찾는 정보|홈페이지
+D|homepage-for-interior|인테리어 홈페이지|인테리어 업체 홈페이지: 시공 사례 보여주는 법|홈페이지
+D|homepage-for-logistics|물류 회사 홈페이지|물류·운송 회사 홈페이지에 화주가 확인하는 것|홈페이지
+D|homepage-for-freelancer|개인 포트폴리오 홈페이지|프리랜서 포트폴리오 홈페이지 구성|홈페이지
+D|homepage-contact-form|홈페이지 문의 폼|문의 폼 항목은 몇 개가 좋은지, 줄일수록 문의가 늘어나는 이유|마케팅,홈페이지
+D|homepage-phone-button|홈페이지 전화 버튼|휴대폰에서 바로 거는 전화·문자 버튼 넣기|마케팅,홈페이지
+D|homepage-kakao-channel|홈페이지 카카오톡 상담|홈페이지에 카카오톡 채널 상담 버튼 연결|마케팅
+D|homepage-reviews-cases|홈페이지 후기 사례|홈페이지에 고객 후기·사례를 올릴 때 지킬 것(허위 후기 금지·동의)|마케팅
+D|homepage-update-frequency|홈페이지 업데이트|홈페이지를 몇 년째 안 고쳤을 때 생기는 문제와 최소한 바꿀 것|홈페이지
+E|homepage-making-how|홈페이지만들기|홈페이지 만드는 3가지 방법(직접 빌더·제작업체·템플릿) 비교|홈페이지
+E|free-homepage-how|무료홈페이지만드는방법|무료 홈페이지 만드는 방법과 무료의 한계(광고·도메인·소유권)|홈페이지
+E|homepage-cost-structure|홈페이지제작비용|홈페이지 제작비용이 정해지는 요소: 페이지 수·기능·디자인·유지비|홈페이지
+E|responsive-homepage-cost|반응형홈페이지제작비용|반응형 홈페이지 제작비용과 '반응형' 확인하는 법|홈페이지
+E|homepage-agency-choose|홈페이지제작업체|홈페이지 제작업체 고를 때 계약서에서 볼 것(소유권·원본·유지비)|홈페이지

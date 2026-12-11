@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>도메인 이전신청방법, 다른 등록업체로 옮길 때 잠금 해제와 인증코드 순서 | 비즈헬프 웹솔루션</title>
+<meta name="description" content="도메인을 다른 등록업체로 옮기는 기관이전 절차를 잠금 해제, 인증코드, 승인 순서로 정리하고 60일 제한처럼 막히는 경우와 이전 중 주의할 점을 알려 드려요.">
+<link rel="canonical" href="https://m.bizhelp.kr/posts/domain-transfer-how/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="비즈헬프 웹솔루션">
+<meta property="og:title" content="도메인 이전신청방법, 다른 등록업체로 옮길 때 잠금 해제와 인증코드 순서">
+<meta property="og:description" content="도메인을 다른 등록업체로 옮기는 기관이전 절차를 잠금 해제, 인증코드, 승인 순서로 정리하고 60일 제한처럼 막히는 경우와 이전 중 주의할 점을 알려 드려요.">
+<meta property="og:url" content="https://m.bizhelp.kr/posts/domain-transfer-how/">
+<meta property="og:image" content="https://m.bizhelp.kr/img/posts/domain-transfer-how.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="비즈헬프 웹솔루션 블로그" href="https://m.bizhelp.kr/posts/rss.xml">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/posts.css?v=2">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"BlogPosting","headline":"도메인 이전신청방법, 다른 등록업체로 옮길 때 잠금 해제와 인증코드 순서","description":"도메인을 다른 등록업체로 옮기는 기관이전 절차를 잠금 해제, 인증코드, 승인 순서로 정리하고 60일 제한처럼 막히는 경우와 이전 중 주의할 점을 알려 드려요.","datePublished":"2026-12-11","dateModified":"2026-12-11","image":"https://m.bizhelp.kr/img/posts/domain-transfer-how.jpg","mainEntityOfPage":"https://m.bizhelp.kr/posts/domain-transfer-how/","keywords":"도메인 이전신청방법, 도메인 기관이전, 도메인 인증코드, 도메인 잠금 해제, 등록대행자 이전","author":{"@type":"Organization","name":"비즈헬프 웹솔루션"},"publisher":{"@type":"Organization","name":"애드블스","url":"https://bizhelp.kr/"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"이전하면 사용 기간이 줄어드나요?","acceptedAnswer":{"@type":"Answer","text":"보통 새 업체로 옮기면서 연장 비용을 내고 기간이 더해지는 방식이 많아요. 업체마다 다르니 이전 신청 화면의 안내를 확인하세요."}},{"@type":"Question","name":"이전하는 동안 홈페이지가 멈추나요?","acceptedAnswer":{"@type":"Answer","text":"등록업체만 바뀌고 네임서버와 레코드를 그대로 두면 대개 그대로 열려요. 다만 DNS를 예전 업체가 관리하고 있었다면 이전 전에 레코드를 옮겨 두어야 해요."}},{"@type":"Question","name":"기관이전을 취소할 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"KISA는 .kr 도메인 기관이전은 취소할 수 없다고 안내하고 있어요. 신청 전에 이전할 업체를 확실히 정하세요."}}]}]</script>
+</head>
+<body>
+<header class="ph-top"><div class="ph-in"><a class="ph-brand" href="/"><span class="ph-mark" aria-hidden="true"></span>비즈헬프 <span>웹솔루션</span></a>
+<nav aria-label="주요 메뉴"><a href="/posts/">블로그</a><a href="/#templates">템플릿</a><a href="/#sians">업체 시안</a><a href="/#price">가격</a><a class="ph-cta" href="/#contact">상담 신청</a></nav></div></header>
+<main class="post">
+<article>
+<p class="crumb"><a href="/posts/">블로그</a> · <a href="/posts/?cat=%ED%99%88%ED%8E%98%EC%9D%B4%EC%A7%80">홈페이지</a> · <time datetime="2026-12-11">2026.12.11</time></p>
+<h1>도메인 이전신청방법</h1>
+<figure class="cover"><img src="/img/posts/domain-transfer-how.jpg" width="1280" height="800" alt="도메인을 한 등록업체에서 다른 등록업체로 옮기는 과정을 표현한 그림" fetchpriority="high"></figure>
+<p class="lede">지금 도메인 업체의 관리 화면이 불편하거나, 여러 업체에 흩어진 도메인을 한곳에 모으고 싶을 때 '이전'을 해요. 절차 자체는 어렵지 않은데, 잠금과 인증코드 단계에서 막히는 분이 많아요. 순서대로 따라 할 수 있게 정리했어요.</p>
+
+<h2>이전(기관이전)이란</h2>
+<p>도메인 주인은 그대로 두고, 관리해 주는 등록업체(등록대행자)만 바꾸는 일이에요. 명의를 바꾸는 '양도'와는 다른 절차예요.</p>
+<p>명의가 제작업체로 되어 있다면 이전보다 <a href="/posts/domain-ownership-agency/">명의 되찾기</a>를 먼저 하세요. 이전 승인 권한은 등록인에게 있어요.</p>
+
+<h2>이전 전에 확인할 것</h2>
+<ul>
+<li><b>최근 60일 이내 등록·이전·명의 변경이 있었나</b> · ICANN 이전 정책상 일반 도메인은 새로 등록하거나 이전한 지 60일이 안 됐으면 기존 업체가 이전을 거절할 수 있어요.</li>
+<li><b>사용 종료일이 너무 가깝지 않은가</b> · 만료 직전이나 만료된 도메인은 이전이 막힐 수 있어요. 먼저 연장하는 편이 안전해요.</li>
+<li><b>등록 정보의 메일이 지금 받을 수 있는 주소인가</b> · 확인 메일이 그쪽으로 가요.</li>
+</ul>
+
+<h2>이전 신청 순서</h2>
+<ol>
+<li><b>DNS 기록 백업</b> · 지금 업체 DNS 관리 화면의 A, CNAME, MX, TXT 레코드를 전부 캡처합니다.</li>
+<li><b>잠금 해제</b> · 지금 업체에서 '도메인 잠금', '이전 잠금', 'Registrar Lock' 같은 설정을 끕니다.</li>
+<li><b>인증코드 받기</b> · 'EPP 코드', 'Auth Code', '인증코드'라는 이름의 이전용 비밀번호를 발급받습니다.</li>
+<li><b>새 업체에 신청</b> · 옮겨 갈 업체에서 '기관이전' 또는 '도메인 이전' 메뉴로 도메인과 인증코드를 입력하고 결제합니다.</li>
+<li><b>승인</b> · 등록인 메일로 온 확인 요청에 승인합니다.</li>
+<li><b>확인</b> · 후이즈 검색에서 등록대행자가 새 업체로 바뀌었는지 봅니다.</li>
+</ol>
+
+<div class="tbl"><table>
+<thead><tr><th>구분</th><th>.com 등 일반 도메인</th><th>.kr 도메인</th></tr></thead>
+<tbody>
+<tr><td>근거</td><td>ICANN 이전 정책</td><td>KISA 규정과 등록대행자 약관</td></tr>
+<tr><td>기존 업체가 응답 안 할 때</td><td>레지스트리 통지 후 5일 안에 응답이 없으면 승인된 것으로 처리돼요</td><td>등록대행자 약관에서 처리 기간을 확인하세요</td></tr>
+<tr><td>막히는 대표 사례</td><td>등록·이전 후 60일 이내, 잠금 상태</td><td>만료 임박, 등록 정보 불일치</td></tr>
+</tbody></table></div>
+
+<h2>이전 중에 홈페이지가 멈추지 않게</h2>
+<p>네임서버를 예전 업체의 기본 네임서버로 쓰고 있었다면, 이전이 끝나는 순간 그 업체가 DNS를 지울 수 있어요. 새 업체 DNS에 백업한 레코드를 미리 넣고 네임서버를 먼저 옮겨 두면 안전해요.</p>
+<p>네임서버와 레코드 차이가 헷갈리면 <a href="/posts/domain-connect-how/">도메인 연결 방법</a>을 참고하세요.</p>
+
+<h2>결론</h2>
+<div class="sumbox">✅ 도메인 이전은 레코드 백업, 잠금 해제, 인증코드 발급, 새 업체 신청, 메일 승인 순서예요. 최근 60일 안에 등록이나 이전을 했다면 거절될 수 있으니 날짜부터 확인하세요.</div>
+
+<p class="cta"><a class="btn" href="/#contact">제작 상담 신청</a><a class="btn line" href="/posts/domain-expiry-check/">도메인 만료일 확인 방법</a></p>
+
+<h2>참고 자료</h2>
+<ul class="src">
+<li><a href="https://www.icann.org/resources/pages/transfer-policy-2024-02-21-en" rel="noopener" target="_blank">ICANN Transfer Policy</a></li>
+<li><a href="https://krnic.kisa.or.kr/jsp/infoboard/faq/domainDeleteList.jsp" rel="noopener" target="_blank">KISA 한국인터넷정보센터 자주 묻는 질문(취소·말소·기관이전)</a></li>
+<li><a href="https://whois.kr/" rel="noopener" target="_blank">KISA 후이즈 검색</a></li>
+</ul>
+
+<section class="faq"><h2>자주 묻는 질문</h2><details><summary>이전하면 사용 기간이 줄어드나요?</summary><p>보통 새 업체로 옮기면서 연장 비용을 내고 기간이 더해지는 방식이 많아요. 업체마다 다르니 이전 신청 화면의 안내를 확인하세요.</p></details><details><summary>이전하는 동안 홈페이지가 멈추나요?</summary><p>등록업체만 바뀌고 네임서버와 레코드를 그대로 두면 대개 그대로 열려요. 다만 DNS를 예전 업체가 관리하고 있었다면 이전 전에 레코드를 옮겨 두어야 해요.</p></details><details><summary>기관이전을 취소할 수 있나요?</summary><p>KISA는 .kr 도메인 기관이전은 취소할 수 없다고 안내하고 있어요. 신청 전에 이전할 업체를 확실히 정하세요.</p></details></section>
+<aside class="free-box"><p class="free-k">SEO 최적화 웹사이트, 무료 제작</p><p>검색에 잘 걸리게 짜인 우리 업체 소개 페이지를 무료로 먼저 만들어 보세요. 업체 정보와 사진만 넣으면 돼요.</p><a class="btn" href="/free">무료로 만들기</a></aside>
+<nav class="more" aria-label="다른 글"><h2>함께 보면 좋은 글</h2><ul><li><a href="/posts/horizontal-scroll-mobile/">모바일 가로 스크롤이 생기는 이유: 휴대폰에서 홈페이지가 옆으로 밀릴 때</a></li><li><a href="/posts/homepage-vs-blog/">홈페이지 블로그 차이, 둘 다 운영해야 할까? 역할 나누는 기준</a></li><li><a href="/posts/homepage-update-frequency/">홈페이지 업데이트, 몇 년째 안 고쳤다면 생기는 문제와 최소한 바꿀 것</a></li><li><a href="/posts/homepage-trust/">홈페이지 신뢰도, 거래처는 우리 회사 홈페이지에서 무엇을 확인할까?</a></li></ul></nav>
+</article>
+</main>
+<footer class="ph-foot"><div class="ph-in"><p>운영 애드블스 · 대표 박서희 · 사업자등록번호 479-93-02093</p><p><a href="/terms">이용약관</a> · <a href="/privacy">개인정보처리방침</a> · <a href="https://bizhelp.kr/">bizhelp.kr</a></p></div></footer>
+</body>
+</html>

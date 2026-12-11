@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>리치 결과 테스트 사용법: 구글로 구조화 데이터 오류 확인하는 순서 | 비즈헬프 웹솔루션</title>
+<meta name="description" content="구글 리치 결과 테스트에 주소나 코드를 넣어 구조화 데이터를 검사하는 순서, 결과 화면의 오류·경고 읽는 법, Schema Markup Validator와 서치콘솔로 이어서 확인하는 법을 정리했어요.">
+<link rel="canonical" href="https://m.bizhelp.kr/posts/rich-results-test/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="비즈헬프 웹솔루션">
+<meta property="og:title" content="리치 결과 테스트 사용법: 구글로 구조화 데이터 오류 확인하는 순서">
+<meta property="og:description" content="구글 리치 결과 테스트에 주소나 코드를 넣어 구조화 데이터를 검사하는 순서, 결과 화면의 오류·경고 읽는 법, Schema Markup Validator와 서치콘솔로 이어서 확인하는 법을 정리했어요.">
+<meta property="og:url" content="https://m.bizhelp.kr/posts/rich-results-test/">
+<meta property="og:image" content="https://m.bizhelp.kr/img/posts/rich-results-test.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="비즈헬프 웹솔루션 블로그" href="https://m.bizhelp.kr/posts/rss.xml">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/posts.css?v=2">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"BlogPosting","headline":"리치 결과 테스트 사용법: 구글로 구조화 데이터 오류 확인하는 순서","description":"구글 리치 결과 테스트에 주소나 코드를 넣어 구조화 데이터를 검사하는 순서, 결과 화면의 오류·경고 읽는 법, Schema Markup Validator와 서치콘솔로 이어서 확인하는 법을 정리했어요.","datePublished":"2026-12-11","dateModified":"2026-12-11","image":"https://m.bizhelp.kr/img/posts/rich-results-test.jpg","mainEntityOfPage":"https://m.bizhelp.kr/posts/rich-results-test/","keywords":"리치 결과 테스트, 구조화 데이터 테스트, Rich Results Test, Schema Markup Validator, 구조화 데이터 오류","author":{"@type":"Organization","name":"비즈헬프 웹솔루션"},"publisher":{"@type":"Organization","name":"애드블스","url":"https://bizhelp.kr/"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"테스트에서 '감지된 항목 없음'이 나오면 코드가 없는 건가요?","acceptedAnswer":{"@type":"Answer","text":"코드가 없을 수도 있지만, 구글 검색이 리치 결과로 지원하지 않는 유형이라 목록에 안 나오는 경우도 있어요. 그럴 때는 Schema Markup Validator로 코드 자체가 읽히는지 확인하세요."}},{"@type":"Question","name":"테스트를 통과하면 검색 결과에 바로 나오나요?","acceptedAnswer":{"@type":"Answer","text":"아니요. 구글은 구조화 데이터를 쓰는 기능이라도 검색 결과 표시를 보장하지 않는다고 안내해요. 또 실제 반영은 구글이 페이지를 다시 크롤링한 뒤에 이뤄져요."}},{"@type":"Question","name":"로그인해야 보이는 페이지도 테스트할 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"주소로 테스트할 때는 구글이 그 페이지를 직접 가져와요. 로그인이 필요한 페이지는 가져오지 못하니, 코드 입력 방식으로 검사하세요."}}]}]</script>
+</head>
+<body>
+<header class="ph-top"><div class="ph-in"><a class="ph-brand" href="/"><span class="ph-mark" aria-hidden="true"></span>비즈헬프 <span>웹솔루션</span></a>
+<nav aria-label="주요 메뉴"><a href="/posts/">블로그</a><a href="/#templates">템플릿</a><a href="/#sians">업체 시안</a><a href="/#price">가격</a><a class="ph-cta" href="/#contact">상담 신청</a></nav></div></header>
+<main class="post">
+<article>
+<p class="crumb"><a href="/posts/">블로그</a> · <a href="/posts/?cat=AEO">AEO</a>·<a href="/posts/?cat=SEO">SEO</a> · <time datetime="2026-12-11">2026.12.11</time></p>
+<h1>리치 결과 테스트로 구조화 데이터 확인하기</h1>
+<figure class="cover"><img src="/img/posts/rich-results-test.jpg" width="1280" height="800" alt="리치 결과 테스트 결과에서 감지된 항목과 오류를 확인하는 화면" fetchpriority="high"></figure>
+<p class="lede">제작 업체가 "구조화 데이터 넣었어요"라고 했는데 정말 들어갔는지 확인할 방법이 궁금하셨죠? 구글이 무료로 주는 리치 결과 테스트에 주소만 넣으면 1분 안에 알 수 있어요. 화면을 어떻게 읽는지까지 순서대로 볼게요.</p>
+
+<h2>리치 결과 테스트가 하는 일</h2>
+<p>리치 결과는 검색 결과에 별점, 가격, 이벤트 날짜처럼 일반 파란 링크보다 많은 정보가 붙어 나오는 모습이에요. 리치 결과 테스트는 우리 페이지의 구조화 데이터가 구글 검색의 리치 결과 기능 요건에 맞는지 검사해 줘요.</p>
+<p>구조화 데이터가 무엇인지부터 알고 싶다면 <a href="/posts/structured-data-meaning/">구조화 데이터 뜻</a>을 먼저 보세요.</p>
+
+<h2>검사하는 순서</h2>
+<ol>
+<li>search.google.com/test/rich-results 에 들어가요.</li>
+<li><b>URL</b> 탭에 검사할 페이지 주소를 넣어요. 아직 올리지 않은 코드라면 <b>코드</b> 탭에 붙여 넣어요.</li>
+<li>크롤러는 기본값인 스마트폰을 그대로 둬요. 구글은 휴대폰 버전 기준으로 색인해요.</li>
+<li><b>URL 테스트</b>를 누르고 잠시 기다려요.</li>
+<li>결과 화면에서 '감지된 구조화된 데이터' 목록을 눌러 항목별 값을 펼쳐 봐요.</li>
+</ol>
+
+<h2>결과 화면 읽는 법</h2>
+<div class="tbl"><table>
+<thead><tr><th>표시</th><th>뜻</th><th>할 일</th></tr></thead>
+<tbody>
+<tr><td>유효한 항목</td><td>리치 결과 요건을 충족</td><td>값이 화면 내용과 맞는지만 확인</td></tr>
+<tr><td>심각하지 않은 문제(경고)</td><td>권장 속성이 빠졌거나 형식이 아쉬움</td><td>가능하면 채우기. 리치 결과 필수는 아님</td></tr>
+<tr><td>오류</td><td>필수 값 누락, 형식 오류</td><td>고쳐야 해당 기능 대상이 됨</td></tr>
+<tr><td>감지된 항목 없음</td><td>코드가 없거나, 지원 기능이 아닌 유형</td><td>아래 Validator로 다시 확인</td></tr>
+</tbody></table></div>
+<p>오른쪽 위 <b>테스트한 페이지 보기</b>를 누르면 구글이 실제로 가져온 HTML과 화면 캡처를 볼 수 있어요. 자바스크립트로 나중에 붙는 코드가 빠졌는지 확인할 때 유용해요.</p>
+
+<h2>같이 쓰면 좋은 도구 2가지</h2>
+<h3>Schema Markup Validator</h3>
+<p>validator.schema.org는 구글 지원 여부와 상관없이 schema.org 문법에 맞는지 검사해요. Organization처럼 리치 결과 테스트 목록에 잘 안 보이는 유형을 확인할 때 써요.</p>
+<h3>서치콘솔</h3>
+<p>배포한 뒤에는 서치콘솔 <b>URL 검사</b>로 구글이 실제 색인한 버전에 코드가 들어갔는지 봐요. 방법은 <a href="/posts/url-inspection-tool/">URL 검사 도구</a> 글에 정리해 두었어요.</p>
+
+<h2>헷갈리기 쉬운 점</h2>
+<ul>
+<li>구글은 검색 결과를 간소화하면서 일부 기능을 중단해 왔어요. 예를 들어 FAQ 리치 결과는 2026년 5월부터 표시되지 않고, 연습 문제 같은 유형은 2026년 1월부터 테스트 도구 지원도 빠졌어요. 예전 글의 캡처와 지금 화면이 다를 수 있어요.</li>
+<li>테스트 통과는 '자격이 있다'는 뜻이지 '반드시 보인다'는 뜻이 아니에요.</li>
+<li>코드 값이 화면 내용과 다르면 테스트를 통과해도 정책 위반이 될 수 있어요.</li>
+</ul>
+
+<h2>결론</h2>
+<div class="sumbox">✅ 리치 결과 테스트에 주소를 넣고 오류부터 고치세요. 목록에 안 잡히는 유형은 Schema Markup Validator로, 배포 후에는 서치콘솔 URL 검사로 마무리하세요.</div>
+
+<p class="cta"><a class="btn" href="/#seo-check">우리 홈페이지 무료 점검</a><a class="btn line" href="/posts/url-inspection-tool/">URL 검사 도구 보기</a></p>
+
+<h2>참고 자료</h2>
+<ul class="src">
+<li><a href="https://search.google.com/test/rich-results?hl=ko" rel="noopener" target="_blank">Google 리치 결과 테스트</a></li>
+<li><a href="https://validator.schema.org/" rel="noopener" target="_blank">Schema Markup Validator</a></li>
+<li><a href="https://developers.google.com/search/docs/appearance/structured-data/organization?hl=ko" rel="noopener" target="_blank">Google 검색 센터: 조직 구조화된 데이터(빌드·테스트 순서)</a></li>
+<li><a href="https://developers.google.com/search/updates?hl=ko" rel="noopener" target="_blank">Google 검색 센터: 최신 문서 업데이트</a></li>
+</ul>
+
+<section class="faq"><h2>자주 묻는 질문</h2><details><summary>테스트에서 '감지된 항목 없음'이 나오면 코드가 없는 건가요?</summary><p>코드가 없을 수도 있지만, 구글 검색이 리치 결과로 지원하지 않는 유형이라 목록에 안 나오는 경우도 있어요. 그럴 때는 Schema Markup Validator로 코드 자체가 읽히는지 확인하세요.</p></details><details><summary>테스트를 통과하면 검색 결과에 바로 나오나요?</summary><p>아니요. 구글은 구조화 데이터를 쓰는 기능이라도 검색 결과 표시를 보장하지 않는다고 안내해요. 또 실제 반영은 구글이 페이지를 다시 크롤링한 뒤에 이뤄져요.</p></details><details><summary>로그인해야 보이는 페이지도 테스트할 수 있나요?</summary><p>주소로 테스트할 때는 구글이 그 페이지를 직접 가져와요. 로그인이 필요한 페이지는 가져오지 못하니, 코드 입력 방식으로 검사하세요.</p></details></section>
+<aside class="free-box"><p class="free-k">SEO 최적화 웹사이트, 무료 제작</p><p>검색에 잘 걸리게 짜인 우리 업체 소개 페이지를 무료로 먼저 만들어 보세요. 업체 정보와 사진만 넣으면 돼요.</p><a class="btn" href="/free">무료로 만들기</a></aside>
+<nav class="more" aria-label="다른 글"><h2>함께 보면 좋은 글</h2><ul><li><a href="/posts/image-optimization/">이미지최적화: 홈페이지 사진 크기·형식·지연 로딩, 이 세 가지만 챙기세요</a></li><li><a href="/posts/https-seo-ranking/">https 검색 순위에 영향 있을까? 구글 공식 발표와 현재 문서로 확인한 사실</a></li><li><a href="/posts/https-redirect-www/">www 있는 주소 없는 주소, http·https까지 네 가지 주소를 하나로 모으는 법</a></li><li><a href="/posts/https-apply-how/">HTTPS 적용 방법, 이미 있는 홈페이지를 https로 옮기는 6단계</a></li></ul></nav>
+</article>
+</main>
+<footer class="ph-foot"><div class="ph-in"><p>운영 애드블스 · 대표 박서희 · 사업자등록번호 479-93-02093</p><p><a href="/terms">이용약관</a> · <a href="/privacy">개인정보처리방침</a> · <a href="https://bizhelp.kr/">bizhelp.kr</a></p></div></footer>
+</body>
+</html>

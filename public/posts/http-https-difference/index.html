@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>http https 차이, 주소창 표시부터 방문자 화면까지 한 번에 비교 | 비즈헬프 웹솔루션</title>
+<meta name="description" content="http https 차이를 주소창 표시, 크롬 경고, 검색엔진 처리 기준으로 비교했어요. 우리 홈페이지가 어느 쪽인지 확인하는 방법도 함께 정리했어요.">
+<link rel="canonical" href="https://m.bizhelp.kr/posts/http-https-difference/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="비즈헬프 웹솔루션">
+<meta property="og:title" content="http https 차이, 주소창 표시부터 방문자 화면까지 한 번에 비교">
+<meta property="og:description" content="http https 차이를 주소창 표시, 크롬 경고, 검색엔진 처리 기준으로 비교했어요. 우리 홈페이지가 어느 쪽인지 확인하는 방법도 함께 정리했어요.">
+<meta property="og:url" content="https://m.bizhelp.kr/posts/http-https-difference/">
+<meta property="og:image" content="https://m.bizhelp.kr/img/posts/http-https-difference.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="비즈헬프 웹솔루션 블로그" href="https://m.bizhelp.kr/posts/rss.xml">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/posts.css?v=2">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"BlogPosting","headline":"http https 차이, 주소창 표시부터 방문자 화면까지 한 번에 비교","description":"http https 차이를 주소창 표시, 크롬 경고, 검색엔진 처리 기준으로 비교했어요. 우리 홈페이지가 어느 쪽인지 확인하는 방법도 함께 정리했어요.","datePublished":"2026-12-11","dateModified":"2026-12-11","image":"https://m.bizhelp.kr/img/posts/http-https-difference.jpg","mainEntityOfPage":"https://m.bizhelp.kr/posts/http-https-difference/","keywords":"http https 차이, http와 https, https 차이점, 주소창 안전하지 않음, https 전환","author":{"@type":"Organization","name":"비즈헬프 웹솔루션"},"publisher":{"@type":"Organization","name":"애드블스","url":"https://bizhelp.kr/"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"https로 바꾸면 홈페이지 속도가 느려지나요?","acceptedAnswer":{"@type":"Answer","text":"요즘 서버와 브라우저에서는 체감할 만큼 느려지는 경우가 드물어요. 오히려 http에서 https로 넘어가는 리디렉션이 여러 번 겹치면 느려지니, 한 번에 최종 주소로 보내는 게 좋아요."}},{"@type":"Question","name":"http 주소로 만든 명함과 전단지는 버려야 하나요?","acceptedAnswer":{"@type":"Answer","text":"버리지 않으셔도 돼요. http 주소로 들어와도 https로 자동 이동하게 설정하면 예전 인쇄물도 그대로 쓸 수 있어요."}},{"@type":"Question","name":"https 주소가 http 주소보다 검색에 더 잘 나오나요?","acceptedAnswer":{"@type":"Answer","text":"같은 페이지가 두 주소로 다 열리면 구글은 https 쪽을 색인하는 걸 선호한다고 밝히고 있어요. 다만 순위는 콘텐츠 품질 영향이 훨씬 커요."}}]}]</script>
+</head>
+<body>
+<header class="ph-top"><div class="ph-in"><a class="ph-brand" href="/"><span class="ph-mark" aria-hidden="true"></span>비즈헬프 <span>웹솔루션</span></a>
+<nav aria-label="주요 메뉴"><a href="/posts/">블로그</a><a href="/#templates">템플릿</a><a href="/#sians">업체 시안</a><a href="/#price">가격</a><a class="ph-cta" href="/#contact">상담 신청</a></nav></div></header>
+<main class="post">
+<article>
+<p class="crumb"><a href="/posts/">블로그</a> · <a href="/posts/?cat=%ED%99%88%ED%8E%98%EC%9D%B4%EC%A7%80">홈페이지</a>·<a href="/posts/?cat=SEO">SEO</a> · <time datetime="2026-12-11">2026.12.11</time></p>
+<h1>http와 https, 방문자에게는 어떻게 다르게 보일까?</h1>
+<figure class="cover"><img src="/img/posts/http-https-difference.jpg" width="1280" height="800" alt="http 주소와 https 주소로 접속했을 때 주소창 표시가 다른 모습을 나란히 비교한 그림" fetchpriority="high"></figure>
+<p class="lede">거래처가 "홈페이지 들어가니까 주소창에 경고가 뜨던데요?"라고 말해 줬다면, 우리 사이트가 아직 http로 열리고 있을 가능성이 커요. http https 차이는 글자 하나지만, 방문자가 보는 화면은 꽤 달라요.</p>
+
+<h2>s 하나가 붙으면 무엇이 달라지나요</h2>
+<p>http는 웹페이지를 주고받는 약속(프로토콜)이에요. https는 같은 약속에 암호화를 더한 방식이고, 이때 SSL(TLS) 인증서가 쓰여요.</p>
+<p>http로 오가는 내용은 엽서처럼 중간에서 읽힐 수 있고, https는 봉인된 편지처럼 받는 사람만 열 수 있어요.</p>
+
+<div class="tbl"><table>
+<thead><tr><th>비교 항목</th><th>http</th><th>https</th></tr></thead>
+<tbody>
+<tr><td>주소 시작</td><td>http://</td><td>https://</td></tr>
+<tr><td>크롬 주소창</td><td>'안전하지 않음' 표시</td><td>경고 없이 기본 아이콘</td></tr>
+<tr><td>첫 접속(크롬 기본 설정)</td><td>들어가기 전에 경고 화면</td><td>바로 열림</td></tr>
+<tr><td>문의 폼 내용</td><td>중간에서 볼 수 있음</td><td>암호화되어 전송</td></tr>
+<tr><td>구글 색인</td><td>https 버전이 있으면 후순위</td><td>우선 색인</td></tr>
+<tr><td>네이버 수집</td><td>https가 있으면 후순위</td><td>우선 수집</td></tr>
+</tbody></table></div>
+
+<h2>2026년 10월부터 크롬 화면이 더 달라졌어요</h2>
+<p>예전에는 http 사이트도 일단 열리고, 주소창에 작은 경고만 붙었어요. 그런데 구글은 2026년 10월, 크롬의 '항상 보안 연결 사용' 설정을 모든 사용자에게 기본으로 켰다고 발표했어요.</p>
+<p>이제 공개 사이트가 https를 지원하지 않으면, 크롬은 페이지를 열기 <b>전에</b> 계속 갈지 물어보는 경고 화면을 먼저 보여 줘요. 처음 온 고객이 그 화면에서 뒤로 가기를 누를 수 있다는 뜻이에요.</p>
+
+<h2>우리 홈페이지는 어느 쪽인지 확인하는 법</h2>
+<ol>
+<li>주소창에 <code>http://</code>를 직접 붙여 회사 주소를 입력해요(예: http://회사도메인).</li>
+<li>엔터를 눌렀을 때 주소가 자동으로 https로 바뀌면 정상이에요.</li>
+<li>http 그대로 열리거나 경고 화면이 뜨면 https가 없거나 자동 이동 설정이 빠진 상태예요.</li>
+<li>www를 붙인 주소와 뺀 주소로도 각각 한 번씩 똑같이 해 보세요. 한쪽만 되는 경우가 생각보다 많아요.</li>
+</ol>
+
+<h2>https로 바꿀 때 순서</h2>
+<p>인증서 발급, 서버 설치, http에서 https로 영구 이동(301) 설정, 검색엔진 등록 정보 갱신 순서로 가요. 단계별 방법은 <a href="/posts/https-apply-how/">이미 있는 홈페이지에 HTTPS 적용하는 순서</a>에 자세히 적어 두었어요.</p>
+<p>https로 열리는데도 경고가 남는다면 페이지 안 이미지나 스크립트가 http로 불러와지는 경우예요. 이건 <a href="/posts/not-secure-warning-remove/">'안전하지 않음' 표시 없애는 법</a>에서 다뤘어요.</p>
+
+<h2>헷갈리기 쉬운 부분</h2>
+<ul>
+<li><b>https로 바꿔도 주소가 새로 생기는 건 아니에요.</b> 도메인은 그대로고 앞부분만 달라져요.</li>
+<li><b>두 주소를 모두 열어 두면 안 돼요.</b> 네이버 서치어드바이저는 리디렉션 없이 두 방식으로 운영하면 중복 수집 문제로 불이익을 받을 수 있다고 안내해요.</li>
+<li><b>인증서 만료도 http와 비슷한 결과를 내요.</b> 만료되면 '연결이 비공개로 설정되어 있지 않습니다' 화면이 떠요.</li>
+</ul>
+
+<h2>업종별로 체감하는 차이</h2>
+<p>같은 경고라도 업종에 따라 손해의 크기가 달라요.</p>
+<ul>
+<li><b>병원·학원·식당</b> · 예약이나 상담 폼을 쓰는 곳은 이름과 연락처를 받기 때문에, 경고가 뜨면 입력 직전에 손님이 멈춰요.</li>
+<li><b>제조·물류 같은 B2B</b> · 담당자가 회사 PC로 들어오는 경우가 많아요. 회사 보안 정책상 경고가 뜨는 사이트는 아예 열지 않는 곳도 있어요.</li>
+<li><b>쇼핑몰·예약 사이트</b> · 결제나 로그인이 있다면 https는 선택이 아니라 기본 조건이에요.</li>
+</ul>
+<p>회사 소개만 있는 단순한 사이트도 예외는 아니에요. 정보를 보내지 않아도 크롬은 http 사이트에 똑같이 경고를 띄우고, 처음 보는 회사의 첫인상이 그 경고 화면이 돼요.</p>
+
+<h2>결론</h2>
+<div class="sumbox">✅ http와 https의 차이는 암호화 여부이고, 2026년부터는 크롬이 http 사이트에 들어가기 전에 경고를 띄워요. 회사 주소를 http로 직접 입력해 https로 넘어가는지부터 확인해 보세요.</div>
+
+<p class="cta"><a class="btn" href="/#seo-check">우리 홈페이지 무료 점검</a><a class="btn line" href="/posts/https-apply-how/">HTTPS 적용 방법 보기</a></p>
+
+<h2>참고 자료</h2>
+<ul class="src">
+<li><a href="https://blog.google/security/chrome-now-warns-before-insecure-http-connections/" rel="noopener" target="_blank">Google: Chrome Now Warns Before Insecure HTTP Connections</a></li>
+<li><a href="https://support.google.com/webmasters/answer/11396518" rel="noopener" target="_blank">Search Console 도움말: HTTPS 보고서</a></li>
+<li><a href="https://searchadvisor.naver.com/guide/site-summary" rel="noopener" target="_blank">네이버 서치어드바이저: 사이트 상태</a></li>
+</ul>
+
+<section class="faq"><h2>자주 묻는 질문</h2><details><summary>https로 바꾸면 홈페이지 속도가 느려지나요?</summary><p>요즘 서버와 브라우저에서는 체감할 만큼 느려지는 경우가 드물어요. 오히려 http에서 https로 넘어가는 리디렉션이 여러 번 겹치면 느려지니, 한 번에 최종 주소로 보내는 게 좋아요.</p></details><details><summary>http 주소로 만든 명함과 전단지는 버려야 하나요?</summary><p>버리지 않으셔도 돼요. http 주소로 들어와도 https로 자동 이동하게 설정하면 예전 인쇄물도 그대로 쓸 수 있어요.</p></details><details><summary>https 주소가 http 주소보다 검색에 더 잘 나오나요?</summary><p>같은 페이지가 두 주소로 다 열리면 구글은 https 쪽을 색인하는 걸 선호한다고 밝히고 있어요. 다만 순위는 콘텐츠 품질 영향이 훨씬 커요.</p></details></section>
+<aside class="free-box"><p class="free-k">SEO 최적화 웹사이트, 무료 제작</p><p>검색에 잘 걸리게 짜인 우리 업체 소개 페이지를 무료로 먼저 만들어 보세요. 업체 정보와 사진만 넣으면 돼요.</p><a class="btn" href="/free">무료로 만들기</a></aside>
+<nav class="more" aria-label="다른 글"><h2>함께 보면 좋은 글</h2><ul><li><a href="/posts/homepage-update-frequency/">홈페이지 업데이트, 몇 년째 안 고쳤다면 생기는 문제와 최소한 바꿀 것</a></li><li><a href="/posts/homepage-trust/">홈페이지 신뢰도, 거래처는 우리 회사 홈페이지에서 무엇을 확인할까?</a></li><li><a href="/posts/homepage-template-vs-custom/">홈페이지 템플릿 vs 맞춤 제작, 우리 회사는 무엇이 맞을까?</a></li><li><a href="/posts/homepage-source-ownership/">홈페이지 소유권, 원본 파일과 관리자 계정을 회사가 꼭 가져야 하는 이유</a></li></ul></nav>
+</article>
+</main>
+<footer class="ph-foot"><div class="ph-in"><p>운영 애드블스 · 대표 박서희 · 사업자등록번호 479-93-02093</p><p><a href="/terms">이용약관</a> · <a href="/privacy">개인정보처리방침</a> · <a href="https://bizhelp.kr/">bizhelp.kr</a></p></div></footer>
+</body>
+</html>

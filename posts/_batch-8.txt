@@ -1,0 +1,29 @@
+J|ga4-install|GA4 설치|GA4 측정 ID 받고 홈페이지에 설치하는 법|마케팅
+J|ga4-key-events|GA4 주요 이벤트|GA4 주요 이벤트(전환) 설정: 문의 완료·전화 클릭|마케팅
+J|ga4-traffic-source|GA4 유입 경로|GA4에서 방문자가 어디서 왔는지 보는 법|마케팅
+J|ga4-search-console-link|GA4 서치콘솔 연결|GA4와 서치콘솔 연결하는 법과 볼 수 있는 것|마케팅,SEO
+J|clarity-meaning|마이크로소프트 클라리티|Microsoft Clarity 뜻과 무료 히트맵·녹화로 보는 것|마케팅
+J|heatmap-analysis|히트맵 분석|홈페이지 히트맵 분석하는 법: 어디서 멈추고 나가는지|마케팅
+J|conversion-rate-meaning|전환율 뜻|홈페이지 전환율 뜻과 계산, 우리 업종에서 볼 기준 만들기|마케팅
+J|utm-parameter|UTM 파라미터|UTM으로 블로그·인스타·광고 유입 구분하는 법|마케팅
+J|internal-traffic-filter|내부 트래픽 제외|내가 들어간 방문을 통계에서 빼는 법(GA4·Clarity)|마케팅
+J|landing-page-conversion|랜딩페이지 전환|랜딩페이지 전환을 높이는 구성 순서|마케팅
+J|cta-button-tips|CTA 버튼|문의 버튼 문구·위치·색 정하는 법|마케팅
+J|homepage-no-inquiries|홈페이지 문의 없음|홈페이지 방문은 있는데 문의가 없을 때 점검|마케팅
+J|naver-ads-landing|네이버 광고 랜딩페이지|네이버 검색광고 연결용 랜딩페이지 준비할 것|마케팅
+J|blog-to-homepage-traffic|블로그 홈페이지 유입|네이버 블로그에서 홈페이지로 방문자 보내는 법|마케팅
+K|privacy-policy-meaning|개인정보처리방침 뜻|개인정보처리방침 뜻과 홈페이지에 꼭 있어야 하는 경우|홈페이지
+K|privacy-policy-make|개인정보처리방침 만들기|개인정보처리방침 만들기(개인정보 포털 작성 지원 도구 확인)|홈페이지
+K|privacy-policy-placement|개인정보처리방침 게시방법|개인정보처리방침 게시 위치와 표시 방법|홈페이지
+K|contact-form-consent|문의 폼 개인정보 동의|문의 폼 개인정보 수집 동의 문구에 들어갈 항목|홈페이지
+K|terms-of-service-page|이용약관 페이지|작은 회사 홈페이지에 이용약관이 필요한 경우|홈페이지
+K|business-info-footer|홈페이지 하단 사업자 정보|홈페이지 하단에 넣는 사업자 정보와 통신판매업 표시|홈페이지
+K|homepage-copyright-fine|홈페이지 저작권 벌금|홈페이지 저작권 침해 내용증명을 받았을 때|홈페이지
+K|smartplace-register|스마트플레이스 등록|네이버 스마트플레이스 등록 방법과 홈페이지 연결|마케팅
+K|smartplace-waiting-time|스마트플레이스 등록대기|스마트플레이스 등록대기·소요시간|마케팅
+K|naver-place-ranking|네이버 플레이스 순위|네이버 플레이스 순위에 영향을 주는 요소(공식 안내 범위)|마케팅
+K|google-business-profile|구글 비즈니스 프로필|구글 비즈니스 프로필 등록과 홈페이지 연결|마케팅,GEO
+K|kakao-map-register|카카오맵 장소 등록|카카오맵 장소 등록과 홈페이지 주소 넣기|마케팅
+K|homepage-old-version|홈페이지 이전 버전 보는법|홈페이지 예전 화면 보는 법(인터넷 아카이브)|홈페이지
+K|marketing-support-small-business|소상공인 마케팅 지원금|소상공인 마케팅 지원사업 찾는 법(공고 원문 확인)|마케팅
+K|homepage-ad-law|홈페이지 광고 표시|홈페이지에 제휴·광고 링크를 둘 때 표시 의무(공정위 지침)|마케팅

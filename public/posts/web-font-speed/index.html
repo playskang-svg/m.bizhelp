@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>웹폰트 속도 때문에 글자가 늦게 뜰 때: 서브셋과 font-display swap | 비즈헬프 웹솔루션</title>
+<meta name="description" content="한글 웹폰트가 무거운 이유, 글자가 한동안 안 보이는 현상의 원리, font-display swap과 서브셋·WOFF2·폰트 개수 줄이기로 홈페이지 속도를 되찾는 순서를 정리했어요.">
+<link rel="canonical" href="https://m.bizhelp.kr/posts/web-font-speed/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="비즈헬프 웹솔루션">
+<meta property="og:title" content="웹폰트 속도 때문에 글자가 늦게 뜰 때: 서브셋과 font-display swap">
+<meta property="og:description" content="한글 웹폰트가 무거운 이유, 글자가 한동안 안 보이는 현상의 원리, font-display swap과 서브셋·WOFF2·폰트 개수 줄이기로 홈페이지 속도를 되찾는 순서를 정리했어요.">
+<meta property="og:url" content="https://m.bizhelp.kr/posts/web-font-speed/">
+<meta property="og:image" content="https://m.bizhelp.kr/img/posts/web-font-speed.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="비즈헬프 웹솔루션 블로그" href="https://m.bizhelp.kr/posts/rss.xml">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/posts.css?v=2">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"BlogPosting","headline":"웹폰트 속도 때문에 글자가 늦게 뜰 때: 서브셋과 font-display swap","description":"한글 웹폰트가 무거운 이유, 글자가 한동안 안 보이는 현상의 원리, font-display swap과 서브셋·WOFF2·폰트 개수 줄이기로 홈페이지 속도를 되찾는 순서를 정리했어요.","datePublished":"2026-12-11","dateModified":"2026-12-11","image":"https://m.bizhelp.kr/img/posts/web-font-speed.jpg","mainEntityOfPage":"https://m.bizhelp.kr/posts/web-font-speed/","keywords":"웹폰트 속도, font-display swap, 폰트 서브셋, 한글 웹폰트 최적화, WOFF2","author":{"@type":"Organization","name":"비즈헬프 웹솔루션"},"publisher":{"@type":"Organization","name":"애드블스","url":"https://bizhelp.kr/"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"구글 폰트를 링크로 불러오는 것과 서버에 직접 올리는 것 중 뭐가 빠른가요?","acceptedAnswer":{"@type":"Answer","text":"web.dev는 둘의 성능 차이가 분명하지 않다고 설명해요. 직접 올린다면 서브셋과 WOFF2 압축처럼 구글 폰트가 자동으로 해 주던 최적화를 직접 챙겨야 해요."}},{"@type":"Question","name":"굵기를 몇 개까지 쓰는 게 좋을까요?","acceptedAnswer":{"@type":"Answer","text":"정해진 숫자는 없어요. 실제로 화면에 쓰는 굵기만 남기세요. 보통 본문용 하나, 제목용 하나로 충분한 경우가 많아요."}},{"@type":"Question","name":"폰트를 바꿨더니 글자가 번쩍하며 바뀌어요. 정상인가요?","acceptedAnswer":{"@type":"Answer","text":"font-display swap을 쓰면 기본 글꼴로 먼저 보여 주고 웹폰트가 오면 바꿔요. 그 순간 글자 폭이 달라 화면이 밀릴 수 있어서, 두 글꼴 크기를 맞추는 size-adjust 설정을 함께 쓰기도 해요."}}]}]</script>
+</head>
+<body>
+<header class="ph-top"><div class="ph-in"><a class="ph-brand" href="/"><span class="ph-mark" aria-hidden="true"></span>비즈헬프 <span>웹솔루션</span></a>
+<nav aria-label="주요 메뉴"><a href="/posts/">블로그</a><a href="/#templates">템플릿</a><a href="/#sians">업체 시안</a><a href="/#price">가격</a><a class="ph-cta" href="/#contact">상담 신청</a></nav></div></header>
+<main class="post">
+<article>
+<p class="crumb"><a href="/posts/">블로그</a> · <a href="/posts/?cat=SEO">SEO</a>·<a href="/posts/?cat=%ED%99%88%ED%8E%98%EC%9D%B4%EC%A7%80">홈페이지</a> · <time datetime="2026-12-11">2026.12.11</time></p>
+<h1>웹폰트 때문에 글자가 늦게 뜬다면</h1>
+<figure class="cover"><img src="/img/posts/web-font-speed.jpg" width="1280" height="800" alt="휴대폰 화면에서 제목 글자가 늦게 나타나는 홈페이지 로딩 장면" fetchpriority="high"></figure>
+<p class="lede">홈페이지를 열면 사진은 다 떴는데 제목 자리가 한동안 비어 있다가 글자가 툭 나타나나요? 범인은 웹폰트일 가능성이 높아요. 특히 한글 폰트는 무거워서 이 현상이 더 잘 생겨요. 원인과 고치는 순서를 정리했어요.</p>
+
+<h2>한글 웹폰트가 유독 느린 이유</h2>
+<p>웹폰트는 방문자 휴대폰에 없는 글꼴을 서버에서 내려받아 쓰는 방식이에요. web.dev에 따르면 라틴 글꼴은 보통 글리프(글자 모양 하나하나)가 100~1,000개인데, 한중일(CJK) 글꼴은 10,000개를 넘기도 해요. 한글 폰트 파일이 클 수밖에 없는 이유예요.</p>
+<p>더 큰 문제는 기다리는 동안이에요. web.dev 설명으로는 크롬 계열과 파이어폭스는 웹폰트가 안 오면 <b>최대 3초</b> 동안 글자를 그리지 않고, 사파리는 올 때까지 계속 기다려요. 이 시간 동안 방문자는 빈 화면을 봅니다.</p>
+
+<h2>우리 사이트가 해당되는지 보는 법</h2>
+<ol>
+<li>크롬에서 홈페이지를 열고 <b>F12</b> → <b>네트워크</b> 탭을 열어요.</li>
+<li>필터에서 <b>글꼴</b>(Font)을 누르고 새로고침해요.</li>
+<li>내려받는 폰트 파일 개수와 크기를 봐요. 굵기마다 파일이 따로 오는지도 확인해요.</li>
+<li>PageSpeed Insights(pagespeed.web.dev)에 주소를 넣어 LCP가 늦다고 나오면, 가장 큰 요소가 제목 글자인지 봐요.</li>
+</ol>
+<p>LCP(가장 큰 요소가 그려지는 시간)가 낯설다면 <a href="/posts/lcp-improve/">LCP 개선</a> 글을 먼저 보셔도 좋아요.</p>
+
+<h2>고치는 순서</h2>
+<h3>1단계: font-display 정하기</h3>
+<p><code>@font-face</code> 안에 <code>font-display: swap;</code>을 넣으면 기본 글꼴로 글자를 바로 보여 주고, 웹폰트가 도착하면 바꿔 끼워요. 빈 화면 대신 글자가 먼저 보여요.</p>
+<div class="tbl"><table>
+<thead><tr><th>값</th><th>동작</th><th>어울리는 곳</th></tr></thead>
+<tbody>
+<tr><td>swap</td><td>바로 기본 글꼴로 보여 주고 나중에 교체</td><td>브랜드 느낌이 중요한 제목</td></tr>
+<tr><td>optional</td><td>아주 짧게 기다리고, 늦으면 이번엔 안 씀</td><td>본문처럼 빨리 읽혀야 하는 곳</td></tr>
+<tr><td>block</td><td>웹폰트가 올 때까지 글자를 숨김</td><td>꼭 그 글꼴이어야 하는 짧은 문구</td></tr>
+</tbody></table></div>
+<h3>2단계: 파일을 가볍게</h3>
+<ul>
+<li><b>WOFF2만 쓰기</b> · web.dev는 WOFF2가 WOFF보다 약 30% 더 잘 압축된다고 안내해요.</li>
+<li><b>서브셋</b> · 실제로 쓰는 글자만 남긴 작은 파일을 만들고, <code>unicode-range</code>로 필요한 범위만 내려받게 해요.</li>
+<li><b>굵기 줄이기</b> · Light, Regular, Medium, Bold를 다 부르고 있다면 실제로 쓰는 것만 남겨요.</li>
+</ul>
+<h3>3단계: 빨리 찾게 하기</h3>
+<p>폰트를 외부 서비스에서 부른다면 <code>&lt;link rel="preconnect"&gt;</code>로 미리 연결해 두고, 폰트 선언을 페이지 머리에 두면 브라우저가 더 일찍 발견해요.</p>
+
+<h2>주의할 점</h2>
+<ul>
+<li>서브셋은 폰트 파일을 고치는 작업이에요. 라이선스가 수정을 허용하는지 먼저 보세요. <a href="/posts/font-copyright/">폰트 저작권</a> 글에 확인할 항목을 정리해 두었어요.</li>
+<li>본문까지 웹폰트를 고집할 필요는 없어요. 휴대폰 기본 글꼴(<code>system-ui</code>)은 내려받을 게 없어 가장 빨라요.</li>
+<li>swap으로 바꾼 뒤 글자 폭 차이로 화면이 밀리지 않는지 휴대폰에서 꼭 확인하세요.</li>
+</ul>
+
+<h2>결론</h2>
+<div class="sumbox">✅ 글자가 늦게 뜨면 font-display로 먼저 보이게 하고, WOFF2·서브셋·굵기 줄이기로 파일을 가볍게 만드세요. 본문은 기본 글꼴도 좋은 선택이에요.</div>
+
+<p class="cta"><a class="btn" href="/#seo-check">우리 홈페이지 무료 점검</a><a class="btn line" href="/posts/site-speed-improve/">홈페이지 속도 개선 보기</a></p>
+
+<h2>참고 자료</h2>
+<ul class="src">
+<li><a href="https://web.dev/articles/font-best-practices?hl=ko" rel="noopener" target="_blank">web.dev: Core Web Vitals를 위한 웹 글꼴 최적화</a></li>
+<li><a href="https://developer.mozilla.org/ko/docs/Web/CSS/@font-face/font-display" rel="noopener" target="_blank">MDN: font-display</a></li>
+<li><a href="https://developer.mozilla.org/ko/docs/Web/CSS/@font-face/unicode-range" rel="noopener" target="_blank">MDN: unicode-range</a></li>
+</ul>
+
+<section class="faq"><h2>자주 묻는 질문</h2><details><summary>구글 폰트를 링크로 불러오는 것과 서버에 직접 올리는 것 중 뭐가 빠른가요?</summary><p>web.dev는 둘의 성능 차이가 분명하지 않다고 설명해요. 직접 올린다면 서브셋과 WOFF2 압축처럼 구글 폰트가 자동으로 해 주던 최적화를 직접 챙겨야 해요.</p></details><details><summary>굵기를 몇 개까지 쓰는 게 좋을까요?</summary><p>정해진 숫자는 없어요. 실제로 화면에 쓰는 굵기만 남기세요. 보통 본문용 하나, 제목용 하나로 충분한 경우가 많아요.</p></details><details><summary>폰트를 바꿨더니 글자가 번쩍하며 바뀌어요. 정상인가요?</summary><p>font-display swap을 쓰면 기본 글꼴로 먼저 보여 주고 웹폰트가 오면 바꿔요. 그 순간 글자 폭이 달라 화면이 밀릴 수 있어서, 두 글꼴 크기를 맞추는 size-adjust 설정을 함께 쓰기도 해요.</p></details></section>
+<aside class="free-box"><p class="free-k">SEO 최적화 웹사이트, 무료 제작</p><p>검색에 잘 걸리게 짜인 우리 업체 소개 페이지를 무료로 먼저 만들어 보세요. 업체 정보와 사진만 넣으면 돼요.</p><a class="btn" href="/free">무료로 만들기</a></aside>
+<nav class="more" aria-label="다른 글"><h2>함께 보면 좋은 글</h2><ul><li><a href="/posts/domain-renewal-price/">도메인 갱신 비용, 첫해만 싸고 다음 해에 오르는 이유와 미리 볼 것</a></li><li><a href="/posts/domain-ownership-agency/">도메인 소유자 확인, 제작업체 명의로 된 회사 도메인 되찾는 방법</a></li><li><a href="/posts/domain-name-tips/">도메인이름 짓는 법, 회사 도메인을 짧고 읽기 쉽게, 상표 확인까지</a></li><li><a href="/posts/domain-meaning/">도메인 뜻, IP 주소와 도메인 관계를 전화번호부 비유로 쉽게</a></li></ul></nav>
+</article>
+</main>
+<footer class="ph-foot"><div class="ph-in"><p>운영 애드블스 · 대표 박서희 · 사업자등록번호 479-93-02093</p><p><a href="/terms">이용약관</a> · <a href="/privacy">개인정보처리방침</a> · <a href="https://bizhelp.kr/">bizhelp.kr</a></p></div></footer>
+</body>
+</html>

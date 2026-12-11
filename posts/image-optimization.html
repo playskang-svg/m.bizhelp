@@ -1,0 +1,63 @@
+<!--{
+"slug": "image-optimization",
+"title": "이미지최적화: 홈페이지 사진 크기·형식·지연 로딩, 이 세 가지만 챙기세요",
+"h1": "홈페이지 이미지 최적화: 크기·형식·지연 로딩",
+"desc": "홈페이지가 무거운 가장 흔한 이유는 사진이에요. 올리기 전 크기 줄이기, 형식 고르기, 지연 로딩과 크기 지정, 검색용 대체 텍스트까지 순서대로 정리했어요.",
+"keywords": ["이미지최적화", "홈페이지 이미지 용량", "이미지 지연 로딩", "lazy loading", "이미지 alt"],
+"cats": ["SEO", "홈페이지"],
+"date": "2026-12-11",
+"cover": "/img/posts/image-optimization.jpg",
+"coverAlt": "용량이 큰 원본 사진을 가볍게 줄여 홈페이지에 올리는 과정",
+"coverText": "사진만 줄여도\n홈페이지가 가벼워져요",
+"faq": [["사진을 줄이면 화질이 나빠 보이지 않나요?", "화면에 보이는 크기보다 크게 올린 부분만 줄이는 거라 눈으로는 차이를 느끼기 어려워요. 압축 정도는 미리보기로 비교하며 고르면 돼요."], ["로고도 WebP로 바꿔야 하나요?", "로고처럼 선과 면이 단순한 그림은 SVG가 더 가볍고 선명한 경우가 많아요. 사진은 WebP, 로고·아이콘은 SVG를 먼저 고려하세요."], ["이미지 파일 이름도 신경 써야 하나요?", "구글 이미지 검색 안내는 파일 이름도 이미지 내용을 이해하는 단서가 된다고 설명해요. IMG_1234.jpg보다 내용을 나타내는 짧은 영어 이름이 나아요."]]
+}-->
+<p class="lede">휴대폰으로 찍은 시공 사진을 그대로 올렸더니 홈페이지가 한참 늦게 뜬다면, 사진 몇 장이 페이지 무게 대부분을 차지하고 있을 가능성이 커요. 올리기 전 손질 세 가지와 올린 뒤 설정 두 가지면 대부분 해결돼요.</p>
+
+<h2>올리기 전 1: 보일 크기로 줄이기</h2>
+<p>요즘 휴대폰 사진은 가로가 수천 픽셀이에요. 그런데 홈페이지 본문에서는 그보다 훨씬 작게 보여요. 남는 픽셀은 손님이 전혀 보지 못하는데도 받아야 하는 짐이에요.</p>
+<ul>
+<li>화면 전체 폭 배너, 본문 사진, 작은 썸네일처럼 쓰임별로 적당한 가로 크기를 정해 두고 그에 맞춰 줄여요.</li>
+<li>선명한 화면(레티나)을 위해 보이는 크기의 2배 정도까지는 괜찮아요.</li>
+<li>줄이는 도구는 그림판, 포토샵, 무료 웹 도구(Squoosh 등) 무엇이든 돼요.</li>
+</ul>
+
+<h2>올리기 전 2: 형식 고르기</h2>
+<div class="tbl"><table>
+<thead><tr><th>형식</th><th>어울리는 것</th><th>메모</th></tr></thead>
+<tbody>
+<tr><td>WebP</td><td>사진 대부분</td><td>구글 안내 기준 같은 품질의 JPEG보다 25~34% 작아요</td></tr>
+<tr><td>JPEG</td><td>사진</td><td>WebP를 못 쓰는 환경의 기본값</td></tr>
+<tr><td>PNG</td><td>투명 배경이 필요한 그림</td><td>사진에 쓰면 무거워요</td></tr>
+<tr><td>SVG</td><td>로고, 아이콘</td><td>확대해도 깨지지 않고 가벼워요</td></tr>
+<tr><td>AVIF</td><td>사진</td><td>더 작게 줄일 수 있지만 지원 여부를 확인하고 써요</td></tr>
+</tbody></table></div>
+<p>WebP가 처음이라면 <a href="/posts/webp-meaning/">webp 뜻과 변환</a> 글부터 보세요.</p>
+
+<h2>올리기 전 3: 압축 정도 맞추기</h2>
+<p>같은 형식이라도 품질 값을 조금 낮추면 용량이 크게 줄어요. 미리보기를 확대해 보면서 눈에 띄는 뭉개짐이 생기기 직전 정도로 맞추면 돼요.</p>
+
+<h2>올린 뒤 1: 지연 로딩</h2>
+<p>스크롤해야 보이는 사진은 손님이 가까이 갔을 때 불러오게 할 수 있어요. 이미지 태그에 <code>loading="lazy"</code>를 붙이면 브라우저가 알아서 처리해요. 워드프레스와 많은 빌더는 기본으로 켜져 있어요.</p>
+<div class="callout"><b>첫 화면 대표 사진은 예외예요.</b> 처음부터 보이는 큰 사진까지 늦게 불러오면 오히려 첫 화면이 느려져요(LCP 악화). 자세한 내용은 <a href="/posts/lcp-improve/">LCP 개선</a> 글을 참고하세요.</div>
+
+<h2>올린 뒤 2: 가로세로 크기 적어 두기</h2>
+<p>이미지 태그에 width와 height 값을 적어 두면, 사진이 다 받아지기 전에도 브라우저가 자리를 비워 둬요. 사진이 뜨는 순간 글이 아래로 밀리는 현상(CLS)을 막아 줘요.</p>
+
+<h2>검색까지 챙기려면</h2>
+<ul>
+<li><b>대체 텍스트(alt)</b> · 사진이 무엇인지 한 문장으로 적어요. '이미지1' 대신 '천안 30평 아파트 욕실 리모델링 완성 사진'처럼요.</li>
+<li><b>글자는 이미지 밖에</b> · 가격표나 영업시간을 사진 속 글자로만 두면 검색엔진이 읽기 어려워요.</li>
+<li><b>사진 근처에 설명 글</b> · 구글 이미지 검색은 주변 글도 참고해요.</li>
+</ul>
+
+<h2>결론</h2>
+<div class="sumbox">✅ 사진은 보일 크기로 줄이고, WebP로 바꾸고, 아래쪽 사진만 지연 로딩하세요. 가로세로 크기와 대체 텍스트까지 적으면 속도와 검색을 함께 챙길 수 있어요.</div>
+
+<p class="cta"><a class="btn" href="/#seo-check">우리 홈페이지 무료 점검</a><a class="btn line" href="/posts/alt-tag-tips/">alt 태그 쓰는 법</a></p>
+
+<h2>참고 자료</h2>
+<ul class="src">
+<li><a href="https://developers.google.com/search/docs/appearance/google-images?hl=ko" rel="noopener" target="_blank">Google 검색 센터: 이미지 SEO 권장사항</a></li>
+<li><a href="https://developers.google.com/speed/webp?hl=ko" rel="noopener" target="_blank">Google for Developers: WebP</a></li>
+<li><a href="https://web.dev/articles/browser-level-image-lazy-loading?hl=ko" rel="noopener" target="_blank">web.dev: 브라우저 수준 이미지 지연 로딩</a></li>
+</ul>

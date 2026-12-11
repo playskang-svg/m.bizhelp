@@ -1,0 +1,62 @@
+<!--{
+"slug": "noindex-check",
+"title": "noindex 때문에 검색에서 빠진 페이지, 어디서 붙었는지 찾고 지우는 법",
+"h1": "noindex가 붙어 검색에서 빠진 페이지 찾기",
+"desc": "서치콘솔에 'URL이 NOINDEX로 표시됨'이 보이거나 특정 페이지만 검색에 안 나올 때, noindex가 숨어 있는 세 곳과 확인·삭제 순서를 정리했어요.",
+"keywords": ["noindex", "noindex 확인", "URL이 noindex로 표시됨", "meta robots", "X-Robots-Tag"],
+"cats": ["SEO"],
+"date": "2026-12-11",
+"cover": "/img/posts/noindex-check.jpg",
+"coverAlt": "검색 결과에서 빠진 페이지의 소스 코드 속 noindex 표시를 찾는 장면",
+"coverText": "검색에서 사라진 페이지\nnoindex 찾기",
+"faq": [["noindex를 지우면 언제 다시 검색에 나오나요?", "구글이 그 페이지를 다시 방문해 noindex가 없어진 걸 확인해야 해요. URL 검사에서 색인 생성 요청을 하면 기다리는 시간을 줄이는 데 도움이 돼요."], ["일부러 noindex를 넣어야 하는 페이지도 있나요?", "있어요. 문의 완료 화면, 내부 검색 결과, 테스트용 페이지처럼 검색으로 들어올 필요가 없는 곳은 넣어 둬도 괜찮아요."], ["nofollow와 noindex는 같은 건가요?", "달라요. noindex는 이 페이지를 검색 결과에 넣지 말라는 뜻이고, nofollow는 이 페이지의 링크를 따라가지 말라는 뜻이에요."]]
+}-->
+<p class="lede">다른 페이지는 다 검색되는데 유독 '서비스 안내'만 안 나온다면, 그 페이지 어딘가에 noindex라는 한 단어가 붙어 있을 수 있어요. 화면에는 전혀 안 보이는 표시라 주인도 모르는 경우가 많아요.</p>
+
+<h2>noindex가 뭐길래</h2>
+<p>noindex는 검색엔진에게 '이 페이지는 검색 결과에 넣지 마세요'라고 전하는 지시예요. 구글은 이 표시를 발견하면 페이지를 읽기는 해도 색인(검색용 목록)에는 넣지 않아요.</p>
+<p>문제는 이 표시가 의도와 상관없이 붙는 경우예요. 페이지를 복사해서 새로 만들 때 원본의 설정이 따라오거나, 개발 중 넣은 표시가 그대로 남는 식이에요.</p>
+
+<h2>noindex가 숨어 있는 세 곳</h2>
+<h3>1. 페이지 머리 부분의 meta 태그</h3>
+<p>가장 흔한 형태는 <code>&lt;meta name="robots" content="noindex"&gt;</code>예요. 구글만 겨냥해 <code>name="googlebot"</code>으로 쓰기도 해요.</p>
+<h3>2. 서버가 보내는 응답 헤더</h3>
+<p>페이지 소스에는 없는데 서버가 <code>X-Robots-Tag: noindex</code>를 함께 보내는 경우예요. PDF 같은 파일에 자주 쓰여요.</p>
+<h3>3. 사이트 빌더나 플러그인 설정</h3>
+<p>관리 화면에서 '이 페이지 검색 노출 안 함'을 체크하면 위 태그가 자동으로 들어가요. 워드프레스 SEO 플러그인의 페이지별 설정도 여기에 해당해요.</p>
+
+<h2>우리 페이지에 붙어 있는지 확인하는 순서</h2>
+<ol>
+<li>Search Console의 <b>페이지</b>(페이지 색인 생성) 보고서에서 'URL이 NOINDEX로 표시됨' 항목을 열어 해당 주소 목록을 봐요.</li>
+<li>주소 옆 검사 아이콘을 누르고 '색인 생성 허용 여부'에 noindex 때문이라고 나오는지 확인해요.</li>
+<li><b>실제 URL 테스트</b>를 눌러 지금도 붙어 있는지 봐요. 이미 고쳤다면 여기서 사라져 있어요.</li>
+<li>크롬에서 페이지를 열고 Ctrl+U(페이지 소스 보기) 후 Ctrl+F로 noindex를 검색해요.</li>
+<li>소스에 없으면 개발자도구(F12) 네트워크 탭에서 그 페이지 요청의 응답 헤더에 X-Robots-Tag가 있는지 봐요.</li>
+</ol>
+
+<h2>지우는 방법</h2>
+<div class="tbl"><table>
+<thead><tr><th>찾은 위치</th><th>지우는 곳</th></tr></thead>
+<tbody>
+<tr><td>meta 태그</td><td>페이지 HTML의 head 부분, 또는 빌더의 페이지 SEO 설정</td></tr>
+<tr><td>X-Robots-Tag 헤더</td><td>서버 설정 파일이나 호스팅 관리 화면(업체에 요청)</td></tr>
+<tr><td>사이트 전체에 붙음</td><td>빌더의 사이트 공개·검색 노출 설정, 워드프레스는 설정 &gt; 읽기</td></tr>
+</tbody></table></div>
+<p>지운 뒤에는 URL 검사에서 '색인 생성 요청'을 눌러 주세요. 여러 페이지라면 페이지 색인 생성 보고서에서 <b>수정 결과 확인</b>을 시작하면 구글이 목록을 다시 점검해요.</p>
+
+<h2>같이 확인할 것: robots.txt</h2>
+<p>noindex를 넣은 페이지를 robots.txt로도 막아 두면, 구글은 페이지를 열지 못해 noindex를 볼 수 없어요. 반대로 noindex를 지웠는데 robots.txt 차단이 남아 있으면 여전히 검색에 안 나와요. 두 곳을 같이 보세요. 막힌 경우는 <a href="/posts/robots-txt-blocked/">robots.txt 해제 방법</a>을 참고하세요.</p>
+
+<div class="callout"><b>빼고 싶은 페이지는 noindex가 맞아요.</b> 구글 검색 센터도 검색 결과에서 페이지를 빼는 방법으로 robots.txt가 아니라 noindex를 안내해요.</div>
+
+<h2>결론</h2>
+<div class="sumbox">✅ 특정 페이지만 검색에서 사라졌다면 meta 태그, 응답 헤더, 빌더 설정 세 곳에서 noindex를 찾아 지우고 색인 생성 요청까지 하면 돼요.</div>
+
+<p class="cta"><a class="btn" href="/#seo-check">우리 홈페이지 무료 점검</a><a class="btn line" href="/posts/url-inspection-tool/">URL 검사 도구 쓰는 법</a></p>
+
+<h2>참고 자료</h2>
+<ul class="src">
+<li><a href="https://developers.google.com/search/docs/crawling-indexing/block-indexing?hl=ko" rel="noopener" target="_blank">Google 검색 센터: noindex로 검색 색인 생성 차단</a></li>
+<li><a href="https://support.google.com/webmasters/answer/7440203?hl=ko" rel="noopener" target="_blank">Search Console 도움말: 페이지 색인 생성 보고서</a></li>
+<li><a href="https://developers.google.com/search/docs/crawling-indexing/robots-meta-tag?hl=ko" rel="noopener" target="_blank">Google 검색 센터: robots 메타 태그 사양</a></li>
+</ul>

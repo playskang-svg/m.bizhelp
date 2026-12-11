@@ -1,0 +1,62 @@
+<!--{
+"slug": "search-console-indexing-time",
+"title": "구글 서치콘솔 색인 기간, 얼마나 걸리나요? 공식 안내 기준과 빨리 되게 하는 법",
+"h1": "구글 색인, 얼마나 기다려야 할까",
+"desc": "새 페이지가 구글에 색인되기까지 걸리는 시간을 구글 공식 도움말 기준으로 정리하고, 색인 요청과 사이트맵으로 기다리는 시간을 줄이는 방법과 하지 말아야 할 일을 알려 드려요.",
+"keywords": ["구글 서치콘솔 색인 기간", "구글 색인 시간", "색인 생성 요청", "구글 등록 기간", "색인 빨리"],
+"cats": ["SEO"],
+"date": "2026-12-11",
+"cover": "/img/posts/search-console-indexing-time.jpg",
+"coverAlt": "달력과 모래시계 옆에 서치콘솔 색인 상태 화면이 놓인 그림",
+"coverText": "구글 색인\n며칠 걸려요?",
+"faq": [["색인 요청을 여러 번 누르면 더 빨리 되나요?", "아니에요. 구글 문서는 같은 URL에 여러 번 재크롤링을 요청해도 더 빨리 크롤링되지 않는다고 안내해요."], ["새 홈페이지는 언제 구글에 나오나요?", "정해진 날짜는 없어요. 공식 안내로는 크롤링에 며칠에서 몇 주가 걸릴 수 있으니, 서치콘솔 등록과 홈 주소 색인 요청을 먼저 해 두세요."], ["색인은 됐는데 검색해도 안 보여요.", "색인은 구글 목록에 올라갔다는 뜻이고, 어떤 검색어에서 몇 위에 나올지는 별개예요. 회사명이나 페이지 제목 그대로 검색해 보세요."]]
+}-->
+<p class="lede">어제 올린 서비스 페이지가 오늘도 구글에 안 보인다면, 아직 정상 범위일 가능성이 커요. 구글은 색인 기간을 날짜로 약속하지 않아요. 대신 공식 문서에 대략의 범위와, 기다리는 동안 할 수 있는 일을 적어 두었어요.</p>
+
+<h2>구글이 밝힌 기간</h2>
+<div class="tbl"><table>
+<thead><tr><th>상황</th><th>공식 안내</th><th>출처</th></tr></thead>
+<tbody>
+<tr><td>재크롤링 요청 후 크롤링</td><td>며칠에서 몇 주</td><td>Google 검색 센터 '재크롤링 요청'</td></tr>
+<tr><td>URL 검사로 색인 요청</td><td>보통 하루 정도, 최대 1~2주, 더 걸릴 수도 있음</td><td>Search Console 'URL 검사 도구'</td></tr>
+<tr><td>새 콘텐츠 추가</td><td>색인까지 며칠 걸릴 수 있음</td><td>Search Console '페이지 색인 생성 보고서'</td></tr>
+<tr><td>수정 결과 확인(유효성 검사)</td><td>보통 최대 2주, 더 걸릴 수도 있음</td><td>Search Console '페이지 색인 생성 보고서'</td></tr>
+</tbody></table></div>
+<p>요청을 해도 색인이 보장되지는 않아요. 구글이 페이지를 보고 색인할 가치가 있는지 판단하기 때문이에요.</p>
+
+<h2>지금 색인됐는지 확인하는 법</h2>
+<ol>
+<li>서치콘솔 상단 검색창에 페이지 주소 전체를 넣어 <b>URL 검사</b>를 해요.</li>
+<li>'URL이 Google에 등록되어 있음'이면 색인된 상태예요.</li>
+<li>'URL이 Google에 등록되어 있지 않음'이면 아래 사유를 읽어요. '발견됨' 또는 '크롤링됨' 같은 문구가 나와요.</li>
+<li>서치콘솔이 없다면 구글 검색창에 <code>site:페이지주소</code>를 넣어 보는 것도 방법이에요.</li>
+</ol>
+
+<h2>기다리는 시간을 줄이는 법</h2>
+<h3>몇 페이지라면: URL 검사로 색인 요청</h3>
+<p>URL 검사 결과 화면에서 <b>색인 생성 요청</b>을 누르면 간단한 검사를 거쳐 색인 대기열에 들어가요. 속성 소유자나 전체 권한 사용자만 쓸 수 있어요. 하루에 요청할 수 있는 수에는 제한이 있어서, 중요한 페이지부터 요청하세요. 자세한 화면 흐름은 <a href="/posts/url-inspection-tool/">URL 검사 글</a>에 있어요.</p>
+<h3>페이지가 많다면: 사이트맵</h3>
+<p>구글 도움말은 많은 새 페이지나 수정된 페이지가 있을 때 <code>&lt;lastmod&gt;</code>를 표시한 사이트맵을 제출하는 방법이 가장 좋다고 해요.</p>
+<h3>평소에: 내부링크</h3>
+<p>새 글을 올리면 홈이나 관련 글에서 링크를 걸어 주세요. 구글은 링크를 따라 새 페이지를 찾아요.</p>
+
+<h2>하지 말아야 할 것</h2>
+<ul>
+<li><b>같은 주소 반복 요청</b> · 구글 문서에 따르면 여러 번 요청해도 더 빨리 크롤링되지 않아요.</li>
+<li><b>'색인 보장' 유료 서비스</b> · 구글 색인을 돈 받고 보장해 주는 공식 경로는 없어요.</li>
+<li><b>내용 없는 페이지 먼저 올리기</b> · '준비 중' 페이지로 먼저 색인되면 그 내용으로 기억돼요. 내용을 채운 뒤 공개하세요.</li>
+</ul>
+
+<div class="callout"><b>몇 주가 지나도 안 된다면</b> 기다림의 문제가 아닐 수 있어요. URL 검사에 나온 사유가 '크롤링됨 - 현재 색인이 생성되지 않음'이라면 <a href="/posts/crawled-not-indexed/">이 글</a>을, '발견됨'이라면 <a href="/posts/discovered-not-indexed/">이 글</a>을 보세요.</div>
+
+<h2>결론</h2>
+<div class="sumbox">✅ 구글 색인은 공식 안내상 하루에서 몇 주까지 걸려요. 중요한 페이지는 URL 검사로 한 번만 요청하고, 페이지가 많으면 사이트맵을 내고, 그다음은 내부링크로 길을 열어 두고 기다리세요.</div>
+
+<p class="cta"><a class="btn" href="/#seo-check">우리 홈페이지 무료 점검</a><a class="btn line" href="/posts/url-inspection-tool/">URL 검사로 색인 요청하는 법</a></p>
+
+<h2>참고 자료</h2>
+<ul class="src">
+<li><a href="https://developers.google.com/search/docs/crawling-indexing/ask-google-to-recrawl" rel="noopener" target="_blank">Google 검색 센터: Google에 URL 재크롤링 요청하기</a></li>
+<li><a href="https://support.google.com/webmasters/answer/9012289?hl=ko" rel="noopener" target="_blank">Search Console 고객센터: URL 검사 도구</a></li>
+<li><a href="https://support.google.com/webmasters/answer/7440203?hl=ko" rel="noopener" target="_blank">Search Console 고객센터: 페이지 색인 생성 보고서</a></li>
+</ul>

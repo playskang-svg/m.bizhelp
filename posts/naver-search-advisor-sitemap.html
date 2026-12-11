@@ -1,0 +1,66 @@
+<!--{
+"slug": "naver-search-advisor-sitemap",
+"title": "서치어드바이저 사이트맵 제출 방법: 사이트맵과 RSS 둘 다 내야 할까?",
+"h1": "서치어드바이저 사이트맵·RSS 제출 방법",
+"desc": "네이버 서치어드바이저에 사이트맵과 RSS를 제출하는 순서, 제출이 거절되는 조건(도메인 불일치, 10MB, 5만 개 URL), 두 피드를 어떻게 나눠 쓰는지 공식 가이드 기준으로 정리했어요.",
+"keywords": ["서치어드바이저 사이트맵 제출", "네이버 사이트맵 제출", "서치어드바이저 RSS 제출", "sitemap.xml", "네이버 수집"],
+"cats": ["SEO"],
+"date": "2026-12-11",
+"cover": "/img/posts/naver-search-advisor-sitemap.jpg",
+"coverAlt": "사이트맵 파일과 RSS 피드가 네이버 검색로봇에게 전달되는 흐름 그림",
+"coverText": "네이버에\n주소 목록 건네기",
+"faq": [["사이트맵 주소는 어떻게 알아요?", "보통 우리도메인/sitemap.xml 이지만 빌더나 CMS마다 달라요. robots.txt 파일에 Sitemap 줄이 있는지, 빌더 도움말에 사이트맵 주소가 있는지 확인하세요."], ["사이트맵을 내면 바로 수집되나요?", "네이버는 제출된 피드를 주기적으로 다시 방문해 주소를 가져가고, 내부 알고리즘으로 수집 대상을 골라 우선순위대로 수집해요. 바로 수집된다는 보장은 없어요."], ["다른 도메인의 글 주소도 사이트맵에 넣어도 되나요?", "안 돼요. 네이버는 피드 안 모든 URL의 도메인이 소유확인된 사이트와 같아야 제출을 받아요."]]
+}-->
+<p class="lede">네이버 검색에 우리 홈페이지 글이 몇 개 안 잡힌다면, 로봇에게 주소 목록을 직접 건네 보세요. 서치어드바이저에서는 사이트맵과 RSS 두 가지를 제출할 수 있어요. 네이버 가이드는 둘을 '콘텐츠 피드'로 보고 주기적으로 다시 방문한다고 해요.</p>
+
+<h2>사이트맵과 RSS, 무엇이 다른가요</h2>
+<div class="tbl"><table>
+<thead><tr><th></th><th>사이트맵(sitemap.xml)</th><th>RSS</th></tr></thead>
+<tbody>
+<tr><td>담는 것</td><td>페이지 주소(URL) 목록</td><td>최신 글의 제목·주소·본문</td></tr>
+<tr><td>담을 수 있는 양</td><td>사이트 전체 주소 권장</td><td>본문이 들어가 많이 담기 어려움</td></tr>
+<tr><td>잘 맞는 사이트</td><td>모든 홈페이지</td><td>새 글이 자주 올라오는 블로그·소식 페이지</td></tr>
+</tbody></table></div>
+<p>네이버 가이드는 RSS가 본문을 포함해 많은 URL을 담기 어렵기 때문에, 되도록 사이트맵을 적극적으로 쓰라고 권해요. 소식 게시판이 있다면 둘 다 내는 게 좋아요. RSS가 낯설다면 <a href="/posts/naver-rss-submit/">RSS가 뭐고 네이버에 내면 좋은 이유</a>를 먼저 보세요.</p>
+
+<h2>제출 순서</h2>
+<ol>
+<li>브라우저에서 사이트맵 주소를 열어 XML 내용이 보이는지 확인해요.</li>
+<li>서치어드바이저 웹마스터 도구에서 소유확인된 사이트를 눌러 들어가요.</li>
+<li>왼쪽 메뉴 <b>요청 &gt; 사이트맵 제출</b>에서 사이트맵 주소를 넣고 확인을 눌러요(2026년 12월 기준, 메뉴 이름은 바뀔 수 있어요).</li>
+<li>RSS도 있다면 <b>요청 &gt; RSS 제출</b>에서 피드 주소를 넣어요.</li>
+<li>목록에 제출한 피드가 보이는지 확인해요.</li>
+</ol>
+
+<h2>제출이 거절되는 조건</h2>
+<p>네이버는 제출할 때 기본 검증을 해요. 가이드에 적힌 조건은 이래요.</p>
+<h3>사이트맵</h3>
+<ul>
+<li>안에 든 모든 URL의 도메인이 소유확인된 사이트와 같아야 해요.</li>
+<li>파일 용량이 10MB 이상이면 제출할 수 없어요.</li>
+<li>사이트맵 하나에 URL을 50,000개 넘게 넣을 수 없어요. 넘으면 여러 파일로 나누고 사이트맵 인덱스로 묶어요.</li>
+<li>응답 속도가 느리면 제출이 제한될 수 있어요.</li>
+</ul>
+<h3>RSS</h3>
+<ul>
+<li>URL 도메인이 소유확인된 사이트와 같아야 해요.</li>
+<li>item(글)이 1개 이상 있어야 해요. 글이 없는 피드는 못 내요.</li>
+<li>용량이 10MB 이상이면 못 내요.</li>
+<li>각 글의 본문은 일부가 아니라 전체가 들어가게 해 달라고 가이드가 요청해요.</li>
+</ul>
+
+<h2>사이트맵 파일 점검 포인트</h2>
+<p>꼭 필요한 요소는 <code>&lt;loc&gt;</code>(주소) 하나예요. <code>lastmod</code>(수정일), <code>changefreq</code>, <code>priority</code>는 선택이에요. 그래도 lastmod는 실제로 고친 날짜로 맞춰 두면 바뀐 페이지를 알리는 데 쓸모가 있어요.</p>
+<div class="callout"><b>www 있는 주소와 없는 주소를 섞지 마세요.</b> 사이트를 www 없이 소유확인했는데 사이트맵 안 주소는 www가 붙어 있다면 도메인이 다르다고 볼 수 있어요. 대표 주소 하나로 통일하세요.</div>
+<p>robots.txt 맨 아래에 <code>Sitemap: https://우리도메인/sitemap.xml</code> 줄을 넣어 두면 네이버를 포함한 검색 로봇이 사이트맵 위치를 알 수 있어요. 사이트맵 기본 개념은 <a href="/posts/sitemap-meaning/">사이트맵 뜻</a>에 정리했어요.</p>
+
+<h2>결론</h2>
+<div class="sumbox">✅ 네이버에는 사이트맵을 기본으로 내고, 새 글이 자주 올라오면 RSS도 함께 내세요. 피드 속 주소는 소유확인한 도메인과 같아야 하고, 10MB와 5만 개 URL 한도를 넘지 않아야 해요.</div>
+
+<p class="cta"><a class="btn" href="/#seo-check">우리 홈페이지 무료 점검</a><a class="btn line" href="/posts/naver-rss-submit/">RSS 제출이 좋은 이유</a></p>
+
+<h2>참고 자료</h2>
+<ul class="src">
+<li><a href="https://searchadvisor.naver.com/guide/request-feed" rel="noopener" target="_blank">네이버 서치어드바이저: RSS 및 사이트맵 제출</a></li>
+<li><a href="https://searchadvisor.naver.com/guide/seo-basic-robots" rel="noopener" target="_blank">네이버 서치어드바이저: robots.txt 설정하기</a></li>
+</ul>

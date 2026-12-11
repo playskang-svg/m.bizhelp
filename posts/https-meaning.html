@@ -1,0 +1,69 @@
+<!--{
+"slug": "https-meaning",
+"title": "https 뜻, s가 의미하는 것과 주소창 자물쇠 아이콘 읽는 법",
+"h1": "https 뜻, 그리고 자물쇠가 말해 주는 것",
+"desc": "https 뜻을 쉽게 풀고, s가 붙으면 무엇이 달라지는지, 크롬 주소창 아이콘을 어떻게 읽어야 하는지 정리했어요. 자물쇠가 보증하지 않는 것도 함께 알려 드려요.",
+"keywords": ["https 뜻", "https 의미", "http 뜻", "자물쇠 아이콘 의미", "https s 의미"],
+"cats": ["홈페이지"],
+"date": "2026-12-11",
+"cover": "/img/posts/https-meaning.jpg",
+"coverAlt": "https 다섯 글자를 하나씩 풀어 설명하고 자물쇠 아이콘을 덧붙인 그림",
+"coverText": "https 뜻\ns 한 글자의 의미",
+"faq": [["https 주소를 쓰면 주소창에 https가 안 보여요.", "요즘 브라우저는 주소를 짧게 보여 주려고 https://를 숨기기도 해요. 주소창을 클릭하면 전체 주소가 나와요."], ["자물쇠가 있으면 개인정보를 넣어도 되나요?", "연결은 보호되지만 그 회사가 믿을 만한지는 별개예요. 주소 철자가 맞는지, 실제로 찾던 회사인지 확인하고 입력하세요."], ["http 뒤에 s를 직접 붙여 입력하면 보안 연결이 되나요?", "사이트가 https를 지원하면 그렇게 열려요. 지원하지 않으면 오류가 나거나 http로 돌아가요."]]
+}-->
+<p class="lede">홈페이지 주소 맨 앞에 붙는 https, 매일 보지만 정확히 무슨 뜻인지 설명하라면 막막하시죠. https 뜻은 생각보다 단순하고, 특히 마지막 s 한 글자가 방문자에게는 꽤 큰 차이를 만들어요.</p>
+
+<h2>글자 하나씩 풀어 보면</h2>
+<div class="tbl"><table>
+<thead><tr><th>글자</th><th>원래 말</th><th>쉬운 뜻</th></tr></thead>
+<tbody>
+<tr><td>HTTP</td><td>HyperText Transfer Protocol</td><td>웹페이지를 주고받는 약속</td></tr>
+<tr><td>S</td><td>Secure</td><td>그 약속을 암호화해서 주고받음</td></tr>
+</tbody></table></div>
+<p>구글 투명성 보고서 도움말은 HTTPS를 "암호화된 HTTP 연결"이라고 설명해요. 같은 웹페이지를 주고받되, 봉투에 넣어 봉인한 채 보내는 거예요.</p>
+<p>이 봉인에 쓰이는 기술이 TLS이고, 사이트가 그걸 쓰려면 SSL(TLS) 인증서가 필요해요. 인증서가 하는 일은 <a href="/posts/ssl-certificate-role/">SSL 인증서 역할 글</a>에서 따로 설명했어요.</p>
+
+<h2>s가 붙으면 방문자에게 달라지는 것</h2>
+<ul>
+<li>문의 폼에 적은 이름과 연락처가 중간에서 읽히지 않아요.</li>
+<li>페이지 내용이 전송 중에 바뀌지 않았는지 브라우저가 확인해요.</li>
+<li>접속한 서버가 주소창의 도메인과 연결된 곳인지 확인해요.</li>
+<li>크롬이 들어가기 전에 띄우는 경고 화면이 없어요. 구글은 2026년 10월 https가 없는 공개 사이트에 대해 이 경고를 기본으로 켰다고 발표했어요.</li>
+</ul>
+
+<h2>주소창 아이콘 읽는 법</h2>
+<p>크롬은 주소 왼쪽 아이콘으로 연결 상태를 보여 줘요. 2026년 12월 기준 크롬 도움말의 설명을 정리하면 이래요.</p>
+<ol>
+<li><b>기본 아이콘(안전함)</b> · 주고받는 정보가 비공개예요. 그래도 주소의 사이트 이름이 맞는지는 직접 확인하라고 안내해요.</li>
+<li><b>정보 또는 안전하지 않음</b> · 비공개 연결을 쓰지 않아요. 정보를 다른 사람이 보거나 바꿀 수 있어요.</li>
+<li><b>안전하지 않음 또는 위험(빨간색)</b> · 개인정보를 입력하지 말라는 표시예요. 전체 화면이 빨간 경고면 위험 사이트로 신고된 곳이에요.</li>
+</ol>
+<p>아이콘을 누르면 연결 정보와 인증서를 볼 수 있어요. 예전 크롬에서는 2번 상태를 '주의 요함'이라고 표시했어요(<a href="/posts/caution-required-chrome/">'주의 요함' 뜻 보기</a>).</p>
+
+<h2>자물쇠가 보증하지 않는 것</h2>
+<p>자물쇠나 기본 아이콘은 <b>연결</b>이 안전하다는 뜻이지, <b>회사</b>가 믿을 만하다는 뜻은 아니에요.</p>
+<ul>
+<li>사기 사이트도 무료 인증서를 받아 https를 쓸 수 있어요.</li>
+<li>철자 하나 다른 가짜 주소에도 자물쇠가 뜰 수 있어요.</li>
+<li>그래서 결제나 로그인 전에는 주소의 도메인 이름을 꼭 읽어 보세요.</li>
+</ul>
+
+<h2>우리 회사 주소를 점검해 보세요</h2>
+<ol>
+<li>주소창을 클릭해 전체 주소가 https로 시작하는지 봐요.</li>
+<li>http://를 직접 붙여 입력해도 https로 넘어가는지 봐요.</li>
+<li>아이콘이 기본 상태인지, 경고가 붙었는지 봐요.</li>
+</ol>
+<p>http와 https가 화면에서 어떻게 다르게 보이는지는 <a href="/posts/http-https-difference/">http https 차이 글</a>에 표로 정리했어요.</p>
+
+<h2>결론</h2>
+<div class="sumbox">✅ https는 암호화된 http이고, s는 '봉인해서 보낸다'는 뜻이에요. 자물쇠는 연결이 안전하다는 표시일 뿐, 회사의 신뢰도까지 보증하진 않아요.</div>
+
+<p class="cta"><a class="btn" href="/#seo-check">우리 홈페이지 무료 점검</a><a class="btn line" href="/posts/ssl-certificate-role/">SSL 인증서 역할 보기</a></p>
+
+<h2>참고 자료</h2>
+<ul class="src">
+<li><a href="https://support.google.com/transparencyreport/answer/7381231" rel="noopener" target="_blank">Google 투명성 보고서: HTTPS FAQ</a></li>
+<li><a href="https://support.google.com/chrome/answer/95617?hl=ko" rel="noopener" target="_blank">Chrome 고객센터: 사이트 연결이 안전한지 확인</a></li>
+<li><a href="https://blog.google/security/chrome-now-warns-before-insecure-http-connections/" rel="noopener" target="_blank">Google: Chrome Now Warns Before Insecure HTTP Connections</a></li>
+</ul>

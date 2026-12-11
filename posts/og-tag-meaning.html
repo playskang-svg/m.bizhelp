@@ -1,0 +1,70 @@
+<!--{
+"slug": "og-tag-meaning",
+"title": "og 태그 뜻, 카톡·페이스북에 링크 보낼 때 미리보기 카드 만드는 법",
+"h1": "og 태그 뜻과 공유 미리보기 만들기",
+"desc": "og 태그(Open Graph)가 무엇인지, 카카오톡·페이스북 공유 미리보기에 쓰이는 og:title·og:description·og:image·og:url 설정법과 이미지 준비 요령을 정리했어요.",
+"keywords": ["og 태그", "오픈그래프 태그", "og:image", "링크 미리보기", "공유 썸네일"],
+"cats": ["SEO", "마케팅"],
+"date": "2026-12-11",
+"cover": "/img/posts/og-tag-meaning.jpg",
+"coverAlt": "카카오톡 대화방에 보낸 링크가 제목·설명·이미지 카드로 보이는 모습",
+"coverText": "링크 보낼 때\n카드가 안 예쁘다면",
+"faq": [["og 태그가 검색 순위에도 영향을 주나요?", "og 태그는 SNS·메신저 공유 미리보기를 위한 규격이에요. 검색 순위용 태그로 안내된 적은 없고, 검색 결과 제목·설명은 title과 description을 따로 챙기세요."], ["페이지마다 og 이미지를 다르게 해야 하나요?", "주요 페이지는 다르게 하는 게 좋아요. 모든 페이지가 같은 로고 카드면 어떤 내용인지 구분이 안 돼요."], ["og 태그를 바꿨는데 카톡에서 그대로예요.", "카카오가 예전 미리보기를 저장해 두고 있어서예요. 카카오디벨로퍼스의 캐시 초기화 도구로 지우면 돼요."]]
+}-->
+<p class="lede">거래처 단톡방에 회사 홈페이지 주소를 올렸는데 회색 빈 상자에 주소만 덩그러니 뜬다면, og 태그가 없는 거예요. og 태그는 링크를 보낼 때 제목·설명·사진이 담긴 카드를 만들어 주는 꼬리표예요. 뜻과 넣는 법을 정리했어요.</p>
+
+<h2>og 태그란</h2>
+<p>og는 Open Graph의 줄임말이에요. 원래 페이스북이 만든 규격(Open Graph protocol)으로, 웹페이지를 공유할 때 어떤 제목과 이미지로 보여 줄지 정해요.</p>
+<p>지금은 카카오톡, 페이스북, 링크드인, 슬랙 같은 많은 서비스가 이 태그를 읽어 미리보기를 만들어요. 카카오디벨로퍼스 문서도 카카오톡 스크랩 미리보기가 og 태그로 만들어진다고 안내해요.</p>
+
+<h2>꼭 넣을 네 가지</h2>
+<p>Open Graph 규격(ogp.me)은 모든 페이지에 필요한 기본 속성을 네 가지로 정하고 있어요.</p>
+<div class="tbl"><table>
+<thead><tr><th>태그</th><th>내용</th><th>예시</th></tr></thead>
+<tbody>
+<tr><td><code>og:title</code></td><td>카드 제목</td><td>공기압축기 정기점검 - 대한설비</td></tr>
+<tr><td><code>og:type</code></td><td>페이지 종류</td><td><code>website</code> 또는 <code>article</code></td></tr>
+<tr><td><code>og:image</code></td><td>카드 이미지 주소</td><td>https://로 시작하는 전체 주소</td></tr>
+<tr><td><code>og:url</code></td><td>이 페이지의 대표 주소</td><td>https://example.co.kr/service/</td></tr>
+</tbody></table></div>
+<p>여기에 <code>og:description</code>(한두 문장 설명)과 <code>og:site_name</code>(사이트 이름)을 더하면 카드가 완성돼요. 규격 문서도 이 둘을 권장 항목으로 둬요.</p>
+
+<h2>넣는 순서</h2>
+<ol>
+<li><b>이미지 준비</b> · 가로형 이미지에 회사 이름이나 페이지 주제를 크게 넣어요. 작은 글씨는 휴대폰 카드에서 안 보여요.</li>
+<li><b>이미지 업로드</b> · 사이트에 올리고 브라우저에서 이미지 주소가 바로 열리는지 확인해요.</li>
+<li><b>태그 입력</b> · 빌더라면 '공유 설정', 'SNS 설정' 같은 메뉴에서, HTML이라면 <code>&lt;head&gt;</code> 안에 <code>&lt;meta property="og:title" content="..."&gt;</code> 형식으로 넣어요.</li>
+<li><b>확인</b> · 카카오디벨로퍼스 '도구 &gt; 카카오톡 URL 메타정보 관리'에서 주소를 넣고 '메타 정보 조회'로 미리보기를 봐요(2026년 12월 기준 메뉴 이름).</li>
+</ol>
+
+<h2>미리보기가 이상하게 나오는 이유</h2>
+<ul>
+<li><b>이미지 주소가 상대 경로</b> · <code>/img/og.jpg</code>가 아니라 <code>https://도메인/img/og.jpg</code>처럼 전체 주소로 써요.</li>
+<li><b>og:url이 다른 주소</b> · 카카오 데브톡 체크리스트는 og:url이 공유한 주소와 다르면 og:url 쪽 정보를 읽는다고 안내해요.</li>
+<li><b>로그인해야 보이는 페이지</b> · 미리보기 로봇이 내용을 못 읽어요.</li>
+<li><b>예전 정보가 저장돼 있음</b> · 고친 뒤에도 옛 카드가 나오면 캐시 문제예요. <a href="/posts/kakao-share-preview-fix/">카톡 미리보기 캐시 초기화</a>를 보세요.</li>
+</ul>
+
+<h2>title·description과의 관계</h2>
+<p>og:title은 공유 카드용, <code>&lt;title&gt;</code>은 검색 결과와 브라우저 탭용이에요. 내용은 비슷해도 되지만, 카드 제목은 대화방에서 눈에 띄게 더 짧게 써도 돼요. 검색용 제목은 <a href="/posts/title-tag-tips/">title 태그 글</a>을 참고하세요.</p>
+
+<h2>og 이미지 만들 때 팁</h2>
+<ul>
+<li><b>파일 형식</b> · 널리 쓰이는 JPG나 PNG로 만드는 게 무난해요. 서비스마다 지원 형식이 다를 수 있으니 각 공식 도움말 기준으로 확인하세요.</li>
+<li><b>가운데에 핵심</b> · 서비스마다 카드를 자르는 비율이 다를 수 있어요. 로고와 글자는 가장자리를 피해 가운데에 두세요.</li>
+<li><b>파일 이름 관리</b> · 이미지를 바꿀 때는 새 파일 이름으로 올리세요. 같은 이름으로 덮어쓰면 예전 이미지가 계속 보일 수 있어요.</li>
+<li><b>대체 텍스트</b> · 규격 문서는 og:image를 지정하면 이미지 설명인 og:image:alt도 함께 적으라고 권해요.</li>
+</ul>
+<p>페이지마다 이미지를 따로 만들기 어렵다면 홈과 주요 서비스 페이지만 따로 만들고, 나머지는 공통 이미지를 쓰셔도 돼요.</p>
+
+<h2>결론</h2>
+<div class="sumbox">✅ og 태그는 링크 공유 카드의 제목·설명·이미지를 정하는 꼬리표예요. og:title, og:type, og:image, og:url 네 가지를 전체 주소로 넣고, 카카오 도구로 미리보기를 확인하세요.</div>
+
+<p class="cta"><a class="btn" href="/#seo-check">우리 홈페이지 무료 점검</a><a class="btn line" href="/posts/kakao-share-preview-fix/">카톡 미리보기 안 바뀔 때</a></p>
+
+<h2>참고 자료</h2>
+<ul class="src">
+<li><a href="https://ogp.me/" rel="noopener" target="_blank">The Open Graph protocol</a></li>
+<li><a href="https://developers.kakao.com/docs/ko/tool/common" rel="noopener" target="_blank">카카오디벨로퍼스: 도구 소개(카카오톡 URL 메타정보 관리)</a></li>
+<li><a href="https://devtalk.kakao.com/t/scrap-url/116202" rel="noopener" target="_blank">카카오 데브톡: 카카오톡 scrap(URL 미리보기) 안될 때 체크 리스트</a></li>
+</ul>

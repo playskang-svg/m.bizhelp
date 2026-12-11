@@ -1,0 +1,60 @@
+<!--{
+"slug": "web-accessibility-check",
+"title": "웹접근성 검사 하는법: 돈 안 들이고 오늘 해 보는 5단계",
+"h1": "웹접근성, 무료로 직접 검사하는 법",
+"desc": "크롬 Lighthouse, WAVE 같은 무료 도구와 키보드·화면 확대·화면낭독기 직접 테스트로 우리 홈페이지 웹접근성을 검사하는 순서와 결과 읽는 법을 알려 드려요.",
+"keywords": ["웹접근성 검사 하는법", "웹접근성 무료 검사", "Lighthouse 접근성", "WAVE 접근성 검사", "웹접근성 점검"],
+"cats": ["홈페이지"],
+"date": "2026-12-11",
+"cover": "/img/posts/web-accessibility-check.jpg",
+"coverAlt": "노트북에서 접근성 검사 도구 결과를 확인하는 화면",
+"coverText": "웹접근성 검사,\n무료로 5단계",
+"faq": [["Lighthouse 접근성 점수가 100점이면 끝난 건가요?", "자동 도구는 코드로 판단할 수 있는 항목만 봐요. 사진 설명이 실제로 맞는 내용인지, 키보드 순서가 자연스러운지는 사람이 직접 확인해야 해요."], ["검사는 얼마나 자주 하면 좋을까요?", "새 페이지나 큰 배너를 올렸을 때, 디자인을 바꿨을 때 한 번씩 돌려 보는 게 현실적이에요. 문의 폼을 바꿨다면 꼭 다시 보세요."], ["검사 결과를 제작 업체에 어떻게 전달하나요?", "도구 화면을 캡처하고 페이지 주소, 문제 항목 이름, 어떤 상황에서 불편했는지를 함께 적어 보내면 고치는 시간이 줄어요."]]
+}-->
+<p class="lede">웹접근성을 지켜야 한다는 말은 들었는데, 우리 홈페이지가 어느 정도인지 알 길이 없나요? 비싼 진단을 맡기기 전에 직접 해 볼 수 있는 무료 방법이 있어요. 도구 두 개와 손 테스트 세 개, 순서대로 해 보세요.</p>
+
+<h2>자동 검사와 손 검사를 같이 하는 이유</h2>
+<p>자동 도구는 사진 설명이 비어 있는지, 글자 대비가 낮은지처럼 코드에서 바로 보이는 문제를 잘 잡아요. 그런데 사진 설명이 '이미지1'처럼 의미 없는 글자인지, Tab 키 이동 순서가 엉망인지는 사람이 써 봐야 알아요.</p>
+<p>그래서 도구로 큰 구멍을 먼저 막고, 손으로 실제 사용감을 확인하는 순서가 좋아요. 기준이 무엇인지 궁금하면 <a href="/posts/web-accessibility-meaning/">웹접근성 뜻</a> 글을 먼저 보셔도 돼요.</p>
+
+<h2>도구로 하는 검사 2가지</h2>
+<h3>1. 크롬 Lighthouse</h3>
+<ol>
+<li>크롬에서 검사할 페이지를 열고 <b>F12</b>로 개발자 도구를 띄워요.</li>
+<li>위쪽 탭에서 <b>Lighthouse</b>를 고르고, 카테고리에서 <b>접근성</b>(Accessibility)만 체크해요.</li>
+<li>기기는 <b>모바일</b>을 고른 뒤 분석 버튼을 눌러요.</li>
+<li>점수 아래 '실패한 감사' 목록을 펼치면 문제 요소가 하나씩 나와요.</li>
+</ol>
+<h3>2. WAVE</h3>
+<p>WebAIM이 만든 무료 검사기예요. wave.webaim.org에 주소를 넣으면 페이지 위에 빨간 아이콘(오류)과 노란 아이콘(주의)이 겹쳐 보여요. 어디가 문제인지 화면에서 바로 보여서 제작 업체에 설명하기 편해요.</p>
+
+<h2>손으로 하는 검사 3가지</h2>
+<div class="tbl"><table>
+<thead><tr><th>검사</th><th>하는 법</th><th>이러면 문제</th></tr></thead>
+<tbody>
+<tr><td>키보드만 쓰기</td><td>마우스를 치우고 Tab, Shift+Tab, Enter만으로 문의 폼 제출까지</td><td>지금 어디에 있는지 테두리가 안 보이거나, 메뉴에서 갇힘</td></tr>
+<tr><td>화면 확대</td><td>PC 브라우저에서 Ctrl과 + 를 눌러 크게 키우기</td><td>글자가 겹치거나 버튼이 화면 밖으로 사라짐</td></tr>
+<tr><td>화면낭독기</td><td>윈도우 무료 NVDA, 아이폰 VoiceOver, 안드로이드 TalkBack으로 첫 화면 듣기</td><td>'이미지, 이미지'만 반복되거나 버튼 이름을 안 읽음</td></tr>
+</tbody></table></div>
+<p>세 가지 중 하나만 한다면 키보드 테스트를 권해요. 5분이면 끝나고, 문의 폼처럼 돈이 되는 곳의 문제를 바로 찾을 수 있어요.</p>
+
+<h2>결과를 읽을 때 자주 하는 실수</h2>
+<ul>
+<li><b>점수만 보고 안심</b> · 자동 도구가 통과시켜도 사진 설명 내용이 엉뚱할 수 있어요.</li>
+<li><b>첫 화면만 검사</b> · 실제 문제는 문의 폼, 견적 계산기, 팝업 같은 곳에 많아요.</li>
+<li><b>경고를 전부 오류로 착각</b> · WAVE의 노란 아이콘은 '확인해 보라'는 뜻이에요. 사람이 보고 판단하면 돼요.</li>
+<li><b>배너 이미지 속 글자</b> · 할인 문구가 그림 안에만 있으면 화면낭독기가 못 읽어요. <a href="/posts/text-vs-image-content/">이미지 속 글자 문제</a> 글에서 고치는 법을 볼 수 있어요.</li>
+</ul>
+<p>공식 기준대로 항목별 확인 방법이 궁금하면 NIA가 낸 제작기법 문서가 가장 자세해요. 법적 판단이 걸린 문제는 전문가와 상의하세요.</p>
+
+<h2>결론</h2>
+<div class="sumbox">✅ Lighthouse와 WAVE로 큰 문제를 먼저 찾고, 키보드·확대·화면낭독기로 실제 사용감을 확인하세요. 문의 폼까지 끝까지 가 보는 게 핵심이에요.</div>
+
+<p class="cta"><a class="btn" href="/#seo-check">우리 홈페이지 무료 점검</a><a class="btn line" href="/posts/alt-tag-tips/">alt 태그 쓰는 법 보기</a></p>
+
+<h2>참고 자료</h2>
+<ul class="src">
+<li><a href="https://developer.chrome.com/docs/lighthouse/accessibility/scoring?hl=ko" rel="noopener" target="_blank">Chrome for Developers: Lighthouse 접근성 점수</a></li>
+<li><a href="https://wave.webaim.org/" rel="noopener" target="_blank">WebAIM: WAVE 웹 접근성 평가 도구</a></li>
+<li><a href="https://nia-a11y.github.io/kwcag22tech" rel="noopener" target="_blank">NIA: 웹 접근성을 고려한 콘텐츠 제작기법 2.2</a></li>
+</ul>

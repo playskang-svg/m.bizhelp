@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>리디렉션 오류 '너무 많은 리디렉션' 원인과 해결: 체인과 순환 끊는 법 | 비즈헬프 웹솔루션</title>
+<meta name="description" content="ERR_TOO_MANY_REDIRECTS 화면이나 서치콘솔 '리디렉션 오류'가 뜰 때, 주소가 빙빙 도는 순환과 여러 번 거치는 체인을 찾아 끊는 순서를 정리했어요.">
+<link rel="canonical" href="https://m.bizhelp.kr/posts/redirect-chain-loop/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="비즈헬프 웹솔루션">
+<meta property="og:title" content="리디렉션 오류 '너무 많은 리디렉션' 원인과 해결: 체인과 순환 끊는 법">
+<meta property="og:description" content="ERR_TOO_MANY_REDIRECTS 화면이나 서치콘솔 '리디렉션 오류'가 뜰 때, 주소가 빙빙 도는 순환과 여러 번 거치는 체인을 찾아 끊는 순서를 정리했어요.">
+<meta property="og:url" content="https://m.bizhelp.kr/posts/redirect-chain-loop/">
+<meta property="og:image" content="https://m.bizhelp.kr/img/posts/redirect-chain-loop.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="비즈헬프 웹솔루션 블로그" href="https://m.bizhelp.kr/posts/rss.xml">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/posts.css?v=2">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"BlogPosting","headline":"리디렉션 오류 '너무 많은 리디렉션' 원인과 해결: 체인과 순환 끊는 법","description":"ERR_TOO_MANY_REDIRECTS 화면이나 서치콘솔 '리디렉션 오류'가 뜰 때, 주소가 빙빙 도는 순환과 여러 번 거치는 체인을 찾아 끊는 순서를 정리했어요.","datePublished":"2026-12-11","dateModified":"2026-12-11","image":"https://m.bizhelp.kr/img/posts/redirect-chain-loop.jpg","mainEntityOfPage":"https://m.bizhelp.kr/posts/redirect-chain-loop/","keywords":"리디렉션 오류, 너무 많은 리디렉션, ERR_TOO_MANY_REDIRECTS, 리디렉션 체인, 리디렉션 순환","author":{"@type":"Organization","name":"비즈헬프 웹솔루션"},"publisher":{"@type":"Organization","name":"애드블스","url":"https://bizhelp.kr/"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"저만 안 열리고 다른 사람은 열린대요.","acceptedAnswer":{"@type":"Answer","text":"예전 리디렉션이 내 브라우저에 저장돼 있을 수 있어요. 해당 사이트 쿠키를 지우거나 시크릿 창으로 열어 보세요. 그래도 안 열리면 서버 설정 문제예요."}},{"@type":"Question","name":"SSL을 켰더니 갑자기 생겼어요.","acceptedAnswer":{"@type":"Answer","text":"흔한 경우예요. CDN이나 보안 서비스와 서버가 서로 http·https로 보내기를 반복하는지 확인하세요. 양쪽의 https 설정 방식을 맞추면 대부분 풀려요."}},{"@type":"Question","name":"리디렉션은 몇 번까지 괜찮나요?","acceptedAnswer":{"@type":"Answer","text":"구글 크롤러는 기본적으로 최대 10번까지 따라간다고 안내해요. 그래도 방문자 속도와 관리를 생각하면 한 번에 도착하게 만드는 게 가장 좋아요."}}]}]</script>
+</head>
+<body>
+<header class="ph-top"><div class="ph-in"><a class="ph-brand" href="/"><span class="ph-mark" aria-hidden="true"></span>비즈헬프 <span>웹솔루션</span></a>
+<nav aria-label="주요 메뉴"><a href="/posts/">블로그</a><a href="/#templates">템플릿</a><a href="/#sians">업체 시안</a><a href="/#price">가격</a><a class="ph-cta" href="/#contact">상담 신청</a></nav></div></header>
+<main class="post">
+<article>
+<p class="crumb"><a href="/posts/">블로그</a> · <a href="/posts/?cat=SEO">SEO</a>·<a href="/posts/?cat=%ED%99%88%ED%8E%98%EC%9D%B4%EC%A7%80">홈페이지</a> · <time datetime="2026-12-11">2026.12.11</time></p>
+<h1>리디렉션 오류(너무 많은 리디렉션) 원인과 해결</h1>
+<figure class="cover"><img src="/img/posts/redirect-chain-loop.jpg" width="1280" height="800" alt="주소가 서로를 가리키며 빙빙 도는 리디렉션 순환을 표현한 그림" fetchpriority="high"></figure>
+<p class="lede">우리 홈페이지를 열었더니 '이 페이지가 작동하지 않습니다. 리디렉션한 횟수가 너무 많습니다'라는 크롬 화면이 뜬다면, 주소가 서로를 가리키며 제자리를 돌고 있는 거예요. 원인을 찾는 요령과 끊는 순서를 볼게요.</p>
+
+<h2>두 가지 모양이 있어요</h2>
+<div class="tbl"><table>
+<thead><tr><th>모양</th><th>예시</th><th>증상</th></tr></thead>
+<tbody>
+<tr><td>순환(루프)</td><td>A가 B로, B가 다시 A로</td><td>영원히 끝나지 않아 브라우저가 포기하고 오류 화면을 띄워요(ERR_TOO_MANY_REDIRECTS).</td></tr>
+<tr><td>체인</td><td>A에서 B, B에서 C, C에서 D로</td><td>결국 열리긴 하지만 느려지고, 너무 길면 검색 로봇이 중간에 멈춰요.</td></tr>
+</tbody></table></div>
+<p>구글 크롤러는 기본적으로 리디렉션을 최대 10번까지 따라간다고 안내해요. 서치콘솔 페이지 보고서의 '리디렉션 오류' 항목은 체인이 너무 길거나, 순환하거나, 주소가 너무 길거나, 중간에 빈 주소가 끼어 있을 때 표시돼요.</p>
+
+<h2>자주 보는 원인</h2>
+<ol>
+<li><b>https 설정 충돌</b> · 보안 서비스(CDN)는 서버에 http로 요청하고, 서버는 다시 https로 보내라고 답하는 걸 반복해요. SSL을 막 켠 사이트에서 가장 흔해요.</li>
+<li><b>www 규칙 충돌</b> · 한 곳은 'www를 붙여라', 다른 곳은 'www를 빼라'고 설정된 경우예요.</li>
+<li><b>리뉴얼 때마다 덧붙인 규칙</b> · 2020년 주소에서 2023년 주소로, 다시 2026년 주소로 넘기는 규칙이 쌓여 체인이 돼요.</li>
+<li><b>로그인·언어 페이지</b> · 로그인 확인 페이지와 원래 페이지가 서로를 부르는 경우예요.</li>
+<li><b>슬래시 규칙</b> · 주소 끝 /를 붙이는 규칙과 빼는 규칙이 동시에 있는 경우예요.</li>
+</ol>
+
+<h2>어디서 도는지 찾는 순서</h2>
+<ol>
+<li>시크릿 창에서 열어 봐요. 시크릿 창에선 열리면 내 브라우저 쿠키 문제일 가능성이 커요.</li>
+<li>크롬 개발자도구(F12) 네트워크 탭에서 '로그 보존'을 켜고 다시 열어요. 301·302 줄이 어떤 주소 순서로 이어지는지 보여요.</li>
+<li>같은 주소가 두 번 나오면 순환, 서로 다른 주소가 서너 개 이어지면 체인이에요.</li>
+<li>Search Console URL 검사에 문제 주소를 넣고 결과를 확인해요.</li>
+</ol>
+
+<h2>끊는 방법</h2>
+<h3>순환이라면</h3>
+<p>규칙을 거는 곳이 여러 군데인지부터 봐요. 서버 설정, 사이트 빌더, 워드프레스 주소 설정, CDN 중 두 곳 이상에서 https나 www를 강제하고 있다면 한 곳만 남기고 나머지는 꺼요. CDN을 쓴다면 서버까지 가는 구간도 https로 맞추는 설정이 있는지 확인하세요.</p>
+<h3>체인이라면</h3>
+<p>모든 옛 주소가 최종 주소로 한 번에 가도록 규칙을 다시 써요. A에서 B, B에서 C가 아니라 A와 B 모두 C로 바로 보내는 식이에요. 리다이렉트 기본은 <a href="/posts/redirect-meaning/">리다이렉트 뜻과 301·302 차이</a>를 참고하세요.</p>
+<h3>내부 링크와 사이트맵도 정리</h3>
+<p>메뉴나 본문 링크가 옛 주소를 가리키고 있으면 그때마다 리디렉션을 거쳐요. 최종 주소로 바꿔 두세요. 사이트맵도 최종 주소만 남겨요.</p>
+
+<div class="callout"><b>http와 www 정리를 한꺼번에 하려면</b> <code>http://example.com</code>, <code>http://www.example.com</code>, <code>https://example.com</code> 세 가지가 모두 <code>https://www.example.com</code>으로 한 번에 가는지 각각 확인하세요. 자세한 내용은 <a href="/posts/https-redirect-www/">www 있는 주소 없는 주소</a> 글에 있어요.</div>
+
+<h2>결론</h2>
+<div class="sumbox">✅ '너무 많은 리디렉션'은 규칙이 서로 부딪혀 도는 순환이거나 여러 번 거치는 체인이에요. 규칙 거는 곳을 하나로 줄이고 모든 옛 주소를 최종 주소로 바로 보내세요.</div>
+
+<p class="cta"><a class="btn" href="/#seo-check">우리 홈페이지 무료 점검</a><a class="btn line" href="/posts/https-apply-how/">HTTPS 적용 방법</a></p>
+
+<h2>참고 자료</h2>
+<ul class="src">
+<li><a href="https://developers.google.com/search/docs/crawling-indexing/http-network-errors?hl=ko" rel="noopener" target="_blank">Google 검색 센터: HTTP 상태 코드와 리디렉션 홉</a></li>
+<li><a href="https://support.google.com/webmasters/answer/7440203?hl=ko" rel="noopener" target="_blank">Search Console 도움말: 페이지 색인 생성 보고서(리디렉션 오류)</a></li>
+<li><a href="https://developers.google.com/search/docs/crawling-indexing/301-redirects?hl=ko" rel="noopener" target="_blank">Google 검색 센터: 리디렉션 및 Google 검색</a></li>
+</ul>
+
+<section class="faq"><h2>자주 묻는 질문</h2><details><summary>저만 안 열리고 다른 사람은 열린대요.</summary><p>예전 리디렉션이 내 브라우저에 저장돼 있을 수 있어요. 해당 사이트 쿠키를 지우거나 시크릿 창으로 열어 보세요. 그래도 안 열리면 서버 설정 문제예요.</p></details><details><summary>SSL을 켰더니 갑자기 생겼어요.</summary><p>흔한 경우예요. CDN이나 보안 서비스와 서버가 서로 http·https로 보내기를 반복하는지 확인하세요. 양쪽의 https 설정 방식을 맞추면 대부분 풀려요.</p></details><details><summary>리디렉션은 몇 번까지 괜찮나요?</summary><p>구글 크롤러는 기본적으로 최대 10번까지 따라간다고 안내해요. 그래도 방문자 속도와 관리를 생각하면 한 번에 도착하게 만드는 게 가장 좋아요.</p></details></section>
+<aside class="free-box"><p class="free-k">SEO 최적화 웹사이트, 무료 제작</p><p>검색에 잘 걸리게 짜인 우리 업체 소개 페이지를 무료로 먼저 만들어 보세요. 업체 정보와 사진만 넣으면 돼요.</p><a class="btn" href="/free">무료로 만들기</a></aside>
+<nav class="more" aria-label="다른 글"><h2>함께 보면 좋은 글</h2><ul><li><a href="/posts/naver-search-advisor-sitemap/">서치어드바이저 사이트맵 제출 방법: 사이트맵과 RSS 둘 다 내야 할까?</a></li><li><a href="/posts/naver-search-advisor-report/">네이버 서치어드바이저 보는 법: 노출·클릭 리포트와 수집 현황, 숫자 읽는 순서</a></li><li><a href="/posts/naver-search-advisor-register/">네이버 서치어드바이저 등록 따라하기: 사이트 등록과 소유확인이 실패할 때 확인할 것</a></li><li><a href="/posts/naver-search-advisor-indexing-time/">서치어드바이저 색인 언제 되나요? 등록 후 네이버 반영 시간과 리포트가 늦는 이유</a></li></ul></nav>
+</article>
+</main>
+<footer class="ph-foot"><div class="ph-in"><p>운영 애드블스 · 대표 박서희 · 사업자등록번호 479-93-02093</p><p><a href="/terms">이용약관</a> · <a href="/privacy">개인정보처리방침</a> · <a href="https://bizhelp.kr/">bizhelp.kr</a></p></div></footer>
+</body>
+</html>

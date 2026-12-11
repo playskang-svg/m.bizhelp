@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>중복 콘텐츠, 같은 내용이 여러 주소에 있으면 생기는 문제와 정리법 | 비즈헬프 웹솔루션</title>
+<meta name="description" content="중복 콘텐츠가 생기는 흔한 경우(지점별 복사 페이지, 인쇄용 주소, 테스트 사이트)와 Google이 말하는 실제 문제, 리디렉션·canonical·내용 차별화로 정리하는 법을 알려 드려요.">
+<link rel="canonical" href="https://m.bizhelp.kr/posts/duplicate-content/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="비즈헬프 웹솔루션">
+<meta property="og:title" content="중복 콘텐츠, 같은 내용이 여러 주소에 있으면 생기는 문제와 정리법">
+<meta property="og:description" content="중복 콘텐츠가 생기는 흔한 경우(지점별 복사 페이지, 인쇄용 주소, 테스트 사이트)와 Google이 말하는 실제 문제, 리디렉션·canonical·내용 차별화로 정리하는 법을 알려 드려요.">
+<meta property="og:url" content="https://m.bizhelp.kr/posts/duplicate-content/">
+<meta property="og:image" content="https://m.bizhelp.kr/img/posts/duplicate-content.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="비즈헬프 웹솔루션 블로그" href="https://m.bizhelp.kr/posts/rss.xml">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/posts.css?v=2">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"BlogPosting","headline":"중복 콘텐츠, 같은 내용이 여러 주소에 있으면 생기는 문제와 정리법","description":"중복 콘텐츠가 생기는 흔한 경우(지점별 복사 페이지, 인쇄용 주소, 테스트 사이트)와 Google이 말하는 실제 문제, 리디렉션·canonical·내용 차별화로 정리하는 법을 알려 드려요.","datePublished":"2026-12-11","dateModified":"2026-12-11","image":"https://m.bizhelp.kr/img/posts/duplicate-content.jpg","mainEntityOfPage":"https://m.bizhelp.kr/posts/duplicate-content/","keywords":"중복 콘텐츠, 중복 페이지 SEO, 중복 콘텐츠 페널티, 유사 페이지 정리, 지점 페이지 중복","author":{"@type":"Organization","name":"비즈헬프 웹솔루션"},"publisher":{"@type":"Organization","name":"애드블스","url":"https://bizhelp.kr/"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"다른 사이트가 우리 글을 베껴 갔어요.","acceptedAnswer":{"@type":"Answer","text":"남의 글을 그대로 가져가는 건 Google 스팸 정책의 스크랩 콘텐츠에 해당할 수 있어요. 저작권 문제는 별도로 전문가와 상의하세요."}},{"@type":"Question","name":"블로그와 홈페이지에 같은 글을 올려도 되나요?","acceptedAnswer":{"@type":"Answer","text":"한쪽을 원본으로 정하고 다른 쪽은 요약과 원본 링크로 쓰는 편이 나아요. 같은 글 두 개는 서로 경쟁하게 돼요."}},{"@type":"Question","name":"상품 설명을 제조사 문구 그대로 써도 되나요?","acceptedAnswer":{"@type":"Answer","text":"많은 판매처가 같은 문구를 쓰면 우리 페이지만의 이유가 사라져요. 사용 경험, 설치 조건, 자주 받는 질문을 덧붙이세요."}}]}]</script>
+</head>
+<body>
+<header class="ph-top"><div class="ph-in"><a class="ph-brand" href="/"><span class="ph-mark" aria-hidden="true"></span>비즈헬프 <span>웹솔루션</span></a>
+<nav aria-label="주요 메뉴"><a href="/posts/">블로그</a><a href="/#templates">템플릿</a><a href="/#sians">업체 시안</a><a href="/#price">가격</a><a class="ph-cta" href="/#contact">상담 신청</a></nav></div></header>
+<main class="post">
+<article>
+<p class="crumb"><a href="/posts/">블로그</a> · <a href="/posts/?cat=SEO">SEO</a> · <time datetime="2026-12-11">2026.12.11</time></p>
+<h1>같은 내용이 여러 주소에 있을 때 정리법</h1>
+<figure class="cover"><img src="/img/posts/duplicate-content.jpg" width="1280" height="800" alt="거의 같은 내용의 페이지 여러 장이 겹쳐 있는 그림" fetchpriority="high"></figure>
+<p class="lede">지점이 다섯 개라 '천안점', '아산점' 페이지를 만들었는데 지역 이름만 바꾸고 내용은 똑같이 복사했다면, 검색엔진은 그 다섯 장 중 하나만 고르고 나머지는 잘 보여 주지 않아요. 중복 콘텐츠가 실제로 어떤 문제를 일으키는지, 어떻게 정리하는지 정리했어요.</p>
+
+<h2>먼저, '페널티'는 오해예요</h2>
+<p>Google 기본 가이드는 여러 주소로 같은 콘텐츠에 접근할 수 있어도 괜찮고, 중복 콘텐츠 때문에 직접적인 조치가 부과되지는 않는다고 설명해요. 스팸 정책 위반도 아니래요.</p>
+<p>문제는 벌칙이 아니라 <b>낭비와 혼란</b>이에요. 검색엔진은 비슷한 페이지 중 하나만 대표로 골라 보여 주고, 크롤링 시간도 중복 주소에 쓰여요. 방문자도 어느 페이지가 맞는지 헷갈려요.</p>
+<p>단, 남의 콘텐츠를 그대로 가져오는 건 다른 문제예요. 그건 스팸 정책의 스크랩 콘텐츠에 해당할 수 있어요.</p>
+
+<h2>중복이 생기는 흔한 경우</h2>
+<div class="tbl"><table>
+<thead><tr><th>경우</th><th>예시</th><th>정리법</th></tr></thead>
+<tbody>
+<tr><td>주소만 다른 같은 페이지</td><td>www/비www, http/https</td><td>리디렉션으로 한 주소로</td></tr>
+<tr><td>파라미터 주소</td><td><code>?utm_source=</code>, <code>?sort=</code></td><td>canonical로 대표 주소 지정</td></tr>
+<tr><td>복사한 지점·지역 페이지</td><td>지역 이름만 바꾼 서비스 페이지</td><td>지점별 실제 정보로 내용 다르게</td></tr>
+<tr><td>테스트·옛 사이트</td><td>dev.도메인, 예전 서버 주소</td><td>접근 막기 또는 리디렉션</td></tr>
+<tr><td>인쇄용·모바일 별도 주소</td><td>print.html, m.도메인</td><td>canonical 또는 통합</td></tr>
+</tbody></table></div>
+
+<h2>우리 사이트 중복 찾기</h2>
+<ol>
+<li>서치콘솔 '색인 생성 &gt; 페이지' 보고서에서 '중복 페이지' 관련 사유를 찾아 해당 주소 목록을 봐요(2026년 12월 기준 화면).</li>
+<li>Google에서 본문 한 문장을 큰따옴표로 감싸 검색해 우리 사이트 안에서 같은 문장이 몇 페이지에 나오는지 봐요.</li>
+<li>지점·지역 페이지를 나란히 열고 지역 이름을 빼면 같은 글인지 확인해요.</li>
+<li>예전 제작 중 쓰던 테스트 주소가 아직 열리는지 확인해요.</li>
+</ol>
+
+<h2>정리 순서</h2>
+<h3>1. 쓰지 않는 주소는 리디렉션</h3>
+<p>옛 주소, 테스트 주소, www 통일처럼 남길 이유가 없는 중복은 대표 주소로 영구 리디렉션해요.</p>
+
+<h3>2. 남겨야 하는 주소는 canonical</h3>
+<p>광고 추적 파라미터처럼 주소가 열려 있어야 하는 경우는 canonical 태그로 대표를 알려요. 자세한 방법은 <a href="/posts/canonical-meaning/">canonical 태그 글</a>에 있어요.</p>
+
+<h3>3. 비슷한 페이지는 합치거나 다르게</h3>
+<p>지점 페이지라면 지점 주소, 영업시간, 담당자, 찾아오는 길, 그 지역 작업 사례를 넣어 진짜 다른 페이지로 만들어요. 그럴 내용이 없다면 한 페이지에 지점 목록을 모으는 게 나아요.</p>
+
+<h2>주의할 점</h2>
+<ul>
+<li>robots.txt로 중복 주소를 막는 건 권하지 않아요. Google이 내용 없이 주소만 색인할 수 있어요.</li>
+<li>중복을 없애려고 서치콘솔 '삭제' 도구를 쓰면 모든 버전이 검색에서 숨겨질 수 있어요.</li>
+<li>사이트 안 링크는 늘 대표 주소로 걸어요. <a href="/posts/internal-link-tips/">내부링크 거는 법</a>도 참고하세요.</li>
+</ul>
+
+<h2>지점 페이지를 진짜로 다르게 만드는 체크리스트</h2>
+<p>지점별 페이지를 남기기로 했다면, 각 페이지에 아래 항목 중 최소한 절반은 그 지점만의 내용으로 채워 보세요.</p>
+<ul>
+<li>지점 주소, 전화, 영업시간, 휴무일</li>
+<li>지도와 주차·대중교통 안내</li>
+<li>지점 담당자나 강사, 보유 장비</li>
+<li>그 지역에서 한 실제 작업 사례와 사진</li>
+<li>그 지역 손님이 자주 묻는 질문</li>
+</ul>
+<p>채울 내용이 주소와 전화번호뿐이라면 지점 목록 한 페이지가 더 정직하고 관리도 쉬워요. 지도 서비스의 지점 정보와 표기를 맞추는 것도 잊지 마세요. <a href="/posts/nap-consistency/">업체 정보 일치 글</a>을 참고하세요.</p>
+
+<h2>결론</h2>
+<div class="sumbox">✅ 중복 콘텐츠는 벌칙보다 낭비가 문제예요. 안 쓰는 주소는 리디렉션, 남길 주소는 canonical, 비슷한 페이지는 합치거나 진짜 다른 내용으로 만드세요.</div>
+
+<p class="cta"><a class="btn" href="/#seo-check">우리 홈페이지 무료 점검</a><a class="btn line" href="/posts/page-indexing-report/">페이지 색인 생성 보고서 보는 법</a></p>
+
+<h2>참고 자료</h2>
+<ul class="src">
+<li><a href="https://developers.google.com/search/docs/fundamentals/seo-starter-guide?hl=ko" rel="noopener" target="_blank">Google 검색 센터: 검색엔진 최적화(SEO) 기본 가이드</a></li>
+<li><a href="https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls?hl=ko" rel="noopener" target="_blank">Google 검색 센터: 중복 URL을 통합하는 방법</a></li>
+<li><a href="https://developers.google.com/search/docs/essentials/spam-policies?hl=ko" rel="noopener" target="_blank">Google 검색 센터: 스팸 정책</a></li>
+</ul>
+
+<section class="faq"><h2>자주 묻는 질문</h2><details><summary>다른 사이트가 우리 글을 베껴 갔어요.</summary><p>남의 글을 그대로 가져가는 건 Google 스팸 정책의 스크랩 콘텐츠에 해당할 수 있어요. 저작권 문제는 별도로 전문가와 상의하세요.</p></details><details><summary>블로그와 홈페이지에 같은 글을 올려도 되나요?</summary><p>한쪽을 원본으로 정하고 다른 쪽은 요약과 원본 링크로 쓰는 편이 나아요. 같은 글 두 개는 서로 경쟁하게 돼요.</p></details><details><summary>상품 설명을 제조사 문구 그대로 써도 되나요?</summary><p>많은 판매처가 같은 문구를 쓰면 우리 페이지만의 이유가 사라져요. 사용 경험, 설치 조건, 자주 받는 질문을 덧붙이세요.</p></details></section>
+<aside class="free-box"><p class="free-k">SEO 최적화 웹사이트, 무료 제작</p><p>검색에 잘 걸리게 짜인 우리 업체 소개 페이지를 무료로 먼저 만들어 보세요. 업체 정보와 사진만 넣으면 돼요.</p><a class="btn" href="/free">무료로 만들기</a></aside>
+<nav class="more" aria-label="다른 글"><h2>함께 보면 좋은 글</h2><ul><li><a href="/posts/seo-marketing/">SEO마케팅과 광고, 뭐가 다를까? 검색 노출에 시간이 걸리는 이유</a></li><li><a href="/posts/seo-how-to/">검색 엔진 최적화 방법, 처음이라면 이 10가지부터 하세요</a></li><li><a href="/posts/seo-geo-meaning-compare/">SEO 뜻 GEO 뜻, AEO까지 한 번에 비교: 사장님이 실제로 할 일은 무엇이 다를까</a></li><li><a href="/posts/seo-agency-check/">SEO 대행 업체 맡기기 전 확인할 것: '1위 보장'이라는 말부터 의심하세요</a></li></ul></nav>
+</article>
+</main>
+<footer class="ph-foot"><div class="ph-in"><p>운영 애드블스 · 대표 박서희 · 사업자등록번호 479-93-02093</p><p><a href="/terms">이용약관</a> · <a href="/privacy">개인정보처리방침</a> · <a href="https://bizhelp.kr/">bizhelp.kr</a></p></div></footer>
+</body>
+</html>

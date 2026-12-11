@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>도메인 변경 검색 노출, 주소를 바꿔도 구글 순위를 지키는 순서 | 비즈헬프 웹솔루션</title>
+<meta name="description" content="회사 도메인을 바꿀 때 검색 노출을 지키는 방법을 구글 공식 가이드 기준으로 정리했어요. 301 리디렉션, 주소 변경 알림 도구, 리디렉션 유지 기간까지 순서대로 안내해요.">
+<link rel="canonical" href="https://m.bizhelp.kr/posts/domain-change-seo/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="비즈헬프 웹솔루션">
+<meta property="og:title" content="도메인 변경 검색 노출, 주소를 바꿔도 구글 순위를 지키는 순서">
+<meta property="og:description" content="회사 도메인을 바꿀 때 검색 노출을 지키는 방법을 구글 공식 가이드 기준으로 정리했어요. 301 리디렉션, 주소 변경 알림 도구, 리디렉션 유지 기간까지 순서대로 안내해요.">
+<meta property="og:url" content="https://m.bizhelp.kr/posts/domain-change-seo/">
+<meta property="og:image" content="https://m.bizhelp.kr/img/posts/domain-change-seo.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="비즈헬프 웹솔루션 블로그" href="https://m.bizhelp.kr/posts/rss.xml">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/posts.css?v=2">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"BlogPosting","headline":"도메인 변경 검색 노출, 주소를 바꿔도 구글 순위를 지키는 순서","description":"회사 도메인을 바꿀 때 검색 노출을 지키는 방법을 구글 공식 가이드 기준으로 정리했어요. 301 리디렉션, 주소 변경 알림 도구, 리디렉션 유지 기간까지 순서대로 안내해요.","datePublished":"2026-12-11","dateModified":"2026-12-11","image":"https://m.bizhelp.kr/img/posts/domain-change-seo.jpg","mainEntityOfPage":"https://m.bizhelp.kr/posts/domain-change-seo/","keywords":"도메인 변경 검색 노출, 도메인 변경 SEO, 301 리디렉션, 주소 변경 알림 도구, 사이트 이전 SEO","author":{"@type":"Organization","name":"비즈헬프 웹솔루션"},"publisher":{"@type":"Organization","name":"애드블스","url":"https://bizhelp.kr/"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"도메인을 바꾸면 순위가 잠깐 떨어지나요?","acceptedAnswer":{"@type":"Answer","text":"구글은 큰 변경 뒤 다시 크롤링하는 동안 순위가 흔들릴 수 있다고 안내해요. 리디렉션을 정확히 걸면 시간이 지나며 새 주소로 신호가 옮겨 가요."}},{"@type":"Question","name":"네이버에도 따로 알려야 하나요?","acceptedAnswer":{"@type":"Answer","text":"네이버 서치어드바이저에도 새 사이트를 등록하고 사이트맵을 제출하세요. 옛 주소의 리디렉션은 네이버 방문자에게도 똑같이 필요해요."}},{"@type":"Question","name":"옛 도메인은 언제 해지해도 되나요?","acceptedAnswer":{"@type":"Answer","text":"구글 도움말은 리디렉션을 최소 1년 유지하고, 남이 사서 악용하지 못하게 옛 도메인도 최소 1년은 갱신하라고 권해요. 가능하면 더 오래 가지고 있는 편이 안전해요."}}]}]</script>
+</head>
+<body>
+<header class="ph-top"><div class="ph-in"><a class="ph-brand" href="/"><span class="ph-mark" aria-hidden="true"></span>비즈헬프 <span>웹솔루션</span></a>
+<nav aria-label="주요 메뉴"><a href="/posts/">블로그</a><a href="/#templates">템플릿</a><a href="/#sians">업체 시안</a><a href="/#price">가격</a><a class="ph-cta" href="/#contact">상담 신청</a></nav></div></header>
+<main class="post">
+<article>
+<p class="crumb"><a href="/posts/">블로그</a> · <a href="/posts/?cat=SEO">SEO</a> · <time datetime="2026-12-11">2026.12.11</time></p>
+<h1>도메인을 바꿀 때 검색 노출 지키기</h1>
+<figure class="cover"><img src="/img/posts/domain-change-seo.jpg" width="1280" height="800" alt="옛 도메인에서 새 도메인으로 화살표가 이어진 사이트 이전 도식" fetchpriority="high"></figure>
+<p class="lede">회사 이름이 바뀌었거나 더 좋은 주소를 구해서 도메인을 옮기려는데, 지금까지 쌓은 검색 노출이 사라질까 걱정되시죠. 구글은 이런 이사를 위한 공식 가이드를 두고 있어요. 그대로 따르면 손실을 크게 줄일 수 있어요.</p>
+
+<h2>도메인을 바꾸면 검색엔진에는 새 사이트예요</h2>
+<p>검색엔진은 주소 단위로 페이지를 기억해요. 주소가 바뀌면 예전 기록과 새 페이지를 이어 줄 표지판이 필요해요. 그 표지판이 <b>301 리디렉션</b>(영구 이동 안내)이에요.</p>
+<p>구글은 301 같은 영구 리디렉션이 PageRank(링크 평가) 손실을 일으키지 않는다고 밝혔어요. 반대로 리디렉션 없이 옮기면 예전 주소는 404가 되고, 쌓인 평가를 새 주소가 이어받지 못해요.</p>
+
+<h2>옮기기 전 준비</h2>
+<ol>
+<li><b>새 도메인 점검</b> · 산 도메인이 예전 주인의 스팸 이력으로 서치콘솔 '수동 조치'를 받고 있지 않은지 확인합니다.</li>
+<li><b>서치콘솔에 둘 다 등록</b> · 옛 도메인과 새 도메인을 같은 구글 계정으로 소유 확인합니다.</li>
+<li><b>주소 대응표 만들기</b> · 옛 주소 → 새 주소를 한 줄씩 적어요. 도메인만 바뀌고 경로가 같다면 규칙 하나로 처리할 수 있어요.</li>
+<li><b>새 사이트 내부 링크 정리</b> · 메뉴, 본문 링크, canonical 태그를 새 주소로 바꿉니다.</li>
+<li><b>한 번에 하나만</b> · 도메인 변경과 디자인 개편을 동시에 하지 말라고 구글이 권해요. 문제가 생겨도 원인을 찾기 쉬워요.</li>
+</ol>
+
+<h2>이사 당일 순서</h2>
+<ol>
+<li>옛 주소마다 새 주소로 가는 서버 측 301 리디렉션을 켭니다. 홈만 넘기지 말고 페이지별로 같은 내용의 새 페이지로 보내세요.</li>
+<li>URL 검사 도구로 몇 개 주소를 넣어 리디렉션이 맞게 되는지 봅니다.</li>
+<li>옛 도메인 속성에서 서치콘솔 <b>주소 변경 알림</b> 도구를 실행합니다(설정 메뉴 안에 있어요, 2026년 12월 기준 화면).</li>
+<li>새 도메인의 사이트맵을 제출합니다.</li>
+</ol>
+
+<div class="tbl"><table>
+<thead><tr><th>이동 유형</th><th>주소 변경 알림 도구</th></tr></thead>
+<tbody>
+<tr><td>회사.co.kr → 새회사.com</td><td>사용해요</td></tr>
+<tr><td>http → https</td><td>사용하지 않아요(리디렉션만)</td></tr>
+<tr><td>www 있는 주소 ↔ 없는 주소</td><td>사용하지 않아요(리디렉션·canonical)</td></tr>
+<tr><td>호스팅만 바꾸고 주소는 그대로</td><td>사용하지 않아요</td></tr>
+</tbody></table></div>
+
+<h2>옮긴 뒤 얼마나 유지하나</h2>
+<ul>
+<li>구글 사이트 이전 가이드는 리디렉션을 가능한 오래, 일반적으로 <b>최소 1년</b> 유지하라고 해요.</li>
+<li>주소 변경 알림 도구 도움말은 알림이 180일간 표시되고, 검색 트래픽이 계속 들어오면 리디렉션을 180일 이상 유지하라고 해요.</li>
+<li>옛 도메인은 남이 사서 악용하지 못하도록 최소 1년은 갱신하라고 권해요.</li>
+</ul>
+
+<h2>자주 하는 실수</h2>
+<ul>
+<li>모든 옛 페이지를 새 홈으로만 보내기. 내용이 다른 페이지로 보내면 제대로 이어지지 않아요.</li>
+<li>리디렉션을 여러 번 거치게 만들기. 자세한 건 <a href="/posts/redirect-chain-loop/">리디렉션 오류</a> 글을 보세요.</li>
+<li>개발 중 넣은 noindex나 robots.txt 차단을 새 사이트에서 안 풀기</li>
+</ul>
+
+<h2>결론</h2>
+<div class="sumbox">✅ 도메인을 바꿀 땐 페이지별 301 리디렉션, 서치콘솔 주소 변경 알림, 새 사이트맵 제출 순서로 진행하고, 리디렉션과 옛 도메인은 최소 1년 유지하세요.</div>
+
+<p class="cta"><a class="btn" href="/#seo-check">우리 홈페이지 무료 점검</a><a class="btn line" href="/posts/homepage-renewal-seo/">홈페이지 리뉴얼 검색 노출 지키기</a></p>
+
+<h2>참고 자료</h2>
+<ul class="src">
+<li><a href="https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes" rel="noopener" target="_blank">Google 검색 센터: URL이 바뀌는 사이트 이동</a></li>
+<li><a href="https://support.google.com/webmasters/answer/9370220?hl=ko" rel="noopener" target="_blank">Search Console 도움말: 주소 변경 알림 도구</a></li>
+</ul>
+
+<section class="faq"><h2>자주 묻는 질문</h2><details><summary>도메인을 바꾸면 순위가 잠깐 떨어지나요?</summary><p>구글은 큰 변경 뒤 다시 크롤링하는 동안 순위가 흔들릴 수 있다고 안내해요. 리디렉션을 정확히 걸면 시간이 지나며 새 주소로 신호가 옮겨 가요.</p></details><details><summary>네이버에도 따로 알려야 하나요?</summary><p>네이버 서치어드바이저에도 새 사이트를 등록하고 사이트맵을 제출하세요. 옛 주소의 리디렉션은 네이버 방문자에게도 똑같이 필요해요.</p></details><details><summary>옛 도메인은 언제 해지해도 되나요?</summary><p>구글 도움말은 리디렉션을 최소 1년 유지하고, 남이 사서 악용하지 못하게 옛 도메인도 최소 1년은 갱신하라고 권해요. 가능하면 더 오래 가지고 있는 편이 안전해요.</p></details></section>
+<aside class="free-box"><p class="free-k">SEO 최적화 웹사이트, 무료 제작</p><p>검색에 잘 걸리게 짜인 우리 업체 소개 페이지를 무료로 먼저 만들어 보세요. 업체 정보와 사진만 넣으면 돼요.</p><a class="btn" href="/free">무료로 만들기</a></aside>
+<nav class="more" aria-label="다른 글"><h2>함께 보면 좋은 글</h2><ul><li><a href="/posts/site-speed-improve/">홈페이지 속도 개선, 느린 사이트 빠르게 만드는 순서(돈 안 드는 것부터)</a></li><li><a href="/posts/site-speed-check/">사이트속도 재는 법: PageSpeed Insights 점수와 실제 사용자 데이터 읽는 법</a></li><li><a href="/posts/seo-meaning/">SEO 뜻, 사장님 버전으로 풀면? 검색엔진이 우리 페이지를 찾고 이해하고 보여주게 하는 일</a></li><li><a href="/posts/seo-marketing/">SEO마케팅과 광고, 뭐가 다를까? 검색 노출에 시간이 걸리는 이유</a></li></ul></nav>
+</article>
+</main>
+<footer class="ph-foot"><div class="ph-in"><p>운영 애드블스 · 대표 박서희 · 사업자등록번호 479-93-02093</p><p><a href="/terms">이용약관</a> · <a href="/privacy">개인정보처리방침</a> · <a href="https://bizhelp.kr/">bizhelp.kr</a></p></div></footer>
+</body>
+</html>

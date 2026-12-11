@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>리다이렉트 뜻과 301·302 차이, 우리 홈페이지에는 어떤 걸 써야 할까? | 비즈헬프 웹솔루션</title>
+<meta name="description" content="리다이렉트(리디렉션)는 옛 주소로 온 사람을 새 주소로 넘겨주는 설정이에요. 301과 302가 검색에 어떻게 다르게 읽히는지, 상황별 선택법을 정리했어요.">
+<link rel="canonical" href="https://m.bizhelp.kr/posts/redirect-meaning/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="비즈헬프 웹솔루션">
+<meta property="og:title" content="리다이렉트 뜻과 301·302 차이, 우리 홈페이지에는 어떤 걸 써야 할까?">
+<meta property="og:description" content="리다이렉트(리디렉션)는 옛 주소로 온 사람을 새 주소로 넘겨주는 설정이에요. 301과 302가 검색에 어떻게 다르게 읽히는지, 상황별 선택법을 정리했어요.">
+<meta property="og:url" content="https://m.bizhelp.kr/posts/redirect-meaning/">
+<meta property="og:image" content="https://m.bizhelp.kr/img/posts/redirect-meaning.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="비즈헬프 웹솔루션 블로그" href="https://m.bizhelp.kr/posts/rss.xml">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/posts.css?v=2">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"BlogPosting","headline":"리다이렉트 뜻과 301·302 차이, 우리 홈페이지에는 어떤 걸 써야 할까?","description":"리다이렉트(리디렉션)는 옛 주소로 온 사람을 새 주소로 넘겨주는 설정이에요. 301과 302가 검색에 어떻게 다르게 읽히는지, 상황별 선택법을 정리했어요.","datePublished":"2026-12-11","dateModified":"2026-12-11","image":"https://m.bizhelp.kr/img/posts/redirect-meaning.jpg","mainEntityOfPage":"https://m.bizhelp.kr/posts/redirect-meaning/","keywords":"리다이렉트 뜻, 리디렉션, 301 302 차이, 301 리다이렉트, 영구 이동","author":{"@type":"Organization","name":"비즈헬프 웹솔루션"},"publisher":{"@type":"Organization","name":"애드블스","url":"https://bizhelp.kr/"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"리다이렉트와 리디렉션은 다른 말인가요?","acceptedAnswer":{"@type":"Answer","text":"같은 말이에요. 영어 redirect를 어떻게 읽느냐의 차이이고, 구글 한국어 문서는 '리디렉션'으로 적어요."}},{"@type":"Question","name":"301을 걸어 두면 옛 주소 검색 노출이 사라지나요?","acceptedAnswer":{"@type":"Answer","text":"구글은 시간이 지나며 새 주소를 대표 주소로 보고 검색 결과에 새 주소를 보여 줘요. 그 과정에서 한동안 옛 주소가 보일 수 있는데 정상이에요."}},{"@type":"Question","name":"리다이렉트는 언제까지 유지해야 하나요?","acceptedAnswer":{"@type":"Answer","text":"구글 기준 정확한 기한은 따로 정해 두지 않았어요. 옛 주소로 들어오는 방문자나 외부 링크가 남아 있는 동안은 유지하는 편이 안전해요."}}]}]</script>
+</head>
+<body>
+<header class="ph-top"><div class="ph-in"><a class="ph-brand" href="/"><span class="ph-mark" aria-hidden="true"></span>비즈헬프 <span>웹솔루션</span></a>
+<nav aria-label="주요 메뉴"><a href="/posts/">블로그</a><a href="/#templates">템플릿</a><a href="/#sians">업체 시안</a><a href="/#price">가격</a><a class="ph-cta" href="/#contact">상담 신청</a></nav></div></header>
+<main class="post">
+<article>
+<p class="crumb"><a href="/posts/">블로그</a> · <a href="/posts/?cat=SEO">SEO</a> · <time datetime="2026-12-11">2026.12.11</time></p>
+<h1>리다이렉트 뜻과 301·302 차이</h1>
+<figure class="cover"><img src="/img/posts/redirect-meaning.jpg" width="1280" height="800" alt="옛 주소에서 새 주소로 화살표가 이어지는 리다이렉트 개념 그림" fetchpriority="high"></figure>
+<p class="lede">홈페이지 주소를 바꾸거나 www를 붙이기로 했다면 '리다이렉트 걸어 주세요'라는 말을 듣게 돼요. 무엇을 거는 건지, 301과 302 중 무엇을 고르는지 사장님 눈높이로 풀어 볼게요.</p>
+
+<h2>리다이렉트는 '이사 안내문'이에요</h2>
+<p>가게가 이사하면 옛 가게 문에 '새 주소로 옮겼어요' 안내를 붙이죠. 리다이렉트가 바로 그 역할이에요. 누군가 옛 주소로 들어오면 서버가 '이 주소로 가세요'라고 답하고, 브라우저는 자동으로 새 주소를 열어요.</p>
+<p>방문자 눈에는 순간적으로 주소창이 바뀌는 것 말고는 차이가 거의 없어요. 하지만 검색엔진은 안내문의 종류를 보고 어느 주소를 대표로 삼을지 판단해요.</p>
+
+<h2>301과 302, 무엇이 다를까요</h2>
+<div class="tbl"><table>
+<thead><tr><th></th><th>301</th><th>302</th></tr></thead>
+<tbody>
+<tr><td>뜻</td><td>영구 이동</td><td>임시 이동</td></tr>
+<tr><td>가게로 치면</td><td>완전히 이사함</td><td>공사 중이라 잠깐 옆 건물에서 영업</td></tr>
+<tr><td>구글이 받아들이는 방식</td><td>새 주소를 대표로 삼으라는 강한 신호</td><td>대표 주소로 삼으라는 약한 신호</td></tr>
+<tr><td>검색 결과에 보이는 주소</td><td>새 주소</td><td>대체로 옛 주소</td></tr>
+</tbody></table></div>
+<p>구글 검색 센터는 같은 성격의 코드로 308(영구), 307·303(임시)도 함께 안내해요. 일반 홈페이지라면 301과 302만 알아도 충분해요.</p>
+
+<h2>상황별로 이렇게 골라요</h2>
+<ul>
+<li><b>도메인을 바꿨어요</b> · 301. 옛 주소 하나하나를 새 주소의 같은 페이지로 연결해요.</li>
+<li><b>http를 https로 바꿨어요</b> · 301. 보안 주소 하나로 모아요.</li>
+<li><b>www 있는 주소와 없는 주소를 하나로</b> · 301. 고른 쪽으로 다른 쪽을 보내요.</li>
+<li><b>리뉴얼로 페이지 주소가 바뀌었어요</b> · 301.</li>
+<li><b>이벤트 기간에만 첫 화면을 행사 페이지로</b> · 302. 끝나면 원래대로 돌려요.</li>
+<li><b>점검 중이라 잠깐 안내 페이지로</b> · 302 또는 서버 점검용 503 응답을 써요.</li>
+</ul>
+
+<h2>거는 방법은 세 가지예요</h2>
+<ol>
+<li><b>서버 설정</b> · 가장 확실해요. 구글도 서버 측 리디렉션이 가장 정확하게 해석된다고 안내해요.</li>
+<li><b>meta refresh</b> · 페이지 머리에 넣는 태그예요. 0초로 바로 넘기면 구글은 영구 이동으로, 몇 초 뒤에 넘기면 임시 이동으로 해석해요.</li>
+<li><b>자바스크립트</b> · 서버도 meta도 못 건드릴 때 마지막 수단이에요. 검색엔진이 스크립트를 실행해야만 알 수 있어요.</li>
+</ol>
+
+<h2>우리 사이트 리다이렉트 확인하기</h2>
+<ol>
+<li>옛 주소를 주소창에 쳐서 새 주소로 넘어가는지 봐요.</li>
+<li>크롬 개발자도구(F12) 네트워크 탭을 열고 '로그 보존'을 켠 다음 다시 열어 봐요. 첫 줄의 상태 코드가 301인지 302인지 보여요.</li>
+<li>Search Console URL 검사에 옛 주소를 넣으면 '리디렉션이 포함된 페이지'로 표시되는지 볼 수 있어요.</li>
+</ol>
+
+<div class="callout"><b>주의:</b> 영구 이사인데 302를 걸어 두는 실수가 흔해요. 일부 빌더나 플러그인은 기본값이 302이니 설정 화면에서 꼭 확인하세요. 여러 번 거쳐 가는 리다이렉트가 생겼다면 <a href="/posts/redirect-chain-loop/">리디렉션 오류</a> 글을 참고하세요.</div>
+
+<h2>결론</h2>
+<div class="sumbox">✅ 리다이렉트는 옛 주소를 새 주소로 넘기는 이사 안내문이에요. 완전히 옮겼으면 301, 잠깐 옮긴 거면 302를 쓰면 돼요.</div>
+
+<p class="cta"><a class="btn" href="/#seo-check">우리 홈페이지 무료 점검</a><a class="btn line" href="/posts/https-redirect-www/">www 있는 주소와 없는 주소 정리</a></p>
+
+<h2>참고 자료</h2>
+<ul class="src">
+<li><a href="https://developers.google.com/search/docs/crawling-indexing/301-redirects?hl=ko" rel="noopener" target="_blank">Google 검색 센터: 리디렉션 및 Google 검색</a></li>
+<li><a href="https://developers.google.com/search/docs/crawling-indexing/http-network-errors?hl=ko" rel="noopener" target="_blank">Google 검색 센터: HTTP 상태 코드가 Google 크롤러에 미치는 영향</a></li>
+<li><a href="https://developer.mozilla.org/ko/docs/Web/HTTP/Redirections" rel="noopener" target="_blank">MDN: HTTP 리디렉션</a></li>
+</ul>
+
+<section class="faq"><h2>자주 묻는 질문</h2><details><summary>리다이렉트와 리디렉션은 다른 말인가요?</summary><p>같은 말이에요. 영어 redirect를 어떻게 읽느냐의 차이이고, 구글 한국어 문서는 '리디렉션'으로 적어요.</p></details><details><summary>301을 걸어 두면 옛 주소 검색 노출이 사라지나요?</summary><p>구글은 시간이 지나며 새 주소를 대표 주소로 보고 검색 결과에 새 주소를 보여 줘요. 그 과정에서 한동안 옛 주소가 보일 수 있는데 정상이에요.</p></details><details><summary>리다이렉트는 언제까지 유지해야 하나요?</summary><p>구글 기준 정확한 기한은 따로 정해 두지 않았어요. 옛 주소로 들어오는 방문자나 외부 링크가 남아 있는 동안은 유지하는 편이 안전해요.</p></details></section>
+<aside class="free-box"><p class="free-k">SEO 최적화 웹사이트, 무료 제작</p><p>검색에 잘 걸리게 짜인 우리 업체 소개 페이지를 무료로 먼저 만들어 보세요. 업체 정보와 사진만 넣으면 돼요.</p><a class="btn" href="/free">무료로 만들기</a></aside>
+<nav class="more" aria-label="다른 글"><h2>함께 보면 좋은 글</h2><ul><li><a href="/posts/discovered-not-indexed/">'발견됨 - 현재 색인이 생성되지 않음' 뜻과 대처: 구글이 주소만 알고 아직 안 온 이유</a></li><li><a href="/posts/daum-search-register/">다음 검색등록 방법: 신청 순서, 검토 기간, 거절되는 이유까지</a></li><li><a href="/posts/crawled-not-indexed/">'크롤링됨 - 현재 색인이 생성되지 않음' 뜻과 대처법: 구글이 보고도 안 넣은 이유</a></li><li><a href="/posts/core-web-vitals/">코어 웹 바이탈(Core Web Vitals) 뜻: LCP·INP·CLS를 사장님 말로 쉽게</a></li></ul></nav>
+</article>
+</main>
+<footer class="ph-foot"><div class="ph-in"><p>운영 애드블스 · 대표 박서희 · 사업자등록번호 479-93-02093</p><p><a href="/terms">이용약관</a> · <a href="/privacy">개인정보처리방침</a> · <a href="https://bizhelp.kr/">bizhelp.kr</a></p></div></footer>
+</body>
+</html>

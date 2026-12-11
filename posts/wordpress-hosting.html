@@ -1,0 +1,77 @@
+<!--{
+"slug": "wordpress-hosting",
+"title": "워드프레스 호스팅 고를 때 볼 것, 공식 권장 사양과 비용 구조",
+"h1": "워드프레스 호스팅 고르는 법",
+"desc": "워드프레스 호스팅을 고를 때 확인할 공식 권장 사양(PHP·MySQL·HTTPS), 관리형과 일반 호스팅 차이, 비용에 영향을 주는 항목과 업체에 물어볼 질문을 정리했어요.",
+"keywords": ["워드프레스 호스팅", "워드프레스 서버 사양", "관리형 워드프레스 호스팅", "워드프레스 PHP 버전", "워드프레스 호스팅 비용"],
+"cats": ["홈페이지"],
+"date": "2026-12-11",
+"cover": "/img/posts/wordpress-hosting.jpg",
+"coverAlt": "워드프레스 관리자 화면과 호스팅 사양표를 함께 보는 모습",
+"coverText": "워드프레스 서버\n이 사양부터",
+"faq": [["워드프레스닷컴과 워드프레스닷오알지는 다른가요?", "네. 워드프레스닷오알지는 프로그램을 받아 내가 고른 호스팅에 설치하는 방식이고, 워드프레스닷컴은 호스팅까지 포함된 서비스예요. 이 글은 직접 설치하는 경우를 기준으로 했어요."], ["PHP 버전이 낮으면 어떻게 되나요?", "최신 워드프레스와 플러그인이 제대로 돌지 않거나 보안 업데이트를 못 받을 수 있어요. 호스팅 관리 화면에서 PHP 버전을 바꿀 수 있는지 확인하세요."], ["플러그인이 많으면 더 좋은 호스팅이 필요한가요?", "플러그인이 많을수록 서버 자원을 더 쓰는 경향이 있어요. 꼭 필요한 것만 남기는 게 호스팅을 올리는 것보다 먼저예요."]]
+}-->
+<p class="lede">워드프레스로 회사 홈페이지나 블로그를 만들기로 했다면 다음 질문은 "어느 호스팅에 올리지?"예요. 광고마다 '워드프레스 최적화'라고 하니 고르기가 더 어렵죠. 공식 권장 사양부터 확인하면 후보가 금방 좁혀져요.</p>
+
+<h2>워드프레스 공식 권장 사양</h2>
+<p>WordPress.org는 호스팅이 다음을 지원하길 권장해요(2026년 12월 확인 기준).</p>
+<div class="tbl"><table>
+<thead><tr><th>항목</th><th>권장</th><th>쉽게 말하면</th></tr></thead>
+<tbody>
+<tr><td>PHP</td><td>8.3 이상</td><td>워드프레스를 실행하는 언어 버전</td></tr>
+<tr><td>데이터베이스</td><td>MySQL 8.4 이상 또는 MariaDB 10.11 이상</td><td>글과 설정을 저장하는 창고</td></tr>
+<tr><td>HTTPS</td><td>지원</td><td>보안 접속(자물쇠)</td></tr>
+<tr><td>웹서버</td><td>Apache 또는 Nginx 권장</td><td>방문자에게 화면을 보내는 프로그램</td></tr>
+</tbody></table></div>
+<p>같은 문서는 PHP 프로그램을 서버 공용 계정이 아니라 내 계정 권한으로 실행하는 호스팅이 더 안전하다며, 업체가 어떤 보안 조치를 하는지 물어보라고 해요.</p>
+
+<h2>일반 호스팅과 관리형 호스팅</h2>
+<div class="tbl"><table>
+<thead><tr><th>구분</th><th>일반(공유) 호스팅</th><th>관리형 워드프레스 호스팅</th></tr></thead>
+<tbody>
+<tr><td>업데이트</td><td>직접</td><td>업체가 본체 업데이트를 도와주는 경우 많음</td></tr>
+<tr><td>백업</td><td>직접 설정하거나 별도 상품</td><td>기본 포함인 경우 많음</td></tr>
+<tr><td>캐시·속도 설정</td><td>플러그인으로 직접</td><td>서버 단에서 제공하는 경우 많음</td></tr>
+<tr><td>자유도</td><td>높음</td><td>일부 플러그인 제한이 있을 수 있음</td></tr>
+<tr><td>비용</td><td>대체로 낮음</td><td>대체로 높음</td></tr>
+</tbody></table></div>
+<p>담당자가 없는 회사라면 관리형이 덜 번거롭고, 개발자가 있다면 일반 호스팅으로도 충분해요.</p>
+
+<h2>비용에 영향을 주는 것</h2>
+<ul>
+<li>사이트 수(하나만인지, 여러 개인지)</li>
+<li>저장 공간과 한 달 방문자 규모</li>
+<li>백업·복구, 보안 점검, 기술 지원 포함 여부</li>
+<li>첫해 할인 후 갱신 가격</li>
+</ul>
+<p>요금표 읽는 법은 <a href="/posts/web-hosting-cost/">웹호스팅비용</a> 글에 따로 정리했어요.</p>
+
+<h2>지금 우리 서버 사양 확인하는 법</h2>
+<ol>
+<li>워드프레스 관리자 화면에 로그인합니다.</li>
+<li><b>도구</b> 메뉴 아래 사이트 상태 점검 화면(영문 Site Health)으로 갑니다. 번역과 버전에 따라 메뉴 이름이 조금 다를 수 있어요.</li>
+<li><b>정보</b> 탭의 서버 항목에서 PHP 버전을, 데이터베이스 항목에서 MySQL이나 MariaDB 버전을 봅니다.</li>
+<li>위 권장 사양보다 낮다면 호스팅 관리 화면에서 올릴 수 있는지, 업체가 올려 줄 수 있는지 물어보세요. 올리기 전에는 백업부터예요.</li>
+</ol>
+
+<h2>계약 전에 물어볼 것</h2>
+<ol>
+<li>PHP 버전을 관리 화면에서 직접 바꿀 수 있나요?</li>
+<li>무료 SSL이 자동 발급·갱신되나요?</li>
+<li>백업 주기, 보관 기간, 복구 비용은요?</li>
+<li>해킹이나 악성코드가 발견되면 어떻게 도와주나요?</li>
+<li>다른 곳으로 옮길 때 파일과 데이터베이스를 직접 내려받을 수 있나요?</li>
+</ol>
+
+<div class="callout"><b>워드프레스가 꼭 필요할까</b> · 회사 소개와 문의가 전부라면 플러그인·업데이트 관리가 필요 없는 정적 사이트나 빌더가 더 편할 수 있어요. 워드프레스 보안 관리 부담은 <a href="/posts/wordpress-plugin-security/">워드프레스 보안</a> 글에서 확인해 보세요.</div>
+
+<h2>결론</h2>
+<div class="sumbox">✅ 워드프레스 호스팅은 공식 권장 사양(PHP 8.3 이상, MySQL 8.4 또는 MariaDB 10.11 이상, HTTPS)을 맞추는지부터 보고, 관리 인력이 없다면 백업과 업데이트를 도와주는 관리형을 고려하세요.</div>
+
+<p class="cta"><a class="btn" href="/#contact">제작 상담 신청</a><a class="btn line" href="/posts/wordpress-homepage/">워드프레스 홈페이지 장단점</a></p>
+
+<h2>참고 자료</h2>
+<ul class="src">
+<li><a href="https://wordpress.org/about/requirements/" rel="noopener" target="_blank">WordPress.org: Hosting Requirements</a></li>
+<li><a href="https://developer.wordpress.org/advanced-administration/security/backup/" rel="noopener" target="_blank">WordPress 문서: WordPress Backups</a></li>
+</ul>

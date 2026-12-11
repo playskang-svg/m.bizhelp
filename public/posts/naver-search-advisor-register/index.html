@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>네이버 서치어드바이저 등록 따라하기: 사이트 등록과 소유확인이 실패할 때 확인할 것 | 비즈헬프 웹솔루션</title>
+<meta name="description" content="네이버 서치어드바이저 웹마스터 도구에 홈페이지를 등록하고 소유확인을 마치는 순서, 메타태그 확인이 실패하는 대표 원인(body 안, 자바스크립트 리다이렉트)을 공식 가이드 기준으로 정리했어요.">
+<link rel="canonical" href="https://m.bizhelp.kr/posts/naver-search-advisor-register/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="비즈헬프 웹솔루션">
+<meta property="og:title" content="네이버 서치어드바이저 등록 따라하기: 사이트 등록과 소유확인이 실패할 때 확인할 것">
+<meta property="og:description" content="네이버 서치어드바이저 웹마스터 도구에 홈페이지를 등록하고 소유확인을 마치는 순서, 메타태그 확인이 실패하는 대표 원인(body 안, 자바스크립트 리다이렉트)을 공식 가이드 기준으로 정리했어요.">
+<meta property="og:url" content="https://m.bizhelp.kr/posts/naver-search-advisor-register/">
+<meta property="og:image" content="https://m.bizhelp.kr/img/posts/naver-search-advisor-register.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="비즈헬프 웹솔루션 블로그" href="https://m.bizhelp.kr/posts/rss.xml">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/posts.css?v=2">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"BlogPosting","headline":"네이버 서치어드바이저 등록 따라하기: 사이트 등록과 소유확인이 실패할 때 확인할 것","description":"네이버 서치어드바이저 웹마스터 도구에 홈페이지를 등록하고 소유확인을 마치는 순서, 메타태그 확인이 실패하는 대표 원인(body 안, 자바스크립트 리다이렉트)을 공식 가이드 기준으로 정리했어요.","datePublished":"2026-12-11","dateModified":"2026-12-11","image":"https://m.bizhelp.kr/img/posts/naver-search-advisor-register.jpg","mainEntityOfPage":"https://m.bizhelp.kr/posts/naver-search-advisor-register/","keywords":"네이버 서치어드바이저 등록, 서치어드바이저 소유확인, 네이버 웹마스터도구, naver-site-verification, 사이트 등록","author":{"@type":"Organization","name":"비즈헬프 웹솔루션"},"publisher":{"@type":"Organization","name":"애드블스","url":"https://bizhelp.kr/"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"서치어드바이저에 등록해야 네이버에 나오나요?","acceptedAnswer":{"@type":"Answer","text":"아니에요. 네이버는 검색 등록 절차가 따로 없고 로봇이 자동 수집한다고 안내해요. 등록하면 수집·색인·노출 현황을 리포트로 볼 수 있고, 새 사이트는 존재를 알리는 데 도움이 될 수 있어요."}},{"@type":"Question","name":"한 계정에 사이트를 몇 개까지 등록할 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"2026년 12월 기준 웹마스터 도구 화면에는 최대 100개 사이트를 등록할 수 있다고 표시돼요."}},{"@type":"Question","name":"홈페이지 빌더라 head를 직접 못 고쳐요.","acceptedAnswer":{"@type":"Answer","text":"대부분의 빌더는 설정 화면에 '네이버 사이트 인증'이나 메타태그 입력 칸을 둬요. 빌더 도움말에서 head 코드 삽입 위치를 찾아보세요."}}]}]</script>
+</head>
+<body>
+<header class="ph-top"><div class="ph-in"><a class="ph-brand" href="/"><span class="ph-mark" aria-hidden="true"></span>비즈헬프 <span>웹솔루션</span></a>
+<nav aria-label="주요 메뉴"><a href="/posts/">블로그</a><a href="/#templates">템플릿</a><a href="/#sians">업체 시안</a><a href="/#price">가격</a><a class="ph-cta" href="/#contact">상담 신청</a></nav></div></header>
+<main class="post">
+<article>
+<p class="crumb"><a href="/posts/">블로그</a> · <a href="/posts/?cat=SEO">SEO</a> · <time datetime="2026-12-11">2026.12.11</time></p>
+<h1>네이버 서치어드바이저 사이트 등록·소유확인</h1>
+<figure class="cover"><img src="/img/posts/naver-search-advisor-register.jpg" width="1280" height="800" alt="네이버 서치어드바이저 웹마스터 도구에 사이트 주소를 입력하는 화면" fetchpriority="high"></figure>
+<p class="lede">네이버 서치어드바이저에 사이트를 등록하는 일 자체는 주소 입력 한 번이면 끝나요. 막히는 곳은 그다음 '소유확인'이에요. 분명 메타태그를 넣었는데 실패가 뜬다면, 넣은 위치나 사이트의 이동 방식에 원인이 있는 경우가 많아요.</p>
+
+<h2>등록하면 무엇이 달라지나요</h2>
+<p>네이버 가이드는 웹 검색 등록 절차가 따로 존재하지 않는다고 말해요. 서치어드바이저에 등록하지 않아도 로봇이 자동으로 수집해 검색에 반영해요.</p>
+<p>그래도 등록하는 이유는 리포트예요. 소유확인을 마치면 우리 사이트가 얼마나 수집·색인되고 검색에 노출됐는지 볼 수 있어요. 갓 만든 사이트라면 네이버에 사이트가 있다는 걸 알리는 데도 도움이 될 수 있다고 가이드에 적혀 있어요.</p>
+
+<h2>등록과 소유확인 순서</h2>
+<ol>
+<li>searchadvisor.naver.com에 네이버 아이디로 로그인하고 <b>웹마스터 도구</b>로 들어가요.</li>
+<li><b>사이트 관리</b> 탭의 '사이트 등록' 칸에 주소를 넣어요. 실제로 쓰는 주소 형태 그대로 넣으세요(https, www 여부까지).</li>
+<li>소유확인 방법을 골라요. <b>HTML 파일 업로드</b> 또는 <b>HTML 태그(메타태그)</b> 방식이 있어요.</li>
+<li>파일 방식이면 받은 파일을 홈페이지 최상위 폴더에 올려요. 태그 방식이면 <code>&lt;meta name="naver-site-verification" ...&gt;</code> 한 줄을 첫 페이지 <b>head 안</b>에 넣어요.</li>
+<li>사이트에 반영(배포)한 뒤 <b>소유확인</b> 버튼을 눌러요.</li>
+</ol>
+<p>2026년 12월 기준 화면 안내에 따르면 한 계정에 최대 100개 사이트를 등록할 수 있어요.</p>
+
+<h2>소유확인이 실패하는 대표 원인</h2>
+<div class="tbl"><table>
+<thead><tr><th>원인</th><th>왜 실패하나요</th><th>고치는 법</th></tr></thead>
+<tbody>
+<tr><td>메타태그를 body 안에 넣음</td><td>네이버는 body 안 태그를 검증에서 제외해요.</td><td>head 안으로 옮겨요.</td></tr>
+<tr><td>자바스크립트로 다른 페이지로 이동</td><td>소유확인은 자바스크립트를 실행하지 않아요.</td><td>서버의 301·302 리다이렉트로 바꿔요.</td></tr>
+<tr><td>meta refresh나 쿠키로 이동</td><td>브라우저에서 일어나는 이동은 지원하지 않아요.</td><td>서버 리다이렉트로 바꾸거나 최종 페이지 주소로 등록해요.</td></tr>
+<tr><td>frame 안에만 태그가 있음</td><td>frame 안 정보는 검증에서 빠져요.</td><td>바깥 문서 head에 넣어요.</td></tr>
+<tr><td>배포 전에 확인을 누름</td><td>사이트에 아직 태그가 없어요.</td><td>실제 사이트 소스에서 확인 후 다시 눌러요.</td></tr>
+</tbody></table></div>
+
+<h2>내 사이트에 태그가 들어갔는지 직접 보는 법</h2>
+<p>네이버 가이드는 소유확인이 자바스크립트를 실행하지 않으니, 브라우저 주소창에 <code>view-source:사이트주소</code>를 입력해 원본 코드를 보라고 안내해요. 여기서 <code>naver-site-verification</code>을 찾았을 때 <code>&lt;/head&gt;</code>보다 위에 있어야 해요.</p>
+<div class="callout"><b>개발자 도구 화면과 다를 수 있어요.</b> 브라우저 개발자 도구는 자바스크립트가 실행된 뒤 모습을 보여 줘요. 네이버 로봇은 원본을 보니 꼭 view-source로 확인하세요.</div>
+
+<h2>등록 다음에 할 일</h2>
+<ul>
+<li><b>사이트맵·RSS 제출</b> · 수집할 주소를 알려 줘요. 방법은 <a href="/posts/naver-search-advisor-sitemap/">서치어드바이저 사이트맵·RSS 제출 글</a>에 있어요.</li>
+<li><b>robots.txt 확인</b> · 네이버 로봇(Yeti)을 막고 있지 않은지 검증 메뉴에서 봐요.</li>
+<li><b>소유확인 코드 유지</b> · 리뉴얼하면서 태그를 지우지 않게 제작 업체에 알려 두세요.</li>
+</ul>
+<p>등록했는데도 검색에 안 나온다면 <a href="/posts/naver-site-not-showing/">네이버에 안 나올 때 점검 순서</a>를 이어서 보세요.</p>
+
+<h2>결론</h2>
+<div class="sumbox">✅ 서치어드바이저 등록은 노출의 조건은 아니지만 현황을 보는 창이에요. 소유확인 메타태그는 head 안에 넣고, 자바스크립트 이동이 있다면 서버 리다이렉트로 바꾼 뒤 view-source로 확인하세요.</div>
+
+<p class="cta"><a class="btn" href="/#seo-check">우리 홈페이지 무료 점검</a><a class="btn line" href="/posts/naver-search-advisor-sitemap/">사이트맵·RSS 제출하기</a></p>
+
+<h2>참고 자료</h2>
+<ul class="src">
+<li><a href="https://searchadvisor.naver.com/guide/faq-start-register" rel="noopener" target="_blank">네이버 서치어드바이저: 사이트 등록 및 소유확인</a></li>
+<li><a href="https://searchadvisor.naver.com/guide/faq-serpmissing" rel="noopener" target="_blank">네이버 서치어드바이저: 웹 검색 미노출</a></li>
+</ul>
+
+<section class="faq"><h2>자주 묻는 질문</h2><details><summary>서치어드바이저에 등록해야 네이버에 나오나요?</summary><p>아니에요. 네이버는 검색 등록 절차가 따로 없고 로봇이 자동 수집한다고 안내해요. 등록하면 수집·색인·노출 현황을 리포트로 볼 수 있고, 새 사이트는 존재를 알리는 데 도움이 될 수 있어요.</p></details><details><summary>한 계정에 사이트를 몇 개까지 등록할 수 있나요?</summary><p>2026년 12월 기준 웹마스터 도구 화면에는 최대 100개 사이트를 등록할 수 있다고 표시돼요.</p></details><details><summary>홈페이지 빌더라 head를 직접 못 고쳐요.</summary><p>대부분의 빌더는 설정 화면에 '네이버 사이트 인증'이나 메타태그 입력 칸을 둬요. 빌더 도움말에서 head 코드 삽입 위치를 찾아보세요.</p></details></section>
+<aside class="free-box"><p class="free-k">SEO 최적화 웹사이트, 무료 제작</p><p>검색에 잘 걸리게 짜인 우리 업체 소개 페이지를 무료로 먼저 만들어 보세요. 업체 정보와 사진만 넣으면 돼요.</p><a class="btn" href="/free">무료로 만들기</a></aside>
+<nav class="more" aria-label="다른 글"><h2>함께 보면 좋은 글</h2><ul><li><a href="/posts/search-console-performance/">서치콘솔 실적 보고서 보는 법: 노출·클릭·CTR·평균 게재순위 숫자 읽기</a></li><li><a href="/posts/search-console-ownership-lost/">서치콘솔 소유권 확인 실패, 확인이 풀렸을 때 다시 확인하는 법(방법별 오류 원인)</a></li><li><a href="/posts/search-console-indexing-time/">구글 서치콘솔 색인 기간, 얼마나 걸리나요? 공식 안내 기준과 빨리 되게 하는 법</a></li><li><a href="/posts/search-console-coverage-errors/">서치콘솔 오류 메시지 모음: 페이지 보고서에 뜨는 이유별 뜻과 손댈 순서</a></li></ul></nav>
+</article>
+</main>
+<footer class="ph-foot"><div class="ph-in"><p>운영 애드블스 · 대표 박서희 · 사업자등록번호 479-93-02093</p><p><a href="/terms">이용약관</a> · <a href="/privacy">개인정보처리방침</a> · <a href="https://bizhelp.kr/">bizhelp.kr</a></p></div></footer>
+</body>
+</html>

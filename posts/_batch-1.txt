@@ -1,0 +1,30 @@
+A|ssl-certificate-role|ssl 인증서 역할|SSL 인증서가 하는 일 3가지(암호화·신원 확인·무결성)를 사장님 눈높이로|홈페이지,SEO
+A|http-https-difference|http https 차이|http와 https 차이, 주소창 표시와 방문자가 보는 화면 차이|홈페이지,SEO
+A|http-https-difference-cost|http https 차이 비용|https로 바꾸는 데 드는 비용, 무료 인증서와 유료 인증서 차이|홈페이지
+A|https-apply-how|HTTPS 적용 방법|이미 있는 홈페이지에 https 적용하는 순서(인증서 발급→설치→http 리디렉션→검색 등록 갱신)|SEO,홈페이지
+A|free-ssl-certificate|무료 SSL 인증서|무료 SSL(Let's Encrypt 등) 발급 방식과 90일 자동 갱신 구조, 한계|홈페이지
+A|ssl-certificate-issue|SSL인증서 발급|SSL 인증서 발급 절차(DV·OV·EV 종류)와 회사 홈페이지에 맞는 선택|홈페이지
+A|ssl-certificate-renewal|ssl 인증서 갱신|SSL 인증서 갱신 진행 방법과 갱신을 놓치는 흔한 이유|홈페이지
+A|ssl-expiry-date-check|ssl 인증서 만료일 보는법|크롬·엣지·휴대폰에서 인증서 만료일 확인하는 법|홈페이지
+A|connection-not-private-error|연결이 비공개로 설정되어 있지 않습니다|방문자 입장에서 이 오류가 뜰 때 원인(사이트 쪽/내 기기 쪽) 구분과 해결|홈페이지
+A|connection-not-private-site-owner|연결이 비공개로 설정되어 있지 않습니다 해결|사이트 운영자가 고쳐야 하는 경우: 인증서 만료·주소 불일치·중간 인증서 누락|홈페이지,SEO
+A|not-secure-warning-remove|안전하지 않음 없애는법|주소창 '안전하지 않음' 표시를 운영자가 없애는 방법|홈페이지,SEO
+A|not-secure-site-visitor|안전하지 않음 사이트 해제|방문자가 '안전하지 않음' 사이트를 만났을 때 들어가도 되는지 판단 기준|홈페이지
+A|caution-required-chrome|주의요함|크롬 '주의 요함' 표시 뜻과 사이트 운영자가 할 일|홈페이지
+A|mixed-content-https|혼합 콘텐츠|https인데 자물쇠가 안 뜨는 이유: 혼합 콘텐츠(http 이미지·스크립트) 찾고 고치기|SEO,홈페이지
+A|https-redirect-www|www 있는 주소 없는 주소|www 붙은 주소와 안 붙은 주소, http와 https 네 가지를 하나로 모으는 법|SEO
+A|naver-https-check-pending|서치어드바이저 HTTPS 확인 중|네이버 서치어드바이저 사이트 목록에 'HTTPS 확인 중'이 계속 뜰 때 점검할 것|SEO,홈페이지
+A|homepage-security-cost|홈페이지 보안인증서 비용|홈페이지 보안인증서 비용 구간(무료·연 단위 유료)과 무엇을 보고 고를지|홈페이지
+A|personal-info-encryption-https|홈페이지 보안 https 벌금|개인정보를 받는 문의 폼이 있는데 https가 아니면 생기는 법적 문제(개인정보 안전성 확보조치 기준)|홈페이지
+A|homepage-hacking-signs|홈페이지 해킹|홈페이지가 해킹됐을 때 보이는 신호(이상한 글·리디렉션·검색 결과 스팸)와 첫 대응|홈페이지
+A|homepage-security-checklist|홈페이지 보안 점검|작은 회사 홈페이지 보안 자가 점검 10가지|홈페이지
+A|wordpress-plugin-security|워드프레스 보안|워드프레스 플러그인·테마 업데이트를 미루면 생기는 문제|홈페이지
+A|admin-password-security|홈페이지 관리자 비밀번호|관리자 계정 비밀번호·2단계 인증·퇴사자 계정 정리|홈페이지
+A|https-seo-ranking|https 검색 순위|https가 검색 순위에 미치는 영향, 구글 공식 발표 기준으로|SEO
+A|ssl-certificate-name-mismatch|인증서 이름 불일치|NET::ERR_CERT_COMMON_NAME_INVALID 오류 원인과 해결|홈페이지
+A|https-meaning|https 뜻|https 뜻, s가 의미하는 것과 자물쇠 아이콘 읽는 법|홈페이지
+B|domain-meaning|도메인 뜻|도메인 뜻, 주소(IP)와 이름(도메인) 관계를 쉬운 비유로|홈페이지
+B|domain-buy-how|도메인구매|도메인 구매하는 순서와 등록업체 고를 때 볼 것(갱신 가격·관리 화면)|홈페이지
+B|domain-name-tips|도메인이름|회사 도메인 이름 짓는 법: 짧게, 읽기 쉽게, 상표 확인|홈페이지,마케팅
+B|korean-domain|한글도메인|한글도메인 장단점: 공유·이메일·검색에서 생기는 문제|홈페이지
+B|co-kr-vs-com-vs-kr|.co.kr .com .kr 차이|도메인 끝자리(.com·.co.kr·.kr) 차이와 고르는 기준|홈페이지

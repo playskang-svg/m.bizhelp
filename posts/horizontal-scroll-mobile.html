@@ -1,0 +1,67 @@
+<!--{
+"slug": "horizontal-scroll-mobile",
+"title": "모바일 가로 스크롤이 생기는 이유: 휴대폰에서 홈페이지가 옆으로 밀릴 때",
+"h1": "휴대폰에서 홈페이지가 옆으로 밀린다면",
+"desc": "휴대폰에서 홈페이지 화면이 좌우로 흔들리고 오른쪽에 빈 공간이 생기는 모바일 가로 스크롤 문제의 원인 5가지와 찾는 법, 고치는 순서를 정리했어요.",
+"keywords": ["모바일 가로 스크롤", "모바일 화면 밀림", "viewport 메타태그", "반응형 홈페이지", "모바일 화면 깨짐"],
+"cats": ["홈페이지"],
+"date": "2026-12-11",
+"cover": "/img/posts/horizontal-scroll-mobile.jpg",
+"coverAlt": "휴대폰 화면에서 홈페이지가 오른쪽으로 밀려 빈 공간이 보이는 모습",
+"coverText": "휴대폰에서 화면이\n옆으로 밀린다면",
+"faq": [["가로 스크롤이 검색 순위에도 영향을 주나요?", "가로 스크롤 하나만으로 순위가 정해진다는 공식 안내는 없어요. 다만 구글은 모든 기기에서 잘 보이는 페이지 경험을 권하고, 불편한 화면은 방문자가 바로 나가는 원인이 돼요."], ["아이폰에서만 밀리고 안드로이드는 괜찮아요. 왜 그럴까요?", "브라우저마다 글꼴 폭과 스크롤바 처리 방식이 달라서, 폭이 아슬아슬한 요소가 한쪽에서만 넘치는 경우가 있어요. 두 기기에서 같은 페이지를 열어 넘치는 요소를 각각 확인해 보세요."], ["홈페이지 빌더로 만든 사이트도 직접 고칠 수 있나요?", "빌더는 대부분 모바일 편집 화면을 따로 줘요. 그 화면에서 폭이 고정된 블록이나 큰 이미지를 찾아 크기를 줄이면 해결되는 경우가 많아요."]]
+}-->
+<p class="lede">휴대폰으로 우리 홈페이지를 열었는데 손가락이 조금만 옆으로 가도 화면 전체가 흔들리고, 오른쪽에 하얀 빈 띠가 보이나요? 이게 모바일 가로 스크롤 문제예요. 이 글에서는 왜 생기는지, 어느 요소가 범인인지 찾는 법, 고치는 순서를 알려 드려요.</p>
+
+<h2>화면이 옆으로 밀리는 원리</h2>
+<p>휴대폰 화면 폭보다 넓은 요소가 페이지 안에 하나라도 있으면, 브라우저는 그 요소를 다 보여 주려고 페이지 전체를 넓혀요. 그래서 문제는 한 곳인데 화면 전체가 흔들립니다.</p>
+<p>흔한 원인은 다섯 가지예요.</p>
+<ul>
+<li><b>viewport 설정 없음</b> · 페이지 머리에 휴대폰 폭에 맞추라는 한 줄이 빠지면 PC 폭으로 그린 뒤 축소해서 보여 줘요.</li>
+<li><b>고정 폭 상자</b> · 디자인할 때 <code>width: 1200px</code>처럼 숫자로 박아 둔 영역이에요.</li>
+<li><b>큰 이미지·표</b> · 원본 크기 그대로 들어간 사진, 칸이 많은 가격표가 화면 밖으로 삐져나가요.</li>
+<li><b>끊기지 않는 긴 글자</b> · 긴 URL, 띄어쓰기 없는 영문 이메일 주소가 한 줄로 쭉 뻗어요.</li>
+<li><b>100vw와 음수 여백</b> · 화면 폭 전체를 쓰라는 값이나 왼쪽·오른쪽으로 빼 둔 여백이 스크롤바 폭만큼 넘치는 경우예요.</li>
+</ul>
+
+<h2>우리 사이트가 해당되는지 찾는 순서</h2>
+<ol>
+<li>휴대폰에서 첫 화면, 회사소개, 문의 페이지를 하나씩 열고 화면을 살짝 좌우로 밀어 봐요. 흔들리는 페이지를 적어 둡니다.</li>
+<li>PC 크롬에서 그 페이지를 열고 <b>F12</b>를 눌러 개발자 도구를 띄운 뒤, 왼쪽 위 휴대폰 모양 아이콘(기기 툴바)을 눌러 모바일 화면으로 바꿔요.</li>
+<li>화면을 오른쪽 끝까지 밀었을 때 빈 공간 쪽으로 튀어나온 상자가 보이면 그게 범인이에요. 요소 선택 화살표로 눌러 보면 어떤 블록인지 나와요.</li>
+<li>페이지 소스(Ctrl+U)에서 <code>name="viewport"</code>가 있는지도 찾아 봅니다.</li>
+</ol>
+<p>휴대폰 화면 기본 개념이 헷갈리면 <a href="/posts/responsive-web-meaning/">반응형 웹 뜻</a>을 먼저 읽어 보셔도 좋아요.</p>
+
+<h2>원인별로 고치는 법</h2>
+<div class="tbl"><table>
+<thead><tr><th>찾은 원인</th><th>고치는 방법</th></tr></thead>
+<tbody>
+<tr><td>viewport 없음</td><td>머리 부분에 <code>&lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;</code> 추가</td></tr>
+<tr><td>고정 폭 상자</td><td>숫자 폭 대신 <code>max-width: 100%</code>로 바꾸기</td></tr>
+<tr><td>큰 이미지</td><td><code>img { max-width: 100%; height: auto; }</code></td></tr>
+<tr><td>칸 많은 표</td><td>표를 상자로 감싸고 그 상자에만 <code>overflow-x: auto</code></td></tr>
+<tr><td>긴 URL·이메일</td><td><code>overflow-wrap: anywhere</code>로 줄바꿈 허용</td></tr>
+</tbody></table></div>
+<p>표처럼 원래 넓어야 하는 내용은 표 안에서만 옆으로 넘기게 하는 게 자연스러워요. 페이지 전체가 흔들리는 것과 표만 살짝 밀리는 것은 사용감이 전혀 달라요.</p>
+
+<h2>급하게 덮으면 생기는 문제</h2>
+<p>가장 흔한 임시방편이 페이지 전체에 <code>overflow-x: hidden</code>을 거는 거예요. 흔들림은 멈추지만 넘친 요소는 그대로 잘려서, 버튼 절반이나 전화번호 끝자리가 안 보이게 될 수 있어요.</p>
+<ul>
+<li>잘린 내용이 없는지 휴대폰에서 끝까지 내려 보며 확인하세요.</li>
+<li>한 페이지를 고친 뒤 같은 블록을 쓰는 다른 페이지도 함께 봐야 해요.</li>
+<li>빌더 사이트는 PC 편집과 모바일 편집이 따로인 경우가 많아요. 모바일 화면에서만 숨긴 요소가 폭을 차지하고 있지 않은지도 보세요.</li>
+</ul>
+<p>가로 스크롤 말고도 글자가 너무 작거나 버튼이 붙어 있다면 <a href="/posts/mobile-optimization-site/">모바일 최적화 방법</a>에서 함께 점검해 보세요.</p>
+
+<h2>결론</h2>
+<div class="sumbox">✅ 모바일 가로 스크롤은 화면 폭보다 넓은 요소 하나 때문에 생겨요. 범인을 찾아 폭을 풀어 주고, overflow로 덮어 감추는 방식은 마지막에만 쓰세요.</div>
+
+<p class="cta"><a class="btn" href="/#seo-check">우리 홈페이지 무료 점검</a><a class="btn line" href="/posts/mobile-optimization-site/">모바일 최적화 방법 보기</a></p>
+
+<h2>참고 자료</h2>
+<ul class="src">
+<li><a href="https://developer.mozilla.org/ko/docs/Web/HTML/Viewport_meta_tag" rel="noopener" target="_blank">MDN: viewport 메타 태그</a></li>
+<li><a href="https://web.dev/articles/responsive-web-design-basics?hl=ko" rel="noopener" target="_blank">web.dev: 반응형 웹 디자인 기본사항</a></li>
+<li><a href="https://developer.mozilla.org/ko/docs/Web/CSS/overflow-wrap" rel="noopener" target="_blank">MDN: overflow-wrap</a></li>
+</ul>

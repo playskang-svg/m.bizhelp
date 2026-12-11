@@ -1,0 +1,64 @@
+<!--{
+"slug": "sameas-social-links",
+"title": "sameAs로 홈페이지와 SNS·플레이스를 연결하는 이유와 넣는 법",
+"h1": "홈페이지와 SNS를 sameAs로 묶는 이유",
+"desc": "구조화 데이터의 sameAs 속성이 무엇인지, 인스타그램·유튜브·블로그·지도 업체 페이지를 홈페이지와 묶으면 무엇이 좋은지, 어떤 주소를 넣고 빼야 하는지 구글 문서 기준으로 정리했어요.",
+"keywords": ["sameAs", "sameAs 구조화 데이터", "홈페이지 SNS 연결", "Organization sameAs", "브랜드 검색 정보"],
+"cats": ["GEO", "AEO"],
+"date": "2026-12-11",
+"cover": "/img/posts/sameas-social-links.jpg",
+"coverAlt": "회사 홈페이지를 가운데 두고 SNS와 지도 아이콘이 선으로 이어진 그림",
+"coverText": "흩어진 우리 회사\nsameAs로 묶기",
+"faq": [["대표 개인 SNS도 sameAs에 넣어도 되나요?", "sameAs는 그 조직에 관한 정보가 있는 페이지를 적는 칸이에요. 회사 공식 계정을 넣고, 대표 개인 계정은 회사 소식을 주로 올리는 경우가 아니라면 빼는 편이 깔끔해요."], ["sameAs를 넣으면 지식 패널이 생기나요?", "구글은 구조화 데이터가 검색 결과 표시를 보장하지 않는다고 안내해요. sameAs는 구글이 우리 회사를 다른 곳과 구분하도록 돕는 정보로 보세요."], ["계정 주소가 바뀌면 어떻게 하나요?", "SNS 아이디를 바꾸면 주소도 바뀌어요. 홈페이지 하단 링크와 sameAs 목록을 함께 고쳐야 옛 주소가 남지 않아요."]]
+}-->
+<p class="lede">인스타그램, 유튜브, 네이버 블로그, 지도 업체 페이지까지 채널은 많은데 검색엔진이 이게 다 한 회사라는 걸 알까요? 사람은 로고만 봐도 알지만 검색엔진에는 연결 고리가 필요해요. 그 고리 역할을 하는 게 sameAs예요.</p>
+
+<h2>sameAs가 하는 일</h2>
+<p>sameAs는 조직(Organization) 구조화 데이터의 속성 중 하나예요. 구글 검색 센터는 sameAs를 <b>조직에 관한 추가 정보가 있는 다른 웹사이트의 페이지 URL</b>이라고 설명하고, 예로 소셜 미디어나 리뷰 사이트의 조직 프로필 페이지를 들어요. 여러 개를 넣을 수 있어요.</p>
+<p>쉽게 말하면 "이 홈페이지의 회사와 저 인스타 계정, 저 유튜브 채널은 같은 회사예요"라고 공식 명함에 적어 두는 거예요. 이름이 비슷한 다른 회사와 헷갈릴 일이 줄어요.</p>
+
+<h2>넣을 것과 뺄 것</h2>
+<div class="tbl"><table>
+<thead><tr><th>넣기</th><th>빼기</th></tr></thead>
+<tbody>
+<tr><td>회사 공식 인스타그램·유튜브·페이스북</td><td>운영을 멈춘 계정</td></tr>
+<tr><td>회사가 직접 운영하는 블로그</td><td>회사를 언급한 남의 블로그 글</td></tr>
+<tr><td>지도·리뷰 서비스의 우리 업체 페이지</td><td>검색 결과 페이지 주소</td></tr>
+<tr><td>위키 등 회사 소개 문서(있는 경우)</td><td>다른 회사와 같이 쓰는 공동 계정</td></tr>
+</tbody></table></div>
+
+<h2>넣는 순서</h2>
+<ol>
+<li>회사 공식 채널 주소를 모두 모아요. 짧은 공유 주소 말고 프로필의 정식 주소를 써요.</li>
+<li>각 채널 프로필의 회사 이름, 로고, 홈페이지 링크가 홈페이지와 같은지 맞춰요.</li>
+<li>홈페이지 첫 화면이나 회사소개 페이지의 Organization 코드에 <code>"sameAs": ["https://www.instagram.com/계정", "https://www.youtube.com/@채널"]</code>처럼 목록으로 넣어요.</li>
+<li>같은 링크를 홈페이지 하단에도 눈에 보이게 걸어요. 사람도 찾을 수 있어야 해요.</li>
+<li>리치 결과 테스트나 Schema Markup Validator로 sameAs 값이 읽히는지 확인해요.</li>
+</ol>
+<p>Organization 코드 자체가 처음이라면 <a href="/posts/schema-markup-meaning/">스키마 마크업 종류</a> 글부터 보세요.</p>
+
+<h2>연결이 의미 있으려면</h2>
+<p>sameAs는 방향이 한쪽이에요. 홈페이지가 SNS를 가리키는 것만큼, SNS 프로필에도 홈페이지 주소가 들어 있어야 서로를 확인할 수 있어요.</p>
+<ul>
+<li>인스타그램·유튜브 소개란에 홈페이지 주소 넣기</li>
+<li>지도 업체 정보의 웹사이트 칸에 홈페이지 주소 넣기</li>
+<li>회사 이름 표기를 모든 채널에서 통일하기. 자세한 이유는 <a href="/posts/nap-consistency/">업체 정보 일치</a> 글에 있어요.</li>
+</ul>
+
+<h2>자주 하는 실수</h2>
+<ul>
+<li>sameAs에 넣은 계정이 비공개거나 몇 년째 멈춘 경우</li>
+<li>회사 이름과 다른 별명 계정을 섞어 넣은 경우</li>
+<li>모든 페이지에 Organization 코드를 복사해 넣은 경우. 구글은 조직 정보를 홈페이지나 회사소개 같은 한 페이지에 두면 충분하다고 안내해요.</li>
+</ul>
+
+<h2>결론</h2>
+<div class="sumbox">✅ sameAs는 흩어진 공식 채널이 한 회사라는 걸 알려 주는 연결 고리예요. 살아 있는 공식 계정만 넣고, 각 채널에서도 홈페이지로 다시 연결해 두세요.</div>
+
+<p class="cta"><a class="btn" href="/#seo-check">우리 홈페이지 무료 점검</a><a class="btn line" href="/posts/nap-consistency/">업체 정보 일치 보기</a></p>
+
+<h2>참고 자료</h2>
+<ul class="src">
+<li><a href="https://developers.google.com/search/docs/appearance/structured-data/organization?hl=ko" rel="noopener" target="_blank">Google 검색 센터: 조직(Organization) 구조화된 데이터</a></li>
+<li><a href="https://schema.org/sameAs" rel="noopener" target="_blank">schema.org: sameAs</a></li>
+</ul>

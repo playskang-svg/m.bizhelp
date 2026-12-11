@@ -1,0 +1,82 @@
+<!--{
+"slug": "canonical-meaning",
+"title": "canonical 태그 뜻, 같은 페이지 주소가 여러 개일 때 대표 주소 정하는 법",
+"h1": "canonical(대표 주소) 태그 뜻과 쓰는 법",
+"desc": "canonical 태그가 무엇인지, 같은 페이지가 www·http·파라미터 주소로 여러 개 생길 때 Google에 대표 주소를 알리는 방법(리디렉션, canonical, 사이트맵)을 정리했어요.",
+"keywords": ["canonical 태그", "캐노니컬 태그", "표준 URL", "rel canonical", "중복 주소"],
+"cats": ["SEO"],
+"date": "2026-12-11",
+"cover": "/img/posts/canonical-meaning.jpg",
+"coverAlt": "여러 주소가 하나의 대표 주소를 가리키는 화살표 그림",
+"coverText": "주소가 여러 개면\n대표를 정하세요",
+"faq": [["canonical을 안 넣으면 어떻게 되나요?", "Google이 여러 주소 중 하나를 스스로 골라 대표로 써요. 사이트는 정상 작동하지만, 우리가 원하는 주소가 아닐 수 있어요."], ["canonical을 넣으면 Google이 꼭 따르나요?", "Google 문서는 canonical을 강력한 신호로 설명해요. 다른 신호와 충돌하면 다른 주소를 고를 수도 있어요."], ["모든 페이지에 자기 자신을 canonical로 넣어도 되나요?", "네. Google은 대표 페이지에 자기 자신을 가리키는 canonical을 넣는 것을 권해요."]]
+}-->
+<p class="lede">서치콘솔에서 '중복 페이지, 사용자가 표준으로 선택하지 않음' 같은 문구를 보고 당황하셨다면, 같은 페이지가 여러 주소로 열리고 있다는 뜻이에요. canonical 태그는 그중 대표 주소가 무엇인지 검색엔진에 알려 주는 표시예요.</p>
+
+<h2>대표 주소가 왜 필요할까요</h2>
+<p>같은 첫 화면이 이렇게 여러 주소로 열릴 수 있어요.</p>
+<ul>
+<li><code>http://example.co.kr</code></li>
+<li><code>https://example.co.kr</code></li>
+<li><code>https://www.example.co.kr</code></li>
+<li><code>https://example.co.kr/?utm_source=kakao</code></li>
+</ul>
+<p>사람 눈엔 같은 페이지지만 검색엔진에는 주소가 다른 네 페이지예요. Google은 이 중 하나를 표준(canonical) 주소로 골라 검색 결과에 보여 줘요.</p>
+<p>대표를 정해 두면 링크 같은 신호가 한 주소로 모이고, 통계도 깔끔해지고, 검색엔진이 같은 내용을 여러 번 읽느라 시간을 쓰지 않아요.</p>
+
+<h2>Google에 대표 주소를 알리는 3가지 방법</h2>
+<div class="tbl"><table>
+<thead><tr><th>방법</th><th>신호 세기</th><th>언제 쓰나요</th></tr></thead>
+<tbody>
+<tr><td>리디렉션</td><td>강함</td><td>중복 주소를 더 이상 안 쓸 때(http→https, www 통일)</td></tr>
+<tr><td>rel="canonical" 태그</td><td>강함</td><td>두 주소 모두 열려 있어야 할 때(파라미터 붙은 주소 등)</td></tr>
+<tr><td>사이트맵에 대표 주소만</td><td>약함</td><td>보조 수단으로 함께</td></tr>
+</tbody></table></div>
+<p>Google 문서는 이 방법들을 함께 쓰면 원하는 주소가 대표로 선택될 가능성이 높아진다고 안내해요. 단, 서로 다른 주소를 가리키면 안 돼요.</p>
+
+<h2>canonical 태그 넣는 법</h2>
+<p>페이지 HTML의 <code>&lt;head&gt;</code> 안에 이렇게 한 줄 넣어요.</p>
+<p><code>&lt;link rel="canonical" href="https://example.co.kr/service/"&gt;</code></p>
+<ul>
+<li>상대 경로(<code>/service/</code>)보다 <b>전체 주소</b>를 쓰라고 Google이 권해요.</li>
+<li>대표 페이지 자신에게도 자기 주소를 가리키는 canonical을 넣어요.</li>
+<li><code>&lt;head&gt;</code> 밖에 넣으면 인정되지 않아요.</li>
+</ul>
+
+<h2>우리 사이트 확인하는 순서</h2>
+<ol>
+<li>주소창에 http, https, www 있는 것과 없는 것을 각각 입력해 한 주소로 모이는지 봐요. 안 모이면 리디렉션부터 정리해요. <a href="/posts/https-redirect-www/">www 주소 통일 글</a>을 참고하세요.</li>
+<li>페이지 소스에서 <code>canonical</code>을 찾아 지금 주소와 같은지 봐요.</li>
+<li>서치콘솔 'URL 검사'에 주소를 넣고 '사용자가 선언한 표준'과 'Google이 선택한 표준'이 같은지 봐요.</li>
+</ol>
+
+<h2>하면 안 되는 것</h2>
+<ul>
+<li>대표 주소를 정하려고 robots.txt로 중복 주소를 막기(Google 문서가 권하지 않아요)</li>
+<li>사이트맵과 canonical이 서로 다른 주소를 가리키기</li>
+<li>모든 페이지 canonical을 홈 첫 화면으로 지정하기(다른 페이지가 검색에서 빠질 수 있어요)</li>
+<li>대표 주소에 <code>#</code> 뒤 조각을 넣기</li>
+</ul>
+<p>내용이 같은 페이지가 아예 여러 개인 문제는 <a href="/posts/duplicate-content/">중복 콘텐츠 정리법</a>에서 이어서 다뤄요.</p>
+
+<h2>서치콘솔 표시 읽는 법</h2>
+<p>서치콘솔 '페이지' 보고서에는 대표 주소와 관련된 사유가 몇 가지 나와요. 이름이 비슷해 헷갈리기 쉬워요(2026년 12월 기준 표시).</p>
+<div class="tbl"><table>
+<thead><tr><th>표시</th><th>뜻</th><th>할 일</th></tr></thead>
+<tbody>
+<tr><td>적절한 표준 태그가 포함된 대체 페이지</td><td>다른 주소를 대표로 가리키는 페이지가 그대로 처리됨</td><td>의도한 것이면 그대로 두기</td></tr>
+<tr><td>중복 페이지, 사용자가 표준으로 선택하지 않음</td><td>대표 주소를 지정하지 않아 Google이 대표를 직접 골랐어요</td><td>원하는 주소로 canonical 추가</td></tr>
+<tr><td>중복 페이지, Google에서 사용자와 다른 표준을 선택함</td><td>우리가 지정한 대표와 Google 선택이 다름</td><td>링크·사이트맵·리디렉션이 같은 주소를 가리키는지 점검</td></tr>
+</tbody></table></div>
+<p>첫 번째 항목은 오류가 아니라 설정대로 동작한다는 뜻이에요. 보고서 읽는 법은 <a href="/posts/page-indexing-report/">페이지 색인 생성 보고서</a> 글에서 더 자세히 다뤘어요.</p>
+
+<h2>결론</h2>
+<div class="sumbox">✅ canonical은 '이 내용의 대표 주소는 여기'라는 표시예요. http·www는 리디렉션으로 모으고, 남는 중복은 canonical 태그로 대표 주소를 알려 주세요.</div>
+
+<p class="cta"><a class="btn" href="/#seo-check">우리 홈페이지 무료 점검</a><a class="btn line" href="/posts/redirect-meaning/">리다이렉트 뜻 알아보기</a></p>
+
+<h2>참고 자료</h2>
+<ul class="src">
+<li><a href="https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls?hl=ko" rel="noopener" target="_blank">Google 검색 센터: 중복 URL을 통합하는 방법</a></li>
+<li><a href="https://developers.google.com/search/docs/crawling-indexing/canonicalization?hl=ko" rel="noopener" target="_blank">Google 검색 센터: URL 표준화란 무엇인가요?</a></li>
+</ul>

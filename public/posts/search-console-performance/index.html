@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>서치콘솔 실적 보고서 보는 법: 노출·클릭·CTR·평균 게재순위 숫자 읽기 | 비즈헬프 웹솔루션</title>
+<meta name="description" content="구글 서치콘솔 실적 보고서의 클릭수, 노출수, CTR, 평균 게재순위가 각각 무엇을 뜻하는지, 쿼리·페이지 탭으로 개선할 페이지를 찾는 순서를 정리했어요.">
+<link rel="canonical" href="https://m.bizhelp.kr/posts/search-console-performance/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="비즈헬프 웹솔루션">
+<meta property="og:title" content="서치콘솔 실적 보고서 보는 법: 노출·클릭·CTR·평균 게재순위 숫자 읽기">
+<meta property="og:description" content="구글 서치콘솔 실적 보고서의 클릭수, 노출수, CTR, 평균 게재순위가 각각 무엇을 뜻하는지, 쿼리·페이지 탭으로 개선할 페이지를 찾는 순서를 정리했어요.">
+<meta property="og:url" content="https://m.bizhelp.kr/posts/search-console-performance/">
+<meta property="og:image" content="https://m.bizhelp.kr/img/posts/search-console-performance.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="비즈헬프 웹솔루션 블로그" href="https://m.bizhelp.kr/posts/rss.xml">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/posts.css?v=2">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"BlogPosting","headline":"서치콘솔 실적 보고서 보는 법: 노출·클릭·CTR·평균 게재순위 숫자 읽기","description":"구글 서치콘솔 실적 보고서의 클릭수, 노출수, CTR, 평균 게재순위가 각각 무엇을 뜻하는지, 쿼리·페이지 탭으로 개선할 페이지를 찾는 순서를 정리했어요.","datePublished":"2026-12-11","dateModified":"2026-12-11","image":"https://m.bizhelp.kr/img/posts/search-console-performance.jpg","mainEntityOfPage":"https://m.bizhelp.kr/posts/search-console-performance/","keywords":"서치콘솔 실적, 서치콘솔 노출 클릭, CTR 뜻, 평균 게재순위, 실적 보고서","author":{"@type":"Organization","name":"비즈헬프 웹솔루션"},"publisher":{"@type":"Organization","name":"애드블스","url":"https://bizhelp.kr/"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"평균 게재순위 5.0이면 검색하면 5번째에 나오나요?","acceptedAnswer":{"@type":"Answer","text":"평균값이라 늘 5번째라는 뜻은 아니에요. 검색 결과는 시간, 장소, 기기, 검색 기록에 따라 달라져서 직접 검색했을 때와 다를 수 있어요."}},{"@type":"Question","name":"그래프 끝부분이 점선이에요.","acceptedAnswer":{"@type":"Answer","text":"최신 데이터가 아직 수집 중인 예비 데이터라는 표시예요. 몇 시간 뒤 숫자가 바뀔 수 있어요."}},{"@type":"Question","name":"차트 합계와 표 합계가 달라요.","acceptedAnswer":{"@type":"Answer","text":"차트는 사이트 기준, 페이지 표는 페이지 기준으로 집계해서 생기는 차이예요. 오류가 아니에요."}}]}]</script>
+</head>
+<body>
+<header class="ph-top"><div class="ph-in"><a class="ph-brand" href="/"><span class="ph-mark" aria-hidden="true"></span>비즈헬프 <span>웹솔루션</span></a>
+<nav aria-label="주요 메뉴"><a href="/posts/">블로그</a><a href="/#templates">템플릿</a><a href="/#sians">업체 시안</a><a href="/#price">가격</a><a class="ph-cta" href="/#contact">상담 신청</a></nav></div></header>
+<main class="post">
+<article>
+<p class="crumb"><a href="/posts/">블로그</a> · <a href="/posts/?cat=SEO">SEO</a> · <time datetime="2026-12-11">2026.12.11</time></p>
+<h1>서치콘솔 실적, 네 숫자 읽는 법</h1>
+<figure class="cover"><img src="/img/posts/search-console-performance.jpg" width="1280" height="800" alt="클릭수와 노출수 선 그래프가 있는 서치콘솔 실적 보고서 화면" fetchpriority="high"></figure>
+<p class="lede">실적 보고서를 열면 숫자 네 개와 선 그래프가 나와요. 클릭수, 노출수, CTR, 평균 게재순위. 숫자만 보면 막막하지만, 둘씩 짝지어 보면 '어떤 페이지의 무엇을 고칠지'가 보여요.</p>
+
+<h2>네 숫자의 뜻</h2>
+<div class="tbl"><table>
+<thead><tr><th>지표</th><th>공식 뜻</th><th>쉽게 말하면</th></tr></thead>
+<tbody>
+<tr><td>클릭수</td><td>구글 검색 결과에서 사이트를 클릭한 횟수</td><td>실제로 들어온 사람</td></tr>
+<tr><td>노출수</td><td>사이트가 검색 결과에 표시된 횟수</td><td>가게 앞을 지나간 사람</td></tr>
+<tr><td>CTR</td><td>클릭수를 노출수로 나눈 값</td><td>지나가다 들어온 비율</td></tr>
+<tr><td>평균 게재순위</td><td>사이트 결과 중 최상위 결과의 평균 위치</td><td>대략 몇 번째쯤 보였나</td></tr>
+</tbody></table></div>
+<p>기본 화면은 최근 3개월, 구글 웹 검색 기준이에요. 날짜 필터로 기간을 바꾸고, 검색 유형에서 이미지·동영상·뉴스를 따로 볼 수 있어요.</p>
+
+<h2>짝지어 보면 할 일이 보여요</h2>
+<h3>노출은 많은데 클릭이 적다면</h3>
+<p>검색 결과에는 보이는데 사람들이 안 눌러요. 제목과 설명 문구를 손볼 차례예요. 구글이 제목을 다르게 보여 주고 있지는 않은지 <a href="/posts/search-result-title-changed/">검색 결과 제목 바뀜 글</a>로 확인해 보세요.</p>
+<h3>평균 게재순위가 첫 페이지 끝에서 두 번째 페이지 사이라면</h3>
+<p>조금만 올라가면 눈에 띄는 자리에 걸쳐 있는 검색어예요. 해당 페이지에 그 질문의 답을 더 구체적으로 보강하면 앞으로 당길 여지가 있어요.</p>
+<h3>클릭이 갑자기 줄었다면</h3>
+<p>기간 비교로 원인을 좁혀요. 특정 페이지만 줄었는지, 특정 기기만 줄었는지 탭을 바꿔 가며 보세요.</p>
+
+<h2>개선할 페이지 찾는 순서</h2>
+<ol>
+<li>차트 위에서 <b>평균 CTR</b>과 <b>평균 게재순위</b>도 켜서 네 숫자를 모두 보이게 해요.</li>
+<li>표에서 <b>쿼리</b> 탭을 열고 노출수 순으로 정렬해요.</li>
+<li>노출은 상위인데 CTR이 낮은 검색어를 적어요.</li>
+<li>그 검색어를 눌러 필터를 건 뒤 <b>페이지</b> 탭으로 바꿔 어느 페이지가 노출됐는지 확인해요.</li>
+<li>그 페이지의 title, 메타 설명, 첫 문단이 검색어에 바로 답하는지 고쳐요.</li>
+<li>몇 주 뒤 <b>비교</b> 기능으로 고치기 전 기간과 나란히 봐요.</li>
+</ol>
+
+<h2>표의 탭, 이렇게 나눠 보세요</h2>
+<div class="tbl"><table>
+<thead><tr><th>탭</th><th>알 수 있는 것</th><th>사장님 활용 예</th></tr></thead>
+<tbody>
+<tr><td>쿼리</td><td>사람들이 입력한 검색어</td><td>손님이 우리 서비스를 어떤 말로 찾는지 보기</td></tr>
+<tr><td>페이지</td><td>검색 결과에 나온 우리 페이지</td><td>손님을 데려오는 페이지와 못 데려오는 페이지 구분</td></tr>
+<tr><td>국가</td><td>검색한 사람의 국가</td><td>해외 노출이 의도한 것인지 확인</td></tr>
+<tr><td>기기</td><td>데스크톱, 모바일, 태블릿</td><td>모바일에서만 CTR이 낮은지 보기</td></tr>
+<tr><td>날짜</td><td>하루 단위 숫자</td><td>리뉴얼·이벤트 전후 비교</td></tr>
+</tbody></table></div>
+<p>쿼리 탭의 합계가 전체 클릭수보다 적게 나올 수 있어요. 구글은 사용자 개인정보 보호를 위해 드물게 검색된 일부 검색어를 표에 보여 주지 않기 때문이에요. 오류가 아니라 설계예요.</p>
+
+<h2>헷갈리기 쉬운 점</h2>
+<ul>
+<li><b>목록에 있는 검색어로 검색해도 우리 사이트가 안 보일 수 있어요.</b> 구글 검색 결과는 시간, 장소, 기기, 최근 기록에 따라 달라져요.</li>
+<li><b>점선 구간은 예비 데이터예요.</b> 몇 시간 뒤 바뀔 수 있어요.</li>
+<li><b>차트와 표 합계가 다를 수 있어요.</b> 차트는 사이트 기준, 페이지 표는 페이지 기준으로 세기 때문이에요.</li>
+<li><b>클릭수는 방문자 수와 같지 않아요.</b> 사이트 안에서 무엇을 했는지는 GA4에서 봐요. 두 도구를 연결하는 법은 <a href="/posts/ga4-search-console-link/">GA4 서치콘솔 연결 글</a>에 있어요.</li>
+</ul>
+
+<h2>결론</h2>
+<div class="sumbox">✅ 노출수는 보인 횟수, 클릭수는 들어온 횟수, CTR은 그 비율, 평균 게재순위는 대략의 위치예요. 노출 많고 CTR 낮은 검색어부터 찾아 그 페이지의 제목과 첫 문단을 고치세요.</div>
+
+<p class="cta"><a class="btn" href="/#seo-check">우리 홈페이지 무료 점검</a><a class="btn line" href="/posts/search-console-ai-report/">생성형 AI 실적 보고서 보기</a></p>
+
+<h2>참고 자료</h2>
+<ul class="src">
+<li><a href="https://support.google.com/webmasters/answer/7576553?hl=ko" rel="noopener" target="_blank">Search Console 고객센터: 실적 보고서(Google 검색 결과)</a></li>
+</ul>
+
+<section class="faq"><h2>자주 묻는 질문</h2><details><summary>평균 게재순위 5.0이면 검색하면 5번째에 나오나요?</summary><p>평균값이라 늘 5번째라는 뜻은 아니에요. 검색 결과는 시간, 장소, 기기, 검색 기록에 따라 달라져서 직접 검색했을 때와 다를 수 있어요.</p></details><details><summary>그래프 끝부분이 점선이에요.</summary><p>최신 데이터가 아직 수집 중인 예비 데이터라는 표시예요. 몇 시간 뒤 숫자가 바뀔 수 있어요.</p></details><details><summary>차트 합계와 표 합계가 달라요.</summary><p>차트는 사이트 기준, 페이지 표는 페이지 기준으로 집계해서 생기는 차이예요. 오류가 아니에요.</p></details></section>
+<aside class="free-box"><p class="free-k">SEO 최적화 웹사이트, 무료 제작</p><p>검색에 잘 걸리게 짜인 우리 업체 소개 페이지를 무료로 먼저 만들어 보세요. 업체 정보와 사진만 넣으면 돼요.</p><a class="btn" href="/free">무료로 만들기</a></aside>
+<nav class="more" aria-label="다른 글"><h2>함께 보면 좋은 글</h2><ul><li><a href="/posts/search-console-coverage-errors/">서치콘솔 오류 메시지 모음: 페이지 보고서에 뜨는 이유별 뜻과 손댈 순서</a></li><li><a href="/posts/search-console-ai-report/">서치콘솔 생성형 AI 실적 보고서 보는 법: AI 개요·AI 모드 노출과 클릭 확인하기</a></li><li><a href="/posts/schema-markup-meaning/">스키마 마크업 뜻과 자주 쓰는 종류 3가지(Organization·LocalBusiness·Article)</a></li><li><a href="/posts/robots-txt-meaning/">robots.txt 설정, 뜻부터 기본 예시까지: 우리 홈페이지에는 어떻게 써야 할까</a></li></ul></nav>
+</article>
+</main>
+<footer class="ph-foot"><div class="ph-in"><p>운영 애드블스 · 대표 박서희 · 사업자등록번호 479-93-02093</p><p><a href="/terms">이용약관</a> · <a href="/privacy">개인정보처리방침</a> · <a href="https://bizhelp.kr/">bizhelp.kr</a></p></div></footer>
+</body>
+</html>
