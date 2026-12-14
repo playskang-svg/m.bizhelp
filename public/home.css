@@ -1029,3 +1029,10 @@ img.is-broken { visibility: hidden; }
  .btn-glass-dark{background:#fff;color:#111827}
 }
 :focus-visible{outline:3px solid #2563eb;outline-offset:2px}
+@media (min-width:1024px){
+ .hero-in{grid-template-rows:1fr auto auto auto auto auto auto 1fr auto}
+ .hero-cta{grid-column:1/-1}
+ .hero-trust{grid-row:6;grid-column:1/-1;max-width:780px}
+ .sc-bar{grid-row:7;grid-column:1/-1;max-width:640px;margin-top:18px}
+ .stats{grid-row:9}
+}
