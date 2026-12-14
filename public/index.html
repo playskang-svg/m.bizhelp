@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="/home.css?v=17">
+<link rel="stylesheet" href="/home.css?v=18">
 <link rel="stylesheet" href="/home-v2.css?v=5">
 <link rel="stylesheet" href="/sians.css?v=1">
 <link rel="stylesheet" href="/seo-check.css?v=20261208c">
@@ -78,10 +78,10 @@
     <div class="hv-copy">
       <p class="hv-k">홈페이지 · 상세페이지 · 블로그 전환</p>
       <h1 id="h-hero">고객이 처음 보는 화면,<br><em>오늘 새로 열어요</em></h1>
-      <p class="hv-sub">마음에 드는 디자인을 고르고 사진과 소개만 보내 주세요.<br class="hv-br2"> 담당자가 직접 만들고, 개발비는 0원이에요.</p>
+      <p class="hv-sub">사진과 글이 없어도 괜찮아요. 업종만 고르면 문의받는 홈페이지를 7일 안에 열어 드려요.<br class="hv-br2"> 담당자가 직접 만들고, 개발비는 0원이에요.</p>
       <div class="hv-cta">
-        <a class="hb hb-dark" href="/free">개발비 0원으로 시작<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-        <a class="hb hb-line" href="#templates">디자인 둘러보기</a>
+        <a class="hb hb-dark" href="/free" data-event="free_start_click" data-source-section="hero">개발비 0원으로 시작<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="hb hb-line" href="#templates" data-event="template_browse_click" data-source-section="hero">디자인 둘러보기</a>
       </div>
     </div>
     <ul class="hv-stats" aria-label="한눈에 보는 조건">
@@ -1987,8 +1987,8 @@
 </footer>
 
 <div class="mbar" id="mbar">
-  <p><b>랜딩 3만원~ · 홈페이지 개발비 0원</b></p>
-  <a class="btn btn-primary" href="#contact">상담 신청</a>
+  <a class="btn btn-ghost" href="/free" data-event="free_start_click" data-source-section="mobile-bar">무료로 시작</a>
+  <a class="btn btn-primary" href="#contact" data-event="consult_click" data-source-section="mobile-bar">상담 신청</a>
 </div>
 <a class="totop" id="totop" href="#top" aria-label="맨 위로"><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
 
@@ -2022,7 +2022,7 @@
   </div>
 </div>
 
-<script src="/home.js?v=17" defer></script>
+<script src="/home.js?v=18" defer></script>
 <script src="/sians.js?v=2" defer></script>
 <script src="/seo-check.js?v=20261208d" defer></script>
 <dialog id="sc-dlg" aria-labelledby="sc-title"><button type="button" class="sc-x" data-sc-close aria-label="닫기">×</button><div id="sc-body"></div></dialog>

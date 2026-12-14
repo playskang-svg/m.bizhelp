@@ -3,8 +3,8 @@
 import { popbillReady, recentDeposits } from './popbill.js';
 import { briefRoutes } from './brief.js';
 import { partnerRoutes, refFor, addCommission } from './partners.js';
-import sians from './sians.json';
-import TEMPLATES from './templates.json';
+import sians from './sians.json' with { type: 'json' };
+import TEMPLATES from './templates.json' with { type: 'json' };
 import { MEMBER_COOKIE, cookieOf, pendingOf, socialProviders, PROVIDERS } from './auth.js';
 import { SOC } from './free-ui.js';
 import { PRO_BASE, PRO_ADDONS, proTotal, LANDING, LANDINGS, landingOf, PRO_LIST } from './pricing.js';

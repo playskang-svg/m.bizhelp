@@ -1,7 +1,7 @@
 // m.bizhelp.kr — 정적 페이지 + 상담 신청 API. 접수는 on.bizhelp.kr과 같은 D1(bizhelp-leads)에 쌓여 db.bizhelp.kr에서 본다.
 // 주문·결제(/order, /admin)는 orders.js. 같은 D1의 orders 테이블을 쓴다.
-import templates from './templates.json';
-import sians from './sians.json';
+import templates from './templates.json' with { type: 'json' };
+import sians from './sians.json' with { type: 'json' };
 import { orderRoutes } from './orders.js';
 import { withRef } from './partners.js';
 import { freeRoutes } from './free.js';

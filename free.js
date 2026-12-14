@@ -1,4 +1,4 @@
-import postsIndex from './posts-index.json';
+import postsIndex from './posts-index.json' with { type: 'json' };
 // 무료 원페이지: /free 폼 → POST /api/free → D1 free_pages → /p/<슬러그>.
 // 주소는 신청한 이메일로만 알려 준다. 페이지는 FREE_DELAY_MIN분(기본 10) 뒤에 열리고, 그 시각에 Durable Object 알람이 메일을 보낸다
 // (크론은 계정 한도가 차서 못 쓴다). 메일은 Apps Script(FORM_URL, action 'mail') — 소스는 apps-script-mail.gs.

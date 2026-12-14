@@ -10,10 +10,10 @@
 //   GET  /h/<slug>/               PRD로 만든 사이트(public/h/<slug>/, sites.json) → 없으면 예전 무료형 페이지(free_pages)
 // 테이블 sql/prd.sql. 운영 D1에 먼저 실행한다.
 import { FREE_MAX_PAGES, PRO_BASE, PRO_ADDONS, proTotal, freeBlocks, pageCountOf, LANDING, LANDINGS, landingOf } from './pricing.js';
-import templates from './templates.json';
+import templates from './templates.json' with { type: 'json' };
 import { esc, json, html } from './orders.js';
 import { toSlug, romanize, SLUG_RE, DEMOS, memberOf, servePage } from './free.js';
-import sites from './sites.json';
+import sites from './sites.json' with { type: 'json' };
 import { prdAdmin } from './prd-admin.js';
 import { socialProviders, pendingOf, PROVIDERS } from './auth.js';
 

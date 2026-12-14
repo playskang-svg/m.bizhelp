@@ -6,8 +6,8 @@
 //   POST /admin/prd/live          완성 안내 메일(고객) + 상태 open
 // 만든 사이트는 public/h/<slug>/ 정적 파일, 목록은 sites.json(scripts/site-publish.mjs 가 채움).
 import { proTotal } from './pricing.js';
-import sites from './sites.json';
-import templates from './templates.json';
+import sites from './sites.json' with { type: 'json' };
+import templates from './templates.json' with { type: 'json' };
 import { esc, html, adminToken } from './orders.js';
 import { toSlug } from './free.js';
 

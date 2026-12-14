@@ -754,3 +754,14 @@ const whenReady = (fr, cb) => { let done = false; const go = () => { if (!done) 
   function fit() { const k = s.clientWidth / 375; f.style.transform = `scale(${k})`; f.style.height = `${s.clientHeight / k}px`; }
   fit(); if (window.ResizeObserver) new ResizeObserver(fit).observe(s);
 })();
+
+// PR #1 전환 개편 재적용: data-event 클릭을 GA4(gtag/dataLayer)로 전달
+(function () {
+  document.addEventListener('click', function (e) {
+    var el = e.target.closest && e.target.closest('[data-event]');
+    if (!el) return;
+    var payload = { event: el.getAttribute('data-event'), source_section: el.getAttribute('data-source-section') || '' };
+    if (window.dataLayer) window.dataLayer.push(payload);
+    if (typeof window.gtag === 'function') window.gtag('event', payload.event, { source_section: payload.source_section });
+  });
+})();
