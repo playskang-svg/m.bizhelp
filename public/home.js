@@ -582,10 +582,12 @@ const whenReady = (fr, cb) => { let done = false; const go = () => { if (!done) 
   const done = $('#form-done');
   const RULES = {
     name: () => (f.name.value.trim() ? '' : '상호나 성함을 적어 주세요.'),
+    phone: () => (f.phone.value.replace(/\D/g, '').length >= 9 ? '' : '연락처를 정확히 적어 주세요.'),
     email: () => (!f.email.value.trim() ? '답장 받을 이메일을 적어 주세요.' : f.email.validity.valid ? '' : '이메일 주소 형식을 확인해 주세요.'),
-    agree: () => (f.agree.checked ? '' : '이메일 수집 동의에 체크해 주세요.'),
+    agree: () => (f.agree.checked ? '' : '연락처·이메일 수집 동의에 체크해 주세요.'),
   };
-  const complete = { email: () => /^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(f.email.value) };
+  const digits = () => f.phone.value.replace(/\D/g, '').length;
+  const complete = { phone: () => digits() >= 10, email: () => /^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(f.email.value) };
   const check = (k) => {
     const m = RULES[k]();
     $(`#e-${k}`).textContent = m;
@@ -607,6 +609,11 @@ const whenReady = (fr, cb) => { let done = false; const go = () => { if (!done) 
     const m = d.startsWith('010') || r.length > 7 ? 4 : 3;
     return `${d.slice(0, a)}-${r.slice(0, m)}-${r.slice(m, m + 4)}`;
   };
+  f.phone.addEventListener('input', () => {
+    const v = hyphen(f.phone.value);
+    if (v !== f.phone.value) f.phone.value = v;
+    live('phone');
+  });
   f.email.addEventListener('input', () => live('email'));
   Object.keys(RULES).forEach((k) => {
     if (k === 'name' || k === 'agree') f[k].addEventListener(k === 'agree' ? 'change' : 'input', () => { if (tried) check(k); });
@@ -631,12 +638,12 @@ const whenReady = (fr, cb) => { let done = false; const go = () => { if (!done) 
       const r = await fetch('/api/lead', {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ name: f.name.value, email: f.email.value, message, page: `m.bizhelp.kr${location.pathname}`, website: f.website.value }),
+        body: JSON.stringify({ name: f.name.value, phone: f.phone.value, email: f.email.value, message, page: `m.bizhelp.kr${location.pathname}`, website: f.website.value }),
       });
       const data = await r.json().catch(() => ({}));
       if (!r.ok || data.error) throw new Error(data.error || '접수하지 못했어요.');
       form.reset();
-      f.email.classList.remove('is-ok');
+      [f.phone, f.email].forEach((el) => el.classList.remove('is-ok'));
       tried = false;
       msg.textContent = '';
       form.hidden = true;
