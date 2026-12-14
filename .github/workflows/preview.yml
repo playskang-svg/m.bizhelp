@@ -1,0 +1,55 @@
+name: Preview (PR, no production deploy)
+
+on:
+  pull_request:
+
+concurrency:
+  group: preview-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Test
+        run: npm test
+
+      - name: Upload preview version (does not change production traffic)
+        id: preview
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "::warning::Cloudflare secrets are not registered yet; preview upload skipped. See docs/DEPLOY.md section 3."
+            echo "url=" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          set -o pipefail
+          npx wrangler versions upload 2>&1 | tee preview.log
+          url="$(grep -oE 'https://[A-Za-z0-9.-]+\.workers\.dev[^ ]*' preview.log | head -1)"
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+
+      - name: Comment preview URL on PR
+        if: steps.preview.outputs.url != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PREVIEW_URL: ${{ steps.preview.outputs.url }}
+        run: |
+          gh pr comment "${{ github.event.pull_request.number }}" --body "Preview (production traffic unchanged): $PREVIEW_URL
+
+          ⚠️ Preview shares the production Worker's bindings and secrets (D1 LEADS, Durable Object FREE_MAILER, rate limiter). Do not submit real leads/orders from the preview."

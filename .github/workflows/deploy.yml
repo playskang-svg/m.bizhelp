@@ -1,0 +1,68 @@
+name: Deploy m.bizhelp.kr (production)
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+concurrency:
+  group: production-deploy
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Check required secrets are registered (names only)
+        run: |
+          missing=0
+          if [ -z "$CLOUDFLARE_API_TOKEN" ]; then echo "::error::GitHub Secret CLOUDFLARE_API_TOKEN is not registered. See docs/DEPLOY.md section 3."; missing=1; fi
+          if [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then echo "::error::GitHub Secret CLOUDFLARE_ACCOUNT_ID is not registered. See docs/DEPLOY.md section 3."; missing=1; fi
+          exit $missing
+
+      - run: npm ci
+
+      - name: Test
+        run: npm test
+
+      - name: Build check (generated files must match source)
+        run: |
+          node scripts/build.mjs
+          # sitemap lastmod is the build date, so ignore date-only changes;
+          # any other generated change (e.g. OG tags) must be committed first.
+          if ! git diff -I '<lastmod>' --exit-code -- public/; then
+            echo "::error::Generated files differ from source. Run node scripts/build.mjs locally and commit the result."
+            exit 1
+          fi
+
+      - name: Deploy to Cloudflare Workers
+        id: deploy
+        run: |
+          set -o pipefail
+          npx wrangler deploy 2>&1 | tee deploy.log
+          version_id="$(grep -oE 'Current Version ID: [0-9a-f-]+' deploy.log | tail -1 | awk '{print $4}')"
+          echo "version_id=$version_id" >> "$GITHUB_OUTPUT"
+          {
+            echo "## Production deploy"
+            echo "- Commit: $GITHUB_SHA"
+            echo "- Worker: m-bizhelp"
+            echo "- Worker Version ID: ${version_id:-unknown}"
+            echo "- URL: https://m.bizhelp.kr"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Smoke test production
+        run: node scripts/smoke-test.mjs
