@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CLS 레이아웃 이동: 화면이 갑자기 밀리는 현상, 원인과 해결 방법 | 비즈헬프 웹솔루션</title>
+<meta name="description" content="글을 읽거나 버튼을 누르려는데 화면이 갑자기 아래로 밀린다면 CLS 문제예요. 흔한 원인 다섯 가지와 우리 사이트에서 찾는 법, 고치는 방법을 정리했어요.">
+<link rel="canonical" href="https://m.bizhelp.kr/posts/cls-layout-shift/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="비즈헬프 웹솔루션">
+<meta property="og:title" content="CLS 레이아웃 이동: 화면이 갑자기 밀리는 현상, 원인과 해결 방법">
+<meta property="og:description" content="글을 읽거나 버튼을 누르려는데 화면이 갑자기 아래로 밀린다면 CLS 문제예요. 흔한 원인 다섯 가지와 우리 사이트에서 찾는 법, 고치는 방법을 정리했어요.">
+<meta property="og:url" content="https://m.bizhelp.kr/posts/cls-layout-shift/">
+<meta property="og:image" content="https://m.bizhelp.kr/img/posts/cls-layout-shift.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="비즈헬프 웹솔루션 블로그" href="https://m.bizhelp.kr/posts/rss.xml">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/posts.css?v=2">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"BlogPosting","headline":"CLS 레이아웃 이동: 화면이 갑자기 밀리는 현상, 원인과 해결 방법","description":"글을 읽거나 버튼을 누르려는데 화면이 갑자기 아래로 밀린다면 CLS 문제예요. 흔한 원인 다섯 가지와 우리 사이트에서 찾는 법, 고치는 방법을 정리했어요.","datePublished":"2026-12-11","dateModified":"2026-12-11","image":"https://m.bizhelp.kr/img/posts/cls-layout-shift.jpg","mainEntityOfPage":"https://m.bizhelp.kr/posts/cls-layout-shift/","keywords":"CLS 레이아웃 이동, 누적 레이아웃 이동, 화면 밀림, CLS 개선, 레이아웃 시프트","author":{"@type":"Organization","name":"비즈헬프 웹솔루션"},"publisher":{"@type":"Organization","name":"애드블스","url":"https://bizhelp.kr/"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"메뉴를 눌러서 펼쳐지는 것도 CLS인가요?","acceptedAnswer":{"@type":"Answer","text":"아니요. 손님이 누른 직후 짧은 시간 안에 생기는 움직임은 예상된 변화라 CLS 계산에서 빠져요. 아무것도 안 했는데 밀리는 게 문제예요."}},{"@type":"Question","name":"PC에선 괜찮은데 휴대폰에서만 밀려요.","acceptedAnswer":{"@type":"Answer","text":"휴대폰은 화면이 좁아 배너나 이미지 하나가 끼어들 때 밀리는 폭이 커요. 휴대폰 화면에서 따로 확인하세요."}},{"@type":"Question","name":"슬라이드 배너도 CLS에 걸리나요?","acceptedAnswer":{"@type":"Answer","text":"슬라이드가 같은 크기 안에서 넘어가면 괜찮아요. 높이가 장마다 다르거나 처음에 높이 0이었다가 커지면 밀림이 생겨요."}}]}]</script>
+</head>
+<body>
+<header class="ph-top"><div class="ph-in"><a class="ph-brand" href="/"><span class="ph-mark" aria-hidden="true"></span>비즈헬프 <span>웹솔루션</span></a>
+<nav aria-label="주요 메뉴"><a href="/posts/">블로그</a><a href="/#templates">템플릿</a><a href="/#sians">업체 시안</a><a href="/#price">가격</a><a class="ph-cta" href="/#contact">상담 신청</a></nav></div></header>
+<main class="post">
+<article>
+<p class="crumb"><a href="/posts/">블로그</a> · <a href="/posts/?cat=SEO">SEO</a> · <time datetime="2026-12-11">2026.12.11</time></p>
+<h1>화면이 밀리는 현상(CLS) 원인과 해결</h1>
+<figure class="cover"><img src="/img/posts/cls-layout-shift.jpg" width="1280" height="800" alt="버튼을 누르려는 순간 배너가 끼어들어 화면이 밀리는 휴대폰 화면" fetchpriority="high"></figure>
+<p class="lede">휴대폰으로 홈페이지를 보다가 '전화 걸기'를 누르려는 순간 위에 배너가 툭 끼어들어 엉뚱한 버튼을 누른 적 있으시죠. 이 불편을 숫자로 잰 게 CLS예요. 우리 손님도 같은 일을 겪고 있을 수 있어요.</p>
+
+<h2>CLS는 '예고 없이 움직인 정도'예요</h2>
+<p>Cumulative Layout Shift(누적 레이아웃 이동)는 페이지를 보는 동안 내용이 갑자기 자리를 옮긴 정도를 점수로 더한 값이에요. 많이, 넓게 움직일수록 점수가 커져요. 0.1 이하가 좋음, 0.25를 넘으면 나쁨이에요. 다른 두 지표와 함께 보는 법은 <a href="/posts/core-web-vitals/">코어 웹 바이탈</a>에 정리했어요.</p>
+<p>손님이 버튼을 누른 직후 바로 생기는 변화는 예상된 움직임이라 계산에서 빠져요. 문제는 손님이 아무것도 안 했는데 생기는 움직임이에요.</p>
+
+<h2>흔한 원인 다섯 가지</h2>
+<ol>
+<li><b>크기를 안 정한 이미지</b> · 사진이 다 받아지기 전엔 자리가 0이었다가, 받아지는 순간 그 높이만큼 아래 내용을 밀어요.</li>
+<li><b>나중에 끼어드는 배너·공지</b> · '오늘만 할인' 띠 배너나 쿠키 안내가 위쪽에 늦게 붙는 경우예요.</li>
+<li><b>광고·지도·동영상 틀</b> · 외부에서 불러오는 틀(iframe)이 자리 없이 들어와요.</li>
+<li><b>웹폰트 교체</b> · 기본 글꼴로 먼저 보였다가 웹폰트로 바뀌며 글자 폭이 달라져 줄이 바뀌어요.</li>
+<li><b>스크립트가 넣는 내용</b> · 후기 위젯, 인스타 피드처럼 나중에 채워지는 영역이에요.</li>
+</ol>
+
+<h2>우리 사이트에서 찾는 법</h2>
+<ol>
+<li>PageSpeed Insights 결과에서 CLS 값과, 아래 진단의 레이아웃 이동 관련 항목을 펼쳐 어떤 요소가 움직였는지 봐요.</li>
+<li>Search Console <b>코어 웹 바이탈</b> 보고서에서 'CLS 문제'로 묶인 페이지들을 확인해요.</li>
+<li>휴대폰으로 직접 열고, 손가락을 대지 않은 채 첫 화면이 다 뜰 때까지 지켜봐요. 툭 밀리는 순간이 원인이에요.</li>
+<li>크롬 개발자도구 성능 탭에서 기록하면 '레이아웃 변경' 표시로 움직인 영역이 보여요.</li>
+</ol>
+
+<h2>원인별 해결</h2>
+<div class="tbl"><table>
+<thead><tr><th>원인</th><th>해결</th></tr></thead>
+<tbody>
+<tr><td>크기 없는 이미지</td><td><code>&lt;img&gt;</code>에 width·height 값을 적거나 CSS로 가로세로 비율을 정해 자리를 미리 잡기</td></tr>
+<tr><td>늦게 붙는 배너</td><td>처음부터 배너 자리를 확보하거나, 화면 아래쪽 고정 띠로 바꾸기</td></tr>
+<tr><td>광고·지도·영상 틀</td><td>틀을 감싸는 영역에 최소 높이 지정</td></tr>
+<tr><td>웹폰트 교체</td><td>쓰는 글꼴 수 줄이기, 기본 글꼴과 크기가 비슷하게 맞추기</td></tr>
+<tr><td>나중에 채워지는 위젯</td><td>자리 미리 잡기, 또는 첫 화면 밖 아래쪽으로 옮기기</td></tr>
+</tbody></table></div>
+<p>이미지 크기 지정은 <a href="/posts/image-optimization/">이미지 최적화</a>를 할 때 함께 챙기면 한 번에 끝나요.</p>
+
+<div class="callout"><b>팝업은 따로 생각하세요.</b> 내용 위에 덮어 뜨는 팝업은 아래 내용을 밀지 않아 CLS와는 별개예요. 다만 휴대폰에서 본문을 가리는 팝업은 손님 경험을 해치니 <a href="/posts/popup-mobile-seo/">홈페이지 팝업</a> 글도 참고하세요.</div>
+
+<h2>결론</h2>
+<div class="sumbox">✅ 화면이 밀리는 건 대부분 크기를 안 정한 이미지와 늦게 끼어드는 배너 탓이에요. 들어올 자리를 미리 잡아 두면 CLS는 대부분 해결돼요.</div>
+
+<p class="cta"><a class="btn" href="/#seo-check">우리 홈페이지 무료 점검</a><a class="btn line" href="/posts/mobile-optimization-site/">모바일 최적화 방법</a></p>
+
+<h2>참고 자료</h2>
+<ul class="src">
+<li><a href="https://web.dev/articles/cls?hl=ko" rel="noopener" target="_blank">web.dev: 누적 레이아웃 이동(CLS)</a></li>
+<li><a href="https://web.dev/articles/optimize-cls?hl=ko" rel="noopener" target="_blank">web.dev: CLS 최적화</a></li>
+</ul>
+
+<section class="faq"><h2>자주 묻는 질문</h2><details><summary>메뉴를 눌러서 펼쳐지는 것도 CLS인가요?</summary><p>아니요. 손님이 누른 직후 짧은 시간 안에 생기는 움직임은 예상된 변화라 CLS 계산에서 빠져요. 아무것도 안 했는데 밀리는 게 문제예요.</p></details><details><summary>PC에선 괜찮은데 휴대폰에서만 밀려요.</summary><p>휴대폰은 화면이 좁아 배너나 이미지 하나가 끼어들 때 밀리는 폭이 커요. 휴대폰 화면에서 따로 확인하세요.</p></details><details><summary>슬라이드 배너도 CLS에 걸리나요?</summary><p>슬라이드가 같은 크기 안에서 넘어가면 괜찮아요. 높이가 장마다 다르거나 처음에 높이 0이었다가 커지면 밀림이 생겨요.</p></details></section>
+<aside class="free-box"><p class="free-k">SEO 최적화 웹사이트, 무료 제작</p><p>검색에 잘 걸리게 짜인 우리 업체 소개 페이지를 무료로 먼저 만들어 보세요. 업체 정보와 사진만 넣으면 돼요.</p><a class="btn" href="/free">무료로 만들기</a></aside>
+<nav class="more" aria-label="다른 글"><h2>함께 보면 좋은 글</h2><ul><li><a href="/posts/google-site-register/">구글 사이트 등록 방법, 꼭 해야 하나요? 등록 없이 검색되는 경우와 서치콘솔 등록 순서</a></li><li><a href="/posts/google-search-console-register/">구글 서치 콘솔 등록 방법: 도메인 속성과 URL 접두어 속성, 우리 회사는 뭘 골라야 할까</a></li><li><a href="/posts/google-ai-mode-off-gemini-difference/">구글 AI 모드, 끄는 방법이 있을까? 사장님이 정할 수 있는 건 '우리 사이트 노출' 하나예요</a></li><li><a href="/posts/ga4-search-console-link/">GA4 서치콘솔 연결 방법과 연결하면 보이는 검색어 보고서 2가지</a></li></ul></nav>
+</article>
+</main>
+<footer class="ph-foot"><div class="ph-in"><p>운영 애드블스 · 대표 박서희 · 사업자등록번호 479-93-02093</p><p><a href="/terms">이용약관</a> · <a href="/privacy">개인정보처리방침</a> · <a href="https://bizhelp.kr/">bizhelp.kr</a></p></div></footer>
+</body>
+</html>

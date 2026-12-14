@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,follow">
+<title>토닥 키즈 영어놀이터 | 키즈 놀이·유아 영어 프리미엄 템플릿 · 비즈헬프</title>
+<meta name="description" content="연령별 반, 하루 일과, 놀이 수업, 안전·차량 안내, 체험 수업 신청을 담은 유아 영어·놀이 학원 홈페이지">
+<meta name="theme-color" content="#fff7ec">
+<meta property="og:type" content="website">
+<meta property="og:title" content="키즈 놀이·유아 영어 프리미엄 템플릿 · 비즈헬프">
+<meta property="og:description" content="연령별 반, 하루 일과, 놀이 수업, 안전·차량 안내, 체험 수업 신청을 담은 유아 영어·놀이 학원 홈페이지">
+<meta property="og:url" content="https://m.bizhelp.kr/templates/p-kids/">
+<meta property="og:image" content="https://m.bizhelp.kr/img/shots/p-kids-og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{--bg:#fff7ec;--ink:#2b2140;--sub:#6d6480;--y:#ffc93c;--o:#ff8a5b;--p:#ff6fa1;--b:#4aa8ff;--g:#3ecf8e;--v:#8e7bff;--r:28px;--line:#f0e3cf}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Pretendard Variable",Pretendard,system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;line-height:1.7;font-size:16px;word-break:keep-all;overflow-wrap:anywhere}
+img,video{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3,.jua{font-family:Jua,"Pretendard Variable",sans-serif;font-weight:400;margin:0;line-height:1.25;letter-spacing:-.01em}
+p{margin:0}
+:focus-visible{outline:4px solid var(--b);outline-offset:3px;border-radius:10px}
+.wrap{width:min(1140px,100% - 32px);margin-inline:auto}
+.skip{position:absolute;left:-9999px}.skip:focus{left:16px;top:16px;z-index:99;background:#fff;padding:8px 14px;border-radius:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:54px;padding:0 26px;border-radius:999px;font-family:Jua,sans-serif;font-size:19px;text-decoration:none;border:3px solid var(--ink);cursor:pointer;transition:transform .15s,box-shadow .15s;box-shadow:0 5px 0 var(--ink)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 7px 0 var(--ink)}.btn:active{transform:translateY(3px);box-shadow:0 2px 0 var(--ink)}
+.btn-y{background:var(--y)}.btn-w{background:#fff}
+/* nav */
+.nav{position:sticky;top:0;z-index:50;background:rgba(255,247,236,.9);backdrop-filter:blur(10px)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:70px;gap:12px}
+.logo{display:flex;align-items:center;gap:8px;text-decoration:none;font-family:Jua,sans-serif;font-size:22px}
+.logo svg{width:38px;height:38px}
+.nav ul{display:none;list-style:none;margin:0;padding:0;gap:22px;font-weight:700}
+.nav ul a{text-decoration:none}
+@media(min-width:900px){.nav ul{display:flex}}
+.nav .btn{min-height:44px;font-size:16px;padding:0 18px;box-shadow:0 3px 0 var(--ink)}
+/* hero */
+.hero{padding:26px 0 70px;position:relative;overflow:hidden}
+.hero .wrap{display:grid;gap:34px;align-items:center}
+@media(min-width:940px){.hero .wrap{grid-template-columns:1fr 1.05fr}}
+.hero h1{font-size:clamp(40px,7vw,78px)}
+.hero h1 .hl{background:linear-gradient(transparent 62%,var(--y) 62%)}
+.hero h1 .c1{color:var(--o)}.hero h1 .c2{color:var(--b)}
+.hero p.lead{font-size:18px;color:var(--sub);margin-top:16px;max-width:480px}
+.hero .cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:28px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.chips span{padding:6px 14px;border-radius:999px;background:#fff;border:2px solid var(--line);font-weight:700;font-size:14px}
+.blob{position:relative;aspect-ratio:1/1;max-width:560px;justify-self:center;width:100%}
+.blob .mask{position:absolute;inset:6%;border-radius:42% 58% 63% 37% / 41% 44% 56% 59%;overflow:hidden;border:5px solid var(--ink);background:#ffe3b3;animation:morph 12s ease-in-out infinite}
+.blob video,.blob .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+@keyframes morph{50%{border-radius:58% 42% 35% 65% / 55% 61% 39% 45%}}
+.sticker{position:absolute;display:grid;place-items:center;font-family:Jua,sans-serif;border:3px solid var(--ink);border-radius:50%;box-shadow:0 4px 0 var(--ink);text-align:center;line-height:1.1}
+.s1{width:110px;height:110px;background:var(--p);color:#fff;top:2%;right:4%;transform:rotate(10deg);font-size:18px}
+.s2{width:92px;height:92px;background:var(--g);left:0;bottom:12%;transform:rotate(-12deg);font-size:16px}
+.s3{width:70px;height:70px;background:var(--y);right:0;bottom:4%;font-size:28px}
+.float{animation:fl 4s ease-in-out infinite}.s2.float{animation-delay:-2s}
+@keyframes fl{50%{translate:0 -10px}}
+.wave{display:block;width:100%;height:60px}
+/* classes */
+.sec{padding:90px 0}
+.eyebrow{display:inline-block;font-family:Jua,sans-serif;font-size:17px;padding:4px 14px;border-radius:999px;background:#fff;border:2px solid var(--ink)}
+.h2{font-size:clamp(30px,5vw,50px);margin-top:14px}
+.sub{color:var(--sub);margin-top:12px;max-width:560px;font-size:17px}
+.ages{display:grid;gap:18px;margin-top:40px}
+@media(min-width:760px){.ages{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1040px){.ages{grid-template-columns:repeat(4,1fr)}}
+.age{border:3px solid var(--ink);border-radius:var(--r);padding:24px;background:#fff;box-shadow:0 6px 0 var(--ink);position:relative;transition:transform .2s}
+.age:hover{transform:translateY(-4px) rotate(-.6deg)}
+.age .em{width:64px;height:64px;border-radius:20px;display:grid;place-items:center;font-size:34px;border:3px solid var(--ink)}
+.age h3{font-size:26px;margin-top:16px}
+.age .yr{font-weight:800;font-size:14px;color:var(--sub)}
+.age p{margin-top:8px;font-size:15px;color:var(--sub)}
+.age ul{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:6px;font-size:14px;font-weight:700}
+.age li::before{content:"● ";font-size:10px}
+.a1 .em{background:#ffe1ec}.a1 li::before{color:var(--p)}
+.a2 .em{background:#fff0c2}.a2 li::before{color:var(--o)}
+.a3 .em{background:#dff1ff}.a3 li::before{color:var(--b)}
+.a4 .em{background:#dcf7ea}.a4 li::before{color:var(--g)}
+/* scrub */
+.scrub{position:relative;height:380vh;background:var(--ink);color:#fff}
+.scrub .stick{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;grid-template-rows:1fr;align-items:center}
+.scrub .frame{position:absolute;inset:4vh 4vw;border-radius:40px;overflow:hidden;border:4px solid #fff;background:#3b2f57}
+.scrub video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}
+.scrub .wrap{position:relative;z-index:2}
+.clock{display:flex;gap:10px;margin-bottom:18px;flex-wrap:wrap}
+.clock span{padding:6px 14px;border-radius:999px;border:2px solid rgba(255,255,255,.4);font-family:Jua,sans-serif;font-size:16px;transition:background .3s,color .3s}
+.clock span.on{background:var(--y);color:var(--ink);border-color:var(--y)}
+.steps{position:relative;min-height:280px;max-width:600px}
+.step{position:absolute;inset:0;opacity:0;transform:scale(.94) translateY(20px);transition:opacity .5s,transform .5s}
+.step.on{opacity:1;transform:none}
+.step .t{font-family:Jua,sans-serif;font-size:22px;color:var(--y)}
+.step h3{font-size:clamp(34px,6vw,64px);margin-top:4px}
+.step p{margin-top:12px;font-size:18px;color:#f1ecff}
+.scrub.static{height:auto}.scrub.static .stick{position:relative;height:auto;padding:90px 0}.scrub.static .frame{display:none}.scrub.static .steps{min-height:0;display:grid;gap:30px}.scrub.static .step{position:relative;opacity:1;transform:none}
+/* week */
+.week{display:grid;gap:12px;margin-top:38px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.day{border:3px solid var(--ink);border-radius:22px;background:#fff;padding:16px}
+.day b{font-family:Jua,sans-serif;font-size:22px;display:block}
+.day.today{background:var(--y);box-shadow:0 5px 0 var(--ink)}
+.day ul{list-style:none;margin:8px 0 0;padding:0;font-size:14px;display:grid;gap:4px}
+.day li{display:flex;gap:6px}.day li i{font-style:normal}
+/* polaroid */
+.gal{display:flex;gap:22px;margin-top:40px;overflow-x:auto;padding:10px 4px 26px;scroll-snap-type:x mandatory}
+.pol{flex:0 0 260px;background:#fff;padding:12px 12px 16px;border:3px solid var(--ink);border-radius:8px;scroll-snap-align:center;box-shadow:0 6px 0 var(--ink)}
+.pol:nth-child(odd){transform:rotate(-2deg)}.pol:nth-child(even){transform:rotate(2deg)}
+.pol img{aspect-ratio:1/1;object-fit:cover;width:100%;border-radius:4px}
+.pol .ph{aspect-ratio:1/1;border-radius:4px;display:grid;place-items:center;font-size:80px}
+.pol p{font-family:Jua,sans-serif;font-size:18px;text-align:center;margin-top:10px}
+/* care */
+.care{display:grid;gap:16px;margin-top:40px}
+@media(min-width:800px){.care{grid-template-columns:repeat(3,1fr)}}
+.care article{padding:26px;border-radius:var(--r);background:#fff;border:3px solid var(--ink)}
+.care .ic{font-size:36px}
+.care h3{font-size:24px;margin-top:8px}
+.care p{color:var(--sub);font-size:15px;margin-top:8px}
+/* fee */
+.fee{width:100%;border-collapse:separate;border-spacing:0;margin-top:34px;background:#fff;border:3px solid var(--ink);border-radius:22px;overflow:hidden;font-size:15px}
+.fee th,.fee td{padding:14px 16px;text-align:left;border-bottom:2px dashed var(--line)}
+.fee thead th{background:var(--ink);color:#fff;font-weight:700}
+.fee tr:last-child td{border-bottom:0}
+.tbl{overflow-x:auto}
+.legal{font-size:13px;color:var(--sub);margin-top:12px}
+/* faq */
+.faq{display:grid;gap:12px;margin-top:34px;max-width:820px}
+.faq details{background:#fff;border:3px solid var(--ink);border-radius:20px;padding:2px 20px}
+.faq summary{cursor:pointer;list-style:none;padding:16px 0;font-weight:800;display:flex;justify-content:space-between;gap:12px}
+.faq summary::after{content:"＋";font-family:Jua,sans-serif;color:var(--o)}
+.faq details[open] summary::after{content:"－"}
+.faq p{color:var(--sub);padding-bottom:16px}
+/* contact */
+.contact{display:grid;gap:22px;margin-top:40px}
+@media(min-width:900px){.contact{grid-template-columns:1.1fr .9fr}}
+.card{background:#fff;border:3px solid var(--ink);border-radius:var(--r);padding:26px;box-shadow:0 6px 0 var(--ink)}
+.f{display:grid;gap:12px}
+.f label{font-weight:800;font-size:14px}
+.f input,.f select,.f textarea{width:100%;min-height:50px;border:2px solid var(--line);border-radius:14px;padding:10px 14px;font:inherit;background:var(--bg)}
+.f .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.agree{display:flex;gap:8px;font-size:13px;color:var(--sub)}
+.form-msg{min-height:20px;color:var(--o);font-weight:700}
+.map{border-radius:20px;background:repeating-linear-gradient(45deg,#ffe7c2 0 14px,#fff1db 14px 28px);aspect-ratio:16/10;display:grid;place-items:center;border:3px solid var(--ink);font-family:Jua,sans-serif;font-size:20px}
+.info{display:grid;gap:8px;margin-top:16px;font-size:15px}
+.info b{display:inline-block;min-width:70px}
+footer{background:var(--ink);color:#d8d2ea;padding:50px 0 120px;font-size:13px;margin-top:80px}
+footer .wrap{display:grid;gap:8px}
+footer strong{color:#fff;font-family:Jua,sans-serif;font-size:22px;font-weight:400}
+.pop{opacity:0;transform:translateY(26px) scale(.97);transition:opacity .6s,transform .6s cubic-bezier(.2,1.4,.4,1)}.pop.on{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.pop{opacity:1;transform:none}}
+</style>
+<style id="tone-fix">
+/* 앨범: 사진이 세로로 늘어나던 것 고정 */
+.pol{align-self:flex-start}
+.pol img{height:auto}
+/* 안심 운영: 같은 카드 3개 대신 크기·색을 달리한 묶음 */
+@media(min-width:800px){.care{grid-template-columns:1.4fr 1fr 1fr;align-items:start}}
+.care article:nth-child(1){background:#fff4c7}
+.care article:nth-child(2){margin-top:28px}
+.care article:nth-child(3){background:#e4f3ff;margin-top:12px}
+.care .ic{display:inline-flex;vertical-align:middle;margin-right:6px}
+.care h3{display:inline;vertical-align:middle}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">본문 바로가기</a>
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#main"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17" fill="#ffc93c" stroke="#2b2140" stroke-width="3"/><circle cx="14" cy="17" r="2.5" fill="#2b2140"/><circle cx="26" cy="17" r="2.5" fill="#2b2140"/><path d="M13 24c4 4 10 4 14 0" stroke="#2b2140" stroke-width="3" fill="none" stroke-linecap="round"/></svg>토닥 키즈</a>
+    <nav aria-label="주요 메뉴"><ul><li><a href="#class">반 안내</a></li><li><a href="#day">하루 일과</a></li><li><a href="#week">주간 수업</a></li><li><a href="#fee">교습비</a></li><li><a href="#contact">오시는 길</a></li></ul></nav>
+    <a class="btn btn-y" href="#contact">체험 신청</a>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <h1><span class="c1">놀다 보면</span><br><span class="hl">영어가 입에</span><br><span class="c2">붙어 있어요</span></h1>
+      <p class="lead">5~7세 아이들이 블록, 노래, 역할 놀이로 하루를 보내며 자연스럽게 영어를 만나요. 놀이 시간 비율이 수업 시간보다 깁니다.</p>
+      <div class="cta"><a class="btn btn-y" href="#contact">무료 체험 수업 신청</a><a class="btn btn-w" href="#day">하루 일과 보기</a></div>
+      <div class="chips"><span>반 정원 8명</span><span>동승 보호자 차량</span><span>급·간식 식단 공개</span></div>
+    </div>
+    <div class="blob">
+      <div class="mask">
+        <img class="poster" src="/templates/p-kids/img/hero.webp?auto=compress&cs=tinysrgb&w=900" alt="색칠 공부 책에 크레용으로 그림을 그리는 아이 손" width="900" height="900">
+        <video data-hero-video muted loop playsinline preload="none" aria-hidden="true"
+          data-sd="/templates/p-kids/vid/hero.mp4"
+          data-hd="/templates/p-kids/vid/hero.mp4"></video>
+      </div>
+      <span class="sticker s1 float">오늘의<br>단어<br>BLOCK</span>
+      <span class="sticker s2 float">노래로<br>배워요</span>
+      <span class="sticker s3" aria-hidden="true">★</span>
+    </div>
+  </div>
+</section>
+<svg class="wave" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30c120-30 240 30 360 0s240-30 360 0 240 30 360 0 240-30 360 0v30H0z" fill="#fff"/></svg>
+
+<section class="sec" id="class" style="background:#fff">
+  <div class="wrap">
+    <span class="eyebrow">반 안내</span>
+    <h2 class="h2 pop">우리 아이 나이에 맞춰 반을 나눠요</h2>
+    <p class="sub">반마다 담임 선생님 1명과 영어 놀이 선생님 1명이 함께합니다.</p>
+    <div class="ages">
+      <article class="age a1 pop"><div class="em" aria-hidden="true">1</div><h3>병아리반</h3><p class="yr">만 4세 (5세반)</p><p>낯선 소리와 친해지는 시간. 노래와 몸 놀이 중심이에요.</p><ul><li>파닉스 노래</li><li>감각 놀이</li><li>그림책 듣기</li></ul></article>
+      <article class="age a2 pop"><div class="em" aria-hidden="true">2</div><h3>사자반</h3><p class="yr">만 5세 (6세반)</p><p>짧은 문장으로 말해 보는 시간. 역할 놀이를 많이 해요.</p><ul><li>역할 놀이</li><li>블록 프로젝트</li><li>쇼앤텔</li></ul></article>
+      <article class="age a3 pop"><div class="em" aria-hidden="true">3</div><h3>돌고래반</h3><p class="yr">만 6세 (7세반)</p><p>읽고 써 보기 시작해요. 초등 입학 준비를 놀이로 풀어요.</p><ul><li>리딩 놀이</li><li>소근육 쓰기</li><li>발표 놀이</li></ul></article>
+      <article class="age a4 pop"><div class="em" aria-hidden="true"><svg class="lic" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19c0-8 6-14 14-14 0 8-6 14-14 14z"/><path d="M5 19l7-7"/></svg></div><h3>방과 후 놀이반</h3><p class="yr">초등 1~2학년</p><p>학교 끝나고 들러 영어 놀이와 숙제 습관을 함께 잡아요.</p><ul><li>영어 보드게임</li><li>스토리 만들기</li><li>숙제 습관</li></ul></article>
+    </div>
+  </div>
+</section>
+
+<section class="scrub" id="day" data-scrub aria-label="하루 일과">
+  <div class="stick">
+    <div class="frame" aria-hidden="true">
+      <video muted playsinline preload="auto" poster="img/day.webp" data-src="/templates/p-kids/vid/day.mp4"></video>
+    </div>
+    <div class="wrap">
+      <span class="eyebrow" style="color:var(--ink)">하루 일과</span>
+      <div class="clock" aria-hidden="true"><span class="on">09:30</span><span>10:30</span><span>12:00</span><span>14:00</span><span>15:30</span></div>
+      <div class="steps">
+        <article class="step on" data-step><p class="t">09:30 · 굿모닝 서클</p><h3>안녕, 오늘 기분은?</h3><p>둥글게 앉아 날씨와 기분을 영어로 말해요. 하루 단어 하나를 정합니다.</p></article>
+        <article class="step" data-step><p class="t">10:30 · 놀이 수업</p><h3>블록으로 만드는 이야기</h3><p>오늘의 단어를 블록, 점토, 그림으로 만들어 봐요. 손이 바쁘면 말도 늘어요.</p></article>
+        <article class="step" data-step><p class="t">12:00 · 점심과 쉬는 시간</p><h3>골고루 먹고 쉬어요</h3><p>영양사 식단으로 점심을 먹고, 조용히 그림책을 보며 쉬어요.</p></article>
+        <article class="step" data-step><p class="t">14:00 · 노래와 몸 놀이</p><h3>신나게 움직여요</h3><p>챈트와 율동으로 문장을 몸에 익혀요. 실내 놀이방에서 진행합니다.</p></article>
+        <article class="step" data-step><p class="t">15:30 · 하원</p><h3>오늘 배운 걸 집에서도</h3><p>알림장에 오늘 단어와 사진을 올려 드려요. 집에서 한 번 더 불러 주세요.</p></article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="week">
+  <div class="wrap">
+    <span class="eyebrow">주간 수업</span>
+    <h2 class="h2 pop">요일마다 테마가 달라요</h2>
+    <p class="sub">오늘 요일 칸이 노란색으로 표시돼요. 테마와 시간은 예시입니다.</p>
+    <div class="week">
+      <div class="day" data-d="1"><b>월 · 색깔</b><ul><li>물감 놀이</li><li>컬러 송</li></ul></div>
+      <div class="day" data-d="2"><b>화 · 동물</b><ul><li>동물 흉내</li><li><i><svg class="lic" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/></svg></i>그림책</li></ul></div>
+      <div class="day" data-d="3"><b>수 · 요리</b><ul><li>샌드위치 만들기</li><li>숫자 놀이</li></ul></div>
+      <div class="day" data-d="4"><b>목 · 과학</b><ul><li>색 섞기 실험</li><li>블록 탑</li></ul></div>
+      <div class="day" data-d="5"><b>금 · 발표</b><ul><li>쇼앤텔</li><li>생일 파티</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" style="padding-top:0">
+  <div class="wrap">
+    <span class="eyebrow">놀이 앨범</span>
+    <h2 class="h2 pop">이번 주 우리 반 모습</h2>
+    <div class="gal" tabindex="0" aria-label="놀이 사진 목록, 옆으로 넘겨 보세요">
+      <figure class="pol" style="margin:0"><img src="/templates/p-kids/img/hero.webp?auto=compress&cs=tinysrgb&w=600" alt="크레용으로 색칠 공부를 하는 아이 손" loading="lazy" width="600" height="600"><p>색칠하며 COLOR 배우기</p></figure>
+      <figure class="pol" style="margin:0"><img src="/templates/p-kids/img/album-2.webp?auto=compress&cs=tinysrgb&w=600" alt="물감과 붓이 놓인 팔레트" loading="lazy" width="600" height="600"><p>물감 섞기 실험</p></figure>
+      <figure class="pol" style="margin:0"><img src="img/album-3.webp" alt="블록 탑 쌓기" loading="lazy" width="600" height="600"><p>블록 탑 쌓기</p></figure>
+      <figure class="pol" style="margin:0"><img src="img/album-4.webp" alt="그림책 시간" loading="lazy" width="600" height="600"><p>그림책 시간</p></figure>
+      <figure class="pol" style="margin:0"><img src="img/album-5.webp" alt="채소 이름 맞히기 놀이" loading="lazy" width="600" height="600"><p>채소 이름 맞히기</p></figure>
+    </div>
+  </div>
+</section>
+
+<section class="sec" style="background:#fff">
+  <div class="wrap">
+    <span class="eyebrow">안심 운영</span>
+    <h2 class="h2 pop">부모님이 가장 궁금해하시는 것</h2>
+    <div class="care">
+      <article class="pop"><div class="ic" aria-hidden="true"><svg class="lic" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="15" rx="2"/><path d="M4 11h16M8 21v-3M16 21v-3"/></svg></div><h3>통학 차량</h3><p>어린이 통학버스 신고 차량, 보호자 동승. 승하차 알림을 문자로 보내 드려요.</p></article>
+      <article class="pop"><div class="ic" aria-hidden="true"><svg class="lic" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></div><h3>CCTV · 안전</h3><p>교실과 놀이방에 CCTV를 설치하고, 열람은 관련 규정에 따라 안내합니다.</p></article>
+      <article class="pop"><div class="ic" aria-hidden="true"><svg class="lic" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11h18a9 9 0 0 1-18 0z"/><path d="M9 4v3M13 4v3"/></svg></div><h3>급식 · 간식</h3><p>주간 식단과 알레르기 유발 식품을 미리 공지해요. 대체 간식도 준비합니다.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="fee">
+  <div class="wrap">
+    <span class="eyebrow">교습비</span>
+    <h2 class="h2 pop">교습비 안내</h2>
+    <div class="tbl">
+      <table class="fee">
+        <caption class="legal" style="caption-side:bottom;text-align:left">금액은 예시입니다. 실제 운영 시 교육지원청에 등록한 교습비를 그대로 표시해 주세요.</caption>
+        <thead><tr><th scope="col">반</th><th scope="col">수업 시간</th><th scope="col">교습비(월)</th><th scope="col">기타경비</th></tr></thead>
+        <tbody>
+          <tr><td>병아리·사자·돌고래반</td><td>09:30~15:30 주 5일</td><td>[000,000원]</td><td>교재비·급식비·차량비 [금액]</td></tr>
+          <tr><td>방과 후 놀이반</td><td>15:30~17:30 주 5일</td><td>[000,000원]</td><td>교재비 [금액]</td></tr>
+          <tr><td>방과 후 놀이반 (주 3일)</td><td>월·수·금</td><td>[000,000원]</td><td>교재비 [금액]</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="legal">본 시설은 학원으로 등록된 유아 대상 교습 시설이며 유치원이 아닙니다.</p>
+  </div>
+</section>
+
+<section class="sec" style="padding-top:0">
+  <div class="wrap">
+    <span class="eyebrow">자주 묻는 질문</span>
+    <h2 class="h2">궁금한 점</h2>
+    <div class="faq">
+      <details><summary>영어를 처음 접하는 아이도 괜찮나요?</summary><p>네. 처음 2주는 적응 기간으로 놀이 비중을 더 늘리고, 담임 선생님이 한국어로도 함께 도와드려요.</p></details>
+      <details><summary>체험 수업은 어떻게 진행돼요?</summary><p>평일 오전 중 1시간, 보호자와 함께 교실에서 수업을 들어 봅니다. 신청 후 날짜를 전화로 정해요.</p></details>
+      <details><summary>중간에 들어와도 되나요?</summary><p>반 정원에 여유가 있으면 언제든 가능합니다. 대기 순서는 상담 때 안내해 드려요.</p></details>
+      <details><summary>아이 사진은 어디에 올라가나요?</summary><p>보호자 동의를 받은 경우에만 비공개 알림장에 올립니다. 홈페이지와 SNS에는 얼굴이 보이지 않는 사진만 사용해요.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="contact" style="padding-top:0">
+  <div class="wrap">
+    <span class="eyebrow">체험 신청 · 오시는 길</span>
+    <h2 class="h2 pop">한번 놀러 오세요</h2>
+    <div class="contact">
+      <div class="card">
+        <form class="f" data-demo novalidate>
+          <div class="row"><div><label for="k-p">보호자 이름</label><input id="k-p" autocomplete="name" required></div><div><label for="k-t">연락처</label><input id="k-t" type="tel" inputmode="tel" autocomplete="tel" required></div></div>
+          <div class="row"><div><label for="k-a">아이 나이</label><select id="k-a"><option>만 4세</option><option>만 5세</option><option>만 6세</option><option>초등 1~2학년</option></select></div><div><label for="k-d">희망 요일</label><select id="k-d"><option>월</option><option>화</option><option>수</option><option>목</option><option>금</option></select></div></div>
+          <div><label for="k-m">남기실 말</label><textarea id="k-m" rows="3" placeholder="알레르기, 영어 경험 등"></textarea></div>
+          <label class="agree"><input type="checkbox" required> 상담을 위한 개인정보 수집·이용에 동의합니다.</label>
+          <button class="btn btn-y" type="submit">체험 수업 신청하기</button>
+          <p class="form-msg" role="status"></p>
+        </form>
+      </div>
+      <div class="card">
+        <div class="map" role="img" aria-label="지도 자리">지도 영역</div>
+        <div class="info">
+          <p><b>주소</b>[도로명 주소, 0층]</p>
+          <p><b>전화</b>[000-0000-0000]</p>
+          <p><b>운영</b>평일 09:00~18:00 (주말·공휴일 휴원)</p>
+          <p><b>주차</b>건물 지하 주차장 30분 무료</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <strong>토닥 키즈 영어놀이터</strong>
+    <p>학원명 [학원명] | 학원 등록번호 [제0000호] | 교습과목 [외국어] | 대표 [이름]</p>
+    <p>사업자등록번호 [000-00-00000] | 주소 [주소] | 전화 [전화번호]</p>
+    <p>화면 속 이름, 시간표, 금액은 예시입니다.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+var rm=matchMedia('(prefers-reduced-motion: reduce)').matches,sd=navigator.connection&&navigator.connection.saveData;
+var hv=document.querySelector('[data-hero-video]');
+if(hv&&!rm&&!sd){hv.src=innerWidth>1100?hv.dataset.hd:hv.dataset.sd;hv.play().catch(function(){})}
+var d=new Date().getDay(),cell=document.querySelector('.day[data-d="'+d+'"]');if(cell)cell.classList.add('today');
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}})},{threshold:.15});
+document.querySelectorAll('.pop').forEach(function(el){io.observe(el)});
+document.querySelectorAll('[data-scrub]').forEach(function(s){
+  var v=s.querySelector('video'),steps=s.querySelectorAll('[data-step]'),ck=s.querySelectorAll('.clock span');
+  if(rm||sd){s.classList.add('static');steps.forEach(function(x){x.classList.add('on')});return}
+  var dur=0,goal=0,cur=0,vis=false;v.src=v.dataset.src;v.load();
+  v.addEventListener('loadedmetadata',function(){dur=v.duration});
+  v.addEventListener('loadeddata',function(){var p=v.play();if(p)p.then(function(){v.pause()}).catch(function(){})});
+  new IntersectionObserver(function(e){vis=e[0].isIntersecting}).observe(s);
+  function upd(){var r=s.getBoundingClientRect(),h=s.offsetHeight-innerHeight,p=Math.min(1,Math.max(0,-r.top/h));goal=p*(dur?dur-.1:0);var k=Math.min(steps.length-1,Math.floor(p*steps.length));steps.forEach(function(el,i){el.classList.toggle('on',i===k)});ck.forEach(function(el,i){el.classList.toggle('on',i===k)})}
+  function loop(){if(vis&&dur){cur+=(goal-cur)*.18;if(Math.abs(v.currentTime-cur)>.04&&!v.seeking)v.currentTime=cur}requestAnimationFrame(loop)}
+  addEventListener('scroll',upd,{passive:true});upd();loop();
+});
+document.querySelectorAll('form[data-demo]').forEach(function(f){f.addEventListener('submit',function(e){e.preventDefault();var m=f.querySelector('.form-msg');m.textContent=f.checkValidity()?'미리보기 화면이라 실제로 접수되지 않아요.':'필수 항목을 확인해 주세요.'})});
+})();
+</script>
+<script src="/assets/preview-bar.js" data-slug="p-kids" data-name="키즈 놀이·유아 영어 (프리미엄)" defer></script>
+</body>
+</html>

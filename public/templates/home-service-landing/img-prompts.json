@@ -1,0 +1,32 @@
+[
+  {
+    "id": "why-move",
+    "src": "https://images.unsplash.com/photo-1714647211902-bb711d643a17?auto=format&fit=crop&w=900&h=600&q=75",
+    "ratio": "3:2",
+    "prompt": "Korean movers in matching uniforms carrying labeled moving boxes out of an apartment, bright day, no text, no letters, no logos, no signage, photorealistic photo, natural light",
+    "alt": "이삿짐 상자를 옮기는 작업자",
+    "out": "/templates/home-service-landing/img/why-move.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/a4a742fc-7903-445d-8de4-fe9d4c41d3b5/image-studio-a4a742fc-7903-445d-8de4-fe9d4c41d3b5-1.png",
+    "cost": 97
+  },
+  {
+    "id": "why-clean",
+    "src": "https://images.unsplash.com/photo-1718152421680-d1580e843cc9?auto=format&fit=crop&w=900&h=600&q=75",
+    "ratio": "3:2",
+    "prompt": "Korean cleaning crew member in a yellow vest operating a floor scrubber in an empty new apartment, no text, no letters, no logos, no signage, photorealistic photo, natural light",
+    "alt": "바닥 청소 장비를 다루는 작업자",
+    "out": "/templates/home-service-landing/img/why-clean.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/ff20d195-e20d-4a42-8f34-2b53d078de65/image-studio-ff20d195-e20d-4a42-8f34-2b53d078de65-1.png",
+    "cost": 97
+  },
+  {
+    "id": "why-pest",
+    "src": "https://images.unsplash.com/photo-1662309376159-b95fb193d96b?auto=format&fit=crop&w=900&h=600&q=75",
+    "ratio": "3:2",
+    "prompt": "Pest control technician in protective gear spraying along a kitchen baseboard in a Korean apartment, face covered by mask, no text, no letters, no logos, no signage, photorealistic photo, natural light",
+    "alt": "벽에 걸린 주황색 안전모와 형광 안전 조끼",
+    "out": "/templates/home-service-landing/img/why-pest.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/3d7f7f3d-dc62-471e-91cc-740233443b74/image-studio-3d7f7f3d-dc62-471e-91cc-740233443b74-1.png",
+    "cost": 97
+  }
+]

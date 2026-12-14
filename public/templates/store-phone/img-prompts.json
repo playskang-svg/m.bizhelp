@@ -1,0 +1,62 @@
+[
+  {
+    "id": "hero",
+    "src": "https://images.unsplash.com/photo-1576613109753-27804de2cba8?w=1300&q=72&auto=format&fit=crop",
+    "ratio": "4:3",
+    "prompt": "close-up of a Korean repair technician hands opening a smartphone with precision tools on an anti-static mat, phone repair shop counter, cool blue light, photorealistic, natural soft light, no text, no logos, no watermark",
+    "alt": "수리 기사가 스마트폰 내부 부품을 정비하는 모습",
+    "out": "/templates/store-phone/img/hero.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/652f27a8-c895-4880-b793-06a9e94d1110/image-studio-652f27a8-c895-4880-b793-06a9e94d1110-1.png",
+    "cost": 97
+  },
+  {
+    "id": "counter",
+    "src": "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=1100&q=70&auto=format&fit=crop",
+    "ratio": "16:9",
+    "prompt": "friendly Korean staff at a modern mobile phone store counter explaining a plan on a tablet to a customer, bright clean interior, Seoul neighborhood shop, photorealistic, natural soft light, no text, no logos, no watermark",
+    "alt": "매장 카운터에서 직원이 고객과 상담하는 모습",
+    "out": "/templates/store-phone/img/counter.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/08d352f9-c31a-4deb-8958-d31cee1e476f/image-studio-08d352f9-c31a-4deb-8958-d31cee1e476f-1.png",
+    "cost": 97
+  },
+  {
+    "id": "devices",
+    "src": "https://images.unsplash.com/photo-1556656793-08538906a9f8?w=600&q=70&auto=format&fit=crop",
+    "ratio": "1:1",
+    "prompt": "several unbranded smartphones arranged on a light table display in a phone store, no logos, photorealistic, natural soft light, no text, no logos, no watermark",
+    "alt": "테이블 위에 놓인 여러 스마트폰",
+    "out": "/templates/store-phone/img/devices.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/7069a8de-f1f1-4270-aefc-59650a00dc54/image-studio-7069a8de-f1f1-4270-aefc-59650a00dc54-1.png",
+    "cost": 119
+  },
+  {
+    "id": "parts",
+    "src": "https://images.unsplash.com/photo-1597424216809-3ba9864aeb18?w=600&q=70&auto=format&fit=crop",
+    "ratio": "1:1",
+    "prompt": "organized tray of tiny screws, batteries and replacement screen parts for smartphone repair, top view, photorealistic, natural soft light, no text, no logos, no watermark",
+    "alt": "정리된 작은 나사와 수리 부품",
+    "out": "/templates/store-phone/img/parts.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/160ad9f3-ec1e-4263-bb94-1ae3a4c37a38/image-studio-160ad9f3-ec1e-4263-bb94-1ae3a4c37a38-1.png",
+    "cost": 119
+  },
+  {
+    "id": "desk",
+    "src": "https://images.unsplash.com/photo-1556740758-90de374c12ad?w=600&q=70&auto=format&fit=crop",
+    "ratio": "1:1",
+    "prompt": "reception and payment counter of a small Korean phone repair store with card terminal, bright and tidy, photorealistic, natural soft light, no text, no logos, no watermark",
+    "alt": "밝은 매장 안 결제 카운터",
+    "out": "/templates/store-phone/img/desk.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/7d433f2f-ddee-4681-82f3-04dc01fae902/image-studio-7d433f2f-ddee-4681-82f3-04dc01fae902-1.png",
+    "cost": 119
+  },
+  {
+    "id": "front",
+    "src": "https://images.unsplash.com/photo-1528698827591-e19ccd7bc23d?w=600&q=70&auto=format&fit=crop",
+    "ratio": "1:1",
+    "prompt": "street-level storefront of a small mobile phone shop in a Korean neighborhood at dusk, glass windows glowing, sign area left blank, photorealistic, natural soft light, no text, no logos, no watermark",
+    "alt": "거리에서 본 매장 앞 모습",
+    "out": "/templates/store-phone/img/front.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/2a9c7ef7-cd21-4817-abbd-08e980124a36/image-studio-2a9c7ef7-cd21-4817-abbd-08e980124a36-1.png",
+    "cost": 119
+  }
+]

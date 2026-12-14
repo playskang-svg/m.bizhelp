@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LocalBusiness 구조화 데이터, 가게 주소·영업시간·전화 넣는 법 | 비즈헬프 웹솔루션</title>
+<meta name="description" content="매장·병원·학원처럼 손님이 찾아오는 가게의 이름·주소·영업시간·전화를 LocalBusiness 구조화 데이터로 넣는 법을 구글 문서 기준 필수·권장 값과 예시 코드로 정리했어요.">
+<link rel="canonical" href="https://m.bizhelp.kr/posts/local-business-schema/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="비즈헬프 웹솔루션">
+<meta property="og:title" content="LocalBusiness 구조화 데이터, 가게 주소·영업시간·전화 넣는 법">
+<meta property="og:description" content="매장·병원·학원처럼 손님이 찾아오는 가게의 이름·주소·영업시간·전화를 LocalBusiness 구조화 데이터로 넣는 법을 구글 문서 기준 필수·권장 값과 예시 코드로 정리했어요.">
+<meta property="og:url" content="https://m.bizhelp.kr/posts/local-business-schema/">
+<meta property="og:image" content="https://m.bizhelp.kr/img/posts/local-business-schema.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="비즈헬프 웹솔루션 블로그" href="https://m.bizhelp.kr/posts/rss.xml">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/posts.css?v=2">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"BlogPosting","headline":"LocalBusiness 구조화 데이터, 가게 주소·영업시간·전화 넣는 법","description":"매장·병원·학원처럼 손님이 찾아오는 가게의 이름·주소·영업시간·전화를 LocalBusiness 구조화 데이터로 넣는 법을 구글 문서 기준 필수·권장 값과 예시 코드로 정리했어요.","datePublished":"2026-12-11","dateModified":"2026-12-11","image":"https://m.bizhelp.kr/img/posts/local-business-schema.jpg","mainEntityOfPage":"https://m.bizhelp.kr/posts/local-business-schema/","keywords":"LocalBusiness 구조화 데이터, 지역 비즈니스 스키마, 영업시간 구조화 데이터, 가게 정보 검색 노출, openingHoursSpecification","author":{"@type":"Organization","name":"비즈헬프 웹솔루션"},"publisher":{"@type":"Organization","name":"애드블스","url":"https://bizhelp.kr/"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"영업시간이 자주 바뀌면 어떻게 하나요?","acceptedAnswer":{"@type":"Answer","text":"마크업과 화면의 영업시간을 함께 고쳐야 해요. 임시 휴무처럼 짧은 변경은 구글 비즈니스 프로필의 특별 영업시간으로 알리는 편이 관리하기 쉬워요."}},{"@type":"Question","name":"지점이 여러 곳이면 한 페이지에 다 넣나요?","acceptedAnswer":{"@type":"Answer","text":"지점마다 소개 페이지를 따로 두고, 각 페이지에 그 지점 정보만 넣는 게 깔끔해요."}},{"@type":"Question","name":"구조화 데이터를 넣으면 지도에 나오나요?","acceptedAnswer":{"@type":"Answer","text":"지도와 지역 검색 정보는 주로 구글 비즈니스 프로필, 네이버 스마트플레이스 같은 등록 정보로 관리돼요. 구조화 데이터는 홈페이지 쪽 정보를 맞춰 주는 보조 역할로 보세요."}}]}]</script>
+</head>
+<body>
+<header class="ph-top"><div class="ph-in"><a class="ph-brand" href="/"><span class="ph-mark" aria-hidden="true"></span>비즈헬프 <span>웹솔루션</span></a>
+<nav aria-label="주요 메뉴"><a href="/posts/">블로그</a><a href="/#templates">템플릿</a><a href="/#sians">업체 시안</a><a href="/#price">가격</a><a class="ph-cta" href="/#contact">상담 신청</a></nav></div></header>
+<main class="post">
+<article>
+<p class="crumb"><a href="/posts/">블로그</a> · <a href="/posts/?cat=AEO">AEO</a>·<a href="/posts/?cat=GEO">GEO</a> · <time datetime="2026-12-11">2026.12.11</time></p>
+<h1>가게 정보 구조화 데이터 넣기</h1>
+<figure class="cover"><img src="/img/posts/local-business-schema.jpg" width="1280" height="800" alt="작은 가게 간판과 주소·영업시간 정보 카드" fetchpriority="high"></figure>
+<p class="lede">우리 가게를 검색한 손님이 "오늘 몇 시까지 해요?"를 바로 알 수 있으면 전화가 줄고 방문은 늘어요. 홈페이지에 가게 정보를 검색엔진이 읽기 좋은 형태로 적어 두는 게 LocalBusiness 구조화 데이터예요. 무엇을 어떻게 적는지 예시와 함께 볼게요.</p>
+
+<h2>LocalBusiness가 맞는 가게</h2>
+<p>구글 검색 센터는 음식점이나 오프라인 상점처럼 지역 비즈니스에 관한 사이트라면 Organization 대신 가장 구체적인 LocalBusiness 하위 유형을 쓰라고 안내해요. 식당은 Restaurant, 치과는 Dentist처럼요.</p>
+<p>손님이 찾아오는 주소가 없는 온라인 회사라면 이 유형보다 Organization이 맞아요. 차이는 <a href="/posts/schema-markup-meaning/">스키마 마크업 종류</a> 글에서 비교했어요.</p>
+
+<h2>구글 문서 기준 필수·권장 값</h2>
+<div class="tbl"><table>
+<thead><tr><th>구분</th><th>속성</th><th>적는 내용</th></tr></thead>
+<tbody>
+<tr><td>필수</td><td>name</td><td>간판에 쓰는 가게 이름</td></tr>
+<tr><td>필수</td><td>address</td><td>실제 위치(도로명, 시·군·구, 우편번호, 국가 KR)</td></tr>
+<tr><td>권장</td><td>telephone</td><td>국가 코드 포함 대표 번호</td></tr>
+<tr><td>권장</td><td>openingHoursSpecification</td><td>요일별 여는·닫는 시간(hh:mm:ss)</td></tr>
+<tr><td>권장</td><td>geo</td><td>위도·경도, 소수점 아래 5자리 이상</td></tr>
+<tr><td>권장</td><td>url, image, menu</td><td>홈페이지 주소, 매장 사진, 식당이면 메뉴 페이지</td></tr>
+</tbody></table></div>
+
+<h2>예시 코드</h2>
+<p>아래는 설명용 가상 빵집이에요. 값만 우리 가게로 바꿔 쓰면 돼요.</p>
+<div class="callout"><code>{"@context":"https://schema.org","@type":"Bakery","name":"OO베이커리","telephone":"+82-41-000-0000","url":"https://www.example.kr","address":{"@type":"PostalAddress","streetAddress":"OO로 12","addressLocality":"천안시 동남구","addressRegion":"충청남도","postalCode":"00000","addressCountry":"KR"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"09:00:00","closes":"20:00:00"}]}</code></div>
+<p>이 코드를 <code>&lt;script type="application/ld+json"&gt;</code>으로 감싸 매장 소개 페이지 머리 부분에 넣어요.</p>
+
+<h2>넣는 순서</h2>
+<ol>
+<li>구글 비즈니스 프로필, 네이버 스마트플레이스에 등록된 이름·주소·전화를 먼저 꺼내 와요. 표기가 서로 다르면 하나로 정리해요. 왜 맞춰야 하는지는 <a href="/posts/nap-consistency/">업체 정보 일치</a> 글에 있어요.</li>
+<li>주소는 도로명주소 기준으로 적어요.</li>
+<li>영업시간은 평일·주말·점심시간을 나눠 적어요. 쉬는 요일은 목록에서 빼요.</li>
+<li>코드를 넣은 뒤 구글 리치 결과 테스트에 페이지 주소를 넣어 오류가 없는지 확인해요.</li>
+</ol>
+
+<h2>자주 하는 실수</h2>
+<ul>
+<li>화면 하단에는 옛 전화번호, 마크업에는 새 번호처럼 서로 다른 경우</li>
+<li>휴대폰 번호와 대표 번호가 채널마다 섞여 있는 경우</li>
+<li>다른 가게 리뷰를 모으는 사이트가 아닌데 aggregateRating(평점)을 넣는 경우. 구글은 이 속성을 다른 지역 비즈니스 리뷰를 모으는 사이트에만 권해요.</li>
+</ul>
+<p>홈페이지와 별개로 구글 지도 쪽 정보는 <a href="/posts/google-business-profile/">구글 비즈니스 프로필</a>에서 관리해요. 두 곳이 같은 내용을 말하게 하는 게 핵심이에요.</p>
+
+<h2>결론</h2>
+<div class="sumbox">✅ 가게 이름과 주소는 필수, 전화·영업시간·좌표는 권장이에요. 등록된 지도 정보와 똑같은 값으로 매장 페이지에 넣고 테스트로 확인하세요.</div>
+
+<p class="cta"><a class="btn" href="/#seo-check">우리 홈페이지 무료 점검</a><a class="btn line" href="/posts/google-business-profile/">구글 비즈니스 프로필 보기</a></p>
+
+<h2>참고 자료</h2>
+<ul class="src">
+<li><a href="https://developers.google.com/search/docs/appearance/structured-data/local-business?hl=ko" rel="noopener" target="_blank">Google 검색 센터: 지역 비즈니스(LocalBusiness) 구조화된 데이터</a></li>
+<li><a href="https://schema.org/LocalBusiness" rel="noopener" target="_blank">schema.org: LocalBusiness</a></li>
+<li><a href="https://www.juso.go.kr/" rel="noopener" target="_blank">도로명주소 안내시스템</a></li>
+</ul>
+
+<section class="faq"><h2>자주 묻는 질문</h2><details><summary>영업시간이 자주 바뀌면 어떻게 하나요?</summary><p>마크업과 화면의 영업시간을 함께 고쳐야 해요. 임시 휴무처럼 짧은 변경은 구글 비즈니스 프로필의 특별 영업시간으로 알리는 편이 관리하기 쉬워요.</p></details><details><summary>지점이 여러 곳이면 한 페이지에 다 넣나요?</summary><p>지점마다 소개 페이지를 따로 두고, 각 페이지에 그 지점 정보만 넣는 게 깔끔해요.</p></details><details><summary>구조화 데이터를 넣으면 지도에 나오나요?</summary><p>지도와 지역 검색 정보는 주로 구글 비즈니스 프로필, 네이버 스마트플레이스 같은 등록 정보로 관리돼요. 구조화 데이터는 홈페이지 쪽 정보를 맞춰 주는 보조 역할로 보세요.</p></details></section>
+<aside class="free-box"><p class="free-k">SEO 최적화 웹사이트, 무료 제작</p><p>검색에 잘 걸리게 짜인 우리 업체 소개 페이지를 무료로 먼저 만들어 보세요. 업체 정보와 사진만 넣으면 돼요.</p><a class="btn" href="/free">무료로 만들기</a></aside>
+<nav class="more" aria-label="다른 글"><h2>함께 보면 좋은 글</h2><ul><li><a href="/posts/javascript-seo-basics/">자바스크립트 SEO: 화면엔 보이는데 검색엔진은 못 읽는 페이지, 왜 그럴까?</a></li><li><a href="/posts/h1-heading-tips/">H1 태그는 왜 하나만? 대표 제목과 소제목 H2·H3 구조 잡는 법</a></li><li><a href="/posts/google-business-profile/">구글 비즈니스 프로필 등록과 홈페이지 연결: 인증부터 지역 순위 요소까지</a></li><li><a href="/posts/google-ai-mode-off-gemini-difference/">구글 AI 모드, 끄는 방법이 있을까? 사장님이 정할 수 있는 건 '우리 사이트 노출' 하나예요</a></li></ul></nav>
+</article>
+</main>
+<footer class="ph-foot"><div class="ph-in"><p>운영 애드블스 · 대표 박서희 · 사업자등록번호 479-93-02093</p><p><a href="/terms">이용약관</a> · <a href="/privacy">개인정보처리방침</a> · <a href="https://bizhelp.kr/">bizhelp.kr</a></p></div></footer>
+</body>
+</html>

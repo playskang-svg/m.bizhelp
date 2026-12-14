@@ -1,0 +1,624 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,follow">
+<title>기억숲 실버인지교육센터 | 실버인지교육센터 홈페이지 템플릿 · 비즈헬프</title>
+<meta name="description" content="인지 프로그램, 주간 시간표, 강사 소개, 수강 안내, 가족 소식, 체험 수업 신청을 담은 실버인지교육센터 홈페이지">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{--ac:#2f6f5e;--ac-d:#225446;--ac-s:#e8f2ee;--sand:#f6f1e7;--clay:#c9774a;--ink:#1d2622;--sub:#5b6762;--line:#dfe6e2;--r:18px}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;font-size:100%}
+html.big{font-size:112.5%}
+body{margin:0;font-family:"Pretendard Variable",Pretendard,system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:var(--ink);background:#fff;line-height:1.75;font-size:1.0625rem;word-break:keep-all;overflow-wrap:anywhere}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3,h4{line-height:1.32;margin:0;letter-spacing:-.02em}
+p{margin:0}
+:focus-visible{outline:3px solid var(--clay);outline-offset:3px;border-radius:8px}
+[id]{scroll-margin-top:84px}
+.skip{position:absolute;left:-9999px;top:8px;background:#fff;padding:10px 14px;border-radius:8px;z-index:100}.skip:focus{left:8px}
+.wrap{width:min(1160px,100% - 36px);margin-inline:auto}
+.sec{padding:96px 0}
+.sec.sand{background:var(--sand)}
+.sec.mint{background:var(--ac-s)}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:.9rem;font-weight:700;color:var(--ac);margin-bottom:14px}
+.eyebrow::before{content:"";width:22px;height:2px;background:var(--clay);border-radius:2px}
+.h2{font-size:clamp(1.65rem,3.6vw,2.4rem);font-weight:800}
+.lead{color:var(--sub);font-size:1.08rem;margin-top:14px;max-width:640px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:54px;padding:0 24px;border-radius:14px;font-weight:700;font-size:1.02rem;text-decoration:none;border:1.5px solid transparent;cursor:pointer;font-family:inherit;transition:background .2s,color .2s,border-color .2s}
+.btn-p{background:var(--ac);color:#fff}.btn-p:hover{background:var(--ac-d)}
+.btn-g{border-color:#c9d6d0;background:#fff;color:var(--ink)}.btn-g:hover{border-color:var(--ac);color:var(--ac)}
+/* header */
+.hd{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hd .wrap{display:flex;align-items:center;justify-content:space-between;height:74px;gap:14px}
+.logo{display:flex;align-items:center;gap:11px;text-decoration:none}
+.logo svg{flex:none}
+.logo span{display:flex;flex-direction:column;line-height:1.2}
+.logo small{font-size:.74rem;color:var(--sub);font-weight:600}
+.logo b{font-size:1.15rem;font-weight:800;letter-spacing:-.03em}
+.hd-r{display:flex;align-items:center;gap:6px}
+.nav{display:flex;align-items:center;gap:2px}
+.nav a{padding:10px 12px;border-radius:10px;text-decoration:none;font-size:.95rem;font-weight:600;color:#2c3833}
+.nav a:hover{background:var(--ac-s)}
+.nav .nav-cta{background:var(--ac);color:#fff;margin-left:6px;padding:10px 16px}
+.nav .nav-cta:hover{background:var(--ac-d)}
+.fs{min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:#fff;font:inherit;font-size:.88rem;font-weight:700;cursor:pointer;color:var(--ac)}
+.fs[aria-pressed="true"]{background:var(--ac);color:#fff;border-color:var(--ac)}
+.burger{display:none;width:46px;height:46px;border:1px solid var(--line);border-radius:12px;background:#fff;cursor:pointer;flex-direction:column;align-items:center;justify-content:center;gap:5px}
+.burger span{display:block;width:19px;height:2px;background:var(--ink);transition:transform .2s,opacity .2s}
+.burger[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+.burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+@media (max-width:1020px){
+.burger{display:flex}
+.nav{display:none;position:absolute;left:0;right:0;top:74px;flex-direction:column;align-items:stretch;background:#fff;border-bottom:1px solid var(--line);padding:8px 18px 20px;box-shadow:0 18px 30px rgba(29,38,34,.08)}
+.nav.open{display:flex}
+.nav a{padding:14px 6px;border-bottom:1px solid var(--line);border-radius:0;font-size:1.02rem}
+.nav .nav-cta{margin:14px 0 0;border-radius:12px;text-align:center;border:0}
+}
+/* hero */
+.hero{position:relative;padding:56px 0 96px;background:linear-gradient(180deg,#f2f7f4 0%,#fff 100%);overflow:hidden}
+.hero::after{content:"";position:absolute;right:-120px;top:-80px;width:460px;height:460px;border-radius:50%;background:radial-gradient(circle,#dcebe4 0%,rgba(220,235,228,0) 70%);pointer-events:none}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:56px;align-items:center}
+.hero h1{font-size:clamp(2rem,5vw,3.2rem);font-weight:800;line-height:1.28}
+.hero h1 em{font-style:normal;color:var(--ac);background:linear-gradient(transparent 62%,#f3dcc9 62%)}
+.hero .lead{font-size:1.12rem}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px;padding:0;list-style:none}
+.chips li{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:.92rem;font-weight:600}
+.chips li i{width:8px;height:8px;border-radius:50%;background:var(--clay)}
+.hero-fig{position:relative;margin:0}
+.hero-fig>img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:28px 28px 120px 28px;box-shadow:0 30px 60px rgba(34,84,70,.16)}
+.today{position:absolute;left:-28px;bottom:36px;background:#fff;border-radius:18px;padding:18px 20px;box-shadow:0 18px 40px rgba(29,38,34,.14);min-width:236px;border:1px solid var(--line)}
+.today small{display:block;font-size:.8rem;color:var(--sub);font-weight:600}
+.today b{display:block;font-size:1.05rem;margin:4px 0 8px}
+.today ul{margin:0;padding:0;list-style:none;display:grid;gap:6px;font-size:.9rem}
+.today li{display:flex;gap:10px}
+.today li span{color:var(--ac);font-weight:700;min-width:44px}
+@media (max-width:900px){
+.hero{padding:36px 0 72px}
+.hero .wrap{grid-template-columns:1fr;gap:40px}
+.hero-fig{max-width:520px}
+.today{left:14px;bottom:14px;min-width:0;right:14px}
+}
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:56px;align-items:center;margin-top:44px}
+.about img{border-radius:var(--r);aspect-ratio:4/3;object-fit:cover;width:100%}
+.pts{display:grid;gap:18px;margin:0;padding:0;list-style:none}
+.pts li{display:grid;grid-template-columns:56px 1fr;gap:16px;align-items:start;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.pts .ic{width:56px;height:56px;border-radius:16px;background:var(--ac-s);display:grid;place-items:center}
+.pts h3{font-size:1.1rem;margin-bottom:4px}
+.pts p{color:var(--sub);font-size:.98rem}
+@media (max-width:900px){.about{grid-template-columns:1fr;gap:32px}}
+/* programs */
+.progs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:44px}
+.prog{background:#fff;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column}
+.prog img{aspect-ratio:3/2;object-fit:cover;width:100%}
+.prog div{padding:20px 22px 24px;display:flex;flex-direction:column;gap:8px;flex:1}
+.prog .tag{align-self:flex-start;font-size:.8rem;font-weight:700;color:var(--clay);background:#fbefe6;border-radius:999px;padding:3px 10px}
+.prog h3{font-size:1.18rem}
+.prog p{color:var(--sub);font-size:.97rem}
+@media (max-width:900px){.progs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.progs{grid-template-columns:1fr}}
+/* timetable */
+.tt-wrap{margin-top:36px;overflow-x:auto;border-radius:var(--r);border:1px solid var(--line);background:#fff}
+.tt{width:100%;border-collapse:collapse;min-width:720px;font-size:.96rem}
+.tt th,.tt td{padding:16px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.tt thead th{background:#f7faf8;font-size:.92rem;color:var(--sub)}
+.tt tbody th{white-space:nowrap;color:var(--ac);font-weight:700}
+.tt td b{display:block;font-weight:700}
+.tt td small{color:var(--sub)}
+.tt .today{position:static;box-shadow:none;border:0;border-radius:0;padding:16px 14px;min-width:0;background:#eef6f2}
+.tt thead .today{color:var(--ac);background:#e1efe8}
+.tt-note{margin-top:14px;color:var(--sub);font-size:.92rem}
+/* teachers */
+.teachers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:44px}
+.tc{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:28px 24px;text-align:center}
+.av{width:96px;height:96px;margin:0 auto 16px;border-radius:50%;display:grid;place-items:center;font-size:2rem;font-weight:800;color:#fff}
+.tc h3{font-size:1.15rem}
+.tc .role{color:var(--ac);font-weight:700;font-size:.92rem;margin:2px 0 12px}
+.tc p{color:var(--sub);font-size:.95rem}
+.tc ul{margin:14px 0 0;padding:14px 0 0;border-top:1px dashed var(--line);list-style:none;font-size:.9rem;color:var(--sub);display:grid;gap:4px}
+.ex{display:inline-block;font-size:.76rem;font-weight:700;color:var(--sub);background:#eef1ef;border-radius:6px;padding:2px 7px;margin-left:6px;vertical-align:middle}
+@media (max-width:900px){.teachers{grid-template-columns:1fr;max-width:520px}}
+/* gallery */
+.gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:220px;gap:12px;margin-top:40px}
+.gal figure{margin:0;position:relative;border-radius:16px;overflow:hidden}
+.gal figure:nth-child(1){grid-column:span 2;grid-row:span 2}
+.gal figure:nth-child(4){grid-column:span 2}
+.gal img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.gal figure:hover img{transform:scale(1.04)}
+.gal figcaption{position:absolute;left:10px;bottom:10px;background:rgba(255,255,255,.92);border-radius:10px;padding:5px 10px;font-size:.85rem;font-weight:600}
+@media (max-width:800px){.gal{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:170px}.gal figure:nth-child(4){grid-column:span 1}}
+/* guide */
+.guide{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:40px}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:28px}
+.card h3{font-size:1.18rem;margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.card h3 i{width:34px;height:34px;border-radius:10px;background:var(--ac-s);display:grid;place-items:center;font-style:normal;font-size:1rem}
+.dl{display:grid;grid-template-columns:110px 1fr;gap:10px 16px;margin:0}
+.dl dt{color:var(--sub);font-weight:600}
+.dl dd{margin:0}
+.fee{width:100%;border-collapse:collapse;font-size:.98rem}
+.fee th,.fee td{padding:12px 8px;border-bottom:1px solid var(--line);text-align:left}
+.fee td:last-child{text-align:right;font-weight:700}
+.fee-note{margin-top:12px;font-size:.88rem;color:var(--sub)}
+.steps{counter-reset:s;margin:0;padding:0;list-style:none;display:grid;gap:12px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:38px 1fr;gap:12px;align-items:start}
+.steps li::before{content:counter(s);width:38px;height:38px;border-radius:50%;background:var(--ac);color:#fff;display:grid;place-items:center;font-weight:800}
+.steps b{display:block}
+.steps span{color:var(--sub);font-size:.95rem}
+@media (max-width:800px){.guide{grid-template-columns:1fr}}
+/* family */
+.family{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}
+.family img{border-radius:var(--r);aspect-ratio:5/4;object-fit:cover;width:100%}
+.fam-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:28px}
+.fam-list div{background:#fff;border-radius:16px;padding:18px;border:1px solid var(--line)}
+.fam-list b{display:block;margin-bottom:4px}
+.fam-list span{font-size:.93rem;color:var(--sub)}
+.letter{margin-top:22px;background:#fff;border-left:4px solid var(--clay);border-radius:0 14px 14px 0;padding:18px 20px;font-size:.96rem;color:#3a4540}
+.letter small{display:block;color:var(--sub);margin-top:8px}
+@media (max-width:900px){.family{grid-template-columns:1fr;gap:32px}.fam-list{grid-template-columns:1fr}}
+/* faq */
+.faq{margin-top:36px;display:grid;gap:12px;max-width:880px}
+.faq details{background:#fff;border:1px solid var(--line);border-radius:16px;padding:0 22px}
+.faq summary{cursor:pointer;list-style:none;padding:20px 30px 20px 0;font-weight:700;font-size:1.05rem;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:0;top:16px;font-size:1.5rem;color:var(--ac);font-weight:400}
+.faq details[open] summary::after{content:"−"}
+.faq p{padding:0 0 20px;color:var(--sub)}
+/* visit */
+.visit{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:28px;margin-top:40px}
+.map{border-radius:var(--r);min-height:340px;background:
+linear-gradient(90deg,rgba(47,111,94,.08) 1px,transparent 1px) 0 0/40px 40px,
+linear-gradient(rgba(47,111,94,.08) 1px,transparent 1px) 0 0/40px 40px,#eef4f0;position:relative;overflow:hidden;border:1px solid var(--line)}
+.map .road{position:absolute;background:#fff;box-shadow:0 0 0 1px #dbe5df}
+.map .r1{left:0;right:0;top:56%;height:26px}
+.map .r2{top:0;bottom:0;left:38%;width:22px}
+.map .pin{position:absolute;left:calc(38% + 30px);top:calc(56% - 64px);background:var(--ac);color:#fff;padding:8px 12px;border-radius:12px;font-weight:700;font-size:.9rem;box-shadow:0 10px 24px rgba(34,84,70,.25)}
+.map .pin::after{content:"";position:absolute;left:18px;bottom:-8px;border:8px solid transparent;border-top-color:var(--ac);border-bottom:0}
+.map small{position:absolute;right:12px;bottom:10px;font-size:.8rem;color:var(--sub)}
+.visit .card dl{grid-template-columns:84px 1fr}
+/* consult */
+.consult{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:48px;align-items:start}
+.consult aside{position:sticky;top:100px}
+.consult aside ul{margin:22px 0 0;padding:0;list-style:none;display:grid;gap:10px}
+.consult aside li{display:flex;gap:10px;align-items:flex-start;color:#34403b}
+.consult aside li::before{content:"✓";color:var(--ac);font-weight:800}
+form.fm{background:#fff;border:1px solid var(--line);border-radius:22px;padding:32px;box-shadow:0 20px 40px rgba(29,38,34,.06)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.f{display:flex;flex-direction:column;gap:6px}
+.f.full{grid-column:1/-1}
+.f label,.f .lb{font-weight:700;font-size:.95rem}
+.f input,.f select,.f textarea{font:inherit;font-size:1rem;min-height:52px;padding:12px 14px;border:1.5px solid #cfd9d4;border-radius:12px;background:#fff;color:var(--ink)}
+.f textarea{min-height:120px;resize:vertical}
+.f input:focus,.f select:focus,.f textarea:focus{border-color:var(--ac);outline:0;box-shadow:0 0 0 4px rgba(47,111,94,.14)}
+.radios{display:flex;flex-wrap:wrap;gap:8px}
+.radios label{display:flex;align-items:center;gap:6px;border:1.5px solid #cfd9d4;border-radius:12px;padding:10px 14px;font-weight:600;cursor:pointer;font-size:.95rem}
+.radios input{accent-color:var(--ac);width:18px;height:18px;min-height:0}
+.agree{display:flex;gap:10px;align-items:flex-start;margin:20px 0;font-size:.92rem;color:var(--sub)}
+.agree input{width:20px;height:20px;accent-color:var(--ac);margin-top:3px}
+form.fm .btn{width:100%}
+.form-msg{margin-top:14px;font-weight:600;color:var(--ac)}
+@media (max-width:900px){.consult{grid-template-columns:1fr;gap:28px}.consult aside{position:static}.grid2{grid-template-columns:1fr}form.fm{padding:22px}}
+/* footer */
+.ft{background:#1f2b27;color:#c9d4cf;padding:52px 0 96px;font-size:.92rem}
+.ft .top{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;padding-bottom:22px;border-bottom:1px solid rgba(255,255,255,.12)}
+.ft .logo b{color:#fff}.ft .logo small{color:#9fb1aa}
+.ft nav{display:flex;gap:18px;flex-wrap:wrap}
+.ft nav a{text-decoration:none;color:#dfe8e4}
+.ft address{font-style:normal;margin:22px 0 10px;line-height:1.9}
+.ft address span{margin-right:14px;display:inline-block}
+.ft small{color:#8ea19a}
+/* sticky mobile cta */
+.mcta{display:none}
+@media (max-width:700px){
+.sec{padding:72px 0}
+.mcta{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:40;gap:8px}
+.mcta a{flex:1;min-height:54px}
+}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<meta property="og:type" content="website">
+<meta property="og:title" content="실버인지교육센터 홈페이지 템플릿 · 비즈헬프">
+<meta property="og:description" content="인지 프로그램, 주간 시간표, 강사 소개, 수강 안내, 가족 소식, 체험 수업 신청을 담은 실버인지교육센터 홈페이지">
+<meta property="og:url" content="https://m.bizhelp.kr/templates/care-silver/">
+<meta property="og:image" content="https://m.bizhelp.kr/img/shots/care-silver-og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style id="pv-tune">
+.pv-hero .btn-g{background:transparent;color:#fff;border-color:rgba(255,255,255,.6)}
+.pv-hero .btn-g:hover{background:#fff;color:var(--ink);border-color:#fff}
+.pv-hero .btn-p{background:#fff;color:var(--ac-d)}.pv-hero .btn-p:hover{background:var(--ac-s)}
+.pv-today{position:static;left:auto;right:auto;bottom:auto;min-width:240px;background:rgba(255,255,255,.96);color:var(--ink);border:0;box-shadow:none;border-radius:14px}
+.h2{letter-spacing:-.035em}
+.sec{padding-block:clamp(80px,10vw,128px)}
+.prog img{border-radius:14px}
+@media (max-width:760px){
+  .pv-today{width:100%}
+  .progs{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-16px;padding:0 16px 10px;scrollbar-width:none}
+  .progs::-webkit-scrollbar{display:none}
+  .progs>.prog{flex:0 0 82%;scroll-snap-align:start}
+}
+</style>
+<style id="pv">
+/* 고급 영상 레이아웃: 화면 가득 배경 영상 + 스크롤로 펼쳐지는 영상 장면 */
+:root{--pv-ac:#f3c9a6;--pv-bg:#16201c}
+.pv-hero{position:relative;min-height:calc(100vh - 68px);min-height:calc(100svh - 68px);display:flex;align-items:flex-end;color:#fff;background:#16201c;overflow:hidden;isolation:isolate}
+.pv-hero.pv-sub{min-height:58vh;min-height:58svh}
+.pv-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transform:scale(1.07);animation:pvZoom 16s cubic-bezier(.2,.6,.2,1) forwards;background:#16201c}
+@keyframes pvZoom{to{transform:scale(1)}}
+.pv-shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(9,10,12,.38) 0%,rgba(9,10,12,.12) 34%,rgba(9,10,12,.86) 100%),linear-gradient(90deg,rgba(9,10,12,.6) 0%,rgba(9,10,12,0) 68%)}
+.pv-in{width:min(100% - 40px,1200px);margin-inline:auto;padding:120px 0 56px}
+.pv-sub .pv-in{padding:96px 0 44px}
+.pv-k{display:flex;align-items:center;gap:12px;font-size:13px;font-weight:600;letter-spacing:.12em;color:rgba(255,255,255,.8);margin:0 0 22px}
+.pv-k::before{content:"";width:36px;height:1px;background:currentColor;flex:none}
+.pv-hero h1{font-size:clamp(38px,6.6vw,88px);line-height:1.1;letter-spacing:-.045em;font-weight:800;margin:0;max-width:15ch;color:#fff}
+.pv-sub h1{font-size:clamp(32px,5vw,60px)}
+.pv-hero h1 em{font-style:normal;color:var(--pv-ac);background:none}
+.pv-hero h1 .ln{display:block;overflow:hidden;padding-bottom:.04em}
+.pv-hero h1 .ln>span{display:block;transform:translateY(105%);animation:pvUp 1.05s cubic-bezier(.2,.7,.1,1) forwards}
+.pv-hero h1 .ln:nth-child(2)>span{animation-delay:.12s}.pv-hero h1 .ln:nth-child(3)>span{animation-delay:.24s}
+@keyframes pvUp{to{transform:none}}
+.pv-lead{max-width:560px;font-size:clamp(16px,1.5vw,19px);line-height:1.75;color:rgba(255,255,255,.86);margin:26px 0 32px}
+.pv-cta{display:flex;flex-wrap:wrap;gap:10px}
+.pv-foot{display:flex;justify-content:space-between;align-items:flex-end;gap:24px 40px;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,.22);margin-top:56px;padding-top:24px}
+.pv-facts{display:flex;gap:16px 44px;flex-wrap:wrap;list-style:none;margin:0;padding:0}
+.pv-facts b{display:block;font-size:clamp(22px,2.4vw,30px);font-weight:800;letter-spacing:-.03em;line-height:1.2;color:#fff}
+.pv-facts span{font-size:13px;color:rgba(255,255,255,.72)}
+.pv-facts small{font-size:11px;color:rgba(255,255,255,.6);border:1px solid rgba(255,255,255,.35);border-radius:4px;padding:0 5px;margin-left:6px}
+.pv-cue{display:flex;align-items:center;gap:10px;font-size:12px;letter-spacing:.16em;color:rgba(255,255,255,.7)}
+.pv-cue i{position:relative;width:1px;height:40px;background:rgba(255,255,255,.3);overflow:hidden}
+.pv-cue i::after{content:"";position:absolute;left:0;top:-40%;width:1px;height:40%;background:#fff;animation:pvCue 1.8s ease-in-out infinite}
+@keyframes pvCue{to{top:100%}}
+.pv-scene{position:relative;height:170vh;background:#fff}
+.pv-stick{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;align-items:flex-end}
+.pv-frame{position:absolute;inset:0;clip-path:inset(calc(12% * (1 - var(--p,0))) calc(9% * (1 - var(--p,0))) round calc(28px * (1 - var(--p,0))));background:#16201c}
+.pv-frame video{width:100%;height:100%;object-fit:cover;transform:scale(calc(1.14 - .14 * var(--p,0)))}
+.pv-frame::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(9,10,12,0) 30%,rgba(9,10,12,.78) 100%);opacity:calc(.35 + .65 * var(--p,0))}
+.pv-st{position:relative;z-index:1;color:#fff;width:min(100% - 40px,1200px);margin:0 auto;padding-bottom:9vh;opacity:var(--p,0);transform:translateY(calc(36px * (1 - var(--p,0))))}
+.pv-st .pv-k{margin-bottom:16px}
+.pv-st h2{font-size:clamp(30px,4.8vw,62px);line-height:1.15;letter-spacing:-.04em;margin:0 0 16px;max-width:17ch;font-weight:800;color:#fff}
+.pv-st p{max-width:520px;color:rgba(255,255,255,.86);font-size:17px;line-height:1.7;margin:0}
+@media (max-width:760px){
+  .pv-in{width:min(100% - 32px,1200px);padding:96px 0 36px}
+  .pv-foot{margin-top:40px}
+  .pv-facts{gap:14px 26px}
+  .pv-cue{display:none}
+  .pv-scene{height:140vh}
+  .pv-st{width:min(100% - 32px,1200px)}
+  .pv-st p{font-size:15.5px}
+}
+@media (prefers-reduced-motion:reduce){
+  .pv-bg,.pv-hero h1 .ln>span,.pv-cue i::after{animation:none!important;transform:none!important}
+  .pv-scene{height:auto}.pv-stick{position:relative;height:86vh}
+  .pv-frame{clip-path:none}.pv-frame video{transform:none}.pv-st{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">본문 바로가기</a>
+<header class="hd">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="기억숲 실버인지교육센터 처음으로">
+      <svg width="42" height="42" viewBox="0 0 42 42" aria-hidden="true"><rect width="42" height="42" rx="13" fill="#2f6f5e"/><path d="M21 31V19" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><path d="M21 21c-5 0-8-3-8-8 5 0 8 3 8 8zM21 24c4.5 0 7.5-2.6 7.5-7.2-4.5 0-7.5 2.6-7.5 7.2z" fill="#fff"/><circle cx="21" cy="11.5" r="2.4" fill="#f3c9a8"/></svg>
+      <span><small>대전 서구 · 어르신 인지 활동 교실</small><b>기억숲 실버인지교육센터</b></span>
+    </a>
+    <div class="hd-r">
+      <button class="fs" type="button" aria-pressed="false">글자 크게</button>
+      <button class="burger" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
+    </div>
+    <nav class="nav" id="nav" aria-label="주요 메뉴">
+      <a href="#about">센터 소개</a>
+      <a href="#program">프로그램</a>
+      <a href="#timetable">시간표</a>
+      <a href="#teachers">선생님</a>
+      <a href="#guide">수강 안내</a>
+      <a href="#family">가족 안내</a>
+      <a href="#visit">오시는 길</a>
+      <a class="nav-cta" href="#consult">체험 수업 신청</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<section class="pv-hero" id="top">
+  <video class="pv-bg" data-pv autoplay muted loop playsinline preload="metadata" poster="/templates/care-silver/img/hero.webp" aria-hidden="true" tabindex="-1"><source src="/templates/care-silver/vid/hero.mp4" type="video/mp4"></video>
+  <div class="pv-shade" aria-hidden="true"></div>
+  <div class="pv-in">
+    <p class="pv-k">대전 서구 · 만 60세 이상 어르신 소그룹 교실</p>
+    <h1><span class="ln"><span>손끝으로 만들고,</span></span><span class="ln"><span>이야기로 <em>기억을 잇는</em></span></span><span class="ln"><span>하루 두 시간</span></span></h1>
+    <p class="pv-lead">한 반 10명 이하로 회상 이야기, 두뇌 놀이, 미술, 원예, 가벼운 체조를 번갈아 합니다. 처음 오시는 어르신은 체험 수업을 한 번 먼저 들어 보시고 정하셔도 됩니다.</p>
+    <div class="pv-cta">
+      <a class="btn btn-p" href="#consult">체험 수업 신청</a>
+      <a class="btn btn-g" href="#timetable">이번 주 시간표 보기</a>
+    </div>
+    <div class="pv-foot">
+      <ul class="pv-facts">
+        <li><b>10명 이하</b><span>한 반 정원</span></li>
+        <li><b>주 2·3·5회</b><span>다니는 횟수 선택</span></li>
+        <li><b>매달</b><span>보호자 활동 소식</span></li>
+      </ul>
+      <div class="today pv-today" aria-live="polite">
+        <small id="today-day">오늘의 수업</small>
+        <b>오전반 10:00 ~ 12:00</b>
+        <ul id="today-list">
+          <li><span>10:00</span>회상 이야기 교실</li>
+          <li><span>11:00</span>두뇌 놀이</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="about">
+  <div class="wrap">
+    <span class="eyebrow">센터 소개</span>
+    <h2 class="h2">혼자 계신 시간을 함께하는 시간으로</h2>
+    <p class="lead">기억숲은 어르신이 손과 머리를 쓰고, 사람을 만나 이야기하는 시간을 만드는 교육 공간입니다. 잘하고 못하고를 따지지 않고, 오늘 한 가지를 해냈다는 기분으로 돌아가시도록 수업을 꾸립니다.</p>
+    <div class="about">
+      <img src="/templates/care-silver/img/about.webp" width="1000" height="750" loading="lazy" alt="선생님이 옆에서 어르신의 뜨개질을 도와주는 모습">
+      <ul class="pts">
+        <li><span class="ic" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#2f6f5e" stroke-width="1.8" stroke-linecap="round"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.4"/><path d="M3 19c0-3.3 2.7-6 6-6s6 2.7 6 6M15 14.5c.6-.3 1.3-.5 2-.5 2.2 0 4 1.8 4 4"/></svg></span><div><h3>얼굴을 아는 소그룹</h3><p>한 반 10명 이하로 운영해 선생님이 어르신 한 분 한 분의 이름과 속도를 압니다. 처음 2주는 옆자리 짝꿍을 정해 드려요.</p></div></li>
+        <li><span class="ic" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#2f6f5e" stroke-width="1.8" stroke-linecap="round"><path d="M4 5h16v11H8l-4 3z"/><path d="M8 9h8M8 12h5"/></svg></span><div><h3>몸에 맞춘 활동 순서</h3><p>앉아서 하는 활동과 움직이는 활동을 번갈아 배치합니다. 쉬는 시간과 따뜻한 차를 꼭 넣어요.</p></div></li>
+        <li><span class="ic" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#2f6f5e" stroke-width="1.8" stroke-linecap="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 10h8M8 14h5"/></svg></span><div><h3>가족이 보는 기록</h3><p>출석, 오늘 만든 작품 사진, 선생님 한 줄 메모를 매월 보호자께 보내 드립니다.</p></div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="sec sand" id="program">
+  <div class="wrap">
+    <span class="eyebrow">인지 프로그램</span>
+    <h2 class="h2">요일마다 다른 여섯 가지 수업</h2>
+    <p class="lead">모든 수업은 두뇌를 자극하고 손을 쓰는 활동으로 짜여 있습니다. 어르신 상태에 따라 난이도를 세 단계로 나눠 진행해요.</p>
+    <div class="progs">
+      <article class="prog"><img src="/templates/care-silver/img/prog-recall.webp" width="720" height="480" loading="lazy" alt="소파에 둘러앉아 이야기하며 웃는 어르신들"><div><span class="tag">월·목</span><h3>회상 이야기 교실</h3><p>옛 사진, 노래, 동네 지도를 보며 지난 이야기를 나눕니다. 말하고 듣는 시간 자체가 수업이에요.</p></div></article>
+      <article class="prog"><img src="/templates/care-silver/img/prog-brain.webp" width="720" height="480" loading="lazy" alt="탁자에 둘러앉아 함께 퍼즐을 맞추는 어르신들"><div><span class="tag">매일</span><h3>두뇌 놀이</h3><p>퍼즐, 숫자 카드, 낱말 잇기, 같은 그림 찾기를 짝과 함께 풉니다. 맞히는 것보다 함께 푸는 데 집중해요.</p></div></article>
+      <article class="prog"><img src="/templates/care-silver/img/prog-art.webp" width="720" height="480" loading="lazy" alt="가위로 색종이를 오려 단풍 장식을 만드는 어르신 손"><div><span class="tag">화·금</span><h3>미술·공예</h3><p>색종이 콜라주, 수채화, 계절 장식 만들기. 완성한 작품은 복도 전시 후 집으로 가져가십니다.</p></div></article>
+      <article class="prog"><img src="/templates/care-silver/img/prog-garden.webp" width="720" height="480" loading="lazy" alt="텃밭에서 채소를 가꾸는 어르신"><div><span class="tag">수</span><h3>원예 교실</h3><p>옥상 텃밭에서 상추와 허브를 키웁니다. 비 오는 날은 실내에서 작은 화분 옮겨 심기를 해요.</p></div></article>
+      <article class="prog"><img src="/templates/care-silver/img/prog-exercise.webp" width="720" height="480" loading="lazy" alt="넓은 방에서 음악에 맞춰 가볍게 움직이는 어르신들"><div><span class="tag">매일 10분</span><h3>건강 체조</h3><p>의자에 앉아서 하는 체조와 박수 놀이로 몸을 풉니다. 무릎이 불편한 분은 앉은 동작만 하셔도 돼요.</p></div></article>
+      <article class="prog"><img src="/templates/care-silver/img/prog-digital.webp" width="720" height="480" loading="lazy" alt="정원 벤치에 앉아 스마트폰을 보는 어르신"><div><span class="tag">목</span><h3>디지털 교실</h3><p>스마트폰으로 사진 보내기, 영상 통화, 버스 도착 시간 보기. 한 주에 한 가지씩만 천천히 배웁니다.</p></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="pv-scene" aria-label="교실 수업 장면">
+  <div class="pv-stick">
+    <div class="pv-frame"><video class="" data-pv autoplay muted loop playsinline preload="metadata" poster="/templates/care-silver/img/gal-1.webp" aria-hidden="true" tabindex="-1"><source src="/templates/care-silver/vid/scene-2.mp4" type="video/mp4"></video></div>
+    <div class="pv-st"><p class="pv-k">오전 열 시, 기억숲 교실</p><h2>함께 웃는 소리로<br>하루가 시작됩니다</h2><p>노래에 맞춰 손을 풀고, 지난 이야기를 꺼내고, 손으로 무언가를 하나 완성합니다. 선생님은 매일 같은 자리에서 맞이합니다.</p></div>
+  </div>
+</section>
+<section class="sec" id="timetable">
+  <div class="wrap">
+    <span class="eyebrow">주간 시간표</span>
+    <h2 class="h2">오전반과 오후반 중 편한 시간으로</h2>
+    <p class="lead">오늘 요일은 표에서 연한 초록색으로 표시됩니다. 반 배정은 체험 수업 뒤 상담에서 정해요.</p>
+    <div class="tt-wrap" tabindex="0" role="region" aria-label="주간 시간표, 좌우로 밀어 볼 수 있어요">
+      <table class="tt">
+        <thead><tr><th scope="col">시간</th><th scope="col" data-d="1">월</th><th scope="col" data-d="2">화</th><th scope="col" data-d="3">수</th><th scope="col" data-d="4">목</th><th scope="col" data-d="5">금</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">10:00</th><td><b>회상 이야기</b><small>옛 사진 보며 이야기</small></td><td><b>미술·공예</b><small>색종이 콜라주</small></td><td><b>원예 교실</b><small>옥상 텃밭</small></td><td><b>회상 이야기</b><small>추억의 노래</small></td><td><b>미술·공예</b><small>수채화</small></td></tr>
+          <tr><th scope="row">11:00</th><td><b>두뇌 놀이</b><small>숫자 카드</small></td><td><b>두뇌 놀이</b><small>낱말 잇기</small></td><td><b>두뇌 놀이</b><small>퍼즐</small></td><td><b>디지털 교실</b><small>사진 보내기</small></td><td><b>두뇌 놀이</b><small>같은 그림 찾기</small></td></tr>
+          <tr><th scope="row">14:00</th><td><b>건강 체조</b><small>의자 체조</small></td><td><b>회상 이야기</b><small>동네 지도</small></td><td><b>미술·공예</b><small>계절 장식</small></td><td><b>원예 교실</b><small>화분 옮겨 심기</small></td><td><b>노래 교실</b><small>함께 부르기</small></td></tr>
+          <tr><th scope="row">15:00</th><td><b>두뇌 놀이</b><small>보드게임</small></td><td><b>디지털 교실</b><small>영상 통화</small></td><td><b>두뇌 놀이</b><small>계산 놀이</small></td><td><b>두뇌 놀이</b><small>기억 카드</small></td><td><b>이번 주 돌아보기</b><small>작품 나누기</small></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="tt-note">오전반 10:00~12:00 · 오후반 14:00~16:00 · 공휴일 휴강 · 매월 마지막 금요일 오후는 생일 잔치</p>
+  </div>
+</section>
+
+<section class="sec mint" id="teachers">
+  <div class="wrap">
+    <span class="eyebrow">선생님 소개</span>
+    <h2 class="h2">매일 같은 선생님이 맞이합니다</h2>
+    <p class="lead">담당 선생님이 자주 바뀌지 않도록 반마다 전담 선생님을 둡니다.</p>
+    <div class="teachers">
+      <article class="tc"><div class="av" style="background:#2f6f5e" aria-hidden="true">윤</div><h3>윤서진 센터장<span class="ex">예시</span></h3><p class="role">센터 운영 · 회상 이야기 교실</p><p>어르신 이야기를 끝까지 듣는 것이 수업의 시작이라고 생각합니다.</p><ul><li>사회복지사 1급</li><li>노인 대상 프로그램 운영 경력 12년</li></ul></article>
+      <article class="tc"><div class="av" style="background:#c9774a" aria-hidden="true">한</div><h3>한다은 선생님<span class="ex">예시</span></h3><p class="role">미술·공예 · 원예 교실</p><p>손이 떨려도 완성할 수 있는 재료와 방법을 먼저 준비해 둡니다.</p><ul><li>미술심리상담사</li><li>원예지도사 2급</li></ul></article>
+      <article class="tc"><div class="av" style="background:#5c7d9a" aria-hidden="true">정</div><h3>정민호 선생님<span class="ex">예시</span></h3><p class="role">건강 체조 · 디지털 교실</p><p>무리하지 않는 동작, 한 번에 하나씩 배우는 스마트폰 수업을 맡고 있어요.</p><ul><li>노인체육지도사</li><li>디지털 배움터 강사 활동</li></ul></article>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="gallery">
+  <div class="wrap">
+    <span class="eyebrow">수업 사진</span>
+    <h2 class="h2">이번 달 기억숲 교실 풍경</h2>
+    <div class="gal">
+      <figure><img src="/templates/care-silver/img/gal-1.webp" width="900" height="900" loading="lazy" alt="함께 손을 들고 활동에 참여하는 어르신들"><figcaption>노래에 맞춰 손 체조</figcaption></figure>
+      <figure><img src="/templates/care-silver/img/gal-2.webp" width="600" height="450" loading="lazy" alt="작은 캔버스에 붓으로 색을 칠하는 손"><figcaption>미니 캔버스 그리기</figcaption></figure>
+      <figure><img src="/templates/care-silver/img/gal-3.webp" width="600" height="450" loading="lazy" alt="괭이로 텃밭을 가꾸는 어르신"><figcaption>옥상 텃밭 가꾸기</figcaption></figure>
+      <figure><img src="/templates/care-silver/img/gal-4.webp" width="1000" height="450" loading="lazy" alt="종이에 연필로 글씨를 쓰는 어르신 손"><figcaption>내 이름 예쁘게 쓰기</figcaption></figure>
+      <figure><img src="/templates/care-silver/img/gal-5.webp" width="600" height="450" loading="lazy" alt="환하게 웃는 어르신"><figcaption>생일 잔치 날</figcaption></figure>
+      <figure><img src="/templates/care-silver/img/gal-6.webp" width="600" height="450" loading="lazy" alt="선생님과 손을 맞잡고 음악에 맞춰 움직이는 어르신"><figcaption>짝꿍과 함께 율동</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="sec sand" id="guide">
+  <div class="wrap">
+    <span class="eyebrow">수강 안내</span>
+    <h2 class="h2">누가, 어떻게, 얼마에 다닐 수 있나요</h2>
+    <div class="guide">
+      <div class="card">
+        <h3><i aria-hidden="true"><svg class="lic" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg></i>대상과 수업</h3>
+        <dl class="dl">
+          <dt>대상</dt><dd>만 60세 이상 어르신. 혼자 오가기 어려우시면 상담 때 말씀해 주세요.</dd>
+          <dt>반 구성</dt><dd>오전반·오후반, 한 반 10명 이하</dd>
+          <dt>횟수</dt><dd>주 2회, 주 3회, 주 5회 중 선택</dd>
+          <dt>준비물</dt><dd>편한 옷과 실내화. 재료는 센터에서 준비합니다.</dd>
+          <dt>결석</dt><dd>미리 알려 주시면 같은 달 안에 다른 반으로 보강해 드려요.</dd>
+        </dl>
+      </div>
+      <div class="card">
+        <h3><i aria-hidden="true"><svg class="lic" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg></i>수강료</h3>
+        <table class="fee">
+          <tbody>
+            <tr><th scope="row">주 2회 (월 8회)</th><td>120,000원</td></tr>
+            <tr><th scope="row">주 3회 (월 12회)</th><td>165,000원</td></tr>
+            <tr><th scope="row">주 5회 (월 20회)</th><td>240,000원</td></tr>
+            <tr><th scope="row">체험 수업 1회</th><td>무료</td></tr>
+          </tbody>
+        </table>
+        <p class="fee-note">위 금액은 예시입니다. 실제 수강료와 재료비는 상담 때 안내해 드려요.</p>
+      </div>
+      <div class="card" style="grid-column:1/-1">
+        <h3><i aria-hidden="true"><svg class="lic" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></i>등록 순서</h3>
+        <ol class="steps">
+          <li><div><b>전화나 아래 신청서로 상담 예약</b><span>보호자가 대신 신청하셔도 됩니다.</span></div></li>
+          <li><div><b>체험 수업 1회</b><span>어르신이 직접 수업을 들어 보시고, 분위기가 맞는지 확인하세요.</span></div></li>
+          <li><div><b>생활 상담과 반 배정</b><span>평소 생활, 건강상 주의할 점, 좋아하시는 활동을 여쭙고 반을 정합니다.</span></div></li>
+          <li><div><b>수업 시작</b><span>첫 달은 2주 차에 보호자께 적응 소식을 따로 전해 드려요.</span></div></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="family">
+  <div class="wrap family">
+    <div>
+      <span class="eyebrow">가족 안내</span>
+      <h2 class="h2">보호자가 궁금한 것을<br>먼저 알려 드립니다</h2>
+      <p class="lead">센터에서 어떤 하루를 보내셨는지, 가족이 알고 있으면 집에서 나눌 이야기도 늘어납니다.</p>
+      <div class="fam-list">
+        <div><b>출석 문자</b><span>도착과 귀가 때 보호자 휴대폰으로 알림을 보내 드려요.</span></div>
+        <div><b>월간 활동 소식</b><span>한 달 동안 만든 작품 사진과 선생님 메모를 모아 보내 드립니다.</span></div>
+        <div><b>분기별 보호자 상담</b><span>석 달에 한 번, 전화나 방문으로 어르신 적응을 함께 살펴요.</span></div>
+        <div><b>작품 전시회</b><span>봄·가을 두 번, 가족을 초대해 작품 전시와 다과회를 엽니다.</span></div>
+      </div>
+      <p class="letter">“어머니가 수업 다녀오신 날은 저녁에 오늘 만든 걸 꼭 보여 주세요.” 이런 이야기가 오갈 수 있도록 작품은 늘 집으로 보내 드립니다.<small>보호자 안내문 문구 예시</small></p>
+    </div>
+    <img src="/templates/care-silver/img/family.webp" width="1000" height="800" loading="lazy" alt="파란 천 위에 포개진 어르신의 두 손">
+  </div>
+</section>
+
+<section class="sec mint" id="faq">
+  <div class="wrap">
+    <span class="eyebrow">자주 묻는 질문</span>
+    <h2 class="h2">상담 전에 많이 물어보시는 것</h2>
+    <div class="faq">
+      <details><summary>이 수업을 들으면 치매가 예방되나요?</summary><p>기억숲의 수업은 두뇌를 쓰고 사람을 만나는 인지 활동 시간입니다. 질병의 예방이나 치료를 약속하지는 않아요. 건강에 관한 판단은 꼭 의료진과 상담해 주세요.</p></details>
+      <details><summary>기억력이 많이 떨어지신 분도 다닐 수 있나요?</summary><p>상담에서 일상생활 정도와 건강 상태를 여쭙고 맞는 반을 안내해 드립니다. 돌봄이나 요양 서비스가 더 맞으시면 가까운 주간보호센터와 상담 기관을 함께 알려 드려요.</p></details>
+      <details><summary>혼자 오시기 어려운데 차량이 있나요?</summary><p>센터 반경 3km 안은 오전·오후 한 번씩 차량으로 모시러 갑니다. 운행 구간과 시간은 상담 때 확인해 주세요.</p></details>
+      <details><summary>중간에 다른 반으로 바꿀 수 있나요?</summary><p>네. 자리가 있으면 다음 달부터 바로 옮기실 수 있습니다. 어르신이 편한 시간이 가장 중요해요.</p></details>
+      <details><summary>체험 수업은 보호자도 같이 볼 수 있나요?</summary><p>첫 30분은 보호자도 교실 뒤에서 함께 보실 수 있습니다. 이후에는 어르신이 편하게 참여하시도록 상담실에서 기다려 주세요.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="visit">
+  <div class="wrap">
+    <span class="eyebrow">오시는 길</span>
+    <h2 class="h2">갈마역에서 걸어서 5분</h2>
+    <div class="visit">
+      <div class="map" role="img" aria-label="센터 위치 약도: 큰길 교차로에서 북쪽으로 한 블록">
+        <span class="road r1"></span><span class="road r2"></span>
+        <span class="pin">기억숲 실버인지교육센터</span>
+        <small>약도 예시 · 실제 지도로 바꿔 넣습니다</small>
+      </div>
+      <div class="card">
+        <h3><i aria-hidden="true"><svg class="lic" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg></i>찾아오시는 방법</h3>
+        <dl class="dl">
+          <dt>주소</dt><dd>대전광역시 서구 계룡로 0000, 2층</dd>
+          <dt>지하철</dt><dd>1호선 갈마역 2번 출구에서 걸어서 5분</dd>
+          <dt>버스</dt><dd>갈마동 주민센터 정류장 하차</dd>
+          <dt>주차</dt><dd>건물 뒤편 4대. 엘리베이터 바로 앞에 내려 드릴 수 있어요.</dd>
+          <dt>운영</dt><dd>평일 09:00~17:00 · 주말·공휴일 휴무</dd>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec sand" id="consult">
+  <div class="wrap consult">
+    <aside>
+      <span class="eyebrow">체험 수업 신청</span>
+      <h2 class="h2">한 번 와 보시고<br>정하셔도 됩니다</h2>
+      <p class="lead">신청서를 남겨 주시면 하루 안에 전화로 체험 날짜를 잡아 드려요.</p>
+      <ul>
+        <li>체험 수업 1회는 무료입니다</li>
+        <li>보호자가 대신 신청하셔도 됩니다</li>
+        <li>건강상 주의할 점은 상담 때 편하게 말씀해 주세요</li>
+      </ul>
+    </aside>
+    <form class="fm" data-demo>
+      <div class="grid2">
+        <div class="f"><label for="c-name">어르신 성함</label><input id="c-name" name="name" autocomplete="name" required></div>
+        <div class="f"><label for="c-age">연세</label><select id="c-age" name="age"><option>60대</option><option>70대</option><option>80대</option><option>90대 이상</option></select></div>
+        <div class="f"><label for="c-who">신청하시는 분</label><select id="c-who" name="who"><option>본인</option><option>자녀</option><option>배우자</option><option>그 밖의 가족·지인</option></select></div>
+        <div class="f"><label for="c-tel">연락받을 번호</label><input id="c-tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000" required></div>
+        <div class="f full"><span class="lb" id="c-time-l">희망 시간</span><div class="radios" role="radiogroup" aria-labelledby="c-time-l"><label><input type="radio" name="time" value="오전반" checked> 오전반</label><label><input type="radio" name="time" value="오후반"> 오후반</label><label><input type="radio" name="time" value="상관없음"> 상관없음</label></div></div>
+        <div class="f full"><span class="lb" id="c-car-l">차량 이용</span><div class="radios" role="radiogroup" aria-labelledby="c-car-l"><label><input type="radio" name="car" value="필요"> 필요해요</label><label><input type="radio" name="car" value="불필요" checked> 직접 올게요</label></div></div>
+        <div class="f full"><label for="c-msg">미리 알려 주실 내용</label><textarea id="c-msg" name="msg" placeholder="좋아하시는 활동, 불편하신 곳, 원하는 요일 등을 적어 주세요."></textarea></div>
+      </div>
+      <label class="agree"><input type="checkbox" required> <span>상담을 위한 개인정보(성함, 연락처, 연세) 수집·이용에 동의합니다. 상담이 끝나고 6개월 뒤 파기합니다.</span></label>
+      <button class="btn btn-p" type="submit">체험 수업 신청하기</button>
+      <p class="form-msg" role="status" hidden></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<div class="mcta"><a class="btn btn-g" href="#timetable">시간표</a><a class="btn btn-p" href="#consult">체험 수업 신청</a></div>
+
+<footer class="ft">
+  <div class="wrap">
+    <div class="top">
+      <a class="logo" href="#top"><svg width="38" height="38" viewBox="0 0 42 42" aria-hidden="true"><rect width="42" height="42" rx="13" fill="#2f6f5e"/><path d="M21 31V19" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><path d="M21 21c-5 0-8-3-8-8 5 0 8 3 8 8zM21 24c4.5 0 7.5-2.6 7.5-7.2-4.5 0-7.5 2.6-7.5 7.2z" fill="#fff"/></svg><span><small>어르신 인지 활동 교실</small><b>기억숲 실버인지교육센터</b></span></a>
+      <nav aria-label="하단 메뉴"><a href="#program">프로그램</a><a href="#timetable">시간표</a><a href="#guide">수강 안내</a><a href="#consult">체험 수업 신청</a></nav>
+    </div>
+    <address>
+      <span>상호 기억숲 실버인지교육센터</span><span>대표 윤서진</span><span>사업자등록번호 000-00-00000</span><br>
+      <span>주소 대전광역시 서구 계룡로 0000, 2층</span><span>전화 000-0000-0000</span><span>이메일 hello@example.com</span>
+    </address>
+    <small>이 센터의 수업은 인지 활동 교육이며 의료 행위가 아닙니다. © 2026 기억숲 실버인지교육센터</small>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var b=document.querySelector('.burger'),n=document.getElementById('nav');
+  function setMenu(o){b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'메뉴 닫기':'메뉴 열기');n.classList.toggle('open',o)}
+  b.addEventListener('click',function(){setMenu(b.getAttribute('aria-expanded')!=='true')});
+  n.addEventListener('click',function(e){if(e.target.closest('a'))setMenu(false)});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')setMenu(false)});
+  var fs=document.querySelector('.fs');
+  fs.addEventListener('click',function(){var on=document.documentElement.classList.toggle('big');fs.setAttribute('aria-pressed',on);fs.textContent=on?'글자 보통':'글자 크게'});
+  var names=['일','월','화','수','목','금','토'],day=new Date().getDay(),col=document.querySelector('.tt thead [data-d="'+day+'"]');
+  var td=document.getElementById('today-day'),tl=document.getElementById('today-list');
+  if(col){
+    col.classList.add('today');
+    var idx=[].indexOf.call(col.parentNode.children,col),rows=document.querySelectorAll('.tt tbody tr'),items=[];
+    rows.forEach(function(r){r.children[idx].classList.add('today');if(items.length<2)items.push('<li><span>'+r.children[0].textContent+'</span>'+r.children[idx].querySelector('b').textContent+'</li>')});
+    td.textContent='오늘('+names[day]+') 오전반 수업';tl.innerHTML=items.join('');
+  }else{td.textContent='주말은 쉬어요 · 월요일 수업';}
+  document.querySelectorAll('form[data-demo]').forEach(function(f){f.addEventListener('submit',function(e){e.preventDefault();var m=f.querySelector('.form-msg');m.textContent='미리보기 화면이라 실제로 접수되지 않아요.';m.hidden=false})});
+})();
+</script>
+<script id="pv-js">
+(function(){
+  var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var vs=[].slice.call(document.querySelectorAll('video[data-pv]'));
+  var sc=[].slice.call(document.querySelectorAll('.pv-scene'));
+  if(rm){vs.forEach(function(v){v.removeAttribute('autoplay');try{v.pause()}catch(e){}});sc.forEach(function(s){s.style.setProperty('--p',1)});return}
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting){var p=v.play();if(p&&p.catch)p.catch(function(){})}else{v.pause()}})},{threshold:.05});
+    vs.forEach(function(v){io.observe(v)});
+  }
+  function tick(){var h=innerHeight;sc.forEach(function(s){var r=s.getBoundingClientRect(),run=(r.height-h)*.75,p=run>0?Math.min(1,Math.max(0,-r.top/run)):1;s.style.setProperty('--p',p.toFixed(3))})}
+  var q=false;addEventListener('scroll',function(){if(q)return;q=true;requestAnimationFrame(function(){tick();q=false})},{passive:true});
+  addEventListener('resize',tick);tick();
+})();
+</script>
+<script src="/assets/preview-bar.js" data-slug="care-silver" data-name="실버인지교육센터" defer></script>
+</body>
+</html>

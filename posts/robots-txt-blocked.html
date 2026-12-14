@@ -1,0 +1,64 @@
+<!--{
+"slug": "robots-txt-blocked",
+"title": "robots.txt 해제방법: 'robots.txt에 의해 차단됨'으로 검색에 안 나올 때 푸는 순서",
+"h1": "robots.txt 때문에 검색에 안 나올 때 해제 방법",
+"desc": "서치콘솔에 'URL이 robots.txt에 의해 차단됨'이 뜨거나 검색 결과에 설명 없이 주소만 나올 때, 막힌 줄을 찾고 풀고 다시 알리는 순서를 정리했어요.",
+"keywords": ["robots.txt 해제방법", "robots.txt에 의해 차단됨", "robots.txt 차단 해제", "Disallow 삭제", "검색 안됨"],
+"cats": ["SEO"],
+"date": "2026-12-11",
+"cover": "/img/posts/robots-txt-blocked.jpg",
+"coverAlt": "검색 로봇을 막고 있던 차단 줄을 지우는 모습을 표현한 이미지",
+"coverText": "robots.txt 차단\n이렇게 풀어요",
+"faq": [["차단을 풀면 바로 검색에 나오나요?", "구글이 robots.txt를 다시 읽고, 막혔던 페이지를 다시 방문해야 반영돼요. 며칠에서 그 이상 걸릴 수 있고 정확한 기간은 정해져 있지 않아요."], ["호스팅 업체 화면에서 robots.txt를 못 찾겠어요.", "아임웹·윅스 같은 제작 도구는 파일 대신 '검색엔진 노출 허용' 같은 설정으로 관리해요. 도구의 SEO 설정 메뉴를 먼저 찾아보세요."], ["설명 없이 주소만 검색에 나오는 건 왜 그런가요?", "robots.txt로 막힌 페이지라도 다른 곳에 링크가 있으면 주소만 검색에 뜰 수 있어요. 구글이 내용을 읽지 못해서 설명이 비어 있는 거예요."]]
+}-->
+<p class="lede">구글에 회사 이름을 쳤더니 우리 사이트가 '이 페이지에 대한 정보가 없습니다'처럼 설명 없이 나오거나, 서치콘솔에 'URL이 robots.txt에 의해 차단됨'이 잔뜩 보인다면 차단 줄 하나가 원인일 가능성이 커요. 어디를 고치면 되는지 순서대로 볼게요.</p>
+
+<h2>왜 이런 일이 생길까요</h2>
+<p>robots.txt는 검색 로봇에게 '이 주소는 들르지 마세요'라고 알리는 파일이에요(<a href="/posts/robots-txt-meaning/">robots.txt 뜻과 기본 설정</a> 참고). 흔한 원인은 세 가지예요.</p>
+<ul>
+<li><b>오픈 전 설정이 남음</b> · 제작 중에 걸어 둔 <code>Disallow: /</code>를 지우지 않았어요.</li>
+<li><b>너무 넓게 막음</b> · <code>Disallow: /p</code>처럼 짧게 적어서 /products, /portfolio까지 함께 막혔어요.</li>
+<li><b>제작 도구 설정</b> · 사이트 빌더의 '검색엔진 노출 차단' 옵션이 켜져 있어요.</li>
+</ul>
+
+<h2>막힌 줄을 찾는 순서</h2>
+<ol>
+<li>주소창에 <code>우리도메인/robots.txt</code>를 쳐서 내용을 봐요.</li>
+<li><code>User-agent: *</code> 바로 아래 <code>Disallow: /</code>가 있으면 사이트 전체가 막힌 상태예요.</li>
+<li>Search Console 상단 검색창(URL 검사)에 막힌 페이지 주소를 넣고, '크롤링 허용 여부' 항목을 확인해요.</li>
+<li>Search Console의 robots.txt 보고서에서 구글이 마지막으로 가져온 파일 내용과 시간을 봐요. 파일을 고쳤는데 옛 내용이 보이면 아직 다시 읽지 않은 거예요.</li>
+<li>네이버 노출도 문제라면 서치어드바이저의 robots.txt 도구에서 같은 주소를 검증해요.</li>
+</ol>
+
+<h2>상황별로 푸는 방법</h2>
+<div class="tbl"><table>
+<thead><tr><th>지금 상황</th><th>고칠 곳</th><th>바꿀 내용</th></tr></thead>
+<tbody>
+<tr><td>파일에 Disallow: / 한 줄</td><td>사이트 맨 앞 폴더의 robots.txt</td><td><code>Allow: /</code>로 바꾸거나 그 줄 삭제</td></tr>
+<tr><td>특정 폴더만 잘못 막힘</td><td>해당 Disallow 줄</td><td>막을 폴더 끝에 / 를 붙여 범위를 좁힘</td></tr>
+<tr><td>사이트 빌더 사용</td><td>관리 화면의 SEO 또는 검색엔진 설정</td><td>검색 노출 허용으로 변경</td></tr>
+<tr><td>워드프레스 사용</td><td>설정 &gt; 읽기</td><td>'검색엔진이 이 사이트를 색인하지 않도록 합니다' 체크 해제</td></tr>
+</tbody></table></div>
+<p>파일을 직접 고칠 권한이 없으면 호스팅 업체나 제작 업체에 '사이트 전체 Disallow 줄을 지워 주세요'라고 요청하면 돼요. 이 한 문장이면 대부분 알아들어요.</p>
+
+<h2>푼 다음에 할 일</h2>
+<h3>구글에 다시 읽어 달라고 하기</h3>
+<p>보통은 구글이 robots.txt를 알아서 다시 가져가요. 급하다면 robots.txt 보고서에서 파일 옆 더보기 아이콘을 눌러 <b>재크롤링 요청</b>을 할 수 있어요. 구글 도움말은 이 요청이 막혔던 주소의 즉시 재방문을 보장하지는 않는다고 적어 두었어요.</p>
+<h3>중요한 페이지는 색인 요청</h3>
+<p>첫 화면, 서비스 소개, 문의 페이지 정도는 URL 검사에서 '색인 생성 요청'을 눌러 두세요. 사이트맵도 다시 제출해 두면 좋아요.</p>
+<h3>네이버에도 알리기</h3>
+<p>서치어드바이저 robots.txt 도구의 수집 요청을 누르면 네이버 로봇에게 바뀐 내용을 빨리 알릴 수 있어요.</p>
+
+<div class="callout"><b>검색에서 빼고 싶던 페이지가 있었다면</b> robots.txt 대신 그 페이지에만 noindex를 넣으세요. robots.txt로 막으면 구글이 noindex를 읽지 못해 오히려 주소가 남을 수 있어요.</div>
+
+<h2>결론</h2>
+<div class="sumbox">✅ 'robots.txt에 의해 차단됨'은 대개 오픈 전 차단 줄이 남은 탓이에요. 줄을 지우고, robots.txt 재크롤링과 주요 페이지 색인 요청까지 해 두면 정리돼요.</div>
+
+<p class="cta"><a class="btn" href="/#seo-check">우리 홈페이지 무료 점검</a><a class="btn line" href="/posts/page-indexing-report/">페이지 색인 생성 보고서 보는 법</a></p>
+
+<h2>참고 자료</h2>
+<ul class="src">
+<li><a href="https://support.google.com/webmasters/answer/6062598?hl=ko" rel="noopener" target="_blank">Search Console 도움말: robots.txt 보고서</a></li>
+<li><a href="https://developers.google.com/search/docs/crawling-indexing/robots/submit-updated-robots-txt?hl=ko" rel="noopener" target="_blank">Google 검색 센터: robots.txt 파일 업데이트</a></li>
+<li><a href="https://searchadvisor.naver.com/guide/seo-basic-robots" rel="noopener" target="_blank">네이버 서치어드바이저: robots.txt 설정하기</a></li>
+</ul>

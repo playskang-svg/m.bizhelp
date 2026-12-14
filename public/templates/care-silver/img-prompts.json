@@ -1,0 +1,146 @@
+[
+  {
+    "id": "hero",
+    "src": "https://images.unsplash.com/photo-1751977979267-91d412aeeda2?auto=format&fit=crop&w=1000&h=1250&q=75",
+    "ratio": "4:5",
+    "prompt": "Two cheerful Korean grandmothers in their 70s sitting at a wooden table in a bright community classroom, laughing together over tea cups and colored pencils, warm sunlit interior with plants, Korean setting, Korean people, no text, no letters, no logos, photorealistic photo, natural soft light, 35mm, shallow depth of field",
+    "alt": "테이블에 함께 앉아 웃으며 이야기를 나누는 두 어르신",
+    "out": "/templates/care-silver/img/hero.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/c1b09185-74fa-4de4-9b94-24cd51375baa/image-studio-c1b09185-74fa-4de4-9b94-24cd51375baa-1.png"
+  },
+  {
+    "id": "about",
+    "src": "https://images.unsplash.com/photo-1762955913084-96ea3f986468?auto=format&fit=crop&w=1000&h=750&q=75",
+    "ratio": "4:3",
+    "prompt": "A Korean female instructor in her 40s kneeling beside an elderly Korean woman, gently helping her with knitting at a table, calm green and beige classroom, Korean setting, Korean people, no text, no letters, no logos, photorealistic photo, natural soft light, 35mm, shallow depth of field",
+    "alt": "선생님이 옆에서 어르신의 뜨개질을 도와주는 모습",
+    "out": "/templates/care-silver/img/about.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/be3667d8-1716-40df-a4bd-73d8c32bc8c5/image-studio-be3667d8-1716-40df-a4bd-73d8c32bc8c5-1.png"
+  },
+  {
+    "id": "prog-recall",
+    "src": "https://images.unsplash.com/photo-1764173039543-f9f197744e1b?auto=format&fit=crop&w=720&h=480&q=72",
+    "ratio": "3:2",
+    "prompt": "Group of Korean seniors sitting on a sofa circle looking at old family photo albums and smiling while talking, cozy reminiscence class, Korean setting, Korean people, no text, no letters, no logos, photorealistic photo, natural soft light, 35mm, shallow depth of field",
+    "alt": "소파에 둘러앉아 이야기하며 웃는 어르신들",
+    "out": "/templates/care-silver/img/prog-recall.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/918590ff-7b45-42b8-aa45-8cc53d04afe2/image-studio-918590ff-7b45-42b8-aa45-8cc53d04afe2-1.png"
+  },
+  {
+    "id": "prog-brain",
+    "src": "https://images.unsplash.com/photo-1758691031197-3ce709db9640?auto=format&fit=crop&w=720&h=480&q=72",
+    "ratio": "3:2",
+    "prompt": "Three Korean seniors around a table solving a jigsaw puzzle and number cards together, focused and smiling, bright room, Korean setting, Korean people, no text, no letters, no logos, photorealistic photo, natural soft light, 35mm, shallow depth of field",
+    "alt": "탁자에 둘러앉아 함께 퍼즐을 맞추는 어르신들",
+    "out": "/templates/care-silver/img/prog-brain.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/ad9ddcbc-16bf-4493-910f-47e428cc6f0a/image-studio-ad9ddcbc-16bf-4493-910f-47e428cc6f0a-1.png"
+  },
+  {
+    "id": "prog-art",
+    "src": "https://images.unsplash.com/photo-1762955911274-3d8bcbcb6664?auto=format&fit=crop&w=720&h=480&q=72",
+    "ratio": "3:2",
+    "prompt": "Close-up of an elderly Korean woman hands cutting colored paper with scissors to make autumn maple leaf decorations, craft table, Korean setting, Korean people, no text, no letters, no logos, photorealistic photo, natural soft light, 35mm, shallow depth of field",
+    "alt": "가위로 색종이를 오려 단풍 장식을 만드는 어르신 손",
+    "out": "/templates/care-silver/img/prog-art.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/6e5efa71-c83e-43b9-bb5c-a74a7f45e489/image-studio-6e5efa71-c83e-43b9-bb5c-a74a7f45e489-1.png"
+  },
+  {
+    "id": "prog-garden",
+    "src": "https://images.unsplash.com/photo-1631981787167-2a2d0a5b4492?auto=format&fit=crop&w=720&h=480&q=72",
+    "ratio": "3:2",
+    "prompt": "Elderly Korean man tending lettuce and herbs in a small rooftop vegetable garden in a Korean city, morning light, Korean setting, Korean people, no text, no letters, no logos, photorealistic photo, natural soft light, 35mm, shallow depth of field",
+    "alt": "텃밭에서 채소를 가꾸는 어르신",
+    "out": "/templates/care-silver/img/prog-garden.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/1b831cf8-c3b9-4af5-a801-df67664a1631/image-studio-1b831cf8-c3b9-4af5-a801-df67664a1631-1.png"
+  },
+  {
+    "id": "prog-exercise",
+    "src": "https://images.unsplash.com/photo-1702648158754-484755fadf79?auto=format&fit=crop&w=720&h=480&q=72",
+    "ratio": "3:2",
+    "prompt": "Korean seniors doing gentle chair exercises and clapping in a spacious bright activity room, instructor in front, joyful mood, Korean setting, Korean people, no text, no letters, no logos, photorealistic photo, natural soft light, 35mm, shallow depth of field",
+    "alt": "넓은 방에서 음악에 맞춰 가볍게 움직이는 어르신들",
+    "out": "/templates/care-silver/img/prog-exercise.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/638c4354-0e58-4b0f-bd20-0b0ab28e1792/image-studio-638c4354-0e58-4b0f-bd20-0b0ab28e1792-1.png",
+    "cost": 97
+  },
+  {
+    "id": "prog-digital",
+    "src": "https://images.unsplash.com/photo-1786912029670-a3361977ab4f?auto=format&fit=crop&w=720&h=480&q=72",
+    "ratio": "3:2",
+    "prompt": "Elderly Korean woman on a bench learning to use a smartphone, a younger instructor pointing at the screen, park-side community center, Korean setting, Korean people, no text, no letters, no logos, photorealistic photo, natural soft light, 35mm, shallow depth of field",
+    "alt": "정원 벤치에 앉아 스마트폰을 보는 어르신",
+    "out": "/templates/care-silver/img/prog-digital.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/22f33d11-2e00-4fc3-a27c-9f8acae4acf6/image-studio-22f33d11-2e00-4fc3-a27c-9f8acae4acf6-1.png",
+    "cost": 98
+  },
+  {
+    "id": "gal-1",
+    "src": "https://images.unsplash.com/photo-1773227060944-dc7b00b09ae2?auto=format&fit=crop&w=900&h=900&q=72",
+    "ratio": "1:1",
+    "prompt": "Korean seniors raising hands together during a sing-along hand exercise in a community room, candid moment, Korean setting, Korean people, no text, no letters, no logos, photorealistic photo, natural soft light, 35mm, shallow depth of field",
+    "alt": "함께 손을 들고 활동에 참여하는 어르신들",
+    "out": "/templates/care-silver/img/gal-1.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/268ef80e-0532-4ee7-9b7c-a7e4181b23d0/image-studio-268ef80e-0532-4ee7-9b7c-a7e4181b23d0-1.png",
+    "cost": 119
+  },
+  {
+    "id": "gal-2",
+    "src": "https://images.unsplash.com/photo-1795918038076-aab5f71d35d1?auto=format&fit=crop&w=600&h=450&q=70",
+    "ratio": "4:3",
+    "prompt": "Close-up of elderly Korean hands painting on a small canvas with a brush, watercolor art class, Korean setting, Korean people, no text, no letters, no logos, photorealistic photo, natural soft light, 35mm, shallow depth of field",
+    "alt": "작은 캔버스에 붓으로 색을 칠하는 손",
+    "out": "/templates/care-silver/img/gal-2.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/695ca761-895d-494f-a8c3-cba65dbf253e/image-studio-695ca761-895d-494f-a8c3-cba65dbf253e-1.png",
+    "cost": 97
+  },
+  {
+    "id": "gal-3",
+    "src": "https://images.unsplash.com/photo-1779518084170-1b49c71d41ea?auto=format&fit=crop&w=600&h=450&q=70",
+    "ratio": "4:3",
+    "prompt": "Elderly Korean woman with a hoe working in a small community garden plot, sunny day, Korean setting, Korean people, no text, no letters, no logos, photorealistic photo, natural soft light, 35mm, shallow depth of field",
+    "alt": "괭이로 텃밭을 가꾸는 어르신",
+    "out": "/templates/care-silver/img/gal-3.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/5185ea52-2cde-4f2c-9068-b39ed743359e/image-studio-5185ea52-2cde-4f2c-9068-b39ed743359e-1.png",
+    "cost": 97
+  },
+  {
+    "id": "gal-4",
+    "src": "https://images.unsplash.com/photo-1786158284809-b630a395f915?auto=format&fit=crop&w=1000&h=450&q=70",
+    "ratio": "16:9",
+    "prompt": "Elderly Korean hands writing their name neatly with a pencil on paper at a classroom desk, close-up, Korean setting, Korean people, no text, no letters, no logos, photorealistic photo, natural soft light, 35mm, shallow depth of field",
+    "alt": "종이에 연필로 글씨를 쓰는 어르신 손",
+    "out": "/templates/care-silver/img/gal-4.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/65400904-519f-4ec7-907a-6d21f26f58bd/image-studio-65400904-519f-4ec7-907a-6d21f26f58bd-1.png",
+    "cost": 97
+  },
+  {
+    "id": "gal-5",
+    "src": "https://images.unsplash.com/photo-1778174903051-0b15d54bb451?auto=format&fit=crop&w=600&h=450&q=70",
+    "ratio": "4:3",
+    "prompt": "Smiling elderly Korean woman wearing a paper party hat at a small birthday celebration in a classroom, Korean setting, Korean people, no text, no letters, no logos, photorealistic photo, natural soft light, 35mm, shallow depth of field",
+    "alt": "환하게 웃는 어르신",
+    "out": "/templates/care-silver/img/gal-5.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/55e60cbf-79cf-43b0-994d-3dbd4db5e336/image-studio-55e60cbf-79cf-43b0-994d-3dbd4db5e336-1.png",
+    "cost": 97
+  },
+  {
+    "id": "gal-6",
+    "src": "https://images.unsplash.com/photo-1773227060422-ee506b865417?auto=format&fit=crop&w=600&h=450&q=70",
+    "ratio": "4:3",
+    "prompt": "Elderly Korean woman holding hands with a caregiver and dancing gently to music in a community room, Korean setting, Korean people, no text, no letters, no logos, photorealistic photo, natural soft light, 35mm, shallow depth of field",
+    "alt": "선생님과 손을 맞잡고 음악에 맞춰 움직이는 어르신",
+    "out": "/templates/care-silver/img/gal-6.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/c1c5a173-3942-4043-a6cc-28c9a227067a/image-studio-c1c5a173-3942-4043-a6cc-28c9a227067a-1.png",
+    "cost": 97
+  },
+  {
+    "id": "family",
+    "src": "https://images.unsplash.com/photo-1775049728396-d641f91f6c62?auto=format&fit=crop&w=1000&h=800&q=72",
+    "ratio": "5:4",
+    "prompt": "Close-up of an elderly Korean person hands resting gently on top of an adult child hands on a blue cloth, warm intimate mood, Korean setting, Korean people, no text, no letters, no logos, photorealistic photo, natural soft light, 35mm, shallow depth of field",
+    "alt": "파란 천 위에 포개진 어르신의 두 손",
+    "out": "/templates/care-silver/img/family.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/34eaca33-57c3-4067-b74d-d28c7fc75686/image-studio-34eaca33-57c3-4067-b74d-d28c7fc75686-1.png",
+    "cost": 97
+  }
+]

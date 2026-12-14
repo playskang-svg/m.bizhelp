@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ssl 인증서 갱신 방법과 갱신을 놓치는 흔한 이유 5가지 | 비즈헬프 웹솔루션</title>
+<meta name="description" content="ssl 인증서 갱신을 자동 갱신과 수동 갱신으로 나눠 진행 방법을 정리하고, 담당자 퇴사·카드 만료처럼 갱신을 놓치는 흔한 이유와 막는 법을 알려 드려요.">
+<link rel="canonical" href="https://m.bizhelp.kr/posts/ssl-certificate-renewal/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="비즈헬프 웹솔루션">
+<meta property="og:title" content="ssl 인증서 갱신 방법과 갱신을 놓치는 흔한 이유 5가지">
+<meta property="og:description" content="ssl 인증서 갱신을 자동 갱신과 수동 갱신으로 나눠 진행 방법을 정리하고, 담당자 퇴사·카드 만료처럼 갱신을 놓치는 흔한 이유와 막는 법을 알려 드려요.">
+<meta property="og:url" content="https://m.bizhelp.kr/posts/ssl-certificate-renewal/">
+<meta property="og:image" content="https://m.bizhelp.kr/img/posts/ssl-certificate-renewal.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="비즈헬프 웹솔루션 블로그" href="https://m.bizhelp.kr/posts/rss.xml">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/posts.css?v=2">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"BlogPosting","headline":"ssl 인증서 갱신 방법과 갱신을 놓치는 흔한 이유 5가지","description":"ssl 인증서 갱신을 자동 갱신과 수동 갱신으로 나눠 진행 방법을 정리하고, 담당자 퇴사·카드 만료처럼 갱신을 놓치는 흔한 이유와 막는 법을 알려 드려요.","datePublished":"2026-12-11","dateModified":"2026-12-11","image":"https://m.bizhelp.kr/img/posts/ssl-certificate-renewal.jpg","mainEntityOfPage":"https://m.bizhelp.kr/posts/ssl-certificate-renewal/","keywords":"ssl 인증서 갱신, ssl 갱신 방법, 인증서 만료, ssl 자동 갱신, 인증서 재발급","author":{"@type":"Organization","name":"비즈헬프 웹솔루션"},"publisher":{"@type":"Organization","name":"애드블스","url":"https://bizhelp.kr/"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"갱신하면 주소나 홈페이지 내용이 바뀌나요?","acceptedAnswer":{"@type":"Answer","text":"아니요. 인증서만 새것으로 바뀌고 주소와 내용은 그대로예요. 방문자는 차이를 느끼지 못해요."}},{"@type":"Question","name":"만료되고 나서 갱신해도 되나요?","acceptedAnswer":{"@type":"Answer","text":"가능은 하지만 만료된 동안 방문자는 경고 화면을 보게 돼요. 만료 전에 갱신하는 게 원칙이에요."}},{"@type":"Question","name":"갱신 알림 메일은 누구에게 가나요?","acceptedAnswer":{"@type":"Answer","text":"인증서나 호스팅을 신청할 때 적은 연락처로 가요. 그 메일이 퇴사자나 대행사 주소라면 지금 바로 회사 공용 메일로 바꿔 두세요."}}]}]</script>
+</head>
+<body>
+<header class="ph-top"><div class="ph-in"><a class="ph-brand" href="/"><span class="ph-mark" aria-hidden="true"></span>비즈헬프 <span>웹솔루션</span></a>
+<nav aria-label="주요 메뉴"><a href="/posts/">블로그</a><a href="/#templates">템플릿</a><a href="/#sians">업체 시안</a><a href="/#price">가격</a><a class="ph-cta" href="/#contact">상담 신청</a></nav></div></header>
+<main class="post">
+<article>
+<p class="crumb"><a href="/posts/">블로그</a> · <a href="/posts/?cat=%ED%99%88%ED%8E%98%EC%9D%B4%EC%A7%80">홈페이지</a> · <time datetime="2026-12-11">2026.12.11</time></p>
+<h1>SSL 인증서 갱신, 왜 자꾸 놓칠까?</h1>
+<figure class="cover"><img src="/img/posts/ssl-certificate-renewal.jpg" width="1280" height="800" alt="달력에 표시된 인증서 만료일과 갱신 알림을 놓친 상황을 표현한 그림" fetchpriority="high"></figure>
+<p class="lede">어느 날 아침 "홈페이지가 위험하다고 떠요"라는 연락을 받고 확인해 보니 인증서가 어젯밤 만료돼 있었다면, 대부분 갱신 알림이 엉뚱한 곳으로 갔거나 자동 갱신이 조용히 실패한 경우예요. ssl 인증서 갱신은 방법보다 '누가 언제 챙기느냐'가 더 중요해요.</p>
+
+<h2>내 인증서는 어떤 갱신 방식일까</h2>
+<div class="tbl"><table>
+<thead><tr><th>방식</th><th>이런 곳에 많아요</th><th>사장님이 할 일</th></tr></thead>
+<tbody>
+<tr><td>완전 자동</td><td>무료 인증서를 쓰는 호스팅, 홈페이지 빌더</td><td>자동 갱신이 실제로 도는지 가끔 확인</td></tr>
+<tr><td>결제 후 자동 설치</td><td>유료 인증서를 호스팅에서 구매</td><td>결제 카드와 알림 메일 관리</td></tr>
+<tr><td>수동</td><td>인증서를 따로 사서 직접 올린 경우</td><td>재발급·설치를 매번 직접 또는 업체에 요청</td></tr>
+</tbody></table></div>
+
+<h2>갱신을 놓치는 흔한 이유 5가지</h2>
+<ol>
+<li><b>알림 메일이 퇴사자에게 간다</b> · 처음 만든 직원이나 대행사 메일이 그대로 남아 있는 경우예요.</li>
+<li><b>자동 결제 카드가 만료됐다</b> · 결제가 실패하면 자동 갱신도 멈춰요.</li>
+<li><b>DNS나 서버를 바꿨다</b> · 무료 인증서는 도메인 확인 과제를 자동으로 통과해야 갱신되는데, 주소 연결을 바꾸면 이 과정이 실패할 수 있어요.</li>
+<li><b>갱신은 했는데 설치를 안 했다</b> · 새 인증서를 받아 놓고 서버에 올리지 않아 기존 인증서가 그대로 만료돼요.</li>
+<li><b>주기가 짧아진 걸 몰랐다</b> · 2026년 3월 15일 이후 발급 인증서는 최대 200일이라, '1년에 한 번'이라는 기억이 더는 맞지 않아요.</li>
+</ol>
+
+<h2>갱신 진행 순서</h2>
+<h3>자동 갱신이라면</h3>
+<ol>
+<li>호스팅 관리 화면의 SSL 메뉴에서 자동 갱신이 켜져 있는지 봐요.</li>
+<li>현재 인증서 만료일을 확인하고, 만료일이 한 번 지나간 뒤 새 날짜로 바뀌었는지 확인해요.</li>
+<li>Let's Encrypt는 2027년 2월 10일부터 기본 유효 기간이 64일로 바뀌니, 직접 운영 서버라면 갱신 시점을 고정 날짜가 아니라 기간의 약 3분의 2 지점으로 맞추라고 안내해요.</li>
+</ol>
+<h3>수동 갱신이라면</h3>
+<ol>
+<li>만료일 한 달 전쯤 판매처에서 재발급(갱신)을 신청해요.</li>
+<li>도메인 소유 확인을 다시 해요.</li>
+<li>새 인증서와 중간 인증서를 서버에 설치해요.</li>
+<li>브라우저에서 유효 기간이 새 날짜로 바뀌었는지 확인해요. 만료일 보는 법은 <a href="/posts/ssl-expiry-date-check/">SSL 인증서 만료일 보는 법</a>에 있어요.</li>
+</ol>
+
+<h2>다음에 안 놓치려면</h2>
+<ul>
+<li>인증서·도메인·호스팅 연락처를 회사 공용 메일로 바꿔요.</li>
+<li>만료일을 회사 공용 캘린더에 넣고 한 달 전, 일주일 전 알림을 걸어요.</li>
+<li>관리 계정 정보를 한 사람만 알지 않게 정리해요. 계정 관리 요령은 <a href="/posts/admin-password-security/">홈페이지 관리자 비밀번호 관리 글</a>에 있어요.</li>
+<li>가능하면 자동 갱신 구조로 옮겨요. 유효 기간이 계속 짧아지고 있어서 수동 관리의 부담이 커지고 있어요.</li>
+</ul>
+
+<h2>이미 만료됐다면 응급 대응</h2>
+<ol>
+<li><b>원인 확인</b> · 호스팅 관리 화면에서 결제 실패인지, 자동 갱신 실패인지, 발급은 됐는데 설치가 안 된 건지 봐요.</li>
+<li><b>재발급·설치</b> · 결제를 다시 하거나 자동 갱신을 다시 실행해요. 혼자 어렵다면 호스팅 고객센터에 '인증서 만료로 접속 경고'라고 정확히 말하면 빨라요.</li>
+<li><b>모든 주소 확인</b> · www 유무, 하위 주소까지 경고가 사라졌는지 확인해요.</li>
+<li><b>고객 안내</b> · 경고를 본 거래처가 있다면 해결됐다고 짧게 알려 주세요. 한 번 경고를 본 사람은 다시 들어오길 머뭇거려요.</li>
+<li><b>재발 방지</b> · 연락처와 결제 수단을 정리하고, 다음 만료일을 캘린더에 넣어요.</li>
+</ol>
+<p>인증서 오류가 만료 때문인지 다른 이유인지 헷갈린다면, 크롬 경고 화면 아래의 오류 코드를 보세요. 날짜 관련 코드(NET::ERR_CERT_DATE_INVALID)가 보이고 여러 기기에서 똑같다면 만료일 가능성이 커요.</p>
+
+<h2>결론</h2>
+<div class="sumbox">✅ 인증서 갱신을 놓치는 건 대개 기술 문제보다 연락처와 결제 관리 문제예요. 알림 메일을 공용 주소로 바꾸고, 자동 갱신이 실제로 도는지 확인해 두세요.</div>
+
+<p class="cta"><a class="btn" href="/#seo-check">우리 홈페이지 무료 점검</a><a class="btn line" href="/posts/connection-not-private-site-owner/">인증서 오류, 운영자가 고치는 법</a></p>
+
+<h2>참고 자료</h2>
+<ul class="src">
+<li><a href="https://cabforum.org/working-groups/server/baseline-requirements/requirements/" rel="noopener" target="_blank">CA/Browser Forum: TLS Baseline Requirements 6.3.2</a></li>
+<li><a href="https://letsencrypt.org/2026/10/07/64-day-certs.html" rel="noopener" target="_blank">Let's Encrypt: 64-Day Certificate Lifetimes Coming Feb 2027</a></li>
+<li><a href="https://letsencrypt.org/docs/faq/" rel="noopener" target="_blank">Let's Encrypt FAQ</a></li>
+</ul>
+
+<section class="faq"><h2>자주 묻는 질문</h2><details><summary>갱신하면 주소나 홈페이지 내용이 바뀌나요?</summary><p>아니요. 인증서만 새것으로 바뀌고 주소와 내용은 그대로예요. 방문자는 차이를 느끼지 못해요.</p></details><details><summary>만료되고 나서 갱신해도 되나요?</summary><p>가능은 하지만 만료된 동안 방문자는 경고 화면을 보게 돼요. 만료 전에 갱신하는 게 원칙이에요.</p></details><details><summary>갱신 알림 메일은 누구에게 가나요?</summary><p>인증서나 호스팅을 신청할 때 적은 연락처로 가요. 그 메일이 퇴사자나 대행사 주소라면 지금 바로 회사 공용 메일로 바꿔 두세요.</p></details></section>
+<aside class="free-box"><p class="free-k">SEO 최적화 웹사이트, 무료 제작</p><p>검색에 잘 걸리게 짜인 우리 업체 소개 페이지를 무료로 먼저 만들어 보세요. 업체 정보와 사진만 넣으면 돼요.</p><a class="btn" href="/free">무료로 만들기</a></aside>
+<nav class="more" aria-label="다른 글"><h2>함께 보면 좋은 글</h2><ul><li><a href="/posts/homepage-copyright-fine/">홈페이지 저작권 내용증명을 받았을 때: 벌금 걱정 전에 확인할 순서</a></li><li><a href="/posts/homepage-content-prepare/">홈페이지 제작 준비물, 맡기기 전에 챙길 자료 목록 (로고·사진·소개 문구)</a></li><li><a href="/posts/homepage-contact-form/">홈페이지 문의 폼, 항목은 몇 개가 좋을까? 줄일수록 문의가 늘어나는 이유</a></li><li><a href="/posts/homepage-builder-compare/">아임웹 윅스 비교, 워드프레스까지: 홈페이지 빌더 고르는 5가지 기준</a></li></ul></nav>
+</article>
+</main>
+<footer class="ph-foot"><div class="ph-in"><p>운영 애드블스 · 대표 박서희 · 사업자등록번호 479-93-02093</p><p><a href="/terms">이용약관</a> · <a href="/privacy">개인정보처리방침</a> · <a href="https://bizhelp.kr/">bizhelp.kr</a></p></div></footer>
+</body>
+</html>

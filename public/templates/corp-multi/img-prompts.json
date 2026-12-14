@@ -1,0 +1,92 @@
+[
+  {
+    "id": "hero",
+    "src": "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1600&h=1100&q=70",
+    "ratio": "4:5",
+    "prompt": "Korean female engineer in a navy work uniform and safety glasses inspecting a 5-axis CNC machining center inside a clean precision parts factory in Gyeonggi-do, Korea, metal coolant mist, blue-gray industrial tones with warm orange accent light, photorealistic, natural light, no text, no logos, no watermark",
+    "alt": "정밀 가공 설비를 점검하는 엔지니어",
+    "out": "/templates/corp-multi/img/hero.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/7c990116-8198-4f42-8961-bb9949daaac5/image-studio-7c990116-8198-4f42-8961-bb9949daaac5-1.png",
+    "cost": 98
+  },
+  {
+    "id": "cnc",
+    "src": "https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=900&h=640&q=70",
+    "ratio": "16:10",
+    "prompt": "Close-up of a CNC milling tool cutting an aluminum block with coolant spray and fine metal chips, precision machining in a Korean factory, shallow depth of field, photorealistic, natural light, no text, no logos, no watermark",
+    "alt": "CNC 가공 중인 금속 부품",
+    "out": "/templates/corp-multi/img/cnc.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/5aa0020a-62a3-4031-bb58-b3f6d36a3da4/image-studio-5aa0020a-62a3-4031-bb58-b3f6d36a3da4-1.png",
+    "cost": 97
+  },
+  {
+    "id": "line",
+    "src": "https://images.unsplash.com/photo-1565043666747-69f6646db940?auto=format&fit=crop&w=900&h=640&q=70",
+    "ratio": "16:10",
+    "prompt": "Automated mass production line in a Korean metal parts factory, rows of CNC machines and robotic arms, Korean workers in uniforms monitoring, bright clean interior, photorealistic, natural light, no text, no logos, no watermark",
+    "alt": "부품 양산 라인",
+    "out": "/templates/corp-multi/img/line.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/980d2905-1fcb-4ba3-aafd-4a6c65fde3fe/image-studio-980d2905-1fcb-4ba3-aafd-4a6c65fde3fe-1.png",
+    "cost": 97
+  },
+  {
+    "id": "tech",
+    "src": "https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?auto=format&fit=crop&w=900&h=640&q=70",
+    "ratio": "16:10",
+    "prompt": "Korean technician assembling precision metal components at a clean workbench with gloves and torque driver, organized parts trays, photorealistic, natural light, no text, no logos, no watermark",
+    "alt": "조립과 검사를 진행하는 작업자",
+    "out": "/templates/corp-multi/img/tech.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/031e25b8-2936-44f3-b745-eae514f6397a/image-studio-031e25b8-2936-44f3-b745-eae514f6397a-1.png",
+    "cost": 97
+  },
+  {
+    "id": "qc",
+    "src": "https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=900&h=640&q=70",
+    "ratio": "5:4",
+    "prompt": "Korean quality engineer measuring a machined metal part on a coordinate measuring machine (CMM) in a quality control room, granite table, focused expression, photorealistic, natural light, no text, no logos, no watermark",
+    "alt": "측정 장비로 부품을 검사하는 모습",
+    "out": "/templates/corp-multi/img/qc.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/1d6f6350-c8e5-4dba-b65b-6c804f570e62/image-studio-1d6f6350-c8e5-4dba-b65b-6c804f570e62-1.png",
+    "cost": 97
+  },
+  {
+    "id": "plant",
+    "src": "https://images.unsplash.com/photo-1513828583688-c52646db42da?auto=format&fit=crop&w=1400&h=800&q=70",
+    "ratio": "21:8",
+    "prompt": "Wide shot of a tidy modern precision machining factory floor in Korea, long rows of CNC machines, yellow safety lines on gray epoxy floor, high ceiling lights, photorealistic, natural light, no text, no logos, no watermark",
+    "alt": "정돈된 공장 내부 설비",
+    "out": "/templates/corp-multi/img/plant.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/986a36c9-b276-4565-b53c-2dd73f232822/image-studio-986a36c9-b276-4565-b53c-2dd73f232822-1.png",
+    "cost": 97
+  },
+  {
+    "id": "office",
+    "src": "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1000&h=1200&q=70",
+    "ratio": "16:9",
+    "prompt": "Exterior of a modern mid-size Korean manufacturing company headquarters building with glass facade next to a factory, industrial complex in Gyeonggi-do, blue sky, photorealistic, natural light, no text, no logos, no watermark",
+    "alt": "회사 사옥 외관",
+    "out": "/templates/corp-multi/img/office.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/3901dc00-83e9-49ad-9fb0-ac10a3d11e92/image-studio-3901dc00-83e9-49ad-9fb0-ac10a3d11e92-1.png",
+    "cost": 97
+  },
+  {
+    "id": "ceo",
+    "src": "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=900&h=700&q=70",
+    "ratio": "4:5",
+    "prompt": "Middle-aged Korean CEO in a business suit discussing with two Korean engineers holding technical drawings in a bright meeting room of a manufacturing company, natural candid moment, photorealistic, natural light, no text, no logos, no watermark",
+    "alt": "회의실에서 대화하는 임직원",
+    "out": "/templates/corp-multi/img/ceo.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/0dde908b-9169-42b6-88cb-7ea85072d971/image-studio-0dde908b-9169-42b6-88cb-7ea85072d971-1.png",
+    "cost": 97
+  },
+  {
+    "id": "meet",
+    "src": "https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&w=1000&h=700&q=70",
+    "ratio": "16:9",
+    "prompt": "Korean B2B sales engineer reviewing technical drawings with a client on a tablet at a meeting table in a factory office, friendly professional atmosphere, photorealistic, natural light, no text, no logos, no watermark",
+    "alt": "도면을 함께 검토하는 상담 장면",
+    "out": "/templates/corp-multi/img/meet.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/bdd2a63e-ad6a-4ed2-9b3e-df80d33996d2/image-studio-bdd2a63e-ad6a-4ed2-9b3e-df80d33996d2-1.png",
+    "cost": 97
+  }
+]

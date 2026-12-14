@@ -1,0 +1,150 @@
+[
+  {
+    "id": "hero",
+    "src": "https://images.unsplash.com/photo-1572116469696-31de0f17cc34?auto=format&fit=crop&w=1920&q=65",
+    "ratio": "16:9",
+    "prompt": "Korean bartender crafting a smoky whiskey cocktail at a dark wine bar lined with bookshelves, amber backlit bottles, cinematic moody lighting, photorealistic editorial photography, set in South Korea, any people are Korean, no text, no letters, no logos, no watermark",
+    "alt": "칵테일을 만드는 바텐더",
+    "file": "index.html",
+    "out": "/templates/p-bar/img/hero.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/87a11526-2cff-4bd8-9008-65c19508f078/image-studio-87a11526-2cff-4bd8-9008-65c19508f078-1.png",
+    "cost": 97
+  },
+  {
+    "id": "hero-video",
+    "type": "video",
+    "src": "https://videos.pexels.com/video-files/7608912/7608912-hd_1280_720_25fps.mp4",
+    "from": "hero",
+    "ratio": "16:9",
+    "prompt": "Slow orbit around the glass as smoke spills over the rim, 5 seconds, shallow depth of field, amber light"
+  },
+  {
+    "id": "about-1",
+    "src": "https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=900&q=70",
+    "ratio": "4:5",
+    "prompt": "Interior of a cozy Seoul wine bar with bookshelves, warm pendant lights, leather bar stools, night, photorealistic editorial photography, set in South Korea, any people are Korean, no text, no letters, no logos, no watermark",
+    "alt": "바 내부",
+    "file": "index.html",
+    "out": "/templates/p-bar/img/about-1.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/3877aa62-88b3-42bb-9fa4-9ea8b90898ec/image-studio-3877aa62-88b3-42bb-9fa4-9ea8b90898ec-1.png",
+    "cost": 97
+  },
+  {
+    "id": "about-2",
+    "src": "https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=700&q=70",
+    "ratio": "4:3",
+    "prompt": "Korean friends clinking red wine glasses at a wooden table, faces out of focus, warm light, photorealistic editorial photography, set in South Korea, any people are Korean, no text, no letters, no logos, no watermark",
+    "alt": "와인 건배",
+    "file": "index.html",
+    "out": "/templates/p-bar/img/about-2.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/227b42e2-07cc-4c95-9142-97705999bebf/image-studio-227b42e2-07cc-4c95-9142-97705999bebf-1.png",
+    "cost": 97
+  },
+  {
+    "id": "hz-1",
+    "src": "https://images.unsplash.com/photo-1543007630-9710e4a00a20?auto=format&fit=crop&w=700&q=65",
+    "ratio": "3:4",
+    "prompt": "Back bar wall full of bottles with warm pendant lighting, empty stools, photorealistic editorial photography, set in South Korea, any people are Korean, no text, no letters, no logos, no watermark",
+    "alt": "백바",
+    "file": "index.html",
+    "out": "/templates/p-bar/img/hz-1.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/937ec6df-5fa1-4fe9-8d9b-24ae56257867/image-studio-937ec6df-5fa1-4fe9-8d9b-24ae56257867-1.png",
+    "cost": 97
+  },
+  {
+    "id": "hz-2",
+    "src": "https://images.unsplash.com/photo-1470337458703-46ad1756a187?auto=format&fit=crop&w=700&q=65",
+    "ratio": "3:4",
+    "prompt": "Bartender pouring a cocktail over a large ice cube, close-up, photorealistic editorial photography, set in South Korea, any people are Korean, no text, no letters, no logos, no watermark",
+    "alt": "칵테일 따르기",
+    "file": "index.html",
+    "out": "/templates/p-bar/img/hz-2.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/276fa5e0-2223-4236-919b-fc170a4c551f/image-studio-276fa5e0-2223-4236-919b-fc170a4c551f-1.png",
+    "cost": 97
+  },
+  {
+    "id": "hz-3",
+    "src": "https://images.unsplash.com/photo-1506377247377-2a5b3b417ebb?auto=format&fit=crop&w=700&q=65",
+    "ratio": "3:4",
+    "prompt": "A glass of white wine on a window ledge with blurred Seoul night street lights, photorealistic editorial photography, set in South Korea, any people are Korean, no text, no letters, no logos, no watermark",
+    "alt": "창가 와인",
+    "file": "index.html",
+    "out": "/templates/p-bar/img/hz-3.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/df4d5051-5236-4b7c-94d9-77b6fc93bf8f/image-studio-df4d5051-5236-4b7c-94d9-77b6fc93bf8f-1.png",
+    "cost": 97
+  },
+  {
+    "id": "hz-4",
+    "src": "https://images.unsplash.com/photo-1566417713940-fe7c737a9ef2?auto=format&fit=crop&w=700&q=65",
+    "ratio": "3:4",
+    "prompt": "Signature cocktail under purple neon light on a marble bar, photorealistic editorial photography, set in South Korea, any people are Korean, no text, no letters, no logos, no watermark",
+    "alt": "시그니처 칵테일",
+    "file": "index.html",
+    "out": "/templates/p-bar/img/hz-4.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/b74ab3b9-f62d-492f-88b6-0142fdd238ab/image-studio-b74ab3b9-f62d-492f-88b6-0142fdd238ab-1.png",
+    "cost": 97
+  },
+  {
+    "id": "hz-5",
+    "src": "https://images.unsplash.com/photo-1575444758702-4a6b9222336e?auto=format&fit=crop&w=700&q=65",
+    "ratio": "3:4",
+    "prompt": "Small jazz trio performing in a dim bar, Korean audience silhouettes, red light, photorealistic editorial photography, set in South Korea, any people are Korean, no text, no letters, no logos, no watermark",
+    "alt": "재즈 나이트",
+    "file": "index.html",
+    "out": "/templates/p-bar/img/hz-5.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/c0fed774-e9c8-493b-9f9a-b58e743619a0/image-studio-c0fed774-e9c8-493b-9f9a-b58e743619a0-1.png",
+    "cost": 97
+  },
+  {
+    "id": "hz-6",
+    "src": "https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=700&q=65",
+    "ratio": "3:4",
+    "prompt": "Old fashioned whisky cocktail on a dark wooden bar, single spotlight, photorealistic editorial photography, set in South Korea, any people are Korean, no text, no letters, no logos, no watermark",
+    "alt": "위스키 칵테일",
+    "file": "index.html",
+    "out": "/templates/p-bar/img/hz-6.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/c384c282-02b5-43e0-85a2-c88ed3f0dff3/image-studio-c384c282-02b5-43e0-85a2-c88ed3f0dff3-1.png",
+    "cost": 97
+  },
+  {
+    "id": "scrub-poster",
+    "src": "https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=1600&q=60",
+    "ratio": "16:9",
+    "prompt": "Sommelier pouring red wine into a large glass, dark background, rim light, photorealistic editorial photography, set in South Korea, any people are Korean, no text, no letters, no logos, no watermark",
+    "alt": "와인 따르기",
+    "file": "index.html",
+    "out": "/templates/p-bar/img/scrub-poster.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/47cb3615-b938-49a4-ba9e-82d2c8b6c2e8/image-studio-47cb3615-b938-49a4-ba9e-82d2c8b6c2e8-1.png",
+    "cost": 97
+  },
+  {
+    "id": "scrub-video",
+    "type": "video",
+    "src": "https://videos.pexels.com/video-files/5498730/5498730-hd_1280_720_25fps.mp4",
+    "from": "scrub-poster",
+    "ratio": "16:9",
+    "prompt": "From the poster frame: 5 second slow-motion pour of red wine filling the glass, camera slowly rising"
+  },
+  {
+    "id": "reserve",
+    "src": "https://images.unsplash.com/photo-1572116469696-31de0f17cc34?auto=format&fit=crop&w=900&q=65",
+    "ratio": "4:5",
+    "prompt": "Empty bar counter seats with warm backlit shelves, ready for evening service, photorealistic editorial photography, set in South Korea, any people are Korean, no text, no letters, no logos, no watermark",
+    "alt": "바 좌석",
+    "file": "index.html",
+    "out": "/templates/p-bar/img/reserve.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/2e6eb79c-489f-4f4f-b55e-793d15446d9b/image-studio-2e6eb79c-489f-4f4f-b55e-793d15446d9b-1.png",
+    "cost": 97
+  },
+  {
+    "id": "map-bg",
+    "src": "https://images.unsplash.com/photo-1517457373958-b7bdd4587205?auto=format&fit=crop&w=900&q=50",
+    "ratio": "16:9",
+    "prompt": "Narrow Seoul alley at night with a small basement bar entrance and warm sign light (no readable text), photorealistic editorial photography, set in South Korea, any people are Korean, no text, no letters, no logos, no watermark",
+    "alt": "바 입구 골목",
+    "file": "index.html",
+    "out": "/templates/p-bar/img/map-bg.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/5aedf33d-000a-4ef2-946d-0716701470cf/image-studio-5aedf33d-000a-4ef2-946d-0716701470cf-1.png",
+    "cost": 97
+  }
+]

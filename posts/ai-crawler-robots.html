@@ -1,0 +1,62 @@
+<!--{
+"slug": "ai-crawler-robots",
+"title": "AI 검색로봇 허용, robots.txt에서 GPTBot·OAI-SearchBot·Google-Extended 구분하기",
+"h1": "AI 크롤러, robots.txt에서 어떻게 나눌까",
+"desc": "GPTBot, OAI-SearchBot, ChatGPT-User, Google-Extended, Googlebot이 각각 무엇을 하는지 공식 문서 기준으로 비교하고, 검색 노출은 지키면서 AI 학습만 막는 robots.txt 예시를 정리했어요.",
+"keywords": ["AI 검색로봇 허용", "robots.txt AI 크롤러", "Google-Extended", "GPTBot", "OAI-SearchBot"],
+"cats": ["GEO"],
+"date": "2026-12-11",
+"cover": "/img/posts/ai-crawler-robots.jpg",
+"coverAlt": "여러 로봇이 홈페이지 입구에서 출입 명단을 확인받는 그림",
+"coverText": "AI 크롤러,\n누구를 들일까",
+"faq": [["Google-Extended를 막으면 AI 개요에서도 빠지나요?", "구글 문서상 Google-Extended는 구글 검색 포함 여부와 순위에 영향을 주지 않아요. AI 개요는 검색 기능이라 Google-Extended와 별개로 다뤄져요. 검색 쪽 표시 제어는 구글의 생성형 AI 제어 문서를 참고하세요."], ["네이버 로봇 이름은 무엇인가요?", "네이버 검색로봇은 Yeti예요. Yeti를 막으면 네이버 검색 전체에서 빠질 수 있으니 주의하세요."], ["robots.txt로 막으면 이미 학습된 내용도 지워지나요?", "robots.txt는 앞으로의 수집에 대한 요청이에요. 이미 수집된 데이터 처리에 관해서는 각 회사의 별도 정책을 확인해야 해요."]]
+}-->
+<p class="lede">"AI가 우리 글을 가져가는 건 싫은데, AI 검색에는 나오고 싶어요." 이런 고민이라면 로봇마다 하는 일이 다르다는 것부터 알면 돼요. 이름이 비슷해서 하나를 막으려다 검색 노출까지 막는 실수가 흔해요. 공식 문서 기준으로 정리했어요.</p>
+
+<h2>로봇별로 하는 일</h2>
+<div class="tbl"><table>
+<thead><tr><th>robots.txt 이름</th><th>회사</th><th>하는 일</th><th>막으면</th></tr></thead>
+<tbody>
+<tr><td>Googlebot</td><td>구글</td><td>구글 검색 색인 수집</td><td>구글 검색(AI 개요 포함)에서 빠짐</td></tr>
+<tr><td>Google-Extended</td><td>구글</td><td>제미나이 등 생성형 AI 모델 학습과 검색 외 그라운딩 사용 여부 제어</td><td>검색 포함·순위에는 영향 없음</td></tr>
+<tr><td>OAI-SearchBot</td><td>OpenAI</td><td>ChatGPT 검색 결과용 수집</td><td>ChatGPT 검색 답변에서 빠짐</td></tr>
+<tr><td>GPTBot</td><td>OpenAI</td><td>생성형 AI 모델 학습용 수집</td><td>학습 제외 의사 표시</td></tr>
+<tr><td>ChatGPT-User</td><td>OpenAI</td><td>사용자 요청 시 페이지 방문</td><td>사용자 요청이라 robots.txt가 적용되지 않을 수 있음</td></tr>
+</tbody></table></div>
+<p>구글 문서는 Google-Extended가 별도 크롤러가 아니라는 점도 밝혀요. 구글의 다른 크롤러가 페이지를 가져갈 때 Google-Extended 허용 여부를 기록하고, 막힌 페이지는 학습과 검색 외 그라운딩에 쓰지 않는 방식이에요.</p>
+
+<h2>목적별 robots.txt 예시</h2>
+<h3>검색은 모두 열고, AI 학습만 막기</h3>
+<div class="callout"><code>User-agent: GPTBot</code><br><code>Disallow: /</code><br><br><code>User-agent: Google-Extended</code><br><code>Disallow: /</code><br><br><code>User-agent: *</code><br><code>Allow: /</code></div>
+<p>이 설정은 Googlebot과 OAI-SearchBot을 막지 않아서 구글 검색과 ChatGPT 검색 노출은 그대로 두는 구성이에요.</p>
+<h3>모두 열기</h3>
+<p>특별한 사정이 없다면 아무 로봇도 막지 않는 기본 상태도 괜찮은 선택이에요. 작은 회사는 학습 데이터 걱정보다 노출 기회가 더 큰 경우가 많아요.</p>
+
+<h2>고친 뒤 확인하는 순서</h2>
+<ol>
+<li><code>우리도메인/robots.txt</code>를 열어 저장한 내용이 실제로 올라갔는지 봐요.</li>
+<li>구글 서치콘솔 <b>설정</b> → <b>robots.txt</b> 보고서에서 구글이 가져간 버전과 오류를 확인해요.</li>
+<li>네이버 서치어드바이저의 robots.txt 검증 도구로 Yeti가 막히지 않았는지 봐요. 방법은 <a href="/posts/naver-robots-check/">네이버 robots.txt 검증</a> 글에 있어요.</li>
+<li>호스팅·보안 서비스의 'AI 봇 차단' 기능이 켜져 있으면, robots.txt와 따로 로봇을 막을 수 있으니 설정을 맞춰요.</li>
+</ol>
+
+<h2>자주 하는 실수</h2>
+<ul>
+<li><b>대소문자와 철자</b> · 이름이 정확해야 해요. Google-Extended의 하이픈, OAI-SearchBot의 대문자를 확인하세요.</li>
+<li><b>전체 차단 한 줄</b> · <code>User-agent: *</code> 아래 <code>Disallow: /</code>는 모든 검색엔진을 막아요. 개발 중에 넣어 둔 걸 잊는 경우가 많아요.</li>
+<li><b>robots.txt를 보안으로 착각</b> · 규칙을 지키는 로봇에게 하는 요청일 뿐이에요. 비공개 자료는 로그인이나 비밀번호로 보호해야 해요.</li>
+</ul>
+<p>robots.txt 기본 문법은 <a href="/posts/robots-txt-meaning/">robots.txt 설정</a> 글에서 더 자세히 볼 수 있어요.</p>
+
+<h2>결론</h2>
+<div class="sumbox">✅ 검색 노출은 Googlebot과 OAI-SearchBot이, AI 학습은 Google-Extended와 GPTBot이 맡아요. 이름을 정확히 나눠 적으면 노출은 지키고 학습만 막을 수 있어요.</div>
+
+<p class="cta"><a class="btn" href="/#seo-check">우리 홈페이지 무료 점검</a><a class="btn line" href="/posts/chatgpt-search-company/">ChatGPT 검색 노출 보기</a></p>
+
+<h2>참고 자료</h2>
+<ul class="src">
+<li><a href="https://platform.openai.com/docs/bots" rel="noopener" target="_blank">OpenAI: Overview of OpenAI Crawlers</a></li>
+<li><a href="https://developers.google.com/crawling/docs/google-extended?hl=ko" rel="noopener" target="_blank">Google: Google-Extended 토큰 개요</a></li>
+<li><a href="https://developers.google.com/search/docs/crawling-indexing/google-common-crawlers?hl=ko" rel="noopener" target="_blank">Google: 일반 크롤러 목록</a></li>
+<li><a href="https://developers.google.com/search/docs/fundamentals/gen-ai-controls?hl=ko" rel="noopener" target="_blank">Google 검색 센터: 생성형 AI에 콘텐츠가 사용되는 방식 제어</a></li>
+</ul>

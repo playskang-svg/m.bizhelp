@@ -1,0 +1,14 @@
+{
+  "name": "m-bizhelp",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "deploy": "wrangler deploy",
+    "preview": "wrangler versions upload",
+    "test": "node --test scripts/free.test.mjs scripts/popbill.test.mjs",
+    "smoke": "node scripts/smoke-test.mjs"
+  },
+  "devDependencies": {
+    "wrangler": "4.173.1"
+  }
+}

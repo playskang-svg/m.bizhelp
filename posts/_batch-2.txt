@@ -1,0 +1,30 @@
+B|domain-search-available|도메인검색|쓰고 싶은 도메인이 비어 있는지 검색하는 법과 이미 있으면 할 일|홈페이지
+B|domain-connect-how|도메인 연결 방법|산 도메인을 홈페이지에 연결하는 법(네임서버·A레코드·CNAME)|홈페이지
+B|dns-propagation-time|도메인 연결 시간|도메인 연결 후 바로 안 열리는 이유(DNS 전파·TTL)와 기다리는 시간|홈페이지
+B|domain-expiry-check|도메인 만료일 확인 방법|도메인 만료일 확인 방법(WHOIS·등록업체)과 자동 연장 설정|홈페이지
+B|domain-expired-what-happens|도메인 만료|도메인이 만료되면 홈페이지·회사 메일에 생기는 일과 되살리는 기간|홈페이지
+B|domain-transfer-how|도메인 이전신청방법|도메인을 다른 등록업체로 옮기는 절차(잠금 해제·인증코드)|홈페이지
+B|domain-ownership-agency|도메인 소유자 확인|제작업체 명의로 등록된 회사 도메인, 우리 회사 명의로 되찾는 법|홈페이지
+B|free-domain-risk|무료도메인|무료 도메인·서브도메인으로 회사 홈페이지를 열 때의 한계|홈페이지
+B|subdomain-vs-subfolder|서브도메인 서브폴더 차이|blog.회사.com과 회사.com/blog 차이, 검색 노출 관점|SEO
+B|domain-email-setup|도메인 이메일 만들기|회사 도메인으로 이메일 주소 만드는 방법과 MX 레코드|홈페이지
+B|dns-record-types|DNS 레코드 종류|A·CNAME·MX·TXT 레코드가 각각 뭘 하는지, 사장님이 알아야 할 만큼만|홈페이지
+B|txt-record-verification|TXT 레코드 소유확인|서치콘솔 도메인 속성 소유확인용 TXT 레코드 넣는 법|SEO
+B|domain-renewal-price|도메인 갱신 비용|첫해 할인 뒤 갱신 비용이 오르는 구조와 미리 볼 것|홈페이지
+B|domain-change-seo|도메인 변경 검색 노출|도메인을 바꿀 때 검색 노출을 지키는 법(301 리디렉션·주소 변경 도구)|SEO
+B|naver-domain-link-smartplace|스마트플레이스 홈페이지 연결|네이버 스마트플레이스에 홈페이지 주소 넣는 곳과 주의할 점|마케팅,홈페이지
+C|hosting-meaning|호스팅이란|호스팅이란 무엇인지, 도메인과 호스팅 차이|홈페이지
+C|web-hosting-cost|웹호스팅비용|웹호스팅 비용 구간과 트래픽·용량 요금 구조|홈페이지
+C|free-hosting-limits|무료웹호스팅|무료 웹호스팅으로 회사 사이트를 운영할 때 생기는 문제|홈페이지
+C|hosting-company-choose|호스팅업체|호스팅업체 고를 때 볼 것 7가지(백업·SSL·지원·이전)|홈페이지
+C|shared-vs-cloud-hosting|클라우드 호스팅 차이|공유 호스팅·클라우드·정적 호스팅 차이, 작은 회사에 맞는 것|홈페이지
+C|static-site-hosting|정적 사이트 호스팅|정적 사이트가 빠르고 보안에 강한 이유와 한계|홈페이지,SEO
+C|hosting-expired-site-down|호스팅 만료|호스팅 만료로 홈페이지가 사라졌을 때 복구 순서|홈페이지
+C|server-error-500|500 에러|500 Internal Server Error 원인과 운영자가 할 일|홈페이지
+C|502-503-error|503 에러|502·503 에러 뜻과 일시 장애 vs 설정 문제 구분|홈페이지
+C|site-down-check|사이트 접속 안됨|우리 홈페이지가 안 열릴 때 나만 안 되는지 확인하는 법|홈페이지
+C|cdn-meaning|CDN 뜻|CDN이 뭐고 홈페이지 속도·안정성에 어떤 도움이 되는지|홈페이지,SEO
+C|homepage-backup-how|홈페이지 백업방법|홈페이지 백업 방법과 얼마나 자주 해야 하는지|홈페이지
+C|homepage-migration|홈페이지 이전|호스팅 옮길 때 깨지는 것들(이미지 경로·메일·SSL) 체크리스트|홈페이지
+C|wordpress-hosting|워드프레스 호스팅|워드프레스 호스팅 고를 때 볼 것과 비용|홈페이지
+C|cafe24-hosting-vs-builder|카페24 아임웹 차이|호스팅형과 빌더형(카페24·아임웹·윅스) 차이 비교|홈페이지

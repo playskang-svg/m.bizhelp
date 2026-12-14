@@ -1,0 +1,79 @@
+[
+  {
+    "id": "hero",
+    "src": "https://images.unsplash.com/photo-1586528116022-aeda1613c63d?auto=format&fit=crop&w=1600&h=900&q=72",
+    "ratio": "16:9",
+    "prompt": "Korean workers in safety vests walking through a large bright logistics warehouse aisle, wide shot, no text, no letters, no logos, no signage, photorealistic photo, natural light",
+    "alt": "물류 창고 통로를 오가는 작업자들",
+    "page": "index",
+    "out": "/templates/staff-multi/img/hero.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/7335a1cb-2f17-4f5d-bc43-762932def06c/image-studio-7335a1cb-2f17-4f5d-bc43-762932def06c-1.png",
+    "cost": 97
+  },
+  {
+    "id": "manager",
+    "src": "https://images.unsplash.com/photo-1680992046626-418f7e910589?auto=format&fit=crop&w=900&h=675&q=72",
+    "ratio": "4:3",
+    "prompt": "Korean site manager in a vest checking a tablet in a logistics center, coordinating staff, no text, no letters, no logos, no signage, photorealistic photo, natural light",
+    "alt": "물류센터에서 태블릿을 확인하는 관리자",
+    "page": "index",
+    "out": "/templates/staff-multi/img/manager.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/148be5f2-beee-4ea8-b524-3deea19be539/image-studio-148be5f2-beee-4ea8-b524-3deea19be539-1.png",
+    "cost": 97
+  },
+  {
+    "id": "f-dispatch",
+    "src": "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=800&h=500&q=72",
+    "ratio": "16:10",
+    "prompt": "Korean office staff working together in a bright meeting room, professional atmosphere, no text, no letters, no logos, no signage, photorealistic photo, natural light",
+    "alt": "회의실에서 대화하는 직원들",
+    "page": "service",
+    "out": "/templates/staff-multi/img/f-dispatch.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/0b4c300a-25d5-47f7-8f0c-bbd434ece00b/image-studio-0b4c300a-25d5-47f7-8f0c-bbd434ece00b-1.png",
+    "cost": 97
+  },
+  {
+    "id": "f-contract",
+    "src": "https://images.unsplash.com/photo-1589793463357-5fb813435467?auto=format&fit=crop&w=800&h=500&q=72",
+    "ratio": "16:10",
+    "prompt": "Korean factory workers on an assembly line packing products, organized and clean, no text, no letters, no logos, no signage, photorealistic photo, natural light",
+    "alt": "조립 라인에서 작업하는 사람들",
+    "page": "service",
+    "out": "/templates/staff-multi/img/f-contract.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/963f3c93-ecc9-45db-aa13-4f7ca22260f2/image-studio-963f3c93-ecc9-45db-aa13-4f7ca22260f2-1.png",
+    "cost": 97
+  },
+  {
+    "id": "f-facility",
+    "src": "https://images.unsplash.com/photo-1718152421680-d1580e843cc9?auto=format&fit=crop&w=800&h=500&q=72",
+    "ratio": "16:10",
+    "prompt": "Korean cleaning staff in a yellow vest operating a floor cleaning machine in a building lobby, no text, no letters, no logos, no signage, photorealistic photo, natural light",
+    "alt": "바닥 청소 장비를 다루는 작업자",
+    "page": "service",
+    "out": "/templates/staff-multi/img/f-facility.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/c3c2f7f2-7d2a-449d-8b9c-e955a5bdd7e1/image-studio-c3c2f7f2-7d2a-449d-8b9c-e955a5bdd7e1-1.png",
+    "cost": 97
+  },
+  {
+    "id": "job-team",
+    "src": "https://images.unsplash.com/photo-1760161306014-e2dcc13cbdf8?auto=format&fit=crop&w=900&h=560&q=72",
+    "ratio": "16:10",
+    "prompt": "Back view of two Korean workers in safety helmets and vests at an industrial site, no text, no letters, no logos, no signage, photorealistic photo, natural light",
+    "alt": "안전모를 쓴 작업자 두 명의 뒷모습",
+    "page": "job",
+    "out": "/templates/staff-multi/img/job-team.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/d9376386-5f72-4e2c-82da-efa618c0c070/image-studio-d9376386-5f72-4e2c-82da-efa618c0c070-1.png",
+    "cost": 97
+  },
+  {
+    "id": "office",
+    "src": "https://images.unsplash.com/photo-1497215842964-222b430dc094?auto=format&fit=crop&w=900&h=560&q=72",
+    "ratio": "16:10",
+    "prompt": "Modern Korean HR company office with a meeting room and counseling desk, bright and tidy, no text, no letters, no logos, no signage, photorealistic photo, natural light",
+    "alt": "회의실이 있는 사무실",
+    "page": "contact",
+    "out": "/templates/staff-multi/img/office.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/e5041309-5636-457c-8f30-8754006db9f3/image-studio-e5041309-5636-457c-8f30-8754006db9f3-1.png",
+    "cost": 97
+  }
+]

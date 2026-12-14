@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>URL 구조, 검색에 좋은 주소는 짧고 읽히게: 사장님이 정할 규칙 6가지 | 비즈헬프 웹솔루션</title>
+<meta name="description" content="URL 구조를 Google 문서 기준으로 정리했어요. 읽히는 단어, 하이픈 구분, 대소문자 통일, 불필요한 매개변수 줄이기, 한글 주소 쓸 때 주의점과 주소를 바꿀 때 할 일까지.">
+<link rel="canonical" href="https://m.bizhelp.kr/posts/url-structure-tips/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="비즈헬프 웹솔루션">
+<meta property="og:title" content="URL 구조, 검색에 좋은 주소는 짧고 읽히게: 사장님이 정할 규칙 6가지">
+<meta property="og:description" content="URL 구조를 Google 문서 기준으로 정리했어요. 읽히는 단어, 하이픈 구분, 대소문자 통일, 불필요한 매개변수 줄이기, 한글 주소 쓸 때 주의점과 주소를 바꿀 때 할 일까지.">
+<meta property="og:url" content="https://m.bizhelp.kr/posts/url-structure-tips/">
+<meta property="og:image" content="https://m.bizhelp.kr/img/posts/url-structure-tips.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="비즈헬프 웹솔루션 블로그" href="https://m.bizhelp.kr/posts/rss.xml">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/posts.css?v=2">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"BlogPosting","headline":"URL 구조, 검색에 좋은 주소는 짧고 읽히게: 사장님이 정할 규칙 6가지","description":"URL 구조를 Google 문서 기준으로 정리했어요. 읽히는 단어, 하이픈 구분, 대소문자 통일, 불필요한 매개변수 줄이기, 한글 주소 쓸 때 주의점과 주소를 바꿀 때 할 일까지.","datePublished":"2026-12-11","dateModified":"2026-12-11","image":"https://m.bizhelp.kr/img/posts/url-structure-tips.jpg","mainEntityOfPage":"https://m.bizhelp.kr/posts/url-structure-tips/","keywords":"URL 구조, SEO URL, 검색 친화 주소, 한글 URL, URL 하이픈 밑줄","author":{"@type":"Organization","name":"비즈헬프 웹솔루션"},"publisher":{"@type":"Organization","name":"애드블스","url":"https://bizhelp.kr/"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"이미 있는 페이지 주소를 예쁘게 바꿔도 되나요?","acceptedAnswer":{"@type":"Answer","text":"바꿀 수는 있지만 옛 주소에서 새 주소로 301 리디렉션을 꼭 걸어야 해요. 검색 노출이 잘 되는 페이지라면 굳이 바꾸지 않는 것도 방법이에요."}},{"@type":"Question","name":"URL에 키워드를 넣으면 순위가 올라가나요?","acceptedAnswer":{"@type":"Answer","text":"Google은 도메인 이름이나 URL 경로의 키워드만으로는 순위에 거의 영향이 없다고 설명해요. 읽는 사람이 알아보기 쉬운 게 목적이에요."}},{"@type":"Question","name":"주소 끝에 슬래시(/)를 붙여야 하나요?","acceptedAnswer":{"@type":"Answer","text":"붙이든 안 붙이든 한 가지로 통일하는 게 중요해요. 두 형태가 다 열리면 한쪽으로 리디렉션해 두세요."}}]}]</script>
+</head>
+<body>
+<header class="ph-top"><div class="ph-in"><a class="ph-brand" href="/"><span class="ph-mark" aria-hidden="true"></span>비즈헬프 <span>웹솔루션</span></a>
+<nav aria-label="주요 메뉴"><a href="/posts/">블로그</a><a href="/#templates">템플릿</a><a href="/#sians">업체 시안</a><a href="/#price">가격</a><a class="ph-cta" href="/#contact">상담 신청</a></nav></div></header>
+<main class="post">
+<article>
+<p class="crumb"><a href="/posts/">블로그</a> · <a href="/posts/?cat=SEO">SEO</a> · <time datetime="2026-12-11">2026.12.11</time></p>
+<h1>검색에 좋은 주소(URL) 만드는 법</h1>
+<figure class="cover"><img src="/img/posts/url-structure-tips.jpg" width="1280" height="800" alt="숫자와 기호로 된 긴 주소와 단어로 된 짧은 주소를 나란히 비교한 그림" fetchpriority="high"></figure>
+<p class="lede">카톡으로 받은 우리 회사 서비스 페이지 주소가 <code>/board/view.php?bid=3&amp;idx=1027&amp;page=2</code>처럼 생겼다면, 보는 사람은 그게 무슨 페이지인지 알 수 없어요. 검색엔진도 마찬가지예요. URL 구조를 짧고 읽히게 만드는 규칙을 Google 문서에 맞춰 정리했어요.</p>
+
+<h2>주소가 하는 일</h2>
+<p>주소(URL)는 페이지의 문패예요. 검색 결과에 주소 일부가 경로 표시로 나오기도 해서, 사람들은 주소를 보고 클릭할지 판단하기도 해요.</p>
+<p>또 주소가 복잡하고 매개변수가 많으면 같은 내용이 여러 주소로 생겨 검색엔진이 크롤링을 비효율적으로 하게 돼요.</p>
+
+<h2>Google이 권하는 주소 규칙 6가지</h2>
+<div class="tbl"><table>
+<thead><tr><th>규칙</th><th>좋은 예</th><th>피할 예</th></tr></thead>
+<tbody>
+<tr><td>읽을 수 있는 단어</td><td><code>/service/compressor-repair</code></td><td><code>/index.php?topic=42&amp;area=3a5e...</code></td></tr>
+<tr><td>단어는 하이픈(-)으로</td><td><code>/summer-clothing</code></td><td><code>/summer_clothing</code>, <code>/summerclothing</code></td></tr>
+<tr><td>매개변수 최소화</td><td><code>/cases/food-factory</code></td><td>내용을 안 바꾸는 매개변수가 붙은 주소</td></tr>
+<tr><td>대소문자 통일</td><td>모두 소문자</td><td><code>/About</code>과 <code>/about</code> 혼용</td></tr>
+<tr><td>내용을 #로 바꾸지 않기</td><td>페이지마다 별도 주소</td><td><code>/#/service</code>로 화면만 바꾸기</td></tr>
+<tr><td>손님 언어의 단어</td><td>한국어 사이트면 한국어 단어도 가능</td><td>의미 없는 약어</td></tr>
+</tbody></table></div>
+<p>Google은 URL을 대소문자 구분해서 다뤄요. <code>/APPLE</code>과 <code>/apple</code>을 서로 다른 주소로 봐요. 서버가 둘을 같게 처리한다면 한쪽으로 통일하세요.</p>
+
+<h2>한글 주소는 써도 될까요</h2>
+<p>Google 문서는 잠재고객의 언어로 된 단어를 써도 된다고 안내해요. 다만 링크에 넣을 때는 ASCII가 아닌 글자를 퍼센트 인코딩하라고 해요.</p>
+<p>그래서 한글 주소는 카톡이나 문서에 복사하면 <code>%EC%84%A4...</code>처럼 길게 변해 보이는 경우가 많아요. 명함·전단에 주소를 적거나 자주 공유한다면 짧은 영어 단어 주소가 다루기 편해요.</p>
+
+<h2>주소 규칙 정하는 순서</h2>
+<ol>
+<li><b>메뉴 구조부터</b> · 서비스, 사례, 회사소개, 문의처럼 큰 분류를 폴더로 정해요. <a href="/posts/homepage-menu-structure/">홈페이지 메뉴 구성 글</a>이 도움이 돼요.</li>
+<li><b>페이지 주소는 2~3단어</b> · 페이지 주제를 짧은 영어 단어로, 하이픈으로 이어요.</li>
+<li><b>날짜·번호는 꼭 필요할 때만</b> · 소식 글이 아니라면 주소에 날짜를 넣지 않는 게 오래 쓰기 좋아요.</li>
+<li><b>끝 슬래시 통일</b> · <code>/service/</code>와 <code>/service</code> 중 하나로 정해요.</li>
+<li><b>규칙을 문서로</b> · 새 페이지를 만드는 사람이 같은 규칙을 따르도록 한 장으로 적어 둬요.</li>
+</ol>
+
+<h2>이미 있는 주소를 바꿀 때</h2>
+<p>주소를 바꾸면 검색엔진은 새 페이지로 인식해요. 옛 주소에서 새 주소로 301 리디렉션을 걸고, 사이트맵도 새 주소로 바꿔야 해요. 노출이 잘 되는 페이지라면 바꾸는 이득이 손해보다 큰지 먼저 따져 보세요.</p>
+<p>자세한 순서는 <a href="/posts/homepage-renewal-seo/">리뉴얼 후 검색 노출 지키는 법</a>에 정리했어요.</p>
+
+<h2>흔한 오해</h2>
+<ul>
+<li><b>"주소에 키워드를 넣어야 순위가 오른다"</b> · Google 기본 가이드는 URL 경로의 키워드가 탐색경로 표시 외에는 순위에 거의 영향이 없다고 해요.</li>
+<li><b>"주소가 길면 무조건 나쁘다"</b> · 길이 자체보다 읽히는지, 불필요한 매개변수가 붙는지가 문제예요.</li>
+</ul>
+
+<h2>회사 홈페이지 주소 예시</h2>
+<ul>
+<li>회사소개: <code>/about/</code></li>
+<li>서비스 목록: <code>/service/</code>, 개별: <code>/service/regular-inspection/</code></li>
+<li>사례: <code>/cases/food-factory-compressor/</code></li>
+<li>자주 묻는 질문: <code>/faq/</code></li>
+<li>문의: <code>/contact/</code></li>
+</ul>
+<p>주소만 봐도 페이지 내용이 짐작되고, 폴더가 메뉴 구조와 같아서 관리하기도 쉬워요.</p>
+
+<h2>결론</h2>
+<div class="sumbox">✅ 좋은 주소는 읽히는 단어, 하이픈 구분, 소문자 통일, 매개변수 최소화 네 가지면 충분해요. 이미 노출되는 주소를 바꿀 때는 리디렉션을 먼저 준비하세요.</div>
+
+<p class="cta"><a class="btn" href="/#seo-check">우리 홈페이지 무료 점검</a><a class="btn line" href="/posts/canonical-meaning/">canonical 대표 주소 정하기</a></p>
+
+<h2>참고 자료</h2>
+<ul class="src">
+<li><a href="https://developers.google.com/search/docs/crawling-indexing/url-structure?hl=ko" rel="noopener" target="_blank">Google 검색 센터: Google 검색의 URL 구조 권장사항</a></li>
+<li><a href="https://developers.google.com/search/docs/fundamentals/seo-starter-guide?hl=ko" rel="noopener" target="_blank">Google 검색 센터: 검색엔진 최적화(SEO) 기본 가이드</a></li>
+</ul>
+
+<section class="faq"><h2>자주 묻는 질문</h2><details><summary>이미 있는 페이지 주소를 예쁘게 바꿔도 되나요?</summary><p>바꿀 수는 있지만 옛 주소에서 새 주소로 301 리디렉션을 꼭 걸어야 해요. 검색 노출이 잘 되는 페이지라면 굳이 바꾸지 않는 것도 방법이에요.</p></details><details><summary>URL에 키워드를 넣으면 순위가 올라가나요?</summary><p>Google은 도메인 이름이나 URL 경로의 키워드만으로는 순위에 거의 영향이 없다고 설명해요. 읽는 사람이 알아보기 쉬운 게 목적이에요.</p></details><details><summary>주소 끝에 슬래시(/)를 붙여야 하나요?</summary><p>붙이든 안 붙이든 한 가지로 통일하는 게 중요해요. 두 형태가 다 열리면 한쪽으로 리디렉션해 두세요.</p></details></section>
+<aside class="free-box"><p class="free-k">SEO 최적화 웹사이트, 무료 제작</p><p>검색에 잘 걸리게 짜인 우리 업체 소개 페이지를 무료로 먼저 만들어 보세요. 업체 정보와 사진만 넣으면 돼요.</p><a class="btn" href="/free">무료로 만들기</a></aside>
+<nav class="more" aria-label="다른 글"><h2>함께 보면 좋은 글</h2><ul><li><a href="/posts/naver-search-advisor-sitemap/">서치어드바이저 사이트맵 제출 방법: 사이트맵과 RSS 둘 다 내야 할까?</a></li><li><a href="/posts/naver-search-advisor-report/">네이버 서치어드바이저 보는 법: 노출·클릭 리포트와 수집 현황, 숫자 읽는 순서</a></li><li><a href="/posts/naver-search-advisor-register/">네이버 서치어드바이저 등록 따라하기: 사이트 등록과 소유확인이 실패할 때 확인할 것</a></li><li><a href="/posts/naver-search-advisor-indexing-time/">서치어드바이저 색인 언제 되나요? 등록 후 네이버 반영 시간과 리포트가 늦는 이유</a></li></ul></nav>
+</article>
+</main>
+<footer class="ph-foot"><div class="ph-in"><p>운영 애드블스 · 대표 박서희 · 사업자등록번호 479-93-02093</p><p><a href="/terms">이용약관</a> · <a href="/privacy">개인정보처리방침</a> · <a href="https://bizhelp.kr/">bizhelp.kr</a></p></div></footer>
+</body>
+</html>

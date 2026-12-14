@@ -1,0 +1,86 @@
+[
+  {
+    "id": "hero",
+    "src": "https://images.pexels.com/photos/10279417/pexels-photo-10279417.jpeg",
+    "ratio": "1:1",
+    "prompt": "Top-down view of small children hands building colorful wooden blocks and alphabet blocks on a bright playroom floor in a Korean preschool English class, pastel colors, no faces visible. Realistic photo, Korean setting, Korean people, natural light, no text, no letters, no logos, no watermark.",
+    "alt": "알록달록한 블록을 쌓는 아이 손",
+    "out": "/templates/p-kids/img/hero.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/25d54add-df21-439f-b711-688f5ed5990e/image-studio-25d54add-df21-439f-b711-688f5ed5990e-1.png",
+    "cost": 119
+  },
+  {
+    "id": "hero-video",
+    "type": "video",
+    "src": "https://videos.pexels.com/video-files/8088662/8088662-hd_1280_720_30fps.mp4",
+    "from": "hero",
+    "prompt": "5-second gentle top-down slow rotation while little hands stack one more block, playful soft motion, no faces."
+  },
+  {
+    "id": "day",
+    "src": "",
+    "ratio": "16:9",
+    "prompt": "A Korean early-childhood teacher sitting on a colorful play mat showing educational toys to a small group of preschoolers seen from behind, bright classroom with picture books and craft shelves, warm daylight, children faces not identifiable. Realistic photo, Korean setting, Korean people, natural light, no text, no letters, no logos, no watermark.",
+    "alt": "교구로 아이들과 놀이 수업을 하는 선생님",
+    "out": "/templates/p-kids/img/day.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/a4daeb3f-e633-4e1f-be52-02161667405c/image-studio-a4daeb3f-e633-4e1f-be52-02161667405c-1.png",
+    "cost": 98
+  },
+  {
+    "id": "day-video",
+    "type": "video",
+    "src": "https://videos.pexels.com/video-files/8160126/8160126-hd_1280_720_25fps.mp4",
+    "from": "day",
+    "prompt": "5-second slow push-in across the play mat toward the teacher holding a toy, children raise hands seen from behind, soft daylight."
+  },
+  {
+    "id": "album-1",
+    "src": "https://images.pexels.com/photos/10279417/pexels-photo-10279417.jpeg",
+    "ratio": "1:1",
+    "prompt": "Close-up of a child hand coloring a picture book with crayons on a small table, crayons scattered, cheerful colors, face not shown. Realistic photo, Korean setting, Korean people, natural light, no text, no letters, no logos, no watermark.",
+    "alt": "크레용으로 색칠 공부를 하는 아이 손",
+    "out": "/templates/p-kids/img/album-1.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/d1766733-31f7-433b-8315-4622d9d89d32/image-studio-d1766733-31f7-433b-8315-4622d9d89d32-1.png",
+    "cost": 119
+  },
+  {
+    "id": "album-2",
+    "src": "https://images.pexels.com/photos/12042181/pexels-photo-12042181.jpeg",
+    "ratio": "1:1",
+    "prompt": "Kids paint palette with primary colors and small brushes on a craft table in a Korean kindergarten-style classroom, color mixing experiment, no people. Realistic photo, Korean setting, Korean people, natural light, no text, no letters, no logos, no watermark.",
+    "alt": "물감과 붓이 놓인 팔레트",
+    "out": "/templates/p-kids/img/album-2.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/3db6e9b5-9923-4bd9-afc8-2dba26d0f549/image-studio-3db6e9b5-9923-4bd9-afc8-2dba26d0f549-1.png",
+    "cost": 119
+  },
+  {
+    "id": "album-3",
+    "src": "",
+    "ratio": "1:1",
+    "prompt": "A tall block tower built by preschoolers on a wooden floor, little hands adding the top block, bright playroom. Realistic photo, Korean setting, Korean people, natural light, no text, no letters, no logos, no watermark.",
+    "alt": "블록 탑 쌓기",
+    "out": "/templates/p-kids/img/album-3.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/b9450b56-1f5f-4d95-a78c-dde6a362e852/image-studio-b9450b56-1f5f-4d95-a78c-dde6a362e852-1.png",
+    "cost": 119
+  },
+  {
+    "id": "album-4",
+    "src": "",
+    "ratio": "1:1",
+    "prompt": "Open English picture book on a cozy reading corner rug with cushions and soft lighting, a child hand pointing at a picture, face not shown. Realistic photo, Korean setting, Korean people, natural light, no text, no letters, no logos, no watermark.",
+    "alt": "그림책 시간",
+    "out": "/templates/p-kids/img/album-4.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/775ae638-1ec1-4446-8dcc-18fdf3de54ce/image-studio-775ae638-1ec1-4446-8dcc-18fdf3de54ce-1.png",
+    "cost": 119
+  },
+  {
+    "id": "album-5",
+    "src": "",
+    "ratio": "1:1",
+    "prompt": "Fresh vegetables like carrots and broccoli on a low table for a kids naming game, small hands reaching, bright classroom, faces not shown. Realistic photo, Korean setting, Korean people, natural light, no text, no letters, no logos, no watermark.",
+    "alt": "채소 이름 맞히기 놀이",
+    "out": "/templates/p-kids/img/album-5.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/361ce2d7-f817-4123-941f-70e035ad483d/image-studio-361ce2d7-f817-4123-941f-70e035ad483d-1.png",
+    "cost": 119
+  }
+]

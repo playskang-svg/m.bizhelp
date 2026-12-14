@@ -1,5 +1,977 @@
 [
   {
+    "slug": "wordpress-plugin-security",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "wordpress-hosting",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "wordpress-homepage",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "webp-meaning",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "web-hosting-cost",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "web-font-speed",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "web-accessibility-meaning",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "web-accessibility-check",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "video-on-homepage",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "utm-parameter",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "url-structure-tips",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "url-inspection-tool",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "txt-record-verification",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "title-tag-tips",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "text-vs-image-content",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "terms-of-service-page",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "subdomain-vs-subfolder",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "structured-data-meaning",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "static-site-hosting",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "ssl-expiry-date-check",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "ssl-certificate-role",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "ssl-certificate-renewal",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "ssl-certificate-name-mismatch",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "ssl-certificate-issue",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "soft-404",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "smartplace-waiting-time",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "smartplace-register",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "small-business-homepage-support",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "sitemap-only-home",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "sitemap-meaning",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "sitemap-make-how",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "site-speed-improve",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "site-speed-check",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "site-down-check",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "shopping-mall-vs-homepage",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "shared-vs-cloud-hosting",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "server-error-500",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "seo-meaning",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "seo-marketing",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "seo-how-to",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "seo-geo-meaning-compare",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "seo-agency-check",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "search-snippet-control",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "search-result-title-changed",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "search-console-sitemap",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "search-console-performance",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "search-console-ownership-lost",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "search-console-indexing-time",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "search-console-coverage-errors",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "search-console-ai-report",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "schema-markup-meaning",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "sameas-social-links",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "robots-txt-meaning",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "robots-txt-blocked",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "rich-results-test",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "responsive-web-sizes",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "responsive-web-meaning",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "responsive-homepage-cost",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "redirect-meaning",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "redirect-forward-difference",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "redirect-chain-loop",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "privacy-policy-placement",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "privacy-policy-meaning",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "privacy-policy-make",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "popup-mobile-seo",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "personal-info-encryption-https",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "page-indexing-report",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "onepage-homepage",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "og-tag-meaning",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "not-secure-warning-remove",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "not-secure-site-visitor",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "noindex-check",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "naver-website-register",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "naver-web-collection-request",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "naver-site-not-showing",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "naver-search-advisor-sitemap",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "naver-search-advisor-report",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "naver-search-advisor-register",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "naver-search-advisor-indexing-time",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "naver-rss-submit",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "naver-robots-check",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "naver-place-ranking",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "naver-https-check-pending",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "naver-domain-link-smartplace",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "naver-ai-briefing-homepage",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "naver-ads-landing",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "nap-consistency",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "mobile-optimization-site",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "mobile-first-indexing",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "mixed-content-https",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "meta-tag-meaning",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "meta-description-tips",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "marketing-support-small-business",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "longtail-keyword",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "local-seo-basics",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "local-business-schema",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "lcp-improve",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "lang-attribute",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "landing-page-meaning",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "landing-page-conversion",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "korean-domain",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "keyword-research-free",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "kakao-share-preview-fix",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "kakao-map-register",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "javascript-seo-basics",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "internal-traffic-filter",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "internal-link-tips",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "indexnow-meaning",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "image-optimization",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "image-copyright",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "https-seo-ranking",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "https-redirect-www",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "https-meaning",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "https-apply-how",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "http-https-difference",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "http-https-difference-cost",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "hosting-meaning",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "hosting-expired-site-down",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "hosting-company-choose",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "horizontal-scroll-mobile",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "homepage-vs-sns",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "homepage-vs-blog",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "homepage-update-frequency",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "homepage-trust",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "homepage-template-vs-custom",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "homepage-source-ownership",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "homepage-security-cost",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "homepage-security-checklist",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "homepage-role",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "homepage-reviews-cases",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "homepage-renewal-timing",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "homepage-renewal-seo",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "homepage-recruitment",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "homepage-qr-code",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "homepage-promotion-effect",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "homepage-photos-tips",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "homepage-phone-button",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "homepage-old-version",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "homepage-no-inquiries",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "homepage-necessity-small-business",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "homepage-monthly-fee",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "homepage-migration",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "homepage-menu-structure",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "homepage-management-tips",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "homepage-making-how",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "homepage-maintenance-cost",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "homepage-launch-checklist",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "homepage-kakao-channel",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "homepage-hacking-signs",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "homepage-for-restaurant",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "homepage-for-logistics",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "homepage-for-interior",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "homepage-for-freelancer",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "homepage-for-clinic",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "homepage-for-b2b",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "homepage-for-academy",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "homepage-design-trends",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "homepage-cost-structure",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "homepage-copywriting",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "homepage-copyright-fine",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "homepage-content-prepare",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "homepage-contact-form",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "homepage-builder-compare",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "homepage-backup-how",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "homepage-agency-choose",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "homepage-ad-law",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "heatmap-analysis",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "h1-heading-tips",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "google-site-register",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "google-search-console-register",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "google-business-profile",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "google-ai-mode-off-gemini-difference",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "geo-meaning-how",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "geo-agency-checklist",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "ga4-traffic-source",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "ga4-search-console-link",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "ga4-meaning",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "ga4-key-events",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "ga4-install",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "free-ssl-certificate",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "free-hosting-limits",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "free-homepage-how",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "free-domain-risk",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "font-copyright",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "favicon-setup",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "faq-schema",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "duplicate-content",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "domain-transfer-how",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "domain-search-available",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "domain-renewal-price",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "domain-ownership-agency",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "domain-name-tips",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "domain-meaning",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "domain-expiry-check",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "domain-expired-what-happens",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "domain-email-setup",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "domain-connect-how",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "domain-change-seo",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "domain-buy-how",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "dns-record-types",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "dns-propagation-time",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "discovered-not-indexed",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "daum-search-register",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "dark-pattern-avoid",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "custom-404-page",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "cta-button-tips",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "crawled-not-indexed",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "corporate-homepage",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "core-web-vitals",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "conversion-rate-meaning",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "content-date-freshness",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "contact-form-consent",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "connection-not-private-site-owner",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "connection-not-private-error",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "company-intro-page",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "company-email-spam-spf",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "co-kr-vs-com-vs-kr",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "cls-layout-shift",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "clarity-meaning",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "chatgpt-search-company",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "cdn-meaning",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "caution-required-chrome",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "canonical-meaning",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "cafe24-hosting-vs-builder",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "business-info-footer",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "blog-to-homepage-traffic",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "blank-page-links",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "bing-webmaster-register",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "backlink-meaning",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "author-expertise-eeat",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "alt-tag-tips",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "ai-overview-company",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "ai-generated-content-google",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "ai-crawler-robots",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "aeo-meaning",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "aeo-faq-question-pick",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "admin-password-security",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "502-503-error",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "404-error-meaning",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "404-error-fix",
+    "date": "2026-12-11"
+  },
+  {
+    "slug": "naver-place-ai-briefing-setting",
+    "date": "2026-12-09"
+  },
+  {
+    "slug": "homepage-seo-self-check",
+    "date": "2026-12-09"
+  },
+  {
+    "slug": "aeo-geo-llms-txt-google-guide",
+    "date": "2026-12-09"
+  },
+  {
     "slug": "ssl-certificate-warning-company-site",
     "date": "2026-12-08"
   },

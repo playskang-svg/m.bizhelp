@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,follow">
+<title>매장 안내 | 숯담 한우정육식당 · 비즈헬프 템플릿</title>
+<meta name="description" content="좌석·룸, 주차, 영업시간, 오시는 길 안내">
+<meta name="theme-color" content="#1d1a17">
+<meta property="og:type" content="website">
+<meta property="og:title" content="한식당·고깃집 (여러 페이지) 홈페이지 템플릿 · 비즈헬프">
+<meta property="og:description" content="좌석·룸, 주차, 영업시간, 오시는 길 안내">
+<meta property="og:url" content="https://m.bizhelp.kr/templates/food-multi/store/">
+<meta property="og:image" content="https://m.bizhelp.kr/img/shots/food-multi-og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+:root{--bg:#faf6ef;--alt:#f1e9dc;--card:#fffdf9;--ink:#1d1a17;--ink2:#3b342c;--muted:#7a6f62;--line:#e4d9c8;--ac:#b4361f;--acink:#fff;--hdbg:rgba(250,246,239,.94);--phbg:#1d1a17;--phink:#f6ecdc;--ftbg:#1d1a17;--ftink:#e9dfcf;--r:6px;--r2:4px;--lr:4px;--sans:"Noto Sans KR",sans-serif;--disp:"Nanum Myeongjo",serif}
+*,*::before,*::after{box-sizing:border-box}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.75;word-break:keep-all;overflow-wrap:anywhere;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit;color:inherit}
+.wrap{width:min(100% - 40px,1160px);margin:0 auto}
+.skip{position:absolute;left:-9999px}.skip:focus{left:12px;top:12px;z-index:99;background:#fff;padding:8px 12px;border-radius:8px}
+:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+h1,h2,h3{font-family:var(--disp);line-height:1.3;letter-spacing:-.02em;margin:0 0 .5em}
+h1{font-size:clamp(30px,6vw,56px)}h2{font-size:clamp(24px,4vw,38px)}h3{font-size:19px}
+p{margin:0 0 1em}.muted{color:var(--muted)}
+.eyebrow{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.12em;color:var(--ac);margin-bottom:10px}
+.sec{padding:clamp(56px,9vw,104px) 0}.sec.alt{background:var(--alt)}
+.hd{position:sticky;top:0;z-index:40;background:var(--hdbg);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hd .wrap{display:flex;align-items:center;gap:18px;height:68px}
+.logo{font-family:var(--disp);font-weight:800;font-size:20px;display:flex;align-items:center;gap:10px;white-space:nowrap}
+.logo i{width:32px;height:32px;border-radius:var(--lr);background:var(--ac);display:grid;place-items:center;color:var(--acink);font-style:normal;font-size:15px}
+.gnb{margin-left:auto;display:flex;gap:4px}
+.gnb a{padding:8px 14px;border-radius:var(--r2);font-weight:600;font-size:15px;color:var(--ink2)}
+.gnb a:hover{background:var(--alt)}.gnb a[aria-current=page]{color:var(--ac);box-shadow:inset 0 -2px 0 var(--ac)}
+.gnb a.cta{background:var(--ac);color:var(--acink);box-shadow:none}
+.mt{display:none;margin-left:auto;width:44px;height:44px;border:1px solid var(--line);border-radius:10px;background:transparent;cursor:pointer}
+.mt span{display:block;width:18px;height:2px;background:currentColor;margin:4px auto}
+@media (max-width:860px){.mt{display:block}.gnb{display:none;position:absolute;left:0;right:0;top:68px;flex-direction:column;background:var(--bg);padding:12px 20px 20px;border-bottom:1px solid var(--line)}.gnb.open{display:flex}.gnb a{padding:14px 12px}}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 24px;border-radius:var(--r2);font-weight:700;background:var(--ac);color:var(--acink);border:0;cursor:pointer}
+.btn.ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
+.grid{display:grid;gap:20px}.g2{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}.g3{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}.g4{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.card .bd{padding:20px}.card img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:3px 9px;border-radius:99px;background:var(--alt);color:var(--ink2);margin:0 6px 6px 0}
+.ex{font-size:11px;font-weight:700;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:1px 6px;margin-left:6px;vertical-align:middle}
+.phead{padding:clamp(48px,8vw,88px) 0 clamp(32px,5vw,48px);background:var(--phbg);color:var(--phink)}
+.phead p{max-width:640px;opacity:.85}.crumb{font-size:13px;opacity:.7;margin-bottom:10px}
+.subnav{display:flex;gap:8px;overflow-x:auto;padding:14px 0;border-bottom:1px solid var(--line);scrollbar-width:none}
+.subnav a{white-space:nowrap;font-size:14px;font-weight:600;padding:6px 12px;border-radius:99px;background:var(--alt)}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{padding:12px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{color:var(--muted);font-weight:600;white-space:nowrap}
+.tw{overflow-x:auto}
+.form{display:grid;gap:14px}.form label{font-weight:600;font-size:14px;display:grid;gap:6px}
+.form input,.form select,.form textarea{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:var(--r2);background:var(--card)}
+.form .row{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.note{font-size:13px;color:var(--muted)}
+.ok{display:none;padding:14px;border-radius:var(--r2);background:var(--alt);font-weight:600}
+details{border-bottom:1px solid var(--line);padding:16px 0}summary{cursor:pointer;font-weight:700;list-style:none}summary::after{content:"+";float:right;color:var(--ac)}details[open] summary::after{content:"−"}
+details p{margin:10px 0 0;color:var(--ink2)}
+.cta-band{background:var(--ac);color:var(--acink);border-radius:var(--r);padding:clamp(28px,5vw,48px);display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between}
+.cta-band .btn{background:var(--acink);color:var(--ac)}
+.ft{background:var(--ftbg);color:var(--ftink);padding:48px 0 90px;font-size:14px}
+.ft a{opacity:.85}.ft .cols{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.ft dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:0}.ft dt{opacity:.6}.ft dd{margin:0}
+.fab{position:fixed;right:16px;bottom:16px;z-index:30;display:none}
+@media (max-width:860px){.fab{display:flex}}
+.rv{opacity:0;transform:translateY(16px);transition:opacity .6s,transform .6s}.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+.fh{position:relative;min-height:min(88vh,760px);display:grid;align-items:end;color:#fff}
+.fh img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.fh::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.15),rgba(20,12,6,.82))}
+.fh .wrap{position:relative;z-index:1;padding-bottom:clamp(40px,8vw,88px)}.fh h1{font-size:clamp(34px,7vw,68px)}
+.hours{display:flex;flex-wrap:wrap;gap:10px 24px;margin-top:24px;font-size:15px;opacity:.9}
+.menuline{display:flex;gap:12px;align-items:baseline;padding:14px 0;border-bottom:1px dashed var(--line)}.menuline b{font-family:var(--disp);font-size:18px}.menuline span.d{flex:1;border-bottom:1px dotted var(--muted);transform:translateY(-4px)}.menuline em{font-style:normal;font-weight:700;color:var(--ac)}
+.menuline small{display:block;color:var(--muted);font-size:13px}
+.sig{display:grid;gap:28px;grid-template-columns:1.1fr .9fr;align-items:center}@media(max-width:760px){.sig{grid-template-columns:1fr}}
+.sig img{border-radius:var(--r);aspect-ratio:4/5;object-fit:cover;width:100%}
+.stamp{display:inline-grid;place-items:center;width:92px;height:92px;border:2px solid var(--ac);border-radius:50%;color:var(--ac);font-family:var(--disp);font-weight:800;transform:rotate(-8deg);text-align:center;line-height:1.2;font-size:14px}
+</style>
+</head>
+<body class="food-multi">
+<a class="skip" href="#main">본문 바로가기</a>
+<header class="hd"><div class="wrap"><a class="logo" href="../"><i aria-hidden="true">숯</i>숯담 한우정육식당</a>
+<button class="mt" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="gnb"><span></span><span></span><span></span></button>
+<nav class="gnb" id="gnb" aria-label="주 메뉴"><a href="../">홈</a><a href="../menu/">메뉴</a><a href="../store/" aria-current="page">매장 안내</a><a href="../reserve/" class="cta">예약·단체</a></nav></div></header>
+<main id="main">
+
+<section class="phead"><div class="wrap"><p class="crumb">홈 › 매장 안내</p><h1>매장 안내</h1><p>홀 [좌석]석, 6인 룸 [개수]개, 최대 [인원]명 단체석이 있어요.</p></div></section>
+<section class="sec"><div class="wrap grid g3"><article class="card rv"><img class="" src="/templates/food-multi/img/hall.webp" alt="조명 아래 테이블이 놓인 홀" width="400" height="300" loading="lazy" decoding="async" data-slot="store-hall"><div class="bd"><h3>홀</h3><p class="muted" style="margin:0">테이블마다 개별 환기 후드가 있어 옷에 냄새가 덜 배요.</p></div></article><article class="card rv"><img class="" src="/templates/food-multi/img/store-room.webp" alt="저녁 테이블" width="400" height="300" loading="lazy" decoding="async" data-slot="store-room"><div class="bd"><h3>룸</h3><p class="muted" style="margin:0">상견례·가족 모임에 좋은 조용한 방이에요.</p></div></article><article class="card rv"><img class="" src="/templates/food-multi/img/store-out.webp" alt="골목의 작은 상가" width="400" height="300" loading="lazy" decoding="async" data-slot="store-out"><div class="bd"><h3>외관</h3><p class="muted" style="margin:0">[건물명] 1층, 큰길에서 [거리]m 들어오면 있어요.</p></div></article></div></section>
+<section class="sec alt"><div class="wrap grid g2"><div><h2>영업시간</h2><div class="tw"><table><tbody><tr><th>평일</th><td>11:30~22:00 (브레이크 15:00~17:00)</td></tr><tr><th>주말·공휴일</th><td>11:30~22:00 (브레이크 없음)</td></tr><tr><th>마지막 주문</th><td>21:10</td></tr><tr><th>휴무</th><td>[정기 휴무일]</td></tr></tbody></table></div></div>
+<div><h2>주차·오시는 길</h2><div class="tw"><table><tbody><tr><th>주소</th><td>[도로명 주소]</td></tr><tr><th>주차</th><td>건물 뒤 전용 [대수]대, 식사 시 [시간]시간 무료</td></tr><tr><th>대중교통</th><td>[지하철역] [번] 출구 도보 [분]분</td></tr></tbody></table></div><p style="margin-top:16px"><a class="btn ghost" href="https://map.naver.com" target="_blank" rel="noopener">네이버 지도로 보기</a></p></div></div></section>
+</main>
+<footer class="ft"><div class="wrap cols">
+<div><p style="font-family:var(--disp);font-size:20px;font-weight:800;margin-bottom:8px">숯담 한우정육식당</p><p>[주소] · 매일 11:30~22:00 (브레이크 15:00~17:00)</p><p><a href="../">홈</a> · <a href="../menu/">메뉴</a> · <a href="../store/">매장 안내</a> · <a href="../reserve/">예약·단체</a></p></div>
+<dl><dt>상호</dt><dd>[상호]</dd><dt>대표</dt><dd>[대표자명]</dd><dt>사업자등록번호</dt><dd>[000-00-00000]</dd><dt>주소</dt><dd>[사업장 주소]</dd><dt>전화</dt><dd>[대표 전화]</dd></dl>
+</div><div class="wrap"><p class="note" style="color:inherit;opacity:.6;margin-top:24px">원산지: 소고기 [국내산 한우] · 돼지고기 [국내산] · 쌀 [국내산] · 김치 배추 [국내산] (예시) 이 페이지는 홈페이지 템플릿 예시이며, 표시된 업체·수치·사례는 모두 예시입니다.</p></div></footer>
+<a class="btn fab" href="../reserve/">예약하기</a>
+<script>
+(()=>{const b=document.querySelector('.mt'),n=document.getElementById('gnb');b&&b.addEventListener('click',()=>{const o=n.classList.toggle('open');b.setAttribute('aria-expanded',o)});
+const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'}):null;document.querySelectorAll('.rv').forEach(el=>io?io.observe(el):el.classList.add('in'));
+document.querySelectorAll('form.form').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();const ok=f.querySelector('.ok');if(ok){ok.style.display='block';ok.focus()}}));
+document.querySelectorAll('[data-filter]').forEach(g=>{const items=document.querySelectorAll(g.dataset.filter);const cnt=document.querySelector(g.dataset.count||'#none');g.addEventListener('click',e=>{const c=e.target.closest('button');if(!c)return;g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===c));const v=c.dataset.v;let k=0;items.forEach(it=>{const on=v==='all'||(it.dataset.k||'').split(' ').includes(v);it.hidden=!on;if(on)k++});if(cnt)cnt.textContent=k})});
+
+})();
+</script>
+<script src="/assets/preview-bar.js" data-slug="food-multi" data-name="한식당·고깃집 (여러 페이지)" defer></script>
+</body>
+</html>

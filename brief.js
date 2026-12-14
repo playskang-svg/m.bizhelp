@@ -36,6 +36,17 @@ export const PLAN_FORMS = {
     ]],
     ['그 밖에', SIAN_TAIL],
   ] },
+  sian_pro: { title: '시안 고급 수정·제작', sections: [
+    ['기본 정보', BASIC('회사명')],
+    ['시안 수정', SIAN_FIX],
+    ['더 넣을 것', [
+      ['pages', '추가할 페이지·게시판', 'textarea', false, '예: 시공 사례 게시판, 공지사항, 채용 페이지'],
+      ['members', '회원 기능이 필요한 곳', 'textarea', false, '예: 거래처만 보는 자료실, 회원 문의 내역'],
+      ['domain', '연결할 도메인', 'text', false, '내 도메인 연결을 고르셨으면 적어 주세요. 예: dongyoungtls.com'],
+      ['registrar', '도메인 구입처·담당자', 'text', false, '예: 가비아, 후이즈 / 관리하는 분 연락처'],
+    ]],
+    ['그 밖에', SIAN_TAIL],
+  ] },
   one: { title: '원페이지형 · 소개 한 장', sections: [
     ['기본 정보', BASIC('이름 또는 상호')],
     ['소개', [
@@ -143,7 +154,7 @@ footer{font-size:12px;color:var(--sub);margin-top:28px;line-height:1.7}
 </style></head><body><main id="app"><div class="top"><b><a href="/" style="text-decoration:none">비즈헬프 웹솔루션</a></b><a href="/#faq">자주 묻는 질문</a></div>${body}
 <footer>운영 애드블스 · 대표 박서희 · 사업자등록번호 479-93-02093<br><a href="/terms">이용약관</a> · <a href="/privacy">개인정보처리방침</a></footer></main><script>${script}</script></body></html>`, { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'x-robots-tag': 'noindex' } });
 
-const payState = (o) => (o.status === 'paid' ? `착수금 ${won(o.amount)}원 확인(${o.paid_at || ''})` : `입금 확인 전 · 착수금 ${won(o.amount)}원 · 입금자명 ${o.depositor || '-'}`);
+const payState = (o) => (o.status === 'paid' ? `결제 ${won(o.amount)}원 확인(${o.paid_at || ''})` : `입금 확인 전 · 결제 금액 ${won(o.amount)}원 · 입금자명 ${o.depositor || '-'}`);
 const dataLines = (plan, data) => fieldsOf(plan).filter(([k]) => clean(data[k])).map(([k, label]) => `- ${label}: ${clean(data[k]).replace(/\n/g, '\n  ')}`);
 const fileLines = (files) => (files || []).map((f) => `- ${f.name}: ${f.url}`);
 
@@ -182,7 +193,7 @@ export function buildBrief(o, data) {
 /* ---------- 의뢰서 작성 화면 ---------- */
 function depositCard(o) {
   if (o.status === 'paid' || o.method !== 'bank') return '';
-  return `<div class="card pay"><b>${String(o.plan || '').startsWith('sian') ? '결제 금액 입금 안내' : '착수금 입금 안내'}</b><p class="hint" style="margin:2px 0 8px">입금 확인 전이어도 의뢰서를 먼저 보내 주세요. 입금이 확인되면 바로 제작을 시작해요.</p>
+  return `<div class="card pay"><b>${o.plan === 'sian' || o.plan === 'sian_dom' || o.plan === 'pro' || o.plan === 'landing' ? '결제 금액 입금 안내' : '착수금 입금 안내'}</b><p class="hint" style="margin:2px 0 8px">입금 확인 전이어도 의뢰서를 먼저 보내 주세요. 입금이 확인되면 바로 제작을 시작해요.</p>
 <div class="row"><span>계좌</span><b>${BANK.name} ${BANK.number}<button type="button" class="copy" data-c="${BANK.number.replace(/-/g, '')}">복사</button></b></div>
 <div class="row"><span>예금주</span><b>${BANK.holder}</b></div>
 <div class="row"><span>입금액</span><b>${won(o.amount)}원</b></div>
@@ -351,7 +362,7 @@ export async function briefRoutes(request, env, url, templates, ctx) {
   const sm = p.match(/^\/request\/sample\/(one|tpl|biz|shop|gw)$/);
   if (sm) {
     const plan = sm[1];
-    const price = { one: 190000, tpl: 390000, biz: 690000, shop: 990000, gw: 3000000 }[plan];
+    const price = { one: 290000, tpl: 390000, biz: 690000, shop: 990000, gw: 3000000 }[plan];
     return formPage({ id: 0, token: 'sample', plan, plan_name: formOf(plan).title, name: '', phone: '', email: '', status: 'pending', method: 'bank', amount: price / 2, depositor: '홍길동1234' }, templates, null, true);
   }
   let m = p.match(/^\/(request|api\/request)\/([0-9a-f-]{36})(\/upload)?$/);

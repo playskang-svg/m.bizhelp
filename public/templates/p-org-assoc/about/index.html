@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,follow">
+<title>협회 소개 | 한빛소상공인협회 · 비즈헬프 템플릿</title>
+<meta name="description" content="한빛소상공인협회 회장 인사말, 연혁, 조직, 사무국 안내">
+<meta name="theme-color" content="#0f3d2e">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@500;700&display=swap">
+<link rel="stylesheet" href="/templates/p-org-assoc/site.css">
+<style>
+.greet{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px;align-items:start}
+.greet img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:24px}
+.greet blockquote{margin:0;font-family:var(--disp);font-size:clamp(24px,2.8vw,34px);color:var(--green);line-height:1.45}
+.greet p{color:var(--muted);font-size:17px}
+.sign{margin-top:28px;font-weight:700}
+@media(max-width:860px){.greet{grid-template-columns:1fr}}
+.tl{position:relative;margin-left:12px;border-left:2px solid var(--line)}
+.tl-item{position:relative;padding:0 0 44px 40px}
+.tl-item::before{content:"";position:absolute;left:-9px;top:6px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:3px solid var(--coral)}
+.tl-item b{font-family:var(--disp);font-size:30px;color:var(--green);display:block;line-height:1.2}
+.tl-item p{margin:6px 0 0;color:var(--muted)}
+.org{display:grid;gap:18px;justify-items:center;text-align:center}
+.org .node{background:var(--green);color:#fff;border-radius:14px;padding:14px 26px;font-weight:700}
+.org .lv{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+.org .lv .node{background:var(--paper);color:var(--green);border:1.5px solid var(--green)}
+.org .line{width:2px;height:24px;background:var(--line)}
+.values .card b{font-family:var(--disp);font-size:44px;color:var(--coral);display:block;line-height:1}
+.values .card h3{font-size:21px;color:var(--green);margin:14px 0 6px}
+.values .card p{margin:0;color:var(--muted)}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">본문 바로가기</a>
+<header class="hd"><div class="wrap">
+  <a class="logo" href="/templates/p-org-assoc/"><i></i>한빛소상공인협회</a>
+  <nav class="nav" id="nav" aria-label="주요 메뉴"><a href="/templates/p-org-assoc/">홈</a><a href="/templates/p-org-assoc/about/" aria-current="page">협회 소개</a><a href="/templates/p-org-assoc/notice/">공지·소식</a><a href="/templates/p-org-assoc/join/">회원 가입</a></nav>
+  <button class="menu-btn" aria-controls="nav" aria-expanded="false">메뉴</button>
+  <a class="btn btn-g" href="/templates/p-org-assoc/join/">회원 가입</a>
+</div></header>
+
+<main id="main">
+<div class="page-hd"><div class="wrap">
+  <p class="crumb"><a href="/templates/p-org-assoc/">홈</a> / 협회 소개</p>
+  <h1>협회 소개</h1>
+  <p>[지역] 골목 가게들이 서로 돕기 위해 만든 비영리 사단법인입니다.</p>
+  <nav class="subnav" aria-label="협회 소개 하위 메뉴"><a href="#greet">인사말</a><a href="#values">비전</a><a href="#history">연혁</a><a href="#org">조직</a><a href="#office">사무국</a></nav>
+</div></div>
+
+<section id="greet">
+  <div class="wrap greet">
+    <img class="reveal" src="/templates/p-org-assoc/img/president.webp" alt="파란 정장에 안경을 쓴 협회 회장" width="800" height="1000" loading="lazy">
+    <div>
+      <p class="tag">GREETING</p>
+      <blockquote>"혼자 버티던 가게들이 모이면, 골목 전체가 손님을 부릅니다."</blockquote>
+      <p style="margin-top:28px">안녕하세요. 한빛소상공인협회 회장 [이름]입니다. 저도 [지역]에서 [N]년째 가게를 운영하고 있습니다. 지원사업 공고를 놓치고, 세금 신고 때마다 혼자 고민하던 시간이 길었습니다.</p>
+      <p>협회는 그런 시간을 줄이기 위해 만들어졌습니다. 필요한 정보를 먼저 나누고, 함께하면 줄일 수 있는 비용은 함께 줄이고, 골목의 목소리를 하나로 모으겠습니다.</p>
+      <p class="sign">사단법인 한빛소상공인협회 회장 [이름]</p>
+    </div>
+  </div>
+</section>
+
+<section id="values" style="background:var(--paper);border-block:1px solid var(--line)">
+  <div class="wrap values">
+    <p class="tag">VISION</p><h2 class="h2">협회가 지키는 세 가지</h2>
+    <div class="grid3">
+      <article class="card reveal"><b>01</b><h3>먼저 알리기</h3><p>회원이 알아야 할 정보는 공고가 나온 날 바로 전합니다.</p></article>
+      <article class="card reveal"><b>02</b><h3>함께 줄이기</h3><p>혼자 사면 비싼 것들은 모아서 사고, 혼자 하기 힘든 홍보는 같이 합니다.</p></article>
+      <article class="card reveal"><b>03</b><h3>투명하게 쓰기</h3><p>회비와 사업비 사용 내역은 총회와 홈페이지에 공개합니다.</p></article>
+    </div>
+  </div>
+</section>
+
+<section id="history">
+  <div class="wrap grid2">
+    <div><p class="tag">HISTORY</p><h2 class="h2">걸어온 길</h2><p class="lead">연혁은 예시입니다. 실제 연혁으로 바꿔 넣어 드려요.</p></div>
+    <div class="tl">
+      <div class="tl-item reveal"><b>2026</b><p>회원 사업장 1,200곳 돌파 · 골목 공동 SNS 계정 운영 시작</p></div>
+      <div class="tl-item reveal"><b>2023</b><p>[지역]구와 골목 상권 활성화 업무협약</p></div>
+      <div class="tl-item reveal"><b>2019</b><p>사단법인 설립 인가 · 사무국 개소</p></div>
+      <div class="tl-item reveal"><b>2014</b><p>카드 단말기 첫 공동 구매 진행</p></div>
+      <div class="tl-item reveal"><b>2009</b><p>상인 32명이 모여 친목 모임으로 시작</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="org" style="background:var(--paper);border-block:1px solid var(--line)">
+  <div class="wrap">
+    <p class="tag">ORGANIZATION</p><h2 class="h2">조직</h2>
+    <div class="org" role="img" aria-label="조직도: 총회 아래 이사회, 회장, 그 아래 사무국과 분과위원회 세 곳">
+      <div class="node">총회</div><div class="line"></div>
+      <div class="node">이사회 · 감사</div><div class="line"></div>
+      <div class="node">회장</div><div class="line"></div>
+      <div class="lv"><div class="node">사무국</div><div class="node">교육위원회</div><div class="node">상권위원회</div><div class="node">공동구매위원회</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="office">
+  <div class="wrap grid2">
+    <div><p class="tag">OFFICE</p><h2 class="h2">사무국</h2><p>[사무국 주소]<br>평일 09:00 ~ 18:00 (점심 12:00 ~ 13:00)<br>[대표 이메일]</p><a class="btn btn-g" href="/templates/p-org-assoc/join/" style="margin-top:12px">회원 가입 안내 →</a></div>
+    <img src="/templates/p-org-assoc/img/location.webp" alt="사무국이 있는 도심 풍경" width="1000" height="625" loading="lazy" style="border-radius:22px;aspect-ratio:16/10;object-fit:cover">
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">
+  <div><b>사단법인 한빛소상공인협회</b><br>대표자 [이름] · 고유번호 [000-00-00000]<br>[주소] · [이메일]</div>
+  <div><b>바로가기</b><ul><li><a href="/templates/p-org-assoc/">홈</a></li><li><a href="/templates/p-org-assoc/notice/">공지·소식</a></li><li><a href="/templates/p-org-assoc/join/">회원 가입</a></li></ul></div>
+  <div><b>사무국</b><ul><li>평일 09:00 ~ 18:00</li><li>주말·공휴일 휴무</li></ul></div>
+</div></footer>
+<script src="/templates/p-org-assoc/site.js" defer></script>
+<script src="/assets/preview-bar.js" data-slug="p-org-assoc" data-name="협회·재단 (프리미엄, 여러 페이지)" defer></script>
+</body>
+</html>

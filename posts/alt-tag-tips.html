@@ -1,0 +1,82 @@
+<!--{
+"slug": "alt-tag-tips",
+"title": "alt 태그 쓰는 법, 이미지 검색과 화면낭독기 둘 다 잡는 대체 텍스트",
+"h1": "이미지 alt 태그 쓰는 법",
+"desc": "alt 태그(대체 텍스트)가 무엇인지, 검색엔진과 화면낭독기에 어떻게 쓰이는지, 사진 종류별로 alt를 쓰는 예시와 비워 둬야 하는 경우를 정리했어요.",
+"keywords": ["alt 태그", "대체 텍스트", "이미지 alt 작성법", "이미지 SEO", "웹 접근성 alt"],
+"cats": ["SEO"],
+"date": "2026-12-11",
+"cover": "/img/posts/alt-tag-tips.jpg",
+"coverAlt": "사진 아래에 그 사진을 설명하는 대체 텍스트가 적혀 있는 예시",
+"coverText": "사진에 한 줄\nalt 쓰는 법",
+"faq": [["alt는 몇 글자로 써야 하나요?", "정해진 글자 수는 없어요. 사진을 못 보는 사람에게 전화로 설명한다고 생각하고 한 문장 정도로 쓰면 충분해요."], ["파일 이름도 중요하나요?", "Google 이미지 권장사항은 내용을 알 수 있는 짧은 파일 이름을 쓰라고 안내해요. IMG_1234보다 factory-entrance처럼 쓰는 게 좋아요."], ["배경 이미지에도 alt를 넣어야 하나요?", "CSS 배경으로 넣은 이미지는 alt를 넣을 수 없어요. 중요한 정보가 담긴 이미지라면 img 태그로 넣고 alt를 써야 해요."]]
+}-->
+<p class="lede">눈이 불편한 손님이 화면낭독기로 우리 홈페이지를 들으면 사진마다 "이미지, 이미지, 디에스씨 공공공일 점 제이피지"라고 읽힐 수 있어요. 사진에 설명 한 줄을 붙이는 alt 태그가 비어 있어서예요. 쓰는 법을 사진 종류별로 정리했어요.</p>
+
+<h2>alt란</h2>
+<p>alt는 HTML 이미지 태그 <code>&lt;img&gt;</code>에 붙이는 '대체 텍스트' 속성이에요. 이미지를 볼 수 없을 때 대신 쓰이는 글이에요.</p>
+<p><code>&lt;img src="pump.jpg" alt="공장 바닥에 설치된 파란색 공기압축기"&gt;</code></p>
+<p>정확히는 '태그'가 아니라 '속성'이지만, 흔히 alt 태그라고 불러요.</p>
+
+<h2>누가 alt를 읽나요</h2>
+<div class="tbl"><table>
+<thead><tr><th>누가</th><th>어떻게 쓰나요</th></tr></thead>
+<tbody>
+<tr><td>화면낭독기 사용자</td><td>사진 대신 alt 문장을 소리로 들어요</td></tr>
+<tr><td>검색엔진</td><td>사진이 무엇이고 페이지와 어떤 관계인지 이해하는 데 써요. Google은 좋은 대체 텍스트를 매우 중요하다고 안내해요</td></tr>
+<tr><td>느린 인터넷 사용자</td><td>이미지가 안 뜰 때 그 자리에 글이 보여요</td></tr>
+</tbody></table></div>
+<p>한국형 웹 콘텐츠 접근성 지침에도 '적절한 대체 텍스트 제공' 항목이 있어요. 접근성 전반은 <a href="/posts/web-accessibility-meaning/">웹접근성 뜻 정리 글</a>에서 볼 수 있어요.</p>
+
+<h2>사진 종류별 alt 예시</h2>
+<ul>
+<li><b>제품 사진</b> · "스테인리스 2단 업소용 싱크대, 정면" (제품명 + 특징 + 각도)</li>
+<li><b>현장·사례 사진</b> · "식품공장 배관 교체 작업 후 정리된 천장 배관" (무엇을 했는지)</li>
+<li><b>사람 사진</b> · "작업복을 입고 장비를 점검하는 대표" (역할과 행동)</li>
+<li><b>약도·지도 이미지</b> · 주소와 찾아오는 길을 글로. 그림 속 정보가 alt나 본문에 있어야 해요.</li>
+<li><b>글자가 든 배너</b> · 배너에 적힌 문구를 그대로 alt에. 더 좋은 방법은 문구를 본문 글자로 빼는 거예요.</li>
+<li><b>버튼·링크 이미지</b> · 생김새 말고 기능을. "전화 아이콘"보다 "전화 걸기".</li>
+</ul>
+
+<h2>alt를 비워야 할 때</h2>
+<p>선, 무늬, 배경 장식처럼 정보가 없는 꾸밈 이미지는 <code>alt=""</code>로 비워 두세요. MDN도 장식용 이미지는 빈 alt를 쓰라고 안내해요. 그러면 화면낭독기가 그 이미지를 건너뛰어요.</p>
+<p>alt 속성 자체를 빼는 것과 비워 두는 것은 달라요. 아예 없으면 파일 이름을 읽어 버리는 경우가 있어요.</p>
+
+<h2>우리 사이트 alt 확인하기</h2>
+<ol>
+<li>페이지에서 마우스 오른쪽 '페이지 소스 보기'를 열고 <code>&lt;img</code>를 검색해요.</li>
+<li>각 이미지에 <code>alt="..."</code>가 있는지, 내용이 사진과 맞는지 봐요.</li>
+<li>빌더를 쓴다면 이미지 클릭 후 '대체 텍스트', '이미지 설명' 입력란을 찾아요(도구마다 이름이 달라요).</li>
+<li>PageSpeed Insights의 '접근성' 항목에서 alt가 없는 이미지를 알려 주기도 해요.</li>
+</ol>
+
+<h2>흔한 실수</h2>
+<ul>
+<li>모든 사진에 같은 alt("회사 사진")</li>
+<li>키워드 나열: "설비 수리 설비 업체 천안 설비 아산 설비". Google은 이런 반복을 피하라고 해요.</li>
+<li>"~의 이미지", "~사진입니다"로 시작하기. 이미지라는 건 이미 전달돼요.</li>
+</ul>
+<p>사진을 직접 찍는다면 <a href="/posts/homepage-photos-tips/">홈페이지 사진 팁</a>과 함께 보세요.</p>
+
+<h2>alt 쓰기 연습: 같은 사진, 다른 문장</h2>
+<p>같은 사진이라도 어느 페이지에 들어가느냐에 따라 alt가 달라질 수 있어요. Google도 이미지와 페이지 내용의 관계를 설명하라고 안내해요.</p>
+<div class="tbl"><table>
+<thead><tr><th>들어가는 페이지</th><th>같은 장비 사진의 alt</th></tr></thead>
+<tbody>
+<tr><td>회사소개</td><td>자체 정비실에 갖춘 공기압축기 점검 장비</td></tr>
+<tr><td>서비스 설명</td><td>정기점검 때 압력을 측정하는 장비</td></tr>
+<tr><td>사례</td><td>식품공장 방문 점검 중 압축기에 연결한 측정 장비</td></tr>
+</tbody></table></div>
+<p>사진 바로 아래에 보이는 설명(캐션)과 alt가 완전히 같으면 화면낭독기가 같은 말을 두 번 읽어요. 캐션이 있다면 alt는 사진에 보이는 모습 위주로 짧게 쓰세요.</p>
+
+<h2>결론</h2>
+<div class="sumbox">✅ alt는 사진을 못 보는 사람에게 한 문장으로 설명하듯 쓰세요. 정보가 있는 사진은 구체적으로, 장식 이미지는 alt=""로 비워 두면 검색과 접근성을 함께 챙길 수 있어요.</div>
+
+<p class="cta"><a class="btn" href="/#seo-check">우리 홈페이지 무료 점검</a><a class="btn line" href="/posts/image-optimization/">이미지 최적화 방법</a></p>
+
+<h2>참고 자료</h2>
+<ul class="src">
+<li><a href="https://developers.google.com/search/docs/appearance/google-images?hl=ko" rel="noopener" target="_blank">Google 검색 센터: 이미지 SEO 권장사항</a></li>
+<li><a href="https://developer.mozilla.org/ko/docs/Web/HTML/Element/img" rel="noopener" target="_blank">MDN: &lt;img&gt; 요소</a></li>
+<li><a href="https://www.w3.org/WAI/tutorials/images/decision-tree/" rel="noopener" target="_blank">W3C WAI: alt Decision Tree</a></li>
+</ul>

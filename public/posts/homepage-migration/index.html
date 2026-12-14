@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>홈페이지 이전, 호스팅 옮길 때 깨지는 것들 체크리스트(이미지 경로·메일·SSL) | 비즈헬프 웹솔루션</title>
+<meta name="description" content="홈페이지를 다른 호스팅으로 옮길 때 자주 깨지는 이미지 경로, 회사 메일, SSL, 서치콘솔 인증, 문의 폼을 이전 전·당일·이후 단계별 체크리스트로 정리했어요.">
+<link rel="canonical" href="https://m.bizhelp.kr/posts/homepage-migration/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="비즈헬프 웹솔루션">
+<meta property="og:title" content="홈페이지 이전, 호스팅 옮길 때 깨지는 것들 체크리스트(이미지 경로·메일·SSL)">
+<meta property="og:description" content="홈페이지를 다른 호스팅으로 옮길 때 자주 깨지는 이미지 경로, 회사 메일, SSL, 서치콘솔 인증, 문의 폼을 이전 전·당일·이후 단계별 체크리스트로 정리했어요.">
+<meta property="og:url" content="https://m.bizhelp.kr/posts/homepage-migration/">
+<meta property="og:image" content="https://m.bizhelp.kr/img/posts/homepage-migration.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="비즈헬프 웹솔루션 블로그" href="https://m.bizhelp.kr/posts/rss.xml">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/posts.css?v=2">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"BlogPosting","headline":"홈페이지 이전, 호스팅 옮길 때 깨지는 것들 체크리스트(이미지 경로·메일·SSL)","description":"홈페이지를 다른 호스팅으로 옮길 때 자주 깨지는 이미지 경로, 회사 메일, SSL, 서치콘솔 인증, 문의 폼을 이전 전·당일·이후 단계별 체크리스트로 정리했어요.","datePublished":"2026-12-11","dateModified":"2026-12-11","image":"https://m.bizhelp.kr/img/posts/homepage-migration.jpg","mainEntityOfPage":"https://m.bizhelp.kr/posts/homepage-migration/","keywords":"홈페이지 이전, 호스팅 이전, 서버 이전 체크리스트, 홈페이지 이사, 호스팅 옮기기","author":{"@type":"Organization","name":"비즈헬프 웹솔루션"},"publisher":{"@type":"Organization","name":"애드블스","url":"https://bizhelp.kr/"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"이전하는 동안 홈페이지가 멈추나요?","acceptedAnswer":{"@type":"Answer","text":"새 서버를 미리 완성해 두고 DNS만 바꾸면 거의 멈추지 않아요. 바뀐 값이 퍼지는 동안에는 방문자에 따라 옛 서버와 새 서버를 번갈아 볼 수 있어요."}},{"@type":"Question","name":"주소가 그대로면 검색 노출에 영향이 없나요?","acceptedAnswer":{"@type":"Answer","text":"주소가 그대로인 호스팅 변경은 구글도 별도 가이드를 두고 있어요. 이전 직후 크롤링 속도가 잠시 떨어졌다가 점차 회복되는 것은 정상이라고 설명해요."}},{"@type":"Question","name":"옛 호스팅은 언제 해지하나요?","acceptedAnswer":{"@type":"Answer","text":"옛 서버의 접속 기록이 0이 된 것을 확인한 뒤에 해지하세요. 그 전에 해지하면 아직 옛 주소 정보를 가진 방문자가 빈 화면을 봐요."}}]}]</script>
+</head>
+<body>
+<header class="ph-top"><div class="ph-in"><a class="ph-brand" href="/"><span class="ph-mark" aria-hidden="true"></span>비즈헬프 <span>웹솔루션</span></a>
+<nav aria-label="주요 메뉴"><a href="/posts/">블로그</a><a href="/#templates">템플릿</a><a href="/#sians">업체 시안</a><a href="/#price">가격</a><a class="ph-cta" href="/#contact">상담 신청</a></nav></div></header>
+<main class="post">
+<article>
+<p class="crumb"><a href="/posts/">블로그</a> · <a href="/posts/?cat=%ED%99%88%ED%8E%98%EC%9D%B4%EC%A7%80">홈페이지</a> · <time datetime="2026-12-11">2026.12.11</time></p>
+<h1>홈페이지 이전 체크리스트</h1>
+<figure class="cover"><img src="/img/posts/homepage-migration.jpg" width="1280" height="800" alt="옛 서버에서 새 서버로 홈페이지 파일을 옮기며 체크리스트를 확인하는 모습" fetchpriority="high"></figure>
+<p class="lede">호스팅 요금이 올라서, 또는 관리 업체를 바꾸려고 홈페이지를 다른 서버로 옮기기로 했나요? 파일만 복사하면 끝날 것 같지만 실제로는 이미지가 안 뜨거나 회사 메일이 끊기는 일이 흔해요. 이전 전·당일·이후로 나눠 점검표를 만들었어요.</p>
+
+<h2>왜 옮기면 깨질까</h2>
+<p>홈페이지는 파일만이 아니라 데이터베이스, 서버 설정, DNS 기록, 보안 인증서가 함께 맞물려 돌아가요. 이 중 하나만 옛 서버를 가리켜도 일부가 깨져요.</p>
+<p>Google 검색 센터의 호스팅 변경 가이드도 새 서버에 사본을 올리고 충분히 시험한 뒤 DNS를 바꾸라고 순서를 정해 두고 있어요.</p>
+
+<h2>이전 전: 일주일 전부터</h2>
+<ol>
+<li><b>전체 백업</b> · 파일과 데이터베이스를 한 세트로 받아 둡니다. 방법은 <a href="/posts/homepage-backup-how/">홈페이지 백업방법</a>에 있어요.</li>
+<li><b>DNS 기록 캡처</b> · A, CNAME, MX, TXT 레코드를 모두 캡처합니다.</li>
+<li><b>TTL 낮추기</b> · 구글 가이드는 이전 최소 일주일 전에 DNS TTL을 몇 시간 정도로 낮춰 두라고 해요. 당일 반영이 빨라져요.</li>
+<li><b>새 서버에 올리고 시험</b> · 임시 주소로 열어 모든 페이지, 이미지, 폼, PDF 다운로드를 눌러 봅니다. 임시 주소가 검색에 잡히지 않게 noindex를 걸어 두세요.</li>
+</ol>
+
+<h2>자주 깨지는 것 점검표</h2>
+<div class="tbl"><table>
+<thead><tr><th>깨지는 것</th><th>원인</th><th>확인법</th></tr></thead>
+<tbody>
+<tr><td>이미지·첨부파일</td><td>옛 서버 경로나 옛 IP를 직접 가리키는 링크</td><td>페이지마다 이미지가 뜨는지, 주소가 새 도메인 기준인지</td></tr>
+<tr><td>회사 메일</td><td>네임서버를 옮기며 MX 레코드 누락</td><td>이전 후 외부에서 메일 보내 보기</td></tr>
+<tr><td>https 자물쇠</td><td>새 서버에 인증서 미발급</td><td>주소창 경고 여부</td></tr>
+<tr><td>서치콘솔 소유 확인</td><td>HTML 파일·메타 태그·TXT 레코드 누락</td><td>서치콘솔 설정 → 소유권 확인</td></tr>
+<tr><td>문의 폼</td><td>메일 발송 설정이 옛 서버 기준</td><td>시험 문의 보내 실제로 받는지</td></tr>
+<tr><td>robots.txt</td><td>시험용 차단 설정을 그대로 둠</td><td>/robots.txt 열어 보기</td></tr>
+</tbody></table></div>
+
+<h2>이전 당일</h2>
+<ol>
+<li>새 서버에 걸어 둔 크롤링 차단(robots.txt 차단, noindex)을 풉니다.</li>
+<li>도메인 DNS의 A 레코드(또는 네임서버)를 새 서버로 바꿉니다.</li>
+<li>MX, TXT 레코드가 새 DNS에도 그대로 있는지 확인합니다.</li>
+<li>시크릿 창과 휴대폰 데이터로 접속해 새 서버 화면이 나오는지 봅니다.</li>
+</ol>
+
+<h2>이전 이후: 일주일 동안</h2>
+<ul>
+<li>서치콘솔 URL 검사로 주요 페이지를 구글이 정상적으로 가져가는지 확인합니다.</li>
+<li>구글 가이드는 이전 직후 크롤링 속도가 잠시 떨어졌다가 며칠에 걸쳐 회복되는 게 정상이라고 해요. 당황하지 마세요.</li>
+<li>옛 서버 접속 기록이 0이 되면 해지합니다.</li>
+<li>낮춰 둔 TTL을 원래 값으로 돌려도 돼요.</li>
+</ul>
+<p>주소까지 바뀌는 이전이라면 이 점검표에 더해 <a href="/posts/domain-change-seo/">도메인 변경 시 검색 노출 지키기</a> 절차가 필요해요.</p>
+
+<h2>결론</h2>
+<div class="sumbox">✅ 홈페이지 이전은 백업과 DNS 캡처, TTL 낮추기, 새 서버 시험을 먼저 끝내고 DNS를 바꾸는 순서예요. 이미지 경로, 메일 MX, SSL, 서치콘솔 인증, 문의 폼은 당일 꼭 다시 확인하세요.</div>
+
+<p class="cta"><a class="btn" href="/#contact">제작 상담 신청</a><a class="btn line" href="/posts/dns-propagation-time/">DNS 반영 시간 이해하기</a></p>
+
+<h2>참고 자료</h2>
+<ul class="src">
+<li><a href="https://developers.google.com/search/docs/crawling-indexing/site-move-no-url-changes" rel="noopener" target="_blank">Google 검색 센터: 호스팅 변경 가이드</a></li>
+<li><a href="https://support.google.com/webmasters/answer/9008080?hl=ko" rel="noopener" target="_blank">Search Console 도움말: 사이트 소유권 확인</a></li>
+<li><a href="https://support.google.com/a/answer/140034?hl=ko" rel="noopener" target="_blank">Google Workspace 도움말: MX 레코드 설정</a></li>
+</ul>
+
+<section class="faq"><h2>자주 묻는 질문</h2><details><summary>이전하는 동안 홈페이지가 멈추나요?</summary><p>새 서버를 미리 완성해 두고 DNS만 바꾸면 거의 멈추지 않아요. 바뀐 값이 퍼지는 동안에는 방문자에 따라 옛 서버와 새 서버를 번갈아 볼 수 있어요.</p></details><details><summary>주소가 그대로면 검색 노출에 영향이 없나요?</summary><p>주소가 그대로인 호스팅 변경은 구글도 별도 가이드를 두고 있어요. 이전 직후 크롤링 속도가 잠시 떨어졌다가 점차 회복되는 것은 정상이라고 설명해요.</p></details><details><summary>옛 호스팅은 언제 해지하나요?</summary><p>옛 서버의 접속 기록이 0이 된 것을 확인한 뒤에 해지하세요. 그 전에 해지하면 아직 옛 주소 정보를 가진 방문자가 빈 화면을 봐요.</p></details></section>
+<aside class="free-box"><p class="free-k">SEO 최적화 웹사이트, 무료 제작</p><p>검색에 잘 걸리게 짜인 우리 업체 소개 페이지를 무료로 먼저 만들어 보세요. 업체 정보와 사진만 넣으면 돼요.</p><a class="btn" href="/free">무료로 만들기</a></aside>
+<nav class="more" aria-label="다른 글"><h2>함께 보면 좋은 글</h2><ul><li><a href="/posts/domain-email-setup/">도메인 이메일 만들기, info@회사.com 주소를 쓰려면 MX 레코드부터</a></li><li><a href="/posts/domain-connect-how/">도메인 연결 방법, 네임서버·A레코드·CNAME 중 무엇을 바꿔야 할까?</a></li><li><a href="/posts/domain-buy-how/">도메인구매 순서와 등록업체 고를 때 볼 것, 갱신 가격·관리 화면·명의까지</a></li><li><a href="/posts/dns-record-types/">DNS 레코드 종류, A·CNAME·MX·TXT는 각각 뭘 할까? 사장님용 정리</a></li></ul></nav>
+</article>
+</main>
+<footer class="ph-foot"><div class="ph-in"><p>운영 애드블스 · 대표 박서희 · 사업자등록번호 479-93-02093</p><p><a href="/terms">이용약관</a> · <a href="/privacy">개인정보처리방침</a> · <a href="https://bizhelp.kr/">bizhelp.kr</a></p></div></footer>
+</body>
+</html>

@@ -1,0 +1,86 @@
+[
+  {
+    "id": "hero",
+    "src": "https://images.unsplash.com/photo-1738566061846-610d6620720d?auto=format&fit=crop&w=1800&h=1000&q=70",
+    "ratio": "16:9",
+    "prompt": "Korean tax accountant in a navy suit explaining documents to a small business owner at a wooden desk in a bright, refined consultation room, calculator and folders on the desk, warm daylight, photorealistic, documents unreadable, no text",
+    "alt": "상담실에서 세무사가 사장님에게 서류를 설명하는 모습",
+    "out": "/templates/p-corp-tax/img/hero.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/171623d4-07a6-4d79-a067-f0aee9376861/image-studio-171623d4-07a6-4d79-a067-f0aee9376861-1.png",
+    "cost": 97
+  },
+  {
+    "id": "hero-video",
+    "type": "video",
+    "src": "https://videos.pexels.com/video-files/20231986/20231986-hd_1280_720_25fps.mp4",
+    "from": "hero",
+    "prompt": "Slow push-in over the desk toward the hands and calculator, gentle rack focus to the accountant's face, 5 seconds"
+  },
+  {
+    "id": "service",
+    "src": "https://images.unsplash.com/photo-1665224752136-4dbe2dfc8195?auto=format&fit=crop&w=900&h=1125&q=70",
+    "ratio": "4:5",
+    "prompt": "Confident Korean male tax accountant in his 40s with arms crossed, standing in a modern office with bookshelves, editorial portrait, soft light, photorealistic, no text",
+    "alt": "정장 차림으로 팔짱을 끼고 선 대표세무사",
+    "out": "/templates/p-corp-tax/img/service.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/3b56d598-f5bb-47e5-a1a7-e98c9b4b64c3/image-studio-3b56d598-f5bb-47e5-a1a7-e98c9b4b64c3-1.png",
+    "cost": 97
+  },
+  {
+    "id": "calendar",
+    "src": "https://images.unsplash.com/photo-1738566061846-610d6620720d?auto=format&fit=crop&w=1600&h=900&q=70",
+    "ratio": "16:9",
+    "prompt": "Small team of Korean accountants reviewing financial statements around a meeting table, laptops and paper documents, evening office light, photorealistic, no readable text",
+    "alt": "회의실에서 재무제표를 함께 검토하는 세무 담당자들",
+    "out": "/templates/p-corp-tax/img/calendar.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/10a2b480-7824-4dc5-b30d-3371e1ea210d/image-studio-10a2b480-7824-4dc5-b30d-3371e1ea210d-1.png",
+    "cost": 97
+  },
+  {
+    "id": "calendar-video",
+    "type": "video",
+    "src": "https://videos.pexels.com/video-files/7792312/7792312-hd_1280_720_25fps.mp4",
+    "from": "calendar",
+    "prompt": "Slow lateral dolly along the meeting table, people point at documents and nod, 5 seconds"
+  },
+  {
+    "id": "team-1",
+    "src": "https://images.unsplash.com/photo-1665224752136-4dbe2dfc8195?auto=format&fit=crop&w=600&h=800&q=70",
+    "ratio": "3:4",
+    "prompt": "Studio portrait of a Korean male tax accountant in his 40s, navy suit, neutral beige background, gentle smile, photorealistic",
+    "alt": "대표 세무사",
+    "out": "/templates/p-corp-tax/img/team-1.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/41f3eabf-a1a3-49f6-967b-4959e3292ad5/image-studio-41f3eabf-a1a3-49f6-967b-4959e3292ad5-1.png",
+    "cost": 97
+  },
+  {
+    "id": "team-2",
+    "src": "https://images.unsplash.com/photo-1758691737605-69a0e78bd193?auto=format&fit=crop&w=600&h=800&q=70",
+    "ratio": "3:4",
+    "prompt": "Studio portrait of a Korean female tax accountant in her 30s with glasses, smiling, charcoal blazer, neutral beige background, photorealistic",
+    "alt": "안경을 쓰고 미소 짓는 세무사",
+    "out": "/templates/p-corp-tax/img/team-2.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/daf1ddef-4d17-4a03-8a7e-44508583bf7c/image-studio-daf1ddef-4d17-4a03-8a7e-44508583bf7c-1.png",
+    "cost": 97
+  },
+  {
+    "id": "team-3",
+    "src": "https://images.unsplash.com/photo-1543132220-4bf3de6e10ae?auto=format&fit=crop&w=600&h=800&q=70",
+    "ratio": "3:4",
+    "prompt": "Studio portrait of a young Korean male tax accountant in his 30s, dark suit and tie, neutral beige background, photorealistic",
+    "alt": "정장을 입은 세무사",
+    "out": "/templates/p-corp-tax/img/team-3.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/7d94ba05-9958-45eb-9225-9eaf3083e2e3/image-studio-7d94ba05-9958-45eb-9225-9eaf3083e2e3-1.png",
+    "cost": 97
+  },
+  {
+    "id": "location",
+    "src": "https://images.unsplash.com/photo-1738566061846-610d6620720d?auto=format&fit=crop&w=1000&h=625&q=60",
+    "ratio": "16:9",
+    "prompt": "Tidy reception area of a Korean tax office with a wooden counter, plants and waiting chairs, warm light, photorealistic, no readable signage",
+    "alt": "세무사무소 안내 데스크",
+    "out": "/templates/p-corp-tax/img/location.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/28c0247f-dbb1-4aa3-86e4-49413b4f4967/image-studio-28c0247f-dbb1-4aa3-86e4-49413b4f4967-1.png",
+    "cost": 97
+  }
+]

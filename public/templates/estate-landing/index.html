@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,follow">
+<title>한강뷰공인중개사사무소 | 아파트 매도·임대 의뢰 랜딩 템플릿 · 비즈헬프</title>
+<meta name="description" content="아파트를 팔거나 세를 놓을 때 시세 상담 신청과 매물 의뢰를 받는 공인중개사 랜딩 페이지">
+<meta name="theme-color" content="#0f5c63">
+<meta property="og:type" content="website">
+<meta property="og:title" content="아파트 매도·임대 의뢰 랜딩 홈페이지 템플릿 · 비즈헬프">
+<meta property="og:description" content="아파트를 팔거나 세를 놓을 때 시세 상담 신청과 매물 의뢰를 받는 공인중개사 랜딩 페이지">
+<meta property="og:url" content="https://m.bizhelp.kr/templates/estate-landing/">
+<meta property="og:image" content="https://m.bizhelp.kr/img/shots/estate-landing-og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700&display=swap">
+<style>
+*,*::before,*::after{box-sizing:border-box}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-size:var(--fs,16px);line-height:1.7;word-break:keep-all;overflow-wrap:anywhere;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit;color:inherit}
+.wrap{width:min(100% - 40px,1160px);margin:0 auto}
+.skip{position:absolute;left:-9999px}.skip:focus{left:12px;top:12px;z-index:99;background:#fff;padding:8px 12px;border-radius:8px}
+.hd{position:sticky;top:0;z-index:40;background:var(--hdbg);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hd .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:68px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;letter-spacing:-.02em}
+.logo small{display:block;font-size:11px;font-weight:500;color:var(--muted);letter-spacing:0}
+.gnb{display:flex;gap:4px;align-items:center}
+.gnb a{padding:8px 14px;border-radius:999px;font-weight:600;font-size:15px;color:var(--ink2)}
+.gnb a:hover{background:var(--alt)}
+.gnb a[aria-current=page]{background:var(--acc-soft);color:var(--acc-ink)}
+.gnb a.cta{background:var(--acc);color:var(--on-acc);margin-left:6px}
+.gnb a.cta[aria-current=page]{background:var(--acc-ink);color:#fff}
+.mt{display:none;width:44px;height:44px;border:1px solid var(--line);border-radius:12px;background:transparent;align-items:center;justify-content:center;cursor:pointer}
+.mt span{display:block;width:18px;height:2px;background:currentColor;box-shadow:0 6px 0 currentColor,0 -6px 0 currentColor}
+@media (max-width:860px){.mt{display:flex}.gnb{position:absolute;left:0;right:0;top:68px;flex-direction:column;align-items:stretch;padding:12px 20px 20px;background:var(--bg);border-bottom:1px solid var(--line);display:none}.gnb.open{display:flex}.gnb a{padding:12px 14px}.gnb a.cta{margin:6px 0 0;text-align:center}}
+.sec{padding:88px 0}.sec.alt{background:var(--alt)}
+.eye{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.08em;color:var(--acc-ink);margin:0 0 10px}
+h1,h2,h3{line-height:1.3;letter-spacing:-.02em;margin:0}
+h2{font-size:clamp(26px,3.6vw,38px);margin-bottom:14px}
+.lead{color:var(--muted);font-size:1.06em;margin:0 0 36px;max-width:640px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 24px;border-radius:var(--r-btn,999px);font-weight:700;border:1.5px solid transparent;cursor:pointer}
+.btn.pri{background:var(--acc);color:var(--on-acc)}.btn.line{border-color:currentColor}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:6px;background:var(--acc-soft);color:var(--acc-ink)}
+.ex{font-size:11px;font-weight:700;color:#b45309;background:#fef3c7;border-radius:5px;padding:1px 6px;vertical-align:2px;margin-left:4px}
+.grid{display:grid;gap:20px}.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+@media (max-width:860px){.g3,.g4{grid-template-columns:repeat(2,1fr)}}@media (max-width:560px){.g2,.g3,.g4{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r,18px);padding:26px}
+.ph{border-radius:var(--r,18px);overflow:hidden;background:var(--alt)}.ph img{width:100%;height:100%;object-fit:cover}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{padding:14px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{color:var(--muted);font-weight:600;font-size:13px}
+.form{display:grid;gap:14px}.form label{display:grid;gap:6px;font-weight:600;font-size:14px}
+.form input,.form select,.form textarea{width:100%;min-height:48px;padding:10px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:#111}
+.form textarea{min-height:110px;resize:vertical}.form .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media (max-width:520px){.form .row{grid-template-columns:1fr}}
+.form .agree{display:flex;gap:8px;align-items:flex-start;font-weight:500;font-size:13px;color:var(--muted)}.form .agree input{width:18px;min-height:18px;margin-top:3px}
+.note{display:none;padding:14px 16px;border-radius:12px;background:var(--acc-soft);color:var(--acc-ink);font-weight:600;font-size:14px}.note.on{display:block}
+.faq details{border-bottom:1px solid var(--line);padding:18px 0}.faq summary{font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px}.faq summary::after{content:'+';font-weight:400;font-size:22px;line-height:1}.faq details[open] summary::after{content:'−'}.faq p{margin:10px 0 0;color:var(--muted)}
+.ft{background:var(--ftbg);color:var(--ftink);padding:56px 0 110px;font-size:14px}.ft .wrap{display:grid;gap:18px}.ft b{color:#fff}.ft p{margin:0;opacity:.85}.ft nav{display:flex;flex-wrap:wrap;gap:6px 18px}.ft nav a{opacity:.9}
+.sub-hero{padding:64px 0 40px;background:var(--alt);border-bottom:1px solid var(--line)}.sub-hero h1{font-size:clamp(30px,4.4vw,46px)}.sub-hero p{color:var(--muted);margin:12px 0 0}
+.crumb{font-size:13px;color:var(--muted);margin-bottom:10px}
+.subnav{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}.subnav a{padding:7px 14px;border:1px solid var(--line);border-radius:999px;font-size:14px;background:var(--bg)}
+.next{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:28px;border-radius:var(--r,18px);background:var(--acc-soft);color:var(--acc-ink);font-weight:700;margin-top:8px}
+.sticky-cta{position:fixed;left:12px;right:12px;bottom:12px;z-index:45;display:none;gap:8px}
+.sticky-cta a{flex:1;min-height:52px;display:flex;align-items:center;justify-content:center;border-radius:14px;font-weight:800;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+@media (max-width:760px){.sticky-cta{display:flex;transform:translateY(140%);transition:transform .3s}.sticky-cta.on{transform:none}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+:root{--bg:#f7f3ec;--alt:#efe7da;--card:#fff;--ink:#11282b;--ink2:#23393c;--muted:#5d6a6b;--line:#e1d7c6;--acc:#0f5c63;--acc-ink:#0b464c;--acc-soft:#dcecec;--on-acc:#fff;--hdbg:rgba(247,243,236,.94);--ftbg:#0b2427;--ftink:#b5c6c6;--r:6px;--r-btn:6px}
+h1,h2,h3,.logo{font-family:"Noto Serif KR",serif;font-weight:700}
+.top{border-bottom:1px solid var(--line);background:var(--hdbg)}.top .wrap{display:flex;justify-content:space-between;align-items:center;height:64px}.top a.tel{font-weight:700;color:var(--acc-ink)}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:0;align-items:stretch;padding:0}
+.hero{padding:40px 0 70px}
+.hero .lft{position:relative;border-radius:6px 0 0 6px;overflow:hidden;min-height:560px;color:#fff;display:flex;align-items:flex-end}
+.hero .lft .ph{position:absolute;inset:0;border-radius:0}.hero .lft::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,30,33,.1),rgba(10,30,33,.78))}
+.hero .lft div.t{position:relative;z-index:2;padding:44px}.hero h1{font-size:clamp(32px,4.4vw,50px)}.hero .lft p{color:#dfe9e8;margin:14px 0 0;max-width:460px}
+.hero .rt{background:#fff;border:1px solid var(--line);border-left:0;border-radius:0 6px 6px 0;padding:36px}
+.hero .rt h2{font-size:24px;margin-bottom:6px}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);border:1.5px solid var(--line);border-radius:6px;overflow:hidden}.seg label{display:block}.seg input{position:absolute;opacity:0;width:1px;height:1px}.seg span{display:block;text-align:center;padding:11px 4px;font-weight:700;cursor:pointer;border-right:1px solid var(--line)}.seg label:last-child span{border:0}.seg input:checked+span{background:var(--acc);color:#fff}.seg input:focus-visible+span{outline:2px solid var(--acc-ink);outline-offset:-3px}
+.why{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:2px solid var(--ink)}.why div{padding:28px 24px 28px 0;border-right:1px solid var(--line);margin-right:24px}.why div:last-child{border:0}.why b{font-family:"Noto Serif KR";font-size:40px;color:var(--acc);display:block;line-height:1}
+.fee td:last-child,.fee th:last-child{text-align:right}
+.disc{font-size:13px;color:var(--muted);border:1px solid var(--line);background:#fff;padding:18px;border-radius:6px}
+.sticky-cta a.a{background:var(--acc);color:#fff}.sticky-cta a.b{background:#fff;color:var(--acc-ink);border:1.5px solid var(--acc)}
+@media (max-width:900px){.hero .wrap{grid-template-columns:1fr;width:100%}.hero{padding:0 0 50px}.hero .lft{border-radius:0;min-height:420px}.hero .lft div.t{padding:28px 20px}.hero .rt{border:0;border-radius:0;padding:28px 20px}.why{grid-template-columns:1fr}.why div{border-right:0;border-bottom:1px solid var(--line);margin:0}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">본문 바로가기</a>
+<header class="top"><div class="wrap"><span class="logo">한강뷰공인중개사사무소</span><a class="tel" href="tel:[전화번호]">[전화번호]</a></div></header>
+<main id="main">
+<section class="hero"><div class="wrap">
+<div class="lft"><div class="ph"><img src="/templates/estate-landing/img/hero.webp" alt="강변 아파트 단지" width="1200" height="1100" data-slot="hero" fetchpriority="high"></div>
+<div class="t"><span class="eye" style="color:#9fd6d6">[○○동] 아파트 전문</span><h1>우리 집, 얼마에 내놓으면 될까요?</h1><p>최근 실거래가와 지금 나와 있는 매물을 같이 놓고 설명해 드려요. 매도·전세·월세 의뢰를 한 곳에서 받습니다.</p></div></div>
+<div class="rt" data-sticky-after><h2>시세 상담 신청</h2><p style="color:var(--muted);margin:0 0 20px;font-size:15px">남겨 주시면 공인중개사가 직접 전화드려요.</p>
+<form class="form" data-demo>
+<div class="seg" role="radiogroup" aria-label="의뢰 종류"><label><input type="radio" name="k" value="매도" checked><span>매도</span></label><label><input type="radio" name="k" value="전세"><span>전세</span></label><label><input type="radio" name="k" value="월세"><span>월세</span></label></div>
+<label>단지·동·호수<input name="apt" placeholder="예: [단지명] [101]동" required></label>
+<div class="row"><label>전용면적<select name="sz"><option>59㎡ 이하</option><option>84㎡</option><option>100㎡ 이상</option></select></label><label>희망 시기<select name="t"><option>바로</option><option>3개월 안</option><option>6개월 안</option><option>미정</option></select></label></div>
+<label>이름<input name="n" autocomplete="name" required></label>
+<label>연락처<input name="p" type="tel" placeholder="010-0000-0000" required></label>
+<label class="agree"><input type="checkbox" required>상담 연락을 위해 이름과 연락처를 받는 것에 동의해요.</label>
+<button class="btn pri" type="submit">시세 상담 신청하기</button>
+<p class="note" role="status">미리보기 화면이라 실제로 접수되지 않아요.</p></form></div>
+</div></section>
+<section class="sec"><div class="wrap"><span class="eye">WHY</span><h2>맡기시면 이렇게 해요</h2>
+<div class="why" style="margin-top:26px"><div><b>01</b><h3 style="margin:12px 0 6px">실거래가 표로 설명</h3><p style="color:var(--muted);margin:0">국토교통부 실거래가와 지금 매물을 나란히 보여 드려요.</p></div><div><b>02</b><h3 style="margin:12px 0 6px">사진과 설명 정리</h3><p style="color:var(--muted);margin:0">동의하시면 집 사진을 찍어 매물 설명을 함께 만들어요.</p></div><div><b>03</b><h3 style="margin:12px 0 6px">방문 일정 조율</h3><p style="color:var(--muted);margin:0">보러 오는 분 일정은 미리 문자로 여쭤보고 잡아요.</p></div></div></div></section>
+<section class="sec alt"><div class="wrap grid g2" style="gap:44px;align-items:center">
+<div class="ph" style="aspect-ratio:4/3"><img src="/templates/estate-landing/img/living.webp" alt="햇빛이 드는 아파트 거실" width="900" height="675" data-slot="living" loading="lazy" decoding="async"></div>
+<div><span class="eye">PROCESS</span><h2>의뢰부터 계약까지</h2><ol style="padding-left:20px;color:var(--muted)"><li>시세 상담 신청</li><li>방문해 집 상태 확인, 희망 가격 정하기</li><li>매물 등록과 광고 (허위 매물 광고 하지 않아요)</li><li>방문 일정 조율과 가격 협의</li><li>계약서 작성, 잔금일 안내</li></ol></div></div></section>
+<section class="sec"><div class="wrap"><h2>중개보수 안내</h2><p class="lead">법정 상한 요율 안에서 계약 전에 서면으로 정해요. 아래는 주택 매매 기준 예시입니다.</p>
+<table class="fee"><thead><tr><th>거래 금액</th><th>상한 요율</th></tr></thead><tbody><tr><td>5천만원 미만</td><td>0.6%</td></tr><tr><td>5천만원 이상 2억원 미만</td><td>0.5%</td></tr><tr><td>2억원 이상 9억원 미만</td><td>0.4%</td></tr><tr><td>9억원 이상 12억원 미만</td><td>0.5%</td></tr><tr><td>12억원 이상 15억원 미만</td><td>0.6%</td></tr><tr><td>15억원 이상</td><td>0.7%</td></tr></tbody></table>
+<p style="font-size:13px;color:var(--muted)">요율은 지자체 조례에 따라 다를 수 있어요. 전세·월세 요율은 상담 때 안내합니다.</p>
+<div class="faq" style="margin-top:36px"><details><summary>상담만 받아도 되나요?</summary><p>네. 상담 후 의뢰 여부는 천천히 정하셔도 됩니다.</p></details>
+<details><summary>다른 중개사무소에도 내놓았는데 괜찮나요?</summary><p>괜찮아요. 가격이 서로 다르게 나가지 않도록 알려 주시면 맞춰 드려요.</p></details>
+<details><summary>집에 사는 세입자가 있어요.</summary><p>세입자 방문 가능 시간을 먼저 여쭤보고 일정을 잡아요.</p></details></div>
+</div></section>
+<section class="sec alt"><div class="wrap"><div class="disc"><b>중개사무소 표시사항</b><br>상호 한강뷰공인중개사사무소 · 대표 공인중개사 [성명] · 중개사무소 등록번호 [00000-0000-00000] · 소재지 [도로명 주소] · 전화 [전화번호]</div></div></section>
+</main>
+<footer class="ft"><div class="wrap"><b>한강뷰공인중개사사무소</b><p>대표 공인중개사 [성명] · 등록번호 [00000-0000-00000] · 사업자등록번호 [000-00-00000]</p><p>[도로명 주소] · 평일 09:00~19:00 · 토요일 10:00~16:00</p></div></footer>
+<div class="sticky-cta"><a class="b" href="tel:[전화번호]">전화하기</a><a class="a" href="#main">시세 상담 신청</a></div>
+<script>
+(()=>{const b=document.querySelector('.mt'),g=document.getElementById('gnb');if(b&&g)b.addEventListener('click',()=>{const o=g.classList.toggle('open');b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'메뉴 닫기':'메뉴 열기')});
+document.querySelectorAll('form[data-demo]').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();const n=f.querySelector('.note');if(n){n.classList.add('on');n.focus&&n.setAttribute('tabindex','-1');n.focus();}}));
+document.querySelectorAll('[data-tabs]').forEach(w=>{const bs=w.querySelectorAll('[role=tab]');bs.forEach(t=>t.addEventListener('click',()=>{bs.forEach(x=>{const on=x===t;x.setAttribute('aria-selected',on);const p=document.getElementById(x.getAttribute('aria-controls'));if(p)p.hidden=!on;});}));});
+document.querySelectorAll('[data-filter]').forEach(w=>{const bs=w.querySelectorAll('button[data-f]'),items=document.querySelectorAll(w.dataset.filter),cnt=w.querySelector('.cnt');bs.forEach(t=>t.addEventListener('click',()=>{const f=t.dataset.f;let n=0;bs.forEach(x=>x.setAttribute('aria-pressed',x===t));items.forEach(i=>{const s=f==='all'||i.dataset.k.split(' ').includes(f);i.hidden=!s;if(s)n++;});if(cnt)cnt.textContent=n;}));});
+if(location.hash){const h=document.getElementById(location.hash.slice(1));if(h&&h.getAttribute('role')==='tab')h.click();}
+const sc=document.querySelector('.sticky-cta'),tg=document.querySelector('[data-sticky-after]');if(sc&&tg&&'IntersectionObserver'in window){let past=false;new IntersectionObserver(es=>{es.forEach(e=>{past=e.boundingClientRect.top<0;sc.classList.toggle('on',!e.isIntersecting&&past);});}).observe(tg);}
+})();
+</script>
+<script src="/assets/preview-bar.js" data-slug="estate-landing" data-name="아파트 매도·임대 의뢰 랜딩" defer></script>
+</body>
+</html>

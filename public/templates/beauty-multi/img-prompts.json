@@ -1,0 +1,167 @@
+[
+  {
+    "id": "hero",
+    "src": "https://images.unsplash.com/photo-1600948836101-f9ffda59d250?auto=format&fit=crop&w=900&h=1125&q=72",
+    "ratio": "4:5",
+    "prompt": "Korean female hair designer styling a smiling Korean woman client hair in a bright warm-toned beauty salon with arched mirror, no text, no letters, no logos, no signage, photorealistic photo, natural light",
+    "alt": "디자이너가 고객 머리를 손질하는 살롱 내부",
+    "page": "index",
+    "out": "/templates/beauty-multi/img/hero.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/a3df2792-fceb-469d-8e9c-d7528b7f52eb/image-studio-a3df2792-fceb-469d-8e9c-d7528b7f52eb-1.png",
+    "cost": 97
+  },
+  {
+    "id": "cat-hair",
+    "src": "https://images.unsplash.com/photo-1613754773306-532ec48b0de5?auto=format&fit=crop&w=700&h=930&q=72",
+    "ratio": "3:4",
+    "prompt": "Close-up of Korean hair designer blow-drying long dark hair with a round brush in a salon, no text, no letters, no logos, no signage, photorealistic photo, natural light",
+    "alt": "드라이로 머리를 정돈하는 모습",
+    "page": "index",
+    "out": "/templates/beauty-multi/img/cat-hair.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/e03ff9d4-0e45-4f20-82c2-b101fc2cc003/image-studio-e03ff9d4-0e45-4f20-82c2-b101fc2cc003-1.png",
+    "cost": 97
+  },
+  {
+    "id": "cat-nail",
+    "src": "https://images.unsplash.com/photo-1626379501846-0df4067b8bb9?auto=format&fit=crop&w=700&h=930&q=72",
+    "ratio": "3:4",
+    "prompt": "Korean nail artist applying soft pink gel polish to a client hands at a tidy nail table, no text, no letters, no logos, no signage, photorealistic photo, natural light",
+    "alt": "젤네일을 바르는 손",
+    "page": "index",
+    "out": "/templates/beauty-multi/img/cat-nail.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/24472f84-5afa-4887-8fff-e7df9de731f2/image-studio-24472f84-5afa-4887-8fff-e7df9de731f2-1.png",
+    "cost": 97
+  },
+  {
+    "id": "cat-skin",
+    "src": "https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=700&h=930&q=72",
+    "ratio": "3:4",
+    "prompt": "Korean esthetician applying a calming mask to a relaxed Korean woman face in a quiet treatment room, no text, no letters, no logos, no signage, photorealistic photo, natural light",
+    "alt": "피부 관리실에서 팩을 바르는 모습",
+    "page": "index",
+    "out": "/templates/beauty-multi/img/cat-skin.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/928b1f4e-99e0-47db-9143-90610c33a2d0/image-studio-928b1f4e-99e0-47db-9143-90610c33a2d0-1.png",
+    "cost": 97
+  },
+  {
+    "id": "space",
+    "src": "https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=900&h=675&q=72",
+    "ratio": "4:3",
+    "prompt": "Calm beauty lounge interior in Seoul with beige walls, soft lighting, neatly folded towels and plants, no text, no letters, no logos, no signage, photorealistic photo, natural light",
+    "alt": "정돈된 살롱 라운지 공간",
+    "page": "index",
+    "out": "/templates/beauty-multi/img/space.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/0fb87ab5-c7a7-4be9-afce-471a5949a473/image-studio-0fb87ab5-c7a7-4be9-afce-471a5949a473-1.png",
+    "cost": 97
+  },
+  {
+    "id": "des-1",
+    "src": "https://images.unsplash.com/photo-1711274091943-5aae912e6985?auto=format&fit=crop&w=600&h=750&q=72",
+    "ratio": "4:5",
+    "prompt": "Portrait of a Korean female hair designer in her 30s in a black apron standing in a bright salon, friendly smile, no text, no letters, no logos, no signage, photorealistic photo, natural light",
+    "alt": "[이름] 원장 프로필 사진",
+    "page": "designer",
+    "out": "/templates/beauty-multi/img/des-1.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/38b5990c-4ce2-45b0-b08b-7e21871beac2/image-studio-38b5990c-4ce2-45b0-b08b-7e21871beac2-1.png",
+    "cost": 97
+  },
+  {
+    "id": "des-2",
+    "src": "https://images.unsplash.com/photo-1626379501846-0df4067b8bb9?auto=format&fit=crop&w=600&h=750&q=72",
+    "ratio": "4:5",
+    "prompt": "Portrait of a Korean female nail artist in her 20s at a nail desk holding a brush, soft natural light, no text, no letters, no logos, no signage, photorealistic photo, natural light",
+    "alt": "[이름] 아티스트 프로필 사진",
+    "page": "designer",
+    "out": "/templates/beauty-multi/img/des-2.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/2eea0037-4667-434d-b362-ec99959c288e/image-studio-2eea0037-4667-434d-b362-ec99959c288e-1.png",
+    "cost": 97
+  },
+  {
+    "id": "des-3",
+    "src": "https://images.unsplash.com/photo-1512290923902-8a9f81dc236c?auto=format&fit=crop&w=600&h=750&q=72",
+    "ratio": "4:5",
+    "prompt": "Portrait of a Korean female esthetician in a beige uniform in a quiet skincare room, no text, no letters, no logos, no signage, photorealistic photo, natural light",
+    "alt": "[이름] 관리사 프로필 사진",
+    "page": "designer",
+    "out": "/templates/beauty-multi/img/des-3.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/422246de-fa88-423b-84c3-7f4d3e3077f3/image-studio-422246de-fa88-423b-84c3-7f4d3e3077f3-1.png",
+    "cost": 97
+  },
+  {
+    "id": "w1",
+    "src": "https://images.unsplash.com/photo-1613754773306-532ec48b0de5?auto=format&fit=crop&w=600&h=800&q=72",
+    "ratio": "3:4",
+    "prompt": "Back view of glossy layered medium-length dark brown hair of a Korean woman after styling, no text, no letters, no logos, no signage, photorealistic photo, natural light",
+    "alt": "레이어드 커트 뒤 모습",
+    "page": "designer",
+    "out": "/templates/beauty-multi/img/w1.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/31ec31f3-f586-4e35-a973-c37f8ce0a893/image-studio-31ec31f3-f586-4e35-a973-c37f8ce0a893-1.png",
+    "cost": 97
+  },
+  {
+    "id": "w2",
+    "src": "https://images.unsplash.com/photo-1626379501846-0df4067b8bb9?auto=format&fit=crop&w=600&h=600&q=72",
+    "ratio": "1:1",
+    "prompt": "Close-up of neat nude-beige gel nails with thin gold line art on a Korean woman hands, no text, no letters, no logos, no signage, photorealistic photo, natural light",
+    "alt": "누드톤 젤네일",
+    "page": "designer",
+    "out": "/templates/beauty-multi/img/w2.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/cf0ac52c-849a-484d-8fb4-9dd6fa046f03/image-studio-cf0ac52c-849a-484d-8fb4-9dd6fa046f03-1.png",
+    "cost": 119
+  },
+  {
+    "id": "w3",
+    "src": "https://images.unsplash.com/photo-1600948836101-f9ffda59d250?auto=format&fit=crop&w=600&h=750&q=72",
+    "ratio": "4:5",
+    "prompt": "Korean woman with soft wave perm hair smiling in a salon mirror reflection, no text, no letters, no logos, no signage, photorealistic photo, natural light",
+    "alt": "웨이브 펌 결과",
+    "page": "designer",
+    "out": "/templates/beauty-multi/img/w3.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/7ff23cf3-d285-45a6-a612-b5673b2410e4/image-studio-7ff23cf3-d285-45a6-a612-b5673b2410e4-1.png",
+    "cost": 97
+  },
+  {
+    "id": "w4",
+    "src": "https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?auto=format&fit=crop&w=600&h=600&q=72",
+    "ratio": "1:1",
+    "prompt": "Korean woman relaxing with a calming sheet mask during a facial treatment, no text, no letters, no logos, no signage, photorealistic photo, natural light",
+    "alt": "진정 팩 관리",
+    "page": "designer",
+    "out": "/templates/beauty-multi/img/w4.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/75232afa-52e7-4da1-84f1-77ec0fbba50d/image-studio-75232afa-52e7-4da1-84f1-77ec0fbba50d-1.png",
+    "cost": 119
+  },
+  {
+    "id": "w5",
+    "src": "https://images.unsplash.com/photo-1711274091943-5aae912e6985?auto=format&fit=crop&w=600&h=800&q=72",
+    "ratio": "3:4",
+    "prompt": "Korean hair designer finishing an ash brown hair color on a client in a salon, no text, no letters, no logos, no signage, photorealistic photo, natural light",
+    "alt": "애쉬 브라운 염색",
+    "page": "designer",
+    "out": "/templates/beauty-multi/img/w5.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/e9c376be-4d48-45dc-b1c6-7c61c1ed590f/image-studio-e9c376be-4d48-45dc-b1c6-7c61c1ed590f-1.png",
+    "cost": 97
+  },
+  {
+    "id": "w6",
+    "src": "https://images.unsplash.com/photo-1600334129128-685c5582fd35?auto=format&fit=crop&w=600&h=600&q=72",
+    "ratio": "1:1",
+    "prompt": "Neatly prepared private skincare room with a treatment bed and warm lamp, no text, no letters, no logos, no signage, photorealistic photo, natural light",
+    "alt": "1인 관리실",
+    "page": "designer",
+    "out": "/templates/beauty-multi/img/w6.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/dd434d4d-d542-4b57-9466-8524601054fa/image-studio-dd434d4d-d542-4b57-9466-8524601054fa-1.png",
+    "cost": 119
+  },
+  {
+    "id": "store",
+    "src": "https://images.unsplash.com/photo-1528698827591-e19ccd7bc23d?auto=format&fit=crop&w=900&h=560&q=72",
+    "ratio": "16:10",
+    "prompt": "Street-level storefront of a small beauty salon on a quiet Seoul neighborhood street, warm evening light, glass window, no text, no letters, no logos, no signage, photorealistic photo, natural light",
+    "alt": "살롱 매장 앞 모습",
+    "page": "booking",
+    "out": "/templates/beauty-multi/img/store.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/bc0d03a2-9524-499c-8c55-1e7032763afd/image-studio-bc0d03a2-9524-499c-8c55-1e7032763afd-1.png",
+    "cost": 97
+  }
+]

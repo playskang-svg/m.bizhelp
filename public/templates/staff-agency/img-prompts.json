@@ -1,0 +1,132 @@
+[
+  {
+    "id": "hero",
+    "src": "https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=1800&h=1100&q=72",
+    "ratio": "16:9",
+    "prompt": "Wide early-morning photo of a large Korean construction site in Hwaseong, Gyeonggi-do, a row of eight Korean workers in white hard hats and fluorescent safety vests standing side by side, long soft shadows, apartment towers and tower cranes in the hazy background, cool dawn light with warm sunrise glow, documentary realistic photo, 35mm lens, no text, no logos, no signage",
+    "alt": "넓은 공사 부지에 안전모를 쓰고 나란히 선 작업자들",
+    "out": "/templates/staff-agency/img/hero.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/58f7c5d5-2ebc-4a1d-84af-abd65fd5bdf4/image-studio-58f7c5d5-2ebc-4a1d-84af-abd65fd5bdf4-1.png",
+    "cost": 98
+  },
+  {
+    "id": "field-build",
+    "src": "https://images.unsplash.com/photo-1587582423116-ec07293f0395?auto=format&fit=crop&w=800&h=500&q=70",
+    "ratio": "16:10",
+    "prompt": "Korean construction worker in a hard hat and safety harness working on a wooden and steel frame of a building under construction in Korea, blue sky, low angle, realistic photo, natural daylight, no text, no logos",
+    "alt": "목조 골조 위에서 안전모를 쓰고 작업하는 건설 노동자",
+    "out": "/templates/staff-agency/img/field-build.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/fe69c8aa-2bd7-40b8-b58f-3ba717da9960/image-studio-fe69c8aa-2bd7-40b8-b58f-3ba717da9960-1.png",
+    "cost": 97
+  },
+  {
+    "id": "field-logistics",
+    "src": "https://images.unsplash.com/photo-1586528116022-aeda1613c63d?auto=format&fit=crop&w=800&h=500&q=70",
+    "ratio": "16:10",
+    "prompt": "Inside a large Korean logistics center, Korean workers in safety vests loading parcels onto a conveyor and pallets, tall racks of cardboard boxes, bright fluorescent lighting, slight motion, realistic photo, no readable text, no logos",
+    "alt": "물류 창고 통로를 오가는 작업자들",
+    "out": "/templates/staff-agency/img/field-logistics.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/d9875f92-7ee1-4345-a47d-31694a98dd5b/image-studio-d9875f92-7ee1-4345-a47d-31694a98dd5b-1.png",
+    "cost": 97
+  },
+  {
+    "id": "field-factory",
+    "src": "https://images.unsplash.com/photo-1589793463357-5fb813435467?auto=format&fit=crop&w=800&h=500&q=70",
+    "ratio": "16:10",
+    "prompt": "Korean factory production line, Korean workers in uniform and caps packing and inspecting products at long work tables, clean bright industrial interior in Gyeonggi-do, realistic photo, shallow depth of field, no text, no logos",
+    "alt": "공장 조립 라인에서 작업하는 사람들",
+    "out": "/templates/staff-agency/img/field-factory.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/d4d3a161-f9ad-4382-9ae1-e5cbed759688/image-studio-d4d3a161-f9ad-4382-9ae1-e5cbed759688-1.png",
+    "cost": 97
+  },
+  {
+    "id": "field-cleaning",
+    "src": "https://images.unsplash.com/photo-1718152421680-d1580e843cc9?auto=format&fit=crop&w=800&h=500&q=70",
+    "ratio": "16:10",
+    "prompt": "Korean cleaning crew in work uniforms doing post-construction cleaning of a new empty apartment unit in Korea, floor scrubber machine and mop, bright window light, realistic photo, no text, no logos",
+    "alt": "노란 조끼를 입고 바닥 청소 장비를 다루는 작업자",
+    "out": "/templates/staff-agency/img/field-cleaning.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/b2b72da8-1656-455a-8a96-9c2caf0b1645/image-studio-b2b72da8-1656-455a-8a96-9c2caf0b1645-1.png",
+    "cost": 97
+  },
+  {
+    "id": "field-moving",
+    "src": "https://images.unsplash.com/photo-1714647211902-bb711d643a17?auto=format&fit=crop&w=800&h=500&q=70",
+    "ratio": "16:10",
+    "prompt": "Two Korean movers in work clothes and gloves carrying cardboard boxes out of a Korean office during an office relocation, stacked boxes, daylight, realistic photo, no text on boxes, no logos",
+    "alt": "이삿짐 상자를 옮기는 작업자",
+    "out": "/templates/staff-agency/img/field-moving.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/a7e5eaec-6708-469f-a731-7b807d64dee9/image-studio-a7e5eaec-6708-469f-a731-7b807d64dee9-1.png",
+    "cost": 97
+  },
+  {
+    "id": "field-event",
+    "src": "https://images.unsplash.com/photo-1774931363306-5a896cd4dd02?auto=format&fit=crop&w=800&h=500&q=70",
+    "ratio": "16:10",
+    "prompt": "Korean day laborers in hats and gloves setting up an outdoor festival tent and stage frame in a Korean town square, clear sunny day, realistic photo, no text, no banners, no logos",
+    "alt": "야외 현장에서 함께 작업하는 일손들",
+    "out": "/templates/staff-agency/img/field-event.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/b7e94244-68cb-4344-aca5-fff14043805d/image-studio-b7e94244-68cb-4344-aca5-fff14043805d-1.png",
+    "cost": 97
+  },
+  {
+    "id": "job",
+    "src": "https://images.unsplash.com/photo-1589939705384-5185137a7f0f?auto=format&fit=crop&w=1000&h=850&q=70",
+    "ratio": "4:3",
+    "prompt": "Portrait-style photo of a friendly Korean man in his 40s wearing a white hard hat and orange safety vest, holding a power drill at a workshop bench on a Korean construction site, warm natural light, confident calm expression, realistic photo, no text, no logos",
+    "alt": "안전모와 조끼를 입고 작업장에서 공구를 다루는 작업자",
+    "out": "/templates/staff-agency/img/job.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/bb49a87c-66c7-4200-bac0-441dbeaa3c9a/image-studio-bb49a87c-66c7-4200-bac0-441dbeaa3c9a-1.png",
+    "cost": 97
+  },
+  {
+    "id": "site-1",
+    "src": "https://images.unsplash.com/photo-1760161306014-e2dcc13cbdf8?auto=format&fit=crop&w=900&h=900&q=70",
+    "ratio": "1:1",
+    "prompt": "Back view of two Korean workers in hard hats and reflective vests walking into a new apartment construction site in Hwaseong, morning light, realistic documentary photo, no text, no logos",
+    "alt": "안전모와 조끼를 입은 작업자 두 명의 뒷모습",
+    "out": "/templates/staff-agency/img/site-1.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/bc2f026b-7979-480f-a635-5543d4606f4c/image-studio-bc2f026b-7979-480f-a635-5543d4606f4c-1.png",
+    "cost": 119
+  },
+  {
+    "id": "site-2",
+    "src": "https://images.unsplash.com/photo-1740914994657-f1cdffdc418e?auto=format&fit=crop&w=600&h=440&q=70",
+    "ratio": "4:3",
+    "prompt": "Yellow forklift driven by a Korean worker in a wide Korean logistics warehouse aisle with high pallet racks, realistic photo, bright overhead lighting, no readable text, no logos",
+    "alt": "대형 물류 창고의 노란 지게차",
+    "out": "/templates/staff-agency/img/site-2.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/25ef52f8-621d-478a-84f0-b20dc707f4a0/image-studio-25ef52f8-621d-478a-84f0-b20dc707f4a0-1.png",
+    "cost": 97
+  },
+  {
+    "id": "site-3",
+    "src": "https://images.unsplash.com/photo-1778074762022-c33cc42f79ae?auto=format&fit=crop&w=600&h=440&q=70",
+    "ratio": "4:3",
+    "prompt": "Two Korean site supervisors in hard hats and safety vests checking a drawing on a tablet at a Korean construction site, viewed from above, realistic photo, no text on screen, no logos",
+    "alt": "두 작업자가 태블릿으로 도면을 확인하는 모습",
+    "out": "/templates/staff-agency/img/site-3.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/163828e1-9251-4bb3-a886-1e03ef8ba834/image-studio-163828e1-9251-4bb3-a886-1e03ef8ba834-1.png",
+    "cost": 97
+  },
+  {
+    "id": "site-4",
+    "src": "https://images.unsplash.com/photo-1662309376159-b95fb193d96b?auto=format&fit=crop&w=600&h=440&q=70",
+    "ratio": "4:3",
+    "prompt": "Row of orange hard hats and fluorescent yellow safety vests hanging on a wall in a small Korean staffing office, safety shoes on a rack below, clean realistic photo, no text, no logos",
+    "alt": "벽에 걸린 주황색 안전모와 형광 안전 조끼",
+    "out": "/templates/staff-agency/img/site-4.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/83ee019d-5590-489a-a280-0da80abc1719/image-studio-83ee019d-5590-489a-a280-0da80abc1719-1.png",
+    "cost": 97
+  },
+  {
+    "id": "site-5",
+    "src": "https://images.unsplash.com/photo-1774931363306-5a896cd4dd02?auto=format&fit=crop&w=600&h=440&q=70",
+    "ratio": "4:3",
+    "prompt": "Korean workers pouring and leveling concrete on a building site in Suwon on a clear day, hard hats and rubber boots, realistic action photo, no text, no logos",
+    "alt": "콘크리트 타설 작업 중인 작업자들",
+    "out": "/templates/staff-agency/img/site-5.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/f37d597e-9d22-4db1-9ade-8738237fdd1b/image-studio-f37d597e-9d22-4db1-9ade-8738237fdd1b-1.png",
+    "cost": 97
+  }
+]

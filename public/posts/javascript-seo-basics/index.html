@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>자바스크립트 SEO: 화면엔 보이는데 검색엔진은 못 읽는 페이지, 왜 그럴까? | 비즈헬프 웹솔루션</title>
+<meta name="description" content="자바스크립트로 내용을 그리는 사이트는 사람 눈엔 멀쩡해도 검색엔진과 AI가 내용을 놓칠 수 있어요. 구글이 처리하는 3단계와 우리 사이트 확인법, 고칠 순서를 정리했어요.">
+<link rel="canonical" href="https://m.bizhelp.kr/posts/javascript-seo-basics/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="비즈헬프 웹솔루션">
+<meta property="og:title" content="자바스크립트 SEO: 화면엔 보이는데 검색엔진은 못 읽는 페이지, 왜 그럴까?">
+<meta property="og:description" content="자바스크립트로 내용을 그리는 사이트는 사람 눈엔 멀쩡해도 검색엔진과 AI가 내용을 놓칠 수 있어요. 구글이 처리하는 3단계와 우리 사이트 확인법, 고칠 순서를 정리했어요.">
+<meta property="og:url" content="https://m.bizhelp.kr/posts/javascript-seo-basics/">
+<meta property="og:image" content="https://m.bizhelp.kr/img/posts/javascript-seo-basics.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="비즈헬프 웹솔루션 블로그" href="https://m.bizhelp.kr/posts/rss.xml">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/posts.css?v=2">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"BlogPosting","headline":"자바스크립트 SEO: 화면엔 보이는데 검색엔진은 못 읽는 페이지, 왜 그럴까?","description":"자바스크립트로 내용을 그리는 사이트는 사람 눈엔 멀쩡해도 검색엔진과 AI가 내용을 놓칠 수 있어요. 구글이 처리하는 3단계와 우리 사이트 확인법, 고칠 순서를 정리했어요.","datePublished":"2026-12-11","dateModified":"2026-12-11","image":"https://m.bizhelp.kr/img/posts/javascript-seo-basics.jpg","mainEntityOfPage":"https://m.bizhelp.kr/posts/javascript-seo-basics/","keywords":"자바스크립트 SEO, 자바스크립트 렌더링, SPA 검색 노출, 서버 사이드 렌더링, 렌더링된 HTML","author":{"@type":"Organization","name":"비즈헬프 웹솔루션"},"publisher":{"@type":"Organization","name":"애드블스","url":"https://bizhelp.kr/"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"구글은 자바스크립트를 실행하지 않나요?","acceptedAnswer":{"@type":"Answer","text":"실행해요. 구글은 최신 크롬 기반으로 페이지를 그려 본 뒤 색인해요. 다만 차단된 파일, 클릭해야 나오는 내용, 오류가 있으면 놓칠 수 있어요."}},{"@type":"Question","name":"AI 검색도 같은 문제가 있나요?","acceptedAnswer":{"@type":"Answer","text":"AI 서비스가 쓰는 크롤러가 모두 자바스크립트를 실행하는지는 서비스마다 달라요. 핵심 내용을 처음 HTML에 넣어 두면 어느 쪽이든 읽기 쉬워요."}},{"@type":"Question","name":"워드프레스 사이트도 해당되나요?","acceptedAnswer":{"@type":"Answer","text":"일반 워드프레스 글은 처음 HTML에 내용이 들어 있어 큰 문제가 없어요. 화면 전체를 스크립트로 그리는 앱 방식 사이트에서 주로 생기는 문제예요."}}]}]</script>
+</head>
+<body>
+<header class="ph-top"><div class="ph-in"><a class="ph-brand" href="/"><span class="ph-mark" aria-hidden="true"></span>비즈헬프 <span>웹솔루션</span></a>
+<nav aria-label="주요 메뉴"><a href="/posts/">블로그</a><a href="/#templates">템플릿</a><a href="/#sians">업체 시안</a><a href="/#price">가격</a><a class="ph-cta" href="/#contact">상담 신청</a></nav></div></header>
+<main class="post">
+<article>
+<p class="crumb"><a href="/posts/">블로그</a> · <a href="/posts/?cat=SEO">SEO</a>·<a href="/posts/?cat=GEO">GEO</a> · <time datetime="2026-12-11">2026.12.11</time></p>
+<h1>화면은 보이는데 검색엔진은 못 읽는 페이지</h1>
+<figure class="cover"><img src="/img/posts/javascript-seo-basics.jpg" width="1280" height="800" alt="사람에게 보이는 화면과 검색 로봇이 읽는 빈 HTML을 비교한 그림" fetchpriority="high"></figure>
+<p class="lede">홈페이지에 회사 소개가 또렷하게 보이는데, 구글에 그 문장을 그대로 검색해도 우리 사이트가 안 나온다면 검색엔진이 그 글자를 못 읽고 있을 수 있어요. 화면을 자바스크립트로 나중에 그리는 사이트에서 자주 생기는 일이에요.</p>
+
+<h2>사람과 검색 로봇은 다른 순서로 페이지를 봐요</h2>
+<p>페이지를 열면 서버는 먼저 HTML이라는 원본 문서를 보내요. 전통적인 사이트는 이 원본에 글이 다 들어 있어요. 반면 앱 방식 사이트는 원본에 거의 빈 틀만 있고, 자바스크립트가 실행된 뒤에야 글자가 채워져요.</p>
+<p>사람의 브라우저는 스크립트를 바로 실행하니 차이를 못 느껴요. 검색 로봇은 다른 과정을 거쳐요.</p>
+
+<h2>구글이 자바스크립트 페이지를 처리하는 3단계</h2>
+<ol>
+<li><b>크롤링</b> · 주소를 방문해 원본 HTML을 가져와요. robots.txt로 막힌 주소는 여기서 건너뛰어요.</li>
+<li><b>렌더링</b> · 원본을 대기열에 넣었다가, 크롬 기반 프로그램으로 스크립트를 실행해 화면을 그려요.</li>
+<li><b>색인 생성</b> · 그려진 결과(렌더링된 HTML)를 보고 검색 목록에 넣어요.</li>
+</ol>
+<p>구글 검색 센터는 서버에서 미리 그려 보내는 방식(서버 측 렌더링·사전 렌더링)이 여전히 좋은 방법이라고 안내해요. 모든 크롤러가 자바스크립트를 실행하는 건 아니기 때문이에요.</p>
+
+<h2>내용을 놓치기 쉬운 경우</h2>
+<ul>
+<li><b>클릭해야 나오는 내용</b> · '더보기'를 눌러야 불러오는 글은 구글이 누르지 않아요.</li>
+<li><b># 주소로만 바뀌는 메뉴</b> · <code>/#/about</code> 같은 주소는 구글이 별도 페이지로 안정적으로 연결하지 못해요.</li>
+<li><b>버튼으로만 이동</b> · 링크는 href가 있는 <code>&lt;a&gt;</code> 태그여야 구글이 따라가요.</li>
+<li><b>막힌 스크립트 파일</b> · robots.txt가 js 폴더를 막으면 구글은 화면을 그리지 못해요.</li>
+<li><b>없는 페이지도 정상 응답</b> · 앱 방식 사이트는 없는 주소에도 200을 주기 쉬워 Soft 404가 생겨요.</li>
+</ul>
+
+<h2>우리 사이트 확인하는 법</h2>
+<ol>
+<li>크롬에서 Ctrl+U(페이지 소스 보기)를 눌러요. 화면에 보이는 회사 소개 문장을 Ctrl+F로 찾아봐요. 없다면 원본 HTML에는 글이 없는 사이트예요.</li>
+<li>Search Console URL 검사에서 <b>실제 URL 테스트</b> 후 '테스트한 페이지 보기'를 열어 HTML 탭에서 같은 문장을 찾아요. 여기 있으면 구글은 그려서 읽고 있는 거예요.</li>
+<li>같은 화면의 스크린샷 탭에서 레이아웃이 깨지거나 하얗지 않은지 봐요.</li>
+<li>'추가 정보'의 페이지 리소스에서 불러오지 못한 파일이 있는지 확인해요.</li>
+</ol>
+
+<h2>고치는 순서</h2>
+<div class="tbl"><table>
+<thead><tr><th>지금 상태</th><th>먼저 할 일</th></tr></thead>
+<tbody>
+<tr><td>원본 HTML에 글 없음, 구글 테스트엔 보임</td><td>당장 급하진 않지만, 제목·설명·핵심 문단은 원본에 넣는 방향으로 개선</td></tr>
+<tr><td>구글 테스트에도 글 없음</td><td>막힌 파일 풀기, 스크립트 오류 수정, 서버 측 렌더링 검토</td></tr>
+<tr><td># 주소 메뉴</td><td>메뉴마다 실제 주소를 갖게 바꾸고 일반 링크로 연결</td></tr>
+<tr><td>없는 주소도 정상 응답</td><td>404 응답 또는 오류 화면에 noindex</td></tr>
+</tbody></table></div>
+<p>구조를 바꾼 뒤에는 사이트맵에 새 주소들이 다 들어갔는지도 확인하세요. 첫 화면 하나만 있다면 <a href="/posts/sitemap-only-home/">사이트맵 주소 하나</a> 글을 참고하세요.</p>
+
+<div class="callout"><b>AI 검색까지 생각한다면</b> 회사 이름, 하는 일, 지역, 연락처 같은 핵심 정보는 원본 HTML에 글자로 두는 게 안전해요. 이미지 속 글자나 클릭해야 나오는 내용은 기계가 놓치기 쉬워요.</div>
+
+<h2>결론</h2>
+<div class="sumbox">✅ 화면에 보인다고 검색엔진도 읽는 건 아니에요. 페이지 소스와 URL 검사로 구글이 본 HTML을 확인하고, 핵심 내용은 처음 HTML에 넣어 두세요.</div>
+
+<p class="cta"><a class="btn" href="/#seo-check">우리 홈페이지 무료 점검</a><a class="btn line" href="/posts/text-vs-image-content/">이미지 속 글자와 검색 노출</a></p>
+
+<h2>참고 자료</h2>
+<ul class="src">
+<li><a href="https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics?hl=ko" rel="noopener" target="_blank">Google 검색 센터: 자바스크립트 SEO 기본사항</a></li>
+<li><a href="https://developers.google.com/search/docs/crawling-indexing/links-crawlable?hl=ko" rel="noopener" target="_blank">Google 검색 센터: 크롤링 가능한 링크</a></li>
+<li><a href="https://support.google.com/webmasters/answer/9012289?hl=ko" rel="noopener" target="_blank">Search Console 도움말: URL 검사 도구</a></li>
+</ul>
+
+<section class="faq"><h2>자주 묻는 질문</h2><details><summary>구글은 자바스크립트를 실행하지 않나요?</summary><p>실행해요. 구글은 최신 크롬 기반으로 페이지를 그려 본 뒤 색인해요. 다만 차단된 파일, 클릭해야 나오는 내용, 오류가 있으면 놓칠 수 있어요.</p></details><details><summary>AI 검색도 같은 문제가 있나요?</summary><p>AI 서비스가 쓰는 크롤러가 모두 자바스크립트를 실행하는지는 서비스마다 달라요. 핵심 내용을 처음 HTML에 넣어 두면 어느 쪽이든 읽기 쉬워요.</p></details><details><summary>워드프레스 사이트도 해당되나요?</summary><p>일반 워드프레스 글은 처음 HTML에 내용이 들어 있어 큰 문제가 없어요. 화면 전체를 스크립트로 그리는 앱 방식 사이트에서 주로 생기는 문제예요.</p></details></section>
+<aside class="free-box"><p class="free-k">SEO 최적화 웹사이트, 무료 제작</p><p>검색에 잘 걸리게 짜인 우리 업체 소개 페이지를 무료로 먼저 만들어 보세요. 업체 정보와 사진만 넣으면 돼요.</p><a class="btn" href="/free">무료로 만들기</a></aside>
+<nav class="more" aria-label="다른 글"><h2>함께 보면 좋은 글</h2><ul><li><a href="/posts/chatgpt-search-company/">ChatGPT 검색 노출, 우리 회사가 나오게 하려면(OAI-SearchBot 공식 안내 기준)</a></li><li><a href="/posts/cdn-meaning/">CDN 뜻, 홈페이지 속도와 안정성에 정말 도움이 될까?</a></li><li><a href="/posts/canonical-meaning/">canonical 태그 뜻, 같은 페이지 주소가 여러 개일 때 대표 주소 정하는 법</a></li><li><a href="/posts/blank-page-links/">빈 화면 페이지가 검색에 주는 손해: 링크를 눌렀는데 하얀 화면만 나올 때</a></li></ul></nav>
+</article>
+</main>
+<footer class="ph-foot"><div class="ph-in"><p>운영 애드블스 · 대표 박서희 · 사업자등록번호 479-93-02093</p><p><a href="/terms">이용약관</a> · <a href="/privacy">개인정보처리방침</a> · <a href="https://bizhelp.kr/">bizhelp.kr</a></p></div></footer>
+</body>
+</html>

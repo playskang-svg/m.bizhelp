@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>네이버 robots.txt 검증: 서치어드바이저에서 수집 차단 여부 확인하는 법 | 비즈헬프 웹솔루션</title>
+<meta name="description" content="서치어드바이저 robots.txt 도구로 우리 홈페이지가 네이버 검색로봇(Yeti)을 막고 있는지 확인하는 순서, 응답 코드별 해석, 자주 하는 설정 실수를 네이버 공식 가이드 기준으로 정리했어요.">
+<link rel="canonical" href="https://m.bizhelp.kr/posts/naver-robots-check/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="비즈헬프 웹솔루션">
+<meta property="og:title" content="네이버 robots.txt 검증: 서치어드바이저에서 수집 차단 여부 확인하는 법">
+<meta property="og:description" content="서치어드바이저 robots.txt 도구로 우리 홈페이지가 네이버 검색로봇(Yeti)을 막고 있는지 확인하는 순서, 응답 코드별 해석, 자주 하는 설정 실수를 네이버 공식 가이드 기준으로 정리했어요.">
+<meta property="og:url" content="https://m.bizhelp.kr/posts/naver-robots-check/">
+<meta property="og:image" content="https://m.bizhelp.kr/img/posts/naver-robots-check.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="비즈헬프 웹솔루션 블로그" href="https://m.bizhelp.kr/posts/rss.xml">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/posts.css?v=2">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"BlogPosting","headline":"네이버 robots.txt 검증: 서치어드바이저에서 수집 차단 여부 확인하는 법","description":"서치어드바이저 robots.txt 도구로 우리 홈페이지가 네이버 검색로봇(Yeti)을 막고 있는지 확인하는 순서, 응답 코드별 해석, 자주 하는 설정 실수를 네이버 공식 가이드 기준으로 정리했어요.","datePublished":"2026-12-11","dateModified":"2026-12-11","image":"https://m.bizhelp.kr/img/posts/naver-robots-check.jpg","mainEntityOfPage":"https://m.bizhelp.kr/posts/naver-robots-check/","keywords":"네이버 robots.txt 검증, robots.txt 네이버, Yeti, 수집 차단, 서치어드바이저 robots","author":{"@type":"Organization","name":"비즈헬프 웹솔루션"},"publisher":{"@type":"Organization","name":"애드블스","url":"https://bizhelp.kr/"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"robots.txt가 아예 없으면 어떻게 되나요?","acceptedAnswer":{"@type":"Answer","text":"네이버 가이드는 루트 디렉터리에 robots.txt가 없으면 모든 콘텐츠를 수집할 수 있다고 간주한다고 해요. 꼭 있어야 하는 파일은 아니에요."}},{"@type":"Question","name":"robots.txt로 막으면 개인정보 페이지도 안전한가요?","acceptedAnswer":{"@type":"Answer","text":"아니에요. 네이버는 특수 목적 로봇 등이 규칙을 완벽히 따르지 않을 수 있다며, 노출되면 안 되는 내용은 로그인 등 다른 방법으로 보호하라고 안내해요."}},{"@type":"Question","name":"www 주소에 robots.txt를 두면 www 없는 주소에도 적용되나요?","acceptedAnswer":{"@type":"Answer","text":"아니에요. 규칙은 같은 호스트, 프로토콜, 포트에만 적용돼요. www.example.com의 robots.txt는 example.com에는 적용되지 않아요."}}]}]</script>
+</head>
+<body>
+<header class="ph-top"><div class="ph-in"><a class="ph-brand" href="/"><span class="ph-mark" aria-hidden="true"></span>비즈헬프 <span>웹솔루션</span></a>
+<nav aria-label="주요 메뉴"><a href="/posts/">블로그</a><a href="/#templates">템플릿</a><a href="/#sians">업체 시안</a><a href="/#price">가격</a><a class="ph-cta" href="/#contact">상담 신청</a></nav></div></header>
+<main class="post">
+<article>
+<p class="crumb"><a href="/posts/">블로그</a> · <a href="/posts/?cat=SEO">SEO</a> · <time datetime="2026-12-11">2026.12.11</time></p>
+<h1>네이버 robots.txt 검증으로 수집 차단 확인하기</h1>
+<figure class="cover"><img src="/img/posts/naver-robots-check.jpg" width="1280" height="800" alt="robots.txt 파일 앞에서 네이버 검색로봇이 출입 허용 여부를 확인하는 그림" fetchpriority="high"></figure>
+<p class="lede">홈페이지를 리뉴얼한 뒤로 네이버 노출이 뚝 끊겼다면, 가장 먼저 열어 볼 파일이 robots.txt예요. 개발 중에 검색로봇을 막아 두는 한 줄이 오픈 후에도 그대로 남아 있는 경우가 생각보다 흔해요. 서치어드바이저에서 바로 확인할 수 있어요.</p>
+
+<h2>robots.txt가 하는 일</h2>
+<p>robots.txt는 검색로봇에게 사이트의 어떤 부분을 수집해도 되는지 알려 주는 텍스트 파일이에요. 네이버 검색로봇은 이 파일의 규칙을 따르고, 네이버 로봇의 이름(User-agent)은 <code>Yeti</code>예요. 파일은 반드시 사이트 맨 위 폴더에 있어야 해요. 예: <code>https://www.example.com/robots.txt</code></p>
+
+<h2>서치어드바이저에서 검증하는 순서</h2>
+<ol>
+<li>웹마스터 도구에서 사이트를 고르고 <b>검증 &gt; robots.txt</b>로 들어가요(2026년 12월 기준, 메뉴 위치는 바뀔 수 있어요).</li>
+<li>현재 robots.txt 내용이 불러와지는지 봐요. 파일을 고쳤다면 <b>수집 요청</b>을 눌러 네이버에 빨리 알려요.</li>
+<li>검증 칸에 확인하고 싶은 페이지 주소를 넣고 테스트해요. 그 주소를 Yeti가 수집할 수 있는지 결과가 나와요.</li>
+<li>홈, 서비스 페이지, 대표 글 주소를 하나씩 넣어 봐요.</li>
+</ol>
+<p>도구에는 robots.txt를 간단히 만들어 내려받는 기능도 있어요. 받은 파일을 루트 폴더에 올리고 수집 요청을 누르면 돼요.</p>
+
+<h2>자주 보는 차단 실수</h2>
+<div class="tbl"><table>
+<thead><tr><th>규칙</th><th>결과</th></tr></thead>
+<tbody>
+<tr><td><code>User-agent: * </code><code>Disallow: /</code></td><td>모든 로봇이 사이트 전체를 수집하지 못해요. 개발 중 설정이 남은 경우가 많아요.</td></tr>
+<tr><td><code>User-agent: Yeti </code><code>Disallow: /</code></td><td>네이버 로봇만 막혀요. 구글에는 나오는데 네이버에만 없다면 의심해요.</td></tr>
+<tr><td>CSS·JS 폴더 차단</td><td>페이지 해석이 어려워질 수 있어요. 네이버는 리소스 경로도 문서와 같게 허용하라고 권해요.</td></tr>
+<tr><td>파비콘 경로 차단</td><td>네이버는 검색에 나오는 문서의 파비콘 수집을 허용하라고 권해요.</td></tr>
+</tbody></table></div>
+<p>모두 허용하는 가장 단순한 형태는 이래요.</p>
+<ul><li><code>User-agent: *</code></li><li><code>Allow: /</code></li><li><code>Sitemap: https://우리도메인/sitemap.xml</code></li></ul>
+<p>관리자 페이지처럼 막아야 할 경로만 <code>Disallow</code>로 따로 적으세요. 규칙 문법 전반은 <a href="/posts/robots-txt-meaning/">robots.txt 설정 글</a>에 있어요.</p>
+
+<h2>파일 내용보다 응답 코드가 문제일 때</h2>
+<p>네이버 가이드는 로봇이 robots.txt에 접근했을 때의 응답 코드에 따라 다르게 해석한다고 밝혀요.</p>
+<ul>
+<li><b>2xx(정상)</b> · 규칙을 읽어 따라요. 단, 파일이 HTML 문서로 돌아오면 '모두 허용'으로 해석될 수 있어서 일반 텍스트(text/plain)로 두는 걸 권해요.</li>
+<li><b>3xx(이동)</b> · 서버 리다이렉트는 5번까지 따라가요. HTML이나 자바스크립트로 하는 이동은 해석하지 않아요.</li>
+<li><b>4xx</b> · '모두 허용'으로 봐요.</li>
+<li><b>5xx(서버 오류)</b> · '모두 허용하지 않음'으로 봐요. 서버가 불안정하면 사이트 전체 수집이 막힐 수 있다는 뜻이에요.</li>
+</ul>
+<div class="callout"><b>robots.txt 주소에서 오류가 난다면</b> 파일 내용보다 서버 상태가 먼저예요. 주소창에 robots.txt 주소를 직접 쳐서 글자만 있는 화면이 뜨는지 확인하세요.</div>
+
+<h2>결론</h2>
+<div class="sumbox">✅ 서치어드바이저 robots.txt 도구에 주요 페이지 주소를 넣어 Yeti가 수집할 수 있는지 확인하세요. 전체 차단 한 줄, Yeti만 막는 규칙, 5xx 응답이 대표적인 수집 차단 원인이에요.</div>
+
+<p class="cta"><a class="btn" href="/#seo-check">우리 홈페이지 무료 점검</a><a class="btn line" href="/posts/robots-txt-blocked/">robots.txt 차단 해제하기</a></p>
+
+<h2>참고 자료</h2>
+<ul class="src">
+<li><a href="https://searchadvisor.naver.com/guide/seo-basic-robots" rel="noopener" target="_blank">네이버 서치어드바이저: robots.txt 설정하기</a></li>
+<li><a href="https://searchadvisor.naver.com/guide/report-crawl-refine" rel="noopener" target="_blank">네이버 서치어드바이저: 수집 현황</a></li>
+</ul>
+
+<section class="faq"><h2>자주 묻는 질문</h2><details><summary>robots.txt가 아예 없으면 어떻게 되나요?</summary><p>네이버 가이드는 루트 디렉터리에 robots.txt가 없으면 모든 콘텐츠를 수집할 수 있다고 간주한다고 해요. 꼭 있어야 하는 파일은 아니에요.</p></details><details><summary>robots.txt로 막으면 개인정보 페이지도 안전한가요?</summary><p>아니에요. 네이버는 특수 목적 로봇 등이 규칙을 완벽히 따르지 않을 수 있다며, 노출되면 안 되는 내용은 로그인 등 다른 방법으로 보호하라고 안내해요.</p></details><details><summary>www 주소에 robots.txt를 두면 www 없는 주소에도 적용되나요?</summary><p>아니에요. 규칙은 같은 호스트, 프로토콜, 포트에만 적용돼요. www.example.com의 robots.txt는 example.com에는 적용되지 않아요.</p></details></section>
+<aside class="free-box"><p class="free-k">SEO 최적화 웹사이트, 무료 제작</p><p>검색에 잘 걸리게 짜인 우리 업체 소개 페이지를 무료로 먼저 만들어 보세요. 업체 정보와 사진만 넣으면 돼요.</p><a class="btn" href="/free">무료로 만들기</a></aside>
+<nav class="more" aria-label="다른 글"><h2>함께 보면 좋은 글</h2><ul><li><a href="/posts/keyword-research-free/">키워드 분석 도구 무료로 쓰는 법: 네이버 자동완성·키워드 도구로 우리 업종 검색어 찾기</a></li><li><a href="/posts/javascript-seo-basics/">자바스크립트 SEO: 화면엔 보이는데 검색엔진은 못 읽는 페이지, 왜 그럴까?</a></li><li><a href="/posts/internal-link-tips/">내부링크 거는 법: 관련 글끼리 이어 검색엔진과 방문자 길 만들기</a></li><li><a href="/posts/indexnow-meaning/">IndexNow란? 새 글을 빙·네이버에 바로 알리는 방법과 설정 순서</a></li></ul></nav>
+</article>
+</main>
+<footer class="ph-foot"><div class="ph-in"><p>운영 애드블스 · 대표 박서희 · 사업자등록번호 479-93-02093</p><p><a href="/terms">이용약관</a> · <a href="/privacy">개인정보처리방침</a> · <a href="https://bizhelp.kr/">bizhelp.kr</a></p></div></footer>
+</body>
+</html>

@@ -1,0 +1,30 @@
+H|horizontal-scroll-mobile|모바일 가로 스크롤|휴대폰에서 화면이 옆으로 밀리는 문제 원인|홈페이지
+H|web-accessibility-meaning|웹접근성|웹 접근성 뜻과 작은 회사가 먼저 챙길 것|홈페이지
+H|web-accessibility-check|웹접근성 검사 하는법|웹 접근성 무료 검사 방법|홈페이지
+H|font-copyright|폰트 저작권|홈페이지 폰트 저작권: 무료 폰트도 확인할 것|홈페이지
+H|web-font-speed|웹폰트 속도|웹폰트 때문에 느려질 때(서브셋·display swap)|SEO,홈페이지
+H|image-copyright|이미지저작권|홈페이지 이미지 저작권: 검색으로 찾은 사진을 쓰면 생기는 일|홈페이지
+H|video-on-homepage|홈페이지 동영상|홈페이지 첫 화면 동영상이 속도에 주는 영향과 대안|홈페이지
+H|popup-mobile-seo|홈페이지 팝업|휴대폰 전체 화면 팝업이 검색·이탈에 주는 영향|SEO,마케팅
+H|dark-pattern-avoid|홈페이지 이탈률|방문자가 바로 나가는 홈페이지 공통점|마케팅
+I|structured-data-meaning|구조화데이터|구조화 데이터 뜻과 회사 홈페이지에 넣는 법(JSON-LD)|AEO,SEO
+I|schema-markup-meaning|스키마 마크업 뜻|스키마 마크업 뜻과 자주 쓰는 종류(Organization·LocalBusiness·Article)|AEO,SEO
+I|faq-schema|FAQ 구조화 데이터|FAQ 구조화 데이터 현재 상태(구글 리치 결과 제한)와 그래도 FAQ를 두는 이유|AEO
+I|local-business-schema|LocalBusiness 구조화 데이터|가게 정보(주소·영업시간·전화) 구조화 데이터 넣기|AEO,GEO
+I|rich-results-test|리치 결과 테스트|구글 리치 결과 테스트로 구조화 데이터 확인하는 법|AEO,SEO
+I|aeo-meaning|AEO 뜻|AEO 뜻, 답변 엔진 최적화를 사장님 버전으로|AEO
+I|aeo-faq-question-pick|AEO 마케팅|AEO 마케팅: FAQ 페이지 질문 고르는 법|AEO,마케팅
+I|geo-meaning-how|geo 마케팅 뜻|GEO 마케팅 뜻과 방법, 사장님 버전|GEO
+I|geo-agency-checklist|geo 마케팅 대행사|GEO 마케팅 대행사 고르기 전 체크리스트|GEO,마케팅
+I|chatgpt-search-company|ChatGPT 검색 노출|ChatGPT 검색에 우리 회사가 나오게 하려면(OAI-SearchBot 공식 안내 기준)|GEO
+I|ai-crawler-robots|AI 검색로봇 허용|robots.txt에서 AI 크롤러(GPTBot·OAI-SearchBot·Google-Extended) 구분|GEO
+B|company-email-spam-spf|회사 메일 스팸함|도메인 메일이 상대방 스팸함으로 갈 때 SPF·DKIM·DMARC 설정|홈페이지
+I|sameas-social-links|sameAs|홈페이지와 SNS·플레이스를 sameAs로 연결하는 이유|GEO,AEO
+I|nap-consistency|업체 정보 일치|업체 이름·주소·전화 표기를 모든 채널에서 똑같이 맞추는 이유|GEO,마케팅
+I|ai-overview-company|AI 개요 노출|구글 AI 개요(AI Overview)에 회사 정보가 인용되는 조건(공식 안내 범위)|AEO,GEO
+I|naver-ai-briefing-homepage|네이버 AI 브리핑 홈페이지|네이버 AI 브리핑과 홈페이지 정보의 관계(공식 안내 범위)|AEO,GEO
+I|content-date-freshness|작성일 수정일 표시|글 작성일·수정일 표시가 검색과 AI 답변에 주는 신호|AEO,GEO
+I|author-expertise-eeat|E-E-A-T|E-E-A-T 뜻과 작은 회사가 보여줄 수 있는 경험·전문성|SEO,GEO
+I|ai-generated-content-google|AI 글 검색 노출|AI로 쓴 글도 검색에 나오는지(구글 공식 입장)|SEO,GEO
+I|text-vs-image-content|이미지 속 글자|중요한 정보를 이미지 안 글자로만 넣으면 검색·AI가 못 읽는 문제|GEO,SEO
+J|ga4-meaning|구글 애널리틱스 4|GA4가 뭐고 작은 회사 홈페이지에서 무엇을 보면 되는지|마케팅

@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>사이트속도 재는 법: PageSpeed Insights 점수와 실제 사용자 데이터 읽는 법 | 비즈헬프 웹솔루션</title>
+<meta name="description" content="PageSpeed Insights로 홈페이지 속도를 잴 때 위쪽 실제 사용자 데이터와 아래쪽 점수가 왜 다른지, 좋음·개선 필요·나쁨 기준과 먼저 볼 숫자를 정리했어요.">
+<link rel="canonical" href="https://m.bizhelp.kr/posts/site-speed-check/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="비즈헬프 웹솔루션">
+<meta property="og:title" content="사이트속도 재는 법: PageSpeed Insights 점수와 실제 사용자 데이터 읽는 법">
+<meta property="og:description" content="PageSpeed Insights로 홈페이지 속도를 잴 때 위쪽 실제 사용자 데이터와 아래쪽 점수가 왜 다른지, 좋음·개선 필요·나쁨 기준과 먼저 볼 숫자를 정리했어요.">
+<meta property="og:url" content="https://m.bizhelp.kr/posts/site-speed-check/">
+<meta property="og:image" content="https://m.bizhelp.kr/img/posts/site-speed-check.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="비즈헬프 웹솔루션 블로그" href="https://m.bizhelp.kr/posts/rss.xml">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/posts.css?v=2">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"BlogPosting","headline":"사이트속도 재는 법: PageSpeed Insights 점수와 실제 사용자 데이터 읽는 법","description":"PageSpeed Insights로 홈페이지 속도를 잴 때 위쪽 실제 사용자 데이터와 아래쪽 점수가 왜 다른지, 좋음·개선 필요·나쁨 기준과 먼저 볼 숫자를 정리했어요.","datePublished":"2026-12-11","dateModified":"2026-12-11","image":"https://m.bizhelp.kr/img/posts/site-speed-check.jpg","mainEntityOfPage":"https://m.bizhelp.kr/posts/site-speed-check/","keywords":"사이트속도, 홈페이지 속도 측정, PageSpeed Insights, 페이지스피드 점수, 웹사이트 속도 테스트","author":{"@type":"Organization","name":"비즈헬프 웹솔루션"},"publisher":{"@type":"Organization","name":"애드블스","url":"https://bizhelp.kr/"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"잴 때마다 점수가 달라요. 고장인가요?","acceptedAnswer":{"@type":"Answer","text":"정상이에요. 공식 안내도 네트워크와 측정 장비 상황 때문에 실행마다 점수가 달라질 수 있다고 설명해요. 두세 번 재서 흐름을 보세요."}},{"@type":"Question","name":"모바일 점수가 PC보다 훨씬 낮아요.","acceptedAnswer":{"@type":"Answer","text":"모바일 측정은 느린 휴대폰과 모바일 네트워크를 가정하고 재기 때문에 대체로 더 낮게 나와요. 손님 대부분이 휴대폰으로 온다면 모바일 점수를 기준으로 삼으세요."}},{"@type":"Question","name":"'실제 사용자 데이터가 없다'고 나와요.","acceptedAnswer":{"@type":"Answer","text":"방문자가 아직 적은 사이트는 실제 사용자 데이터가 쌓이지 않아 이렇게 나와요. 이때는 아래쪽 실험실 점수와 진단 항목으로 판단하면 돼요."}}]}]</script>
+</head>
+<body>
+<header class="ph-top"><div class="ph-in"><a class="ph-brand" href="/"><span class="ph-mark" aria-hidden="true"></span>비즈헬프 <span>웹솔루션</span></a>
+<nav aria-label="주요 메뉴"><a href="/posts/">블로그</a><a href="/#templates">템플릿</a><a href="/#sians">업체 시안</a><a href="/#price">가격</a><a class="ph-cta" href="/#contact">상담 신청</a></nav></div></header>
+<main class="post">
+<article>
+<p class="crumb"><a href="/posts/">블로그</a> · <a href="/posts/?cat=SEO">SEO</a>·<a href="/posts/?cat=%ED%99%88%ED%8E%98%EC%9D%B4%EC%A7%80">홈페이지</a> · <time datetime="2026-12-11">2026.12.11</time></p>
+<h1>홈페이지 속도 재는 법과 점수 읽기</h1>
+<figure class="cover"><img src="/img/posts/site-speed-check.jpg" width="1280" height="800" alt="PageSpeed Insights 결과 화면의 점수와 측정값을 읽는 모습" fetchpriority="high"></figure>
+<p class="lede">'우리 홈페이지 느린 것 같은데' 싶을 때 감으로 말하기보다 숫자로 확인하는 게 빨라요. 구글이 무료로 주는 PageSpeed Insights 하나면 되는데, 결과 화면이 두 단으로 나뉘어 처음엔 헷갈려요. 읽는 법을 순서대로 볼게요.</p>
+
+<h2>재는 순서</h2>
+<ol>
+<li>pagespeed.web.dev에 들어가요.</li>
+<li>우리 홈페이지 주소를 넣고 <b>분석</b>을 눌러요.</li>
+<li>결과 위쪽의 <b>휴대전화</b>와 <b>데스크톱</b> 탭을 각각 봐요(2026년 12월 기준 화면).</li>
+<li>첫 화면만 재지 말고 서비스 소개, 문의 페이지처럼 손님이 많이 보는 페이지도 따로 재요.</li>
+</ol>
+
+<h2>결과 화면은 두 단이에요</h2>
+<div class="tbl"><table>
+<thead><tr><th></th><th>위쪽: 실제 사용자 경험</th><th>아래쪽: 성능 진단(점수)</th></tr></thead>
+<tbody>
+<tr><td>데이터 출처</td><td>크롬 사용자의 실제 방문 기록(CrUX)</td><td>Lighthouse가 한 번 흉내 내어 잰 값</td></tr>
+<tr><td>기간</td><td>최근 28일</td><td>지금 이 순간 한 번</td></tr>
+<tr><td>보여 주는 것</td><td>LCP, INP, CLS 등 측정값과 통과 여부</td><td>0~100점과 개선 제안</td></tr>
+<tr><td>쓰임</td><td>손님이 실제로 겪는 속도</td><td>무엇을 고칠지 찾는 진단표</td></tr>
+</tbody></table></div>
+<p>두 단의 숫자가 다른 건 자연스러워요. 위는 여러 손님의 실제 기기와 통신 환경을 모은 값이고, 아래는 정해진 조건으로 한 번 잰 값이에요.</p>
+
+<h2>위쪽 숫자 읽는 법</h2>
+<p>실제 사용자 데이터에서는 세 가지 Core Web Vitals를 먼저 봐요. 뜻은 <a href="/posts/core-web-vitals/">코어 웹 바이탈</a> 글에 쉽게 풀어 두었어요.</p>
+<div class="tbl"><table>
+<thead><tr><th>측정값</th><th>좋음</th><th>개선 필요</th><th>나쁨</th></tr></thead>
+<tbody>
+<tr><td>LCP(가장 큰 내용이 뜨는 시간)</td><td>2.5초 이하</td><td>2.5~4초</td><td>4초 초과</td></tr>
+<tr><td>INP(눌렀을 때 반응 시간)</td><td>200ms 이하</td><td>200~500ms</td><td>500ms 초과</td></tr>
+<tr><td>CLS(화면 밀림 정도)</td><td>0.1 이하</td><td>0.1~0.25</td><td>0.25 초과</td></tr>
+</tbody></table></div>
+<p>세 값 모두 '좋음'이면 Core Web Vitals 평가 '통과'로 표시돼요. 기준은 방문의 75%가 겪는 값이에요. 일부 손님만 빠른 게 아니라 대부분의 손님이 빨라야 통과해요.</p>
+
+<h2>아래쪽 점수 읽는 법</h2>
+<ul>
+<li><b>90점 이상</b> · 좋음(초록)</li>
+<li><b>50~89점</b> · 개선 필요(주황)</li>
+<li><b>50점 미만</b> · 나쁨(빨강)</li>
+</ul>
+<p>점수보다 그 아래 <b>진단</b> 목록이 실제로 쓸모 있어요. 이미지 전송, 화면 그리기를 막는 파일처럼 고칠 거리를 항목별로 직접 알려 줘요. 항목 이름은 도구가 업데이트되면 조금씩 바뀌어요. 모바일 측정은 중급 휴대폰과 모바일 네트워크를 가정하고 재요.</p>
+
+<h2>점수에 휘둘리지 않는 법</h2>
+<ul>
+<li>같은 페이지를 두세 번 재서 평균적인 흐름을 봐요. 실행마다 오르내리는 건 정상이에요.</li>
+<li>100점을 목표로 삼지 마세요. 실제 사용자 데이터가 '통과'라면 손님 체감은 이미 괜찮은 편이에요.</li>
+<li>서치콘솔의 <b>코어 웹 바이탈</b> 보고서를 함께 보면 사이트 전체에서 느린 페이지 묶음을 찾을 수 있어요.</li>
+</ul>
+
+<h2>결론</h2>
+<div class="sumbox">✅ PageSpeed Insights는 위쪽 실제 사용자 데이터로 손님 체감을, 아래쪽 점수와 진단으로 고칠 거리를 봐요. LCP 2.5초, INP 200ms, CLS 0.1 이하가 기준이에요.</div>
+
+<p class="cta"><a class="btn" href="/#seo-check">우리 홈페이지 무료 점검</a><a class="btn line" href="/posts/site-speed-improve/">느린 홈페이지 빠르게 만드는 순서</a></p>
+
+<h2>참고 자료</h2>
+<ul class="src">
+<li><a href="https://developers.google.com/speed/docs/insights/v5/about?hl=ko" rel="noopener" target="_blank">PageSpeed Insights 정보</a></li>
+<li><a href="https://web.dev/articles/vitals?hl=ko" rel="noopener" target="_blank">web.dev: Web Vitals</a></li>
+<li><a href="https://support.google.com/webmasters/answer/9205520?hl=ko" rel="noopener" target="_blank">Search Console 도움말: 코어 웹 바이탈 보고서</a></li>
+</ul>
+
+<section class="faq"><h2>자주 묻는 질문</h2><details><summary>잴 때마다 점수가 달라요. 고장인가요?</summary><p>정상이에요. 공식 안내도 네트워크와 측정 장비 상황 때문에 실행마다 점수가 달라질 수 있다고 설명해요. 두세 번 재서 흐름을 보세요.</p></details><details><summary>모바일 점수가 PC보다 훨씬 낮아요.</summary><p>모바일 측정은 느린 휴대폰과 모바일 네트워크를 가정하고 재기 때문에 대체로 더 낮게 나와요. 손님 대부분이 휴대폰으로 온다면 모바일 점수를 기준으로 삼으세요.</p></details><details><summary>'실제 사용자 데이터가 없다'고 나와요.</summary><p>방문자가 아직 적은 사이트는 실제 사용자 데이터가 쌓이지 않아 이렇게 나와요. 이때는 아래쪽 실험실 점수와 진단 항목으로 판단하면 돼요.</p></details></section>
+<aside class="free-box"><p class="free-k">SEO 최적화 웹사이트, 무료 제작</p><p>검색에 잘 걸리게 짜인 우리 업체 소개 페이지를 무료로 먼저 만들어 보세요. 업체 정보와 사진만 넣으면 돼요.</p><a class="btn" href="/free">무료로 만들기</a></aside>
+<nav class="more" aria-label="다른 글"><h2>함께 보면 좋은 글</h2><ul><li><a href="/posts/google-site-register/">구글 사이트 등록 방법, 꼭 해야 하나요? 등록 없이 검색되는 경우와 서치콘솔 등록 순서</a></li><li><a href="/posts/google-search-console-register/">구글 서치 콘솔 등록 방법: 도메인 속성과 URL 접두어 속성, 우리 회사는 뭘 골라야 할까</a></li><li><a href="/posts/google-ai-mode-off-gemini-difference/">구글 AI 모드, 끄는 방법이 있을까? 사장님이 정할 수 있는 건 '우리 사이트 노출' 하나예요</a></li><li><a href="/posts/ga4-search-console-link/">GA4 서치콘솔 연결 방법과 연결하면 보이는 검색어 보고서 2가지</a></li></ul></nav>
+</article>
+</main>
+<footer class="ph-foot"><div class="ph-in"><p>운영 애드블스 · 대표 박서희 · 사업자등록번호 479-93-02093</p><p><a href="/terms">이용약관</a> · <a href="/privacy">개인정보처리방침</a> · <a href="https://bizhelp.kr/">bizhelp.kr</a></p></div></footer>
+</body>
+</html>

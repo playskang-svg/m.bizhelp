@@ -1,0 +1,60 @@
+<!--{
+"slug": "video-on-homepage",
+"title": "홈페이지 동영상, 첫 화면에 넣으면 속도가 얼마나 느려질까",
+"h1": "첫 화면 동영상, 속도와 맞바꿀 만할까",
+"desc": "홈페이지 첫 화면 배경 동영상이 LCP와 휴대폰 데이터에 주는 영향, poster·preload·playsinline 설정, 유튜브 삽입을 가볍게 하는 대안을 정리했어요.",
+"keywords": ["홈페이지 동영상", "배경 동영상 속도", "video poster", "유튜브 삽입 속도", "LCP 동영상"],
+"cats": ["홈페이지"],
+"date": "2026-12-11",
+"cover": "/img/posts/video-on-homepage.jpg",
+"coverAlt": "회사 홈페이지 첫 화면에 배경 동영상이 재생되는 노트북과 휴대폰",
+"coverText": "첫 화면 동영상\n속도와 맞바꿀까",
+"faq": [["배경 동영상을 휴대폰에서만 숨기면 해결되나요?", "화면에서 숨겨도 파일을 계속 내려받는 방식이면 데이터와 시간은 그대로 써요. 휴대폰에서는 영상 대신 사진을 불러오도록 코드 자체를 나눠야 효과가 있어요."], ["동영상 길이는 얼마나 짧아야 하나요?", "정해진 공식 기준은 없어요. 배경용이라면 몇 초짜리 반복 영상에 소리 없이, 파일을 압축해서 쓰는 게 일반적인 방법이에요."], ["영상 속 설명을 글로도 써야 하나요?", "네. 영상 안의 말과 자막은 검색엔진과 화면낭독기가 그대로 읽기 어려워요. 핵심 내용은 영상 아래에 글로도 적어 두세요."]]
+}-->
+<p class="lede">첫 화면에 공장 영상이나 매장 분위기 영상을 크게 틀어 두면 멋있어 보이죠. 그런데 휴대폰에서 열어 보면 몇 초 동안 검은 화면만 보이기도 해요. 첫 화면 동영상이 속도에 어떤 영향을 주는지, 멋과 속도를 둘 다 챙기는 방법을 정리했어요.</p>
+
+<h2>동영상이 속도 지표에 잡히는 방식</h2>
+<p>구글이 쓰는 속도 지표 중 LCP는 첫 화면에서 가장 큰 이미지나 글 덩어리, 동영상이 그려지는 시간을 재요. web.dev에 따르면 <code>&lt;video&gt;</code> 요소는 <b>포스터 이미지가 뜨는 시간과 영상 첫 프레임이 보이는 시간 중 더 빠른 쪽</b>으로 계산돼요.</p>
+<p>즉 화면을 꽉 채운 배경 영상에 포스터 이미지가 없으면, 영상 첫 장면이 나올 때까지 LCP가 늦어져요. 좋은 LCP 기준은 2.5초 이하예요. 기준이 궁금하면 <a href="/posts/lcp-improve/">LCP 개선</a> 글을 보세요.</p>
+
+<h2>우리 첫 화면 점검하기</h2>
+<ol>
+<li>PageSpeed Insights(pagespeed.web.dev)에 홈페이지 주소를 넣고 <b>모바일</b> 결과를 봐요.</li>
+<li>진단 항목에서 LCP 요소가 무엇인지 확인해요. video로 나오면 영상이 범인이에요.</li>
+<li>크롬 개발자 도구 <b>네트워크</b> 탭에서 필터 <b>미디어</b>를 눌러 영상 파일 크기를 봐요.</li>
+<li>휴대폰 데이터로(와이파이 끄고) 첫 화면을 직접 열어 체감 시간을 재 봐요.</li>
+</ol>
+
+<h2>속도를 지키는 설정</h2>
+<div class="tbl"><table>
+<thead><tr><th>설정</th><th>하는 일</th></tr></thead>
+<tbody>
+<tr><td><code>poster="첫장면.webp"</code></td><td>영상 전에 가벼운 사진을 먼저 보여 줘 빈 화면을 없앰</td></tr>
+<tr><td><code>muted playsinline</code></td><td>소리 없는 자동재생을 휴대폰에서도 화면 안에서 재생</td></tr>
+<tr><td><code>preload="none"</code> 또는 <code>"metadata"</code></td><td>스크롤 아래 영상은 미리 다 받지 않게</td></tr>
+<tr><td>짧게 자르고 압축</td><td>몇 초 반복이면 충분, 해상도도 화면 크기에 맞게</td></tr>
+</tbody></table></div>
+<p>포스터 이미지는 영상의 대표 장면을 WebP로 저장해 쓰면 가벼워요. <a href="/posts/webp-meaning/">WebP 뜻</a> 글에서 변환 방법을 볼 수 있어요.</p>
+
+<h2>유튜브 영상을 넣을 때</h2>
+<p>유튜브 삽입 코드(iframe)는 영상 하나에 여러 파일을 함께 불러와요. 첫 화면이 아니라면 <code>loading="lazy"</code>를 붙여 화면에 가까워질 때 불러오게 하세요.</p>
+<p>더 가볍게 하려면 처음엔 썸네일 이미지와 재생 버튼만 보여 주고, 누르면 그때 영상을 불러오는 방식(파사드라고 불러요)을 써요.</p>
+
+<h2>대안: 꼭 영상이어야 할까</h2>
+<ul>
+<li><b>잘 찍은 사진 한 장</b> · 첫 화면 목적이 '무슨 회사인지 3초 안에 알리기'라면 사진과 한 줄 문구가 더 빠르게 전달돼요.</li>
+<li><b>영상은 아래로</b> · 회사소개 영상은 첫 화면 아래 '영상으로 보기' 칸에 두면 볼 사람만 봐요.</li>
+<li><b>자동재생 소리 금지</b> · 웹접근성 지침에도 자동 재생 관련 항목이 있어요. 소리는 꼭 꺼 두세요.</li>
+</ul>
+
+<h2>결론</h2>
+<div class="sumbox">✅ 첫 화면 동영상은 포스터 이미지가 없으면 LCP를 늦춰요. poster·muted·preload를 챙기고, 목적이 회사 소개라면 사진과 문구가 더 나을 수 있어요.</div>
+
+<p class="cta"><a class="btn" href="/#seo-check">우리 홈페이지 무료 점검</a><a class="btn line" href="/posts/site-speed-check/">사이트 속도 측정 보기</a></p>
+
+<h2>참고 자료</h2>
+<ul class="src">
+<li><a href="https://web.dev/articles/lcp?hl=ko" rel="noopener" target="_blank">web.dev: 최대 콘텐츠 페인트(LCP)</a></li>
+<li><a href="https://developer.mozilla.org/ko/docs/Web/HTML/Element/video" rel="noopener" target="_blank">MDN: video 요소</a></li>
+<li><a href="https://web.dev/articles/lazy-loading-video?hl=ko" rel="noopener" target="_blank">web.dev: 동영상 지연 로드</a></li>
+</ul>

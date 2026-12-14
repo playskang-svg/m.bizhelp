@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,follow">
+<title>척척홈케어 | 이사·입주청소·방역 견적 랜딩 템플릿 · 비즈헬프</title>
+<meta name="description" content="서비스·평수·날짜·주소를 고르는 견적 폼을 첫 화면에 두고, 맡기는 이유 3가지, 평수별 가격(예시·현장 확인), 진행 순서, 후기(예시), FAQ를 담은 이사·청소·방역 견적 랜딩">
+<meta property="og:type" content="website">
+<meta property="og:title" content="이사·입주청소·방역 견적 랜딩 템플릿 · 비즈헬프">
+<meta property="og:description" content="서비스·평수·날짜·주소를 고르는 견적 폼을 첫 화면에 두고, 맡기는 이유 3가지, 평수별 가격(예시·현장 확인), 진행 순서, 후기(예시), FAQ를 담은 이사·청소·방역 견적 랜딩">
+<meta property="og:url" content="https://m.bizhelp.kr/templates/home-service-landing/">
+<meta property="og:image" content="https://m.bizhelp.kr/img/shots/home-service-landing-og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffd400">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&display=swap">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:"Pretendard Variable",Pretendard,system-ui,-apple-system,"Malgun Gothic",sans-serif;line-height:1.7;word-break:keep-all;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block;height:auto}
+a{color:inherit}
+h1,h2,h3{margin:0;line-height:1.3;letter-spacing:-.02em}
+p{margin:0}
+button,input,select,textarea{font:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.f label{display:block;font-size:14px;font-weight:700;margin:0 0 6px}
+.f .row{margin-bottom:12px}
+.f input,.f select,.f textarea{width:100%;padding:13px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--field,#fff);color:inherit;font-size:16px}
+.f input:focus,.f select:focus,.f textarea:focus{outline:3px solid var(--ring);outline-offset:1px;border-color:var(--ac)}
+.f .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.f .agree{display:flex;gap:8px;align-items:flex-start;font-size:13px;font-weight:400;margin:4px 0 14px}
+.f .agree input{width:auto;margin-top:4px}
+.f .note{font-size:12.5px;opacity:.75;margin-top:10px}
+.f .ok{display:none;margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--okbg);font-size:14px}
+.f.sent .ok{display:block}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{margin:0;font-weight:600}
+.chips input{position:absolute;opacity:0;width:1px;height:1px}
+.chips span{display:inline-block;padding:9px 14px;border-radius:999px;border:1.5px solid var(--line);font-size:14px;cursor:pointer;background:var(--field,#fff)}
+.chips input:checked+span{background:var(--ac);border-color:var(--ac);color:var(--onac)}
+.chips input:focus-visible+span{outline:3px solid var(--ring)}
+details{border-bottom:1px solid var(--line);padding:16px 0}
+details summary{cursor:pointer;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:12px}
+details summary::after{content:'+';font-weight:400;font-size:22px;line-height:1}
+details[open] summary::after{content:'−'}
+details p{margin-top:10px;opacity:.85}
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:50;display:none;align-items:center;gap:12px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));transform:translateY(110%);transition:transform .3s}
+.sticky.on{transform:none}
+.sticky div{flex:1;font-size:13px;line-height:1.35}
+.sticky div b{display:block;font-size:15px}
+@media (max-width:760px){.sticky{display:flex}body{padding-bottom:76px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+:root{--bg:#fffdf3;--ink:#141414;--sub:#55524a;--ac:#141414;--y:#ffd400;--onac:#fff;--line:#e8e2c9;--ring:rgba(255,212,0,.6);--okbg:#fff3b0}
+body{background:var(--bg);color:var(--ink);font-size:16.5px}
+h1,h2,.bh{font-family:"Black Han Sans","Pretendard Variable",sans-serif;font-weight:400;letter-spacing:-.01em}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;height:64px}
+.logo{font-family:"Black Han Sans",sans-serif;font-size:24px;text-decoration:none}.logo span{background:var(--y);padding:0 6px;border-radius:6px}
+.top a.tel{font-weight:800;text-decoration:none;border:2px solid var(--ink);border-radius:999px;padding:6px 14px;font-size:15px}
+.hero{position:relative;background:var(--y);overflow:hidden;padding:44px 0 56px;clip-path:polygon(0 0,100% 0,100% 92%,0 100%)}
+.hero .wrap{display:grid;grid-template-columns:1fr 440px;gap:32px;align-items:center}
+.hero h1{font-size:clamp(38px,6vw,68px);line-height:1.12}
+.hero .lead{margin:16px 0 18px;font-size:17px;max-width:520px}
+.svc{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}.svc span{background:#141414;color:var(--y);border-radius:8px;padding:6px 12px;font-weight:800;font-size:14px}
+.card{background:#fff;border:3px solid var(--ink);border-radius:22px;padding:22px;box-shadow:8px 8px 0 var(--ink)}
+.card h2{font-size:26px}.card .sub{color:var(--sub);font-size:14px;margin:2px 0 14px}
+.chips span{border-width:2px}.chips input:checked+span{background:var(--ink);border-color:var(--ink);color:var(--y)}
+.btn{display:inline-flex;justify-content:center;align-items:center;background:var(--ink);color:var(--y);border:0;border-radius:14px;padding:16px 22px;font-weight:800;text-decoration:none;cursor:pointer;width:100%;font-size:17px}.btn:hover{background:#333}
+section{padding:64px 0}section h2{font-size:clamp(30px,4vw,44px)}.sh{color:var(--sub);margin-top:6px}
+.why{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:26px}.why article{border:2px solid var(--ink);border-radius:20px;overflow:hidden;background:#fff}
+.why img{aspect-ratio:3/2;object-fit:cover;width:100%;border-bottom:2px solid var(--ink)}.why div{padding:18px}.why b{display:block;font-size:19px;margin-bottom:4px}.why p{color:var(--sub);font-size:15px}
+table{width:100%;border-collapse:collapse;margin-top:22px;background:#fff;border:2px solid var(--ink);border-radius:16px;overflow:hidden;font-size:15.5px}
+th,td{padding:13px 14px;border-bottom:1px solid var(--line);text-align:left}th{background:var(--y)}tbody tr:last-child td{border-bottom:0}td.p{font-weight:800}
+.tnote{font-size:13.5px;color:var(--sub);margin-top:10px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:24px;list-style:none;padding:0;counter-reset:s}
+.steps li{padding:18px;border:2px solid var(--ink);margin-left:-2px;background:#fff}.steps li:first-child{margin-left:0;border-radius:16px 0 0 16px}.steps li:last-child{border-radius:0 16px 16px 0;background:var(--y)}
+.steps li::before{counter-increment:s;content:'STEP ' counter(s);font-family:"Black Han Sans",sans-serif;font-size:14px;display:block}.steps b{display:block;font-size:17px}.steps span{font-size:14px;color:var(--sub)}
+.rev{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:24px}.rev blockquote{margin:0;background:#fff;border:2px solid var(--ink);border-radius:18px;padding:18px}.rev .st{color:#e0a800;letter-spacing:2px}.rev cite{display:block;font-style:normal;color:var(--sub);font-size:13px;margin-top:8px}
+.ex{font-size:12px;background:var(--y);padding:2px 8px;border-radius:6px;margin-left:6px;vertical-align:middle;font-family:Pretendard,sans-serif;font-weight:700}
+.faq{max-width:760px}
+footer{background:var(--ink);color:#cfcab4;padding:32px 0 40px;font-size:13px}
+.sticky{background:var(--y);border-top:3px solid var(--ink)}.sticky .btn{width:auto;padding:12px 18px}
+@media (max-width:900px){.hero .wrap{grid-template-columns:1fr}.hero{clip-path:none}.why,.rev{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}.steps li,.steps li:first-child,.steps li:last-child{margin:0 0 -2px;border-radius:0}table{font-size:14px}th,td{padding:10px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="logo" href="#">척척<span>홈케어</span></a><a class="tel" href="tel:[대표번호]">[대표번호]</a></div></header>
+<main>
+<section class="hero" aria-labelledby="h1"><div class="wrap">
+<div><div class="svc"><span>포장이사</span><span>입주청소</span><span>해충방역</span></div>
+<h1 id="h1">평수랑 날짜만<br>알려 주세요.<br>견적은 저희가 뛸게요.</h1>
+<p class="lead">현장 사진을 보고 추가 비용이 생길 만한 부분까지 미리 짚어 드려요. 방문 견적과 상담은 무료예요.</p></div>
+<div class="card" id="apply"><h2>무료 견적 요청</h2><p class="sub">대략 적어도 괜찮아요. 확인 전화로 맞춰 드려요.</p>
+<form class="f" novalidate>
+<div class="row"><span class="sr" id="lb-s">서비스</span><div class="chips" role="group" aria-labelledby="lb-s"><label><input type="checkbox" name="s" checked><span>이사</span></label><label><input type="checkbox" name="s"><span>입주청소</span></label><label><input type="checkbox" name="s"><span>방역</span></label></div></div>
+<div class="two"><div class="row"><label for="h-a">평수</label><select id="h-a" required><option value="">고르기</option><option>10평 이하</option><option>11~20평</option><option>21~30평</option><option>31~40평</option><option>41평 이상</option></select></div><div class="row"><label for="h-d">날짜</label><input id="h-d" type="date" required></div></div>
+<div class="row"><label for="h-ad">주소(동까지)</label><input id="h-ad" placeholder="예) 천안시 서북구 불당동" autocomplete="address-level3"></div>
+<div class="row"><label for="h-p">연락처</label><input id="h-p" type="tel" required autocomplete="tel" inputmode="tel"></div>
+<label class="agree" for="h-ag"><input type="checkbox" id="h-ag" required> 상담을 위한 개인정보(이름·연락처) 수집·이용에 동의합니다. 상담 후 [보관 기간] 뒤 지웁니다.</label><button class="btn" type="submit">견적 받아 보기</button>
+<p class="ok" tabindex="-1" role="status">견적 요청이 접수됐어요. 담당 팀장이 확인 전화를 드려요. 이 화면은 템플릿 미리보기라 실제로 접수되지는 않아요.</p>
+</form></div>
+</div></section>
+<section aria-labelledby="h-why"><div class="wrap"><h2 id="h-why">맡기는 이유, 딱 세 가지</h2>
+<div class="why">
+<article><img src="/templates/home-service-landing/img/why-move.webp" alt="이삿짐 상자를 옮기는 작업자" data-slot="why-move" loading="lazy"><div><b>견적 그대로 정산</b><p>현장에서 바뀌는 부분은 작업 전에 먼저 말씀드리고 동의를 받아요.</p></div></article>
+<article><img src="/templates/home-service-landing/img/why-clean.webp" alt="바닥 청소 장비를 다루는 작업자" data-slot="why-clean" loading="lazy"><div><b>구석까지 체크리스트</b><p>창틀, 베란다, 수납장 안까지 [40]개 항목을 확인표로 남겨요.</p></div></article>
+<article><img src="/templates/home-service-landing/img/why-pest.webp" alt="벽에 걸린 주황색 안전모와 형광 안전 조끼" data-slot="why-pest" loading="lazy"><div><b>끝나고도 한 번 더</b><p>방역은 [2주] 뒤 재방문 점검, 청소는 [3일] 안 재요청을 받아요.</p></div></article>
+</div></div></section>
+<section aria-labelledby="h-pr" style="padding-top:0"><div class="wrap"><h2 id="h-pr">평수별 가격 <span class="ex">예시</span></h2><p class="sh">자재·짐 양·층수·엘리베이터 유무에 따라 달라요. 최종 금액은 현장 확인 뒤 안내해요.</p>
+<table><thead><tr><th scope="col">평수</th><th scope="col">입주청소</th><th scope="col">포장이사</th><th scope="col">방역</th></tr></thead><tbody>
+<tr><td>20평 이하</td><td class="p">[25]만원~</td><td class="p">[60]만원~</td><td class="p">[10]만원~</td></tr>
+<tr><td>21~30평</td><td class="p">[35]만원~</td><td class="p">[90]만원~</td><td class="p">[13]만원~</td></tr>
+<tr><td>31평 이상</td><td class="p">[45]만원~</td><td class="p">[120]만원~</td><td class="p">[16]만원~</td></tr></tbody></table>
+<p class="tnote">위 가격은 템플릿 예시예요. 실제 가격은 업체가 정한 금액으로 바꿔 넣어요.</p></div></section>
+<section aria-labelledby="h-st" style="padding-top:0"><div class="wrap"><h2 id="h-st">진행 순서</h2>
+<ol class="steps"><li><b>견적 요청</b><span>평수·날짜·주소</span></li><li><b>사진·방문 확인</b><span>추가 비용 미리 체크</span></li><li><b>작업</b><span>약속한 시간에 시작</span></li><li><b>확인 후 정산</b><span>체크리스트 같이 보기</span></li></ol></div></section>
+<section aria-labelledby="h-rv" style="padding-top:0"><div class="wrap"><h2 id="h-rv">이용하신 분들 <span class="ex">예시</span></h2>
+<div class="rev"><blockquote><span class="st" aria-label="별 5개">★★★★★</span><p>“견적이랑 정산 금액이 같아서 마음이 편했어요.”</p><cite>예시 후기</cite></blockquote><blockquote><span class="st" aria-label="별 5개">★★★★★</span><p>“창틀 먼지까지 사진으로 보여 주셨어요.”</p><cite>예시 후기</cite></blockquote><blockquote><span class="st" aria-label="별 5개">★★★★★</span><p>“이사랑 청소를 같은 날 맞춰 줘서 하루에 끝났어요.”</p><cite>예시 후기</cite></blockquote></div></div></section>
+<section aria-labelledby="h-fq" style="padding-top:0"><div class="wrap faq"><h2 id="h-fq">자주 묻는 질문</h2>
+<details><summary>방문 견적도 무료인가요?</summary><p>네. [지역] 안에서는 방문 견적 비용을 받지 않아요.</p></details>
+<details><summary>추가 비용이 생기는 경우는요?</summary><p>사다리차, 피아노 같은 특수 짐, 심한 오염 등은 작업 전에 금액을 먼저 알려 드리고 동의를 받아요.</p></details>
+<details><summary>예약금이 있나요?</summary><p>날짜를 잡을 때 [예약금] 예시를 받고, 정산 때 차감해요. 취소 규정은 견적서에 적어 드려요.</p></details>
+</div></section>
+</main>
+<footer><div class="wrap"><p>척척홈케어 · 대표 [대표자] · 사업자등록번호 [000-00-00000] · 화물자동차 운송주선사업 [허가번호] · 소독업 신고 [번호] · [주소] · [대표번호]</p><p>가격과 후기는 예시입니다.</p></div></footer>
+<div class="sticky" id="sticky" aria-hidden="true"><div><b>무료 견적 받기</b>사진 몇 장이면 더 정확해요</div><a class="btn" href="#apply" tabindex="-1">견적 요청</a></div>
+<script>
+(() => {
+  document.querySelectorAll('form.f').forEach((f) => f.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!f.reportValidity()) return;
+    f.classList.add('sent');
+    const ok = f.querySelector('.ok'); if (ok) ok.focus();
+  }));
+  const st = document.getElementById('sticky'), ap = document.getElementById('apply');
+  if (st && ap) {
+    const upd = () => { const on = ap.getBoundingClientRect().bottom < 0; st.classList.toggle('on', on); st.setAttribute('aria-hidden', on ? 'false' : 'true'); st.querySelector('a').tabIndex = on ? 0 : -1; };
+    addEventListener('scroll', upd, { passive: true }); upd();
+  }
+  document.querySelectorAll('[data-pick]').forEach((b) => b.addEventListener('click', () => {
+    const t = document.querySelector(b.dataset.pick); if (t) { t.value = b.dataset.v; }
+  }));
+})();
+</script>
+<script src="/assets/preview-bar.js" data-slug="home-service-landing" data-name="이사·입주청소·방역 견적 랜딩" defer></script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+F|keyword-research-free|키워드 분석 도구|무료 키워드 분석 도구로 우리 업종 검색어 찾기(네이버 자동완성·키워드 도구)|SEO,마케팅
+F|longtail-keyword|롱테일 키워드|롱테일 키워드 뜻과 작은 회사가 노려야 하는 이유|SEO,마케팅
+F|internal-link-tips|내부링크|내부링크 거는 법: 관련 글끼리 잇기|SEO
+F|backlink-meaning|백링크 뜻|백링크 뜻과 사면 안 되는 이유(구글 스팸 정책)|SEO
+F|seo-agency-check|SEO 대행 업체|SEO 대행 맡기기 전 확인할 것: 순위 보장은 의심|SEO,마케팅
+F|homepage-qr-code|홈페이지 QR코드|명함·전단·매장에 홈페이지 QR코드 넣을 때 주의할 점(주소 고정·UTM)|마케팅,홈페이지
+F|search-result-title-changed|검색 결과 제목 바뀜|구글 검색 결과에 내가 쓴 제목과 다른 제목이 뜨는 이유|SEO
+F|search-snippet-control|검색 결과 설명|검색 결과 아래 설명 문구가 마음대로 나올 때|SEO
+F|local-seo-basics|지역 검색 노출|동네 이름+업종 검색에 노출되는 법(지역 SEO 기초)|SEO,마케팅
+F|seo-geo-meaning-compare|seo 뜻 geo 뜻|SEO·AEO·GEO 뜻 한 번에 비교|SEO,AEO,GEO
+G|google-search-console-register|구글 서치 콘솔 등록 방법|구글 서치콘솔 등록 방법: 도메인 속성과 URL 접두어 차이|SEO
+G|search-console-sitemap|구글 서치콘솔 사이트맵|서치콘솔 사이트맵 제출 방법과 '가져올 수 없음' 해결|SEO
+G|search-console-indexing-time|구글 서치콘솔 색인 기간|서치콘솔 색인 기간, 얼마나 걸리고 빨리 하는 법|SEO
+G|crawled-not-indexed|크롤링됨 색인 생성되지 않음|'크롤링됨 - 현재 색인이 생성되지 않음' 뜻과 대처|SEO
+G|discovered-not-indexed|발견됨 색인 생성되지 않음|'발견됨 - 현재 색인이 생성되지 않음' 뜻과 대처|SEO
+G|page-indexing-report|페이지 색인 생성 보고서|서치콘솔 페이지 색인 생성 보고서 읽는 법|SEO
+G|url-inspection-tool|URL 검사|서치콘솔 URL 검사로 색인 요청하는 법과 한도|SEO
+G|search-console-performance|서치콘솔 실적|서치콘솔 실적 보고서: 노출·클릭·CTR·순위 읽기|SEO
+G|search-console-ai-report|서치콘솔 생성형 AI 실적|서치콘솔 생성형 AI 실적 보고서 보는 법(공식 도움말 확인 범위)|SEO,AEO
+G|naver-search-advisor-register|네이버 서치어드바이저 등록|네이버 서치어드바이저 사이트 등록·소유확인 따라하기|SEO
+G|naver-search-advisor-sitemap|서치어드바이저 사이트맵 제출|서치어드바이저 사이트맵·RSS 제출 방법|SEO
+G|naver-search-advisor-indexing-time|서치어드바이저 색인 언제|서치어드바이저 등록 후 색인·적용 시간|SEO
+G|naver-web-collection-request|네이버 웹페이지 수집 요청|네이버 웹페이지 수집 요청 쓰는 법과 반영 확인|SEO
+G|naver-site-not-showing|홈페이지 네이버 노출|우리 홈페이지가 네이버에 안 나올 때 점검 순서|SEO
+G|naver-website-register|네이버웹사이트등록방법|네이버에 웹사이트 등록하는 방법(서치어드바이저·스마트플레이스 구분)|SEO
+G|naver-search-advisor-report|네이버서치어드바이저 보는법|서치어드바이저 리포트(노출·클릭·수집 현황) 보는 법|SEO
+G|naver-rss-submit|서치어드바이저 RSS|RSS가 뭐고 네이버에 제출하면 좋은 이유|SEO
+G|naver-robots-check|네이버 robots.txt 검증|서치어드바이저 robots.txt 검증·수집 차단 확인|SEO
+G|bing-webmaster-register|빙 웹마스터도구|빙 웹마스터도구 등록과 구글 서치콘솔 가져오기|SEO
+G|daum-search-register|다음 검색등록 방법|다음 검색 등록 신청 방법과 검토 기간|SEO

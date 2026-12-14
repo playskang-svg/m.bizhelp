@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,follow">
+<title>해담 풀빌라 | 풀빌라·펜션 프리미엄 홈페이지 템플릿 · 비즈헬프</title>
+<meta name="description" content="영상 첫 화면과 날짜 조회, 객실별 요금표, 스크롤로 펼쳐지는 하루 일정, 환불 규정과 오시는 길까지 담은 풀빌라·펜션 프리미엄 홈페이지">
+<meta property="og:type" content="website">
+<meta property="og:title" content="해담 풀빌라 | 바다를 담은 하루">
+<meta property="og:description" content="모든 객실 개별 온수 수영장. 풀빌라·펜션 프리미엄 템플릿 미리보기">
+<meta property="og:image" content="https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=1200&h=630&q=70">
+<meta name="theme-color" content="#f6f2ea">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com" crossorigin>
+<link rel="preconnect" href="https://videos.pexels.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;1,300;1,500&family=Noto+Serif+KR:wght@300;500&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{--bg:#f6f2ea;--paper:#fffdf9;--ink:#1d2b2c;--sub:#5f6b6a;--line:#e2dacb;--sea:#0f5a5f;--sea-d:#0a4448;--sand:#d9c3a0;--sun:#e0874f;--serif:"Noto Serif KR",serif;--lat:"Cormorant Garamond",serif}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Pretendard Variable",Pretendard,system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-size:16px;line-height:1.75;word-break:keep-all;overflow-wrap:anywhere}
+img,video{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3,h4{margin:0;font-family:var(--serif);font-weight:300;letter-spacing:-.03em;line-height:1.3}
+p{margin:0}
+button,input,select{font:inherit}
+:focus-visible{outline:2px solid var(--sea);outline-offset:3px}
+[id]{scroll-margin-top:80px}
+.wrap{width:min(1260px,100% - 40px);margin-inline:auto}
+.sec{padding:clamp(84px,11vw,150px) 0}
+.lat{font-family:var(--lat);font-style:italic;font-size:22px;color:var(--sea);display:block;margin-bottom:8px}
+.h2{font-size:clamp(30px,4.8vw,58px)}
+.lead{color:var(--sub);margin-top:18px;max-width:560px;font-size:17px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 28px;border-radius:999px;border:1px solid var(--sea);background:var(--sea);color:#fff;font-weight:600;text-decoration:none;cursor:pointer;transition:.25s}
+.btn:hover{background:var(--sea-d)}
+.btn.w{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.6);backdrop-filter:blur(6px)}
+.btn.w:hover{background:#fff;color:var(--ink)}
+.btn.o{background:transparent;color:var(--sea)}
+.btn.o:hover{background:var(--sea);color:#fff}
+.skip{position:absolute;left:-999px;top:0;background:var(--sea);color:#fff;padding:10px 16px;z-index:100}
+.skip:focus{left:12px;top:12px}
+/* header */
+.hd{position:fixed;inset:0 0 auto;z-index:50;color:#fff;transition:background .35s,color .35s,box-shadow .35s}
+.hd.solid{background:rgba(255,253,249,.92);color:var(--ink);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--line)}
+.hd .wrap{display:flex;align-items:center;justify-content:space-between;height:76px}
+.logo{text-decoration:none;text-align:center;line-height:1.1}
+.logo b{display:block;font-family:var(--serif);font-weight:500;font-size:22px;letter-spacing:.2em}
+.logo span{font-family:var(--lat);font-size:13px;letter-spacing:.4em}
+.nav{display:flex;gap:30px;align-items:center}
+.nav a{text-decoration:none;font-size:14.5px;opacity:.85}
+.nav a:hover{opacity:1}
+.nav .btn{min-height:44px;padding:0 22px;opacity:1}
+.hd:not(.solid) .nav .btn{background:#fff;color:var(--ink);border-color:#fff}
+.burger{display:none;width:44px;height:44px;border:0;background:none;color:inherit;cursor:pointer}
+.burger i{display:block;width:22px;height:1.5px;background:currentColor;margin:6px auto}
+@media(max-width:920px){.burger{display:block}.nav{position:fixed;inset:76px 0 0;background:var(--paper);color:var(--ink);flex-direction:column;align-items:stretch;gap:0;padding:20px;display:none}.nav.open{display:flex}.nav a{font-family:var(--serif);font-size:22px;padding:14px 0;border-bottom:1px solid var(--line);opacity:1}.nav .btn{margin-top:20px;background:var(--sea)!important;color:#fff!important;font-family:inherit;font-size:16px}}
+/* hero */
+.hero{position:relative;height:100svh;min-height:640px;color:#fff;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;overflow:hidden}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,30,32,.45),rgba(10,30,32,.15) 45%,rgba(10,30,32,.6))}
+.hero-in{position:relative;z-index:2;padding:0 20px}
+.hero .lat{color:#f3e4cc;font-size:26px}
+.hero h1{font-size:clamp(40px,8vw,112px);line-height:1.08;font-weight:300}
+.hero p{font-size:18px;margin-top:20px;color:#eef3f2}
+/* booking bar */
+.book{position:absolute;z-index:3;left:50%;bottom:clamp(24px,6vh,60px);transform:translateX(-50%);width:min(1000px,100% - 32px);background:rgba(255,253,249,.96);color:var(--ink);border-radius:20px;padding:10px;display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:6px;box-shadow:0 30px 60px rgba(0,0,0,.25);text-align:left}
+.book .f{padding:8px 16px;border-right:1px solid var(--line)}
+.book .f:nth-child(3){border-right:0}
+.book label{display:block;font-size:12px;color:var(--sub);letter-spacing:.06em}
+.book input,.book select{width:100%;border:0;background:transparent;font-size:16px;font-weight:600;padding:4px 0;color:var(--ink)}
+.book input:focus,.book select:focus{outline:0}
+.book .btn{border-radius:14px;min-height:60px}
+.book-msg{grid-column:1/-1;font-size:14px;color:var(--sea);padding:4px 16px 8px}
+.book-msg[hidden]{display:none}
+@media(max-width:760px){.hero{justify-content:flex-start;padding-top:22vh}.book{grid-template-columns:1fr 1fr;bottom:16px}.book .f{border-right:0;border-bottom:1px solid var(--line)}.book .f:nth-child(3){grid-column:1/-1}.book .btn{grid-column:1/-1;min-height:52px}}
+/* intro */
+.intro{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(36px,6vw,100px);align-items:center}
+.intro-img{border-radius:300px 300px 20px 20px;overflow:hidden;aspect-ratio:4/5}
+.intro-img img{width:100%;height:100%;object-fit:cover}
+.nums{display:flex;gap:40px;margin-top:40px;flex-wrap:wrap}
+.nums b{display:block;font-family:var(--lat);font-size:54px;font-weight:300;color:var(--sea);line-height:1}
+.nums span{font-size:14px;color:var(--sub)}
+@media(max-width:860px){.intro{grid-template-columns:1fr}}
+/* villas */
+.villa{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(28px,4vw,60px);align-items:center;padding:clamp(50px,6vw,80px) 0;border-top:1px solid var(--line)}
+.villa:nth-child(even) .v-media{order:2}
+.v-media{position:relative}
+.slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:20px;scrollbar-width:none}
+.slides::-webkit-scrollbar{display:none}
+.slides img{flex:0 0 100%;width:100%;aspect-ratio:16/11;object-fit:cover;scroll-snap-align:start}
+.s-nav{position:absolute;right:14px;bottom:14px;display:flex;gap:6px}
+.s-nav button{width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,253,249,.92);cursor:pointer;font-size:18px}
+.v-tag{display:inline-block;background:var(--sand);color:var(--ink);font-size:12.5px;font-weight:700;border-radius:999px;padding:4px 12px;margin-bottom:14px}
+.villa h3{font-size:clamp(28px,3.4vw,40px)}
+.specs{display:grid;grid-template-columns:repeat(2,1fr);gap:0;margin:22px 0;border-top:1px solid var(--line)}
+.specs div{padding:12px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.specs dt{color:var(--sub);font-size:12.5px;margin:0}
+.specs dd{margin:0;font-weight:600}
+.rate{width:100%;border-collapse:collapse;font-size:14.5px;margin-bottom:22px}
+.rate caption{text-align:left;font-size:13px;color:var(--sub);padding-bottom:6px}
+.rate th,.rate td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:right}
+.rate th:first-child,.rate td:first-child{text-align:left}
+.rate thead th{font-weight:500;color:var(--sub);font-size:12.5px}
+.rate td b{color:var(--sea)}
+@media(max-width:900px){.villa{grid-template-columns:1fr}.villa:nth-child(even) .v-media{order:0}}
+/* scrub timeline */
+.scrub{position:relative;height:440vh;background:#0b2224;color:#fff}
+.scrub-stick{position:sticky;top:0;height:100svh;overflow:hidden}
+.scrub-stick video,.scrub-stick .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.scrub-stick::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,34,36,.85),rgba(11,34,36,.2) 60%)}
+.tl{position:absolute;z-index:2;left:max(20px,calc((100% - 1260px)/2));top:50%;transform:translateY(-50%);width:min(520px,100% - 40px)}
+.tl-times{display:flex;gap:14px;margin-bottom:34px}
+.tl-times span{font-family:var(--lat);font-size:18px;opacity:.4;transition:.4s;border-top:1px solid rgba(255,255,255,.4);padding-top:8px;flex:1}
+.tl-times span.on{opacity:1;border-color:var(--sun);color:#f6d2b8}
+.tl-steps{position:relative;min-height:260px}
+.step{position:absolute;inset:0 0 auto;opacity:0;transform:translateY(22px);transition:.6s}
+.step.on{opacity:1;transform:none}
+.step b{font-family:var(--lat);font-size:clamp(64px,9vw,120px);font-weight:300;line-height:1;color:#f6d2b8}
+.step h3{font-size:clamp(26px,3.4vw,40px);margin-top:6px}
+.step p{opacity:.85;margin-top:12px;font-size:17px}
+.scrub.static{height:auto}
+.scrub.static .scrub-stick{position:relative;height:auto;padding:110px 0}
+.scrub.static .tl{position:relative;transform:none;left:auto;margin:0 auto}
+.scrub.static .tl-steps{display:grid;gap:44px;min-height:0}
+.scrub.static .step{position:relative;opacity:1;transform:none}
+.scrub.static .tl-times{display:none}
+@media(max-width:760px){.scrub-stick::after{background:linear-gradient(0deg,rgba(11,34,36,.9) 10%,rgba(11,34,36,.15) 70%)}.tl{top:auto;bottom:8vh;transform:none}}
+/* amenities */
+.amen{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.amen div{background:var(--paper);padding:30px 24px}
+.amen svg{width:34px;height:34px;stroke:var(--sea);fill:none;stroke-width:1.4;margin-bottom:14px}
+.amen h4{font-size:18px;font-weight:500}
+.amen p{font-size:14px;color:var(--sub);margin-top:4px}
+@media(max-width:860px){.amen{grid-template-columns:1fr 1fr}}
+/* extras + policy */
+.pol{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.box{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:clamp(24px,3vw,40px)}
+.box h3{font-size:24px;margin-bottom:16px}
+.tbl{width:100%;border-collapse:collapse;font-size:14.5px}
+.tbl th,.tbl td{padding:11px 4px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.tbl td:last-child{text-align:right;font-weight:600;white-space:nowrap}
+.tbl th{font-weight:500;color:var(--sub)}
+.small{font-size:13px;color:var(--sub);margin-top:12px}
+@media(max-width:860px){.pol{grid-template-columns:1fr}}
+/* gallery */
+.gal{columns:3 280px;column-gap:14px}
+.gal img{width:100%;margin-bottom:14px;border-radius:16px;break-inside:avoid}
+/* location */
+.loc{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,5vw,70px);align-items:start}
+.routes{list-style:none;padding:0;margin:24px 0 0}
+.routes li{display:grid;grid-template-columns:110px 1fr;gap:12px;padding:16px 0;border-bottom:1px solid var(--line);font-size:15px}
+.routes b{font-family:var(--lat);font-size:24px;font-weight:500;color:var(--sea)}
+.map{aspect-ratio:4/3;border-radius:20px;background:linear-gradient(rgba(15,90,95,.35),rgba(15,90,95,.35)),url("/templates/p-poolvilla/img/map-bg.webp") center/cover;display:grid;place-items:center;color:#fff;font-size:14px}
+@media(max-width:860px){.loc{grid-template-columns:1fr}}
+.faq{max-width:860px;margin:40px auto 0}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;padding:22px 34px 22px 0;font-family:var(--serif);font-size:18px;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";position:absolute;right:4px;top:50%;width:10px;height:10px;border-right:1.5px solid var(--sea);border-bottom:1.5px solid var(--sea);transform:translateY(-70%) rotate(45deg);transition:.3s}
+.faq details[open] summary::after{transform:translateY(-30%) rotate(-135deg)}
+.faq details p{color:var(--sub);padding:0 0 22px;font-size:15.5px}
+.ft{background:var(--sea-d);color:#bcd3d2;padding:60px 0 110px;font-size:13.5px}
+.ft .wrap{display:grid;grid-template-columns:1fr 2fr;gap:30px}
+.ft b{color:#fff;font-family:var(--serif);font-weight:500;font-size:22px;letter-spacing:.2em}
+.ft p{line-height:1.9}
+@media(max-width:760px){.ft .wrap{grid-template-columns:1fr}}
+.mbar{position:fixed;left:0;right:0;bottom:0;z-index:40;display:none;gap:8px;background:rgba(255,253,249,.96);border-top:1px solid var(--line);padding:10px 12px calc(10px + env(safe-area-inset-bottom))}
+.mbar a{flex:1;min-height:48px}
+@media(max-width:760px){.mbar{display:flex}}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity 1s,transform 1s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">본문 바로가기</a>
+<header class="hd" id="hd">
+ <div class="wrap">
+  <a class="logo" href="#top"><b>해담</b><span>POOL VILLA</span></a>
+  <button class="burger" id="burger" aria-expanded="false" aria-controls="nav" aria-label="메뉴 열기"><i></i><i></i><i></i></button>
+  <nav class="nav" id="nav" aria-label="주요 메뉴">
+   <a href="#villas">객실·요금</a><a href="#day">하루 일정</a><a href="#amenity">부대시설</a><a href="#policy">이용 안내</a><a href="#location">오시는 길</a>
+   <a class="btn" href="#villas">예약하기</a>
+  </nav>
+ </div>
+</header>
+
+<main id="main">
+<section class="hero" id="top" aria-label="첫 화면">
+ <video id="heroVideo" data-slot="hero-video" autoplay muted loop playsinline preload="metadata" poster="/templates/p-poolvilla/img/hero.webp" aria-hidden="true">
+  <source src="/templates/p-poolvilla/vid/hero.mp4" type="video/mp4">
+ </video>
+ <div class="hero-in">
+  <span class="lat">Private pool villa by the sea</span>
+  <h1>바다를 담은<br>하루</h1>
+  <p>모든 객실에 개별 온수 수영장. 단 다섯 채만 짓고 오래 머물기 좋게 다듬었습니다.</p>
+ </div>
+ <form class="book" id="book" aria-label="예약 가능 날짜 확인">
+  <div class="f"><label for="ci">체크인</label><input id="ci" type="date" required></div>
+  <div class="f"><label for="co">체크아웃</label><input id="co" type="date" required></div>
+  <div class="f"><label for="gu">인원</label><select id="gu"><option value="2">성인 2명</option><option value="3">성인 3명</option><option value="4">성인 4명</option><option value="6">성인 4명 + 아이 2명</option></select></div>
+  <button class="btn" type="submit">예약 가능 확인</button>
+  <p class="book-msg" id="bookMsg" role="status" hidden></p>
+ </form>
+</section>
+
+<section class="sec" id="about">
+ <div class="wrap intro">
+  <div class="intro-img reveal"><img data-slot="about" src="/templates/p-poolvilla/img/about.webp" alt="바다가 내려다보이는 나무 데크와 수영장" loading="lazy" width="720" height="900"></div>
+  <div class="reveal">
+   <span class="lat">About Haedam</span>
+   <h2 class="h2">아무것도 하지 않아도<br>충분한 곳</h2>
+   <p class="lead">거실 창을 열면 바로 수영장, 그 너머로 바다가 이어집니다. 옆 객실과 마주치지 않도록 다섯 채를 비스듬히 앉혔어요. 체크인부터 체크아웃까지 다른 사람을 볼 일이 거의 없습니다.</p>
+   <div class="nums">
+    <div><b>5</b><span>독채 객실</span></div>
+    <div><b>32°</b><span>사계절 온수풀</span></div>
+    <div><b>3min</b><span>해변까지 도보</span></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="sec" id="villas" style="padding-top:0">
+ <div class="wrap">
+  <div class="reveal" style="text-align:center;margin-bottom:20px"><span class="lat">Villas &amp; rates</span><h2 class="h2">객실과 요금</h2><p class="lead" style="margin-inline:auto">1박 기준 요금입니다. 성수기는 [7월 15일 ~ 8월 20일], 주말은 금·토요일 숙박이에요.</p></div>
+
+  <article class="villa reveal">
+   <div class="v-media">
+    <div class="slides" tabindex="0" aria-label="오션 스위트 사진">
+     <img data-slot="villa1-1" src="/templates/p-poolvilla/img/villa1-1.webp" alt="흰 외벽의 독채와 직사각형 수영장" loading="lazy">
+     <img data-slot="villa1-2" src="/templates/p-poolvilla/img/villa1-2.webp" alt="창밖으로 산과 바다가 보이는 침실" loading="lazy">
+    </div>
+    <div class="s-nav"><button type="button" data-dir="-1" aria-label="이전 사진">‹</button><button type="button" data-dir="1" aria-label="다음 사진">›</button></div>
+   </div>
+   <div>
+    <span class="v-tag">가장 넓은 객실</span>
+    <h3>오션 스위트</h3>
+    <dl class="specs">
+     <div><dt>크기</dt><dd>[42평] 복층</dd></div><div><dt>인원</dt><dd>기준 4명 · 최대 6명</dd></div>
+     <div><dt>수영장</dt><dd>8 × 4m 온수풀</dd></div><div><dt>침대</dt><dd>킹 2 · 퀸 1</dd></div>
+    </dl>
+    <table class="rate"><caption>1박 요금 (원)</caption><thead><tr><th scope="col">구분</th><th scope="col">주중</th><th scope="col">주말</th></tr></thead><tbody><tr><td>비수기</td><td>[450,000]</td><td>[590,000]</td></tr><tr><td>성수기</td><td><b>[690,000]</b></td><td><b>[790,000]</b></td></tr></tbody></table>
+    <a class="btn" href="#book">이 객실로 날짜 확인</a>
+   </div>
+  </article>
+
+  <article class="villa reveal">
+   <div class="v-media">
+    <div class="slides" tabindex="0" aria-label="선셋 빌라 사진">
+     <img data-slot="villa2-1" src="/templates/p-poolvilla/img/villa2-1.webp" alt="잔디 마당과 수영장이 있는 현대식 독채" loading="lazy">
+     <img data-slot="villa2-2" src="/templates/p-poolvilla/img/villa2-2.webp" alt="흰 침구가 깔린 아늑한 침실" loading="lazy">
+    </div>
+    <div class="s-nav"><button type="button" data-dir="-1" aria-label="이전 사진">‹</button><button type="button" data-dir="1" aria-label="다음 사진">›</button></div>
+   </div>
+   <div>
+    <span class="v-tag">노을 명당</span>
+    <h3>선셋 빌라</h3>
+    <dl class="specs">
+     <div><dt>크기</dt><dd>[30평] 단층</dd></div><div><dt>인원</dt><dd>기준 2명 · 최대 4명</dd></div>
+     <div><dt>수영장</dt><dd>6 × 3m 온수풀</dd></div><div><dt>침대</dt><dd>킹 1 · 소파베드 1</dd></div>
+    </dl>
+    <table class="rate"><caption>1박 요금 (원)</caption><thead><tr><th scope="col">구분</th><th scope="col">주중</th><th scope="col">주말</th></tr></thead><tbody><tr><td>비수기</td><td>[330,000]</td><td>[430,000]</td></tr><tr><td>성수기</td><td><b>[490,000]</b></td><td><b>[560,000]</b></td></tr></tbody></table>
+    <a class="btn" href="#book">이 객실로 날짜 확인</a>
+   </div>
+  </article>
+
+  <article class="villa reveal">
+   <div class="v-media">
+    <div class="slides" tabindex="0" aria-label="가든 빌라 사진">
+     <img data-slot="villa3-1" src="/templates/p-poolvilla/img/villa3-1.webp" alt="두 층짜리 흰 건물 앞 수영장" loading="lazy">
+     <img data-slot="villa3-2" src="/templates/p-poolvilla/img/villa3-2.webp" alt="저녁 조명이 켜진 수영장과 선베드" loading="lazy">
+    </div>
+    <div class="s-nav"><button type="button" data-dir="-1" aria-label="이전 사진">‹</button><button type="button" data-dir="1" aria-label="다음 사진">›</button></div>
+   </div>
+   <div>
+    <span class="v-tag">반려견 동반 가능</span>
+    <h3>가든 빌라</h3>
+    <dl class="specs">
+     <div><dt>크기</dt><dd>[34평] 단층 + 잔디 마당</dd></div><div><dt>인원</dt><dd>기준 2명 · 최대 4명</dd></div>
+     <div><dt>수영장</dt><dd>7 × 3m 온수풀</dd></div><div><dt>반려견</dt><dd>소형견 2마리까지</dd></div>
+    </dl>
+    <table class="rate"><caption>1박 요금 (원)</caption><thead><tr><th scope="col">구분</th><th scope="col">주중</th><th scope="col">주말</th></tr></thead><tbody><tr><td>비수기</td><td>[350,000]</td><td>[450,000]</td></tr><tr><td>성수기</td><td><b>[520,000]</b></td><td><b>[590,000]</b></td></tr></tbody></table>
+    <a class="btn" href="#book">이 객실로 날짜 확인</a>
+   </div>
+  </article>
+ </div>
+</section>
+
+<section class="scrub" id="day" aria-label="해담에서의 하루">
+ <div class="scrub-stick">
+  <img class="poster" data-slot="scrub-poster" src="/templates/p-poolvilla/img/scrub-poster.webp" alt="" aria-hidden="true">
+  <video data-slot="scrub-video" muted playsinline preload="auto" aria-hidden="true"><source src="/templates/p-poolvilla/vid/scrub.mp4" type="video/mp4"></video>
+  <div class="tl">
+   <div class="tl-times" aria-hidden="true"><span>15:00</span><span>16:30</span><span>18:40</span><span>22:00</span></div>
+   <div class="tl-steps">
+    <div class="step" data-step><b>15:00</b><h3>체크인, 그리고 웰컴 티</h3><p>객실 냉장고에 제철 과일과 차를 넣어 두었어요.</p></div>
+    <div class="step" data-step><b>16:30</b><h3>미리 데워 둔 수영장</h3><p>도착 시간에 맞춰 수온을 32도로 맞춰 둡니다.</p></div>
+    <div class="step" data-step><b>18:40</b><h3>노을과 바비큐</h3><p>숯과 그릴을 준비해 드려요. 고기 세트도 미리 주문할 수 있어요.</p></div>
+    <div class="step" data-step><b>22:00</b><h3>별이 보이는 밤 수영</h3><p>조명을 낮추면 바다와 하늘의 경계가 사라집니다.</p></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="sec" id="amenity">
+ <div class="wrap">
+  <div class="reveal" style="margin-bottom:40px"><span class="lat">Amenities</span><h2 class="h2">객실마다 갖춘 것</h2></div>
+  <div class="amen reveal">
+   <div><svg viewBox="0 0 34 34"><path d="M3 24c3 0 3-2 6-2s3 2 6 2 3-2 6-2 3 2 6 2 3-2 4-2M3 29c3 0 3-2 6-2s3 2 6 2 3-2 6-2 3 2 6 2 3-2 4-2M10 20V6a3 3 0 016 0M22 20V6a3 3 0 016 0M10 12h12"/></svg><h4>개별 온수풀</h4><p>사계절 32도 유지</p></div>
+   <div><svg viewBox="0 0 34 34"><path d="M5 14h24l-3 12H8zM11 14l2-8M23 14l-2-8M9 30h16"/></svg><h4>프라이빗 바비큐</h4><p>숯·그릴 세팅 포함</p></div>
+   <div><svg viewBox="0 0 34 34"><rect x="5" y="8" width="24" height="16" rx="2"/><path d="M12 29h10M17 24v5"/></svg><h4>빔프로젝터</h4><p>OTT 로그인 가능</p></div>
+   <div><svg viewBox="0 0 34 34"><path d="M8 4v26M8 10h12M8 16h16M8 22h10"/></svg><h4>주방 전체</h4><p>인덕션, 오븐, 식기</p></div>
+   <div><svg viewBox="0 0 34 34"><circle cx="17" cy="17" r="12"/><path d="M17 9v8l5 3"/></svg><h4>늦은 체크아웃</h4><p>주중 13시까지 무료</p></div>
+   <div><svg viewBox="0 0 34 34"><path d="M17 4l3 9h9l-7 6 3 9-8-6-8 6 3-9-7-6h9z"/></svg><h4>조식 바구니</h4><p>빵, 과일, 커피 (선택)</p></div>
+   <div><svg viewBox="0 0 34 34"><path d="M6 26c0-6 5-11 11-11s11 5 11 11M17 15V5M11 8l6-3 6 3"/></svg><h4>전용 주차</h4><p>객실 앞 2대</p></div>
+   <div><svg viewBox="0 0 34 34"><path d="M4 22l6-6 5 5 9-9 6 6M4 28h26"/></svg><h4>해변 산책로</h4><p>도보 3분</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="sec" id="policy" style="padding-top:0">
+ <div class="wrap pol">
+  <div class="box reveal">
+   <h3>추가 요금</h3>
+   <table class="tbl"><tbody>
+    <tr><th scope="row">인원 추가 (기준 초과 1명)</th><td>[30,000]원</td></tr>
+    <tr><th scope="row">바비큐 (숯·그릴)</th><td>[30,000]원</td></tr>
+    <tr><th scope="row">한우 바비큐 세트 (2인)</th><td>[89,000]원</td></tr>
+    <tr><th scope="row">조식 바구니 (2인)</th><td>[25,000]원</td></tr>
+    <tr><th scope="row">반려견 (가든 빌라, 1마리)</th><td>[20,000]원</td></tr>
+   </tbody></table>
+   <p class="small">체크인 15:00 · 체크아웃 11:00. 객실 내 흡연, 파티 목적의 이용, 기준 외 방문객 출입은 할 수 없어요.</p>
+  </div>
+  <div class="box reveal">
+   <h3>취소·환불 규정</h3>
+   <table class="tbl"><thead><tr><th scope="col">취소 시점</th><th scope="col" style="text-align:right">환불</th></tr></thead><tbody>
+    <tr><td>이용일 10일 전까지</td><td>100%</td></tr>
+    <tr><td>7일 전까지</td><td>70%</td></tr>
+    <tr><td>3일 전까지</td><td>50%</td></tr>
+    <tr><td>2일 전부터 당일</td><td>환불 불가</td></tr>
+   </tbody></table>
+   <p class="small">기상 악화로 이동이 어려운 경우(태풍 특보 등)에는 날짜를 바꾸거나 전액 환불해 드려요. 정확한 규정은 업체 사정에 맞게 바꿔 쓰세요.</p>
+  </div>
+ </div>
+</section>
+
+<section class="sec" style="padding-top:0" aria-label="사진">
+ <div class="wrap">
+  <div class="reveal" style="margin-bottom:34px"><span class="lat">Gallery</span><h2 class="h2">사진으로 미리 머물기</h2></div>
+  <div class="gal">
+   <img data-slot="gal-1" src="/templates/p-poolvilla/img/gal-1.webp" alt="바다를 향해 열린 수영장" loading="lazy">
+   <img data-slot="gal-2" src="/templates/p-poolvilla/img/gal-2.webp" alt="해 질 녘 야자수 아래 수영장" loading="lazy">
+   <img data-slot="gal-3" src="/templates/p-poolvilla/img/gal-3.webp" alt="창가의 침대와 협탁" loading="lazy">
+   <img data-slot="gal-4" src="/templates/p-poolvilla/img/gal-4.webp" alt="초록 숲에 둘러싸인 수영장" loading="lazy">
+   <img data-slot="gal-5" src="/templates/p-poolvilla/img/gal-5.webp" alt="노을 진 하늘을 비추는 수영장" loading="lazy">
+   <img data-slot="gal-6" src="/templates/p-poolvilla/img/gal-6.webp" alt="저녁 조명이 켜진 테라스" loading="lazy">
+  </div>
+ </div>
+</section>
+
+<section class="sec" id="location" style="padding-top:0">
+ <div class="wrap loc">
+  <div class="reveal">
+   <span class="lat">Location</span><h2 class="h2">오시는 길</h2>
+   <p class="lead">[강원특별자치도 양양군 OO면 OO길 00]</p>
+   <ul class="routes">
+    <li><b>2h 10m</b><span>서울 강남에서 자가용 (서울양양고속도로 양양IC)</span></li>
+    <li><b>15m</b><span>양양 터미널에서 택시. 미리 말씀하시면 픽업해 드려요.</span></li>
+    <li><b>3m</b><span>해변까지 걸어서</span></li>
+   </ul>
+  </div>
+  <div class="map reveal" role="img" aria-label="지도 자리">지도 영역 · 네이버/카카오 지도 연결</div>
+ </div>
+ <div class="wrap">
+  <div class="faq">
+   <details><summary>아이와 함께 가도 안전한가요?</summary><p>수영장 깊이는 1.2m이고 아이용 구명조끼와 튜브를 준비해 두었어요. 보호자 없이 아이 혼자 수영장을 이용할 수는 없어요.</p></details>
+   <details><summary>수영장 온수는 추가 요금이 있나요?</summary><p>없어요. 모든 객실 요금에 사계절 온수 비용이 포함돼 있습니다.</p></details>
+   <details><summary>예약은 어떻게 확정되나요?</summary><p>날짜 확인 후 예약금을 입금하시면 문자로 확정 안내를 보내드려요. 실제 사이트에서는 네이버 예약이나 예약 시스템과 연결할 수 있어요.</p></details>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer class="ft">
+ <div class="wrap">
+  <div><b>해담</b><p style="margin-top:10px">Private pool villa by the sea</p></div>
+  <p>상호 [해담 풀빌라] · 대표 [홍길동] · 사업자등록번호 [000-00-00000]<br>숙박업 신고번호 [제0000-00호] · 주소 [강원특별자치도 양양군 OO면 OO길 00]<br>예약 문의 [033-000-0000] · 계좌 [OO은행 000-000-000000 (예금주)]<br>이 페이지는 비즈헬프 프리미엄 템플릿 미리보기이며 업체명, 요금, 사진은 예시입니다.</p>
+ </div>
+</footer>
+<div class="mbar"><a class="btn o" href="tel:033-000-0000">전화</a><a class="btn" href="#top" id="mbook">날짜 확인</a></div>
+
+<script>
+(function(){
+ var RM=window.matchMedia('(prefers-reduced-motion: reduce)').matches,SD=navigator.connection&&navigator.connection.saveData;
+ var hd=document.getElementById('hd');function onS(){hd.classList.toggle('solid',scrollY>60)}onS();addEventListener('scroll',onS,{passive:true});
+ var b=document.getElementById('burger'),n=document.getElementById('nav');
+ function menu(o){b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'메뉴 닫기':'메뉴 열기');n.classList.toggle('open',o);hd.classList.toggle('solid',o||scrollY>60)}
+ b.addEventListener('click',function(){menu(b.getAttribute('aria-expanded')!=='true')});n.addEventListener('click',function(e){if(e.target.closest('a'))menu(false)});document.addEventListener('keydown',function(e){if(e.key==='Escape')menu(false)});
+ var hv=document.getElementById('heroVideo');if(RM||SD){hv.removeAttribute('autoplay');hv.pause();hv.querySelectorAll('source').forEach(function(s){s.remove()});hv.load()}
+ // booking
+ function iso(d){return new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)}
+ var now=new Date(),ci=document.getElementById('ci'),co=document.getElementById('co');ci.min=iso(now);ci.value=iso(new Date(now.getTime()+7*864e5));co.min=iso(new Date(now.getTime()+864e5));co.value=iso(new Date(now.getTime()+8*864e5));
+ ci.addEventListener('change',function(){var d=new Date(ci.value);d.setDate(d.getDate()+1);co.min=iso(d);if(co.value<=ci.value)co.value=iso(d)});
+ document.getElementById('book').addEventListener('submit',function(e){e.preventDefault();var a=new Date(ci.value),c=new Date(co.value),nights=Math.round((c-a)/864e5),m=document.getElementById('bookMsg');
+  if(!(nights>0)){m.textContent='체크아웃 날짜를 체크인 다음 날 이후로 골라 주세요.';m.hidden=false;return}
+  m.textContent=nights+'박 일정이에요. 미리보기 화면이라 실제 예약 현황은 조회되지 않아요. 실제 사이트에서는 객실별 남은 날짜와 요금이 바로 보여요.';m.hidden=false});
+ document.getElementById('mbook').addEventListener('click',function(){setTimeout(function(){ci.focus()},400)});
+ // slides
+ document.querySelectorAll('.v-media').forEach(function(v){var s=v.querySelector('.slides');v.querySelectorAll('[data-dir]').forEach(function(bt){bt.addEventListener('click',function(){s.scrollBy({left:s.clientWidth*+bt.dataset.dir,behavior:RM?'auto':'smooth'})})})});
+ if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)})}else document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('in')});
+ // scrub
+ document.querySelectorAll('.scrub').forEach(function(sec){var v=sec.querySelector('video'),st=sec.querySelectorAll('[data-step]'),tm=sec.querySelectorAll('.tl-times span'),cur=0,primed=false;
+  if(RM||SD||!v){sec.classList.add('static');if(v)v.remove();return}
+  (function tick(){var r=sec.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight){if(!primed){primed=true;var pp=v.play();if(pp&&pp.then)pp.then(function(){v.pause()}).catch(function(){})}
+   var p=Math.min(1,Math.max(0,-r.top/(sec.offsetHeight-innerHeight)));if(v.duration){cur+=(p*(v.duration-.1)-cur)*.2;if(Math.abs(v.currentTime-cur)>.03){try{v.currentTime=cur}catch(e){}}}
+   var i=Math.min(st.length-1,Math.floor(p*st.length));st.forEach(function(x,k){x.classList.toggle('on',k===i)});tm.forEach(function(x,k){x.classList.toggle('on',k===i)})}
+   requestAnimationFrame(tick)})()});
+})();
+</script>
+<script src="/assets/preview-bar.js" data-slug="p-poolvilla" data-name="풀빌라·펜션 (프리미엄)" defer></script>
+</body>
+</html>

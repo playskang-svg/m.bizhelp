@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,follow">
+<title>바로폰 [지역]점 | 휴대폰 매장·수리점 홈페이지 템플릿 · 비즈헬프</title>
+<meta name="description" content="요금제 상담, 기기변경, 액정·배터리 수리 메뉴, 수리 가격표, 매장 사진, 오시는 길, 카카오톡 상담 버튼을 담은 휴대폰 매장·수리점 한 페이지 홈페이지">
+<meta property="og:type" content="website">
+<meta property="og:title" content="휴대폰 매장·수리점 홈페이지 템플릿 · 비즈헬프">
+<meta property="og:description" content="요금제 상담, 기기변경, 액정·배터리 수리 메뉴, 수리 가격표, 매장 사진, 오시는 길, 카카오톡 상담 버튼을 담은 휴대폰 매장·수리점 한 페이지 홈페이지">
+<meta property="og:url" content="https://m.bizhelp.kr/templates/store-phone/">
+<meta property="og:image" content="https://m.bizhelp.kr/img/shots/store-phone-og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b0d12">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{--bg:#0b0d12;--panel:#141821;--panel2:#1b2130;--ink:#eef1f6;--sub:#9aa3b5;--line:#262d3d;--lime:#c6f432;--mint:#38e1b0;--kakao:#fee500;--r:20px}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:"Pretendard Variable",Pretendard,system-ui,-apple-system,"Malgun Gothic",sans-serif;background:var(--bg);color:var(--ink);line-height:1.7;font-size:16.5px;word-break:keep-all;overflow-wrap:anywhere}
+img{max-width:100%;display:block;height:auto}
+h1,h2,h3{margin:0;line-height:1.25;letter-spacing:-.03em}
+p{margin:0}
+a{color:inherit}
+.wrap{width:min(1160px,100% - 36px);margin-inline:auto}
+:focus-visible{outline:3px solid var(--lime);outline-offset:3px;border-radius:8px}
+.skip{position:absolute;left:-9999px}.skip:focus{left:8px;top:8px;background:#fff;color:#000;padding:8px 12px;z-index:99}
+header{position:sticky;top:0;z-index:40;background:rgba(11,13,18,.86);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:62px;gap:12px}
+.logo{font-weight:900;font-size:19px;text-decoration:none;letter-spacing:-.02em}
+.logo b{color:var(--lime)}
+.menu{display:none;gap:22px;font-size:14.5px}
+.menu a{text-decoration:none;color:var(--sub)}.menu a:hover{color:var(--ink)}
+.kbtn{display:inline-flex;align-items:center;gap:6px;background:var(--kakao);color:#191600;font-weight:800;border-radius:999px;padding:9px 14px;font-size:14px;text-decoration:none;white-space:nowrap}
+.kbtn svg{width:18px;height:18px}
+/* 첫 화면 */
+.hero{padding:34px 0 40px;display:grid;gap:26px}
+.open{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;color:var(--sub);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:6px 12px}
+.open i{width:8px;height:8px;border-radius:50%;background:#666}
+.open.on i{background:var(--mint);box-shadow:0 0 0 4px rgba(56,225,176,.18)}
+.hero h1{font-size:clamp(32px,7.6vw,64px);font-weight:900;margin:16px 0 14px}
+.hero h1 span{color:var(--lime)}
+.hero .sub{color:var(--sub);max-width:520px}
+.hero .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:14px;padding:15px 20px;font:inherit;font-weight:800;text-decoration:none;border:0;cursor:pointer}
+.btn.l{background:var(--lime);color:#11140a}
+.btn.o{background:transparent;border:1.5px solid var(--line);color:var(--ink)}
+.hero-vis{position:relative;border-radius:28px;overflow:hidden;min-height:320px;background:var(--panel)}
+.hero-vis img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero-vis::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(11,13,18,.85))}
+.chipset{position:absolute;left:16px;right:16px;bottom:16px;z-index:1;display:flex;flex-wrap:wrap;gap:8px}
+.chipset span{background:rgba(20,24,33,.8);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.12);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600}
+/* 서비스 */
+.sec{padding:72px 0}
+.kick{font-size:12.5px;font-weight:800;letter-spacing:.18em;color:var(--lime);text-transform:uppercase}
+.sec h2.t{font-size:clamp(25px,5vw,40px);margin:8px 0 10px}
+.lead{color:var(--sub);max-width:600px}
+.svc{display:grid;gap:12px;margin-top:26px}
+.sv{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:22px;display:grid;gap:10px;position:relative;overflow:hidden}
+.sv .ic{width:44px;height:44px;border-radius:12px;background:var(--panel2);display:grid;place-items:center;font-size:22px}
+.sv h3{font-size:20px}
+.sv p{color:var(--sub);font-size:15px}
+.sv ul{margin:0;padding-left:18px;color:var(--sub);font-size:14.5px}
+.sv.big{background:linear-gradient(140deg,#1b2a12,#141821 60%);border-color:#33451f}
+/* 수리 가격표 */
+.price{margin-top:26px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.ptabs{display:flex;gap:6px;padding:10px;border-bottom:1px solid var(--line);overflow-x:auto}
+.ptabs button{flex:none;border:1px solid var(--line);background:none;color:var(--sub);font:inherit;font-weight:700;border-radius:999px;padding:8px 14px;cursor:pointer}
+.ptabs button[aria-selected="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:13px 16px;border-bottom:1px solid var(--line);text-align:left}
+th{color:var(--sub);font-weight:600;font-size:13px}
+td.n{text-align:right;font-weight:800;white-space:nowrap}
+td small{display:block;color:var(--sub);font-weight:400;font-size:12.5px}
+tr:last-child td{border-bottom:0}
+.pnote{padding:12px 16px;font-size:13px;color:var(--sub);background:var(--panel2)}
+/* 절차 */
+.flow{display:grid;gap:10px;margin-top:24px;counter-reset:f;padding:0;list-style:none}
+.flow li{counter-increment:f;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 16px 16px 60px;position:relative}
+.flow li::before{content:counter(f);position:absolute;left:16px;top:16px;width:30px;height:30px;border-radius:50%;background:var(--lime);color:#11140a;font-weight:900;display:grid;place-items:center}
+.flow b{display:block}
+.flow span{color:var(--sub);font-size:14.5px}
+/* 갤러리 */
+.gal{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:24px}
+.gal figure{margin:0;border-radius:16px;overflow:hidden;position:relative;background:var(--panel)}
+.gal img{width:100%;aspect-ratio:1/1;object-fit:cover}
+.gal figcaption{position:absolute;left:10px;bottom:10px;background:rgba(11,13,18,.75);border-radius:8px;padding:3px 9px;font-size:12.5px}
+.gal .w{grid-column:span 2}
+.gal .w img{aspect-ratio:16/9}
+/* 위치 */
+.loc{display:grid;gap:14px;margin-top:24px}
+.map{min-height:260px;border-radius:var(--r);border:1px dashed var(--line);display:grid;place-items:center;color:var(--sub);background:var(--panel);text-align:center;padding:20px}
+.info{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.info dl{margin:0;display:grid;grid-template-columns:76px 1fr;gap:10px 12px;font-size:15px}
+.info dt{color:var(--sub)}
+.info dd{margin:0}
+.hours{display:grid;gap:4px}
+.hours .today{color:var(--lime);font-weight:800}
+.faq{display:grid;gap:10px;margin-top:22px}
+.faq details{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:2px 18px}
+.faq summary{cursor:pointer;font-weight:700;padding:14px 0;list-style:none;display:flex;justify-content:space-between;gap:10px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--lime);font-size:22px;line-height:1}
+.faq details[open] summary::after{content:"−"}
+.faq p{color:var(--sub);padding-bottom:14px;font-size:15px}
+footer{border-top:1px solid var(--line);padding:28px 0 100px;font-size:13px;color:var(--sub)}
+footer p+p{margin-top:6px}
+.fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:50;display:flex;flex-direction:column;gap:10px}
+.fab a{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;box-shadow:0 10px 24px rgba(0,0,0,.4);text-decoration:none;font-weight:900}
+.fab .k{background:var(--kakao);color:#191600}
+.fab .t{background:var(--lime);color:#11140a;font-size:22px}
+.fab svg{width:26px;height:26px}
+@media (min-width:880px){
+  .menu{display:flex}
+  .hero{grid-template-columns:1fr 1fr;align-items:center;padding:60px 0}
+  .hero-vis{min-height:520px}
+  .svc{grid-template-columns:repeat(3,1fr)}
+  .flow{grid-template-columns:repeat(4,1fr)}
+  .gal{grid-template-columns:repeat(4,1fr)}
+  .gal .w{grid-column:span 2;grid-row:span 2}
+  .gal .w img{aspect-ratio:auto;height:100%}
+  .loc{grid-template-columns:1.3fr .7fr}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#svc">본문으로 바로가기</a>
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#">바로폰<b>.</b> <small style="font-weight:600;color:var(--sub);font-size:13px">[지역]점</small></a>
+    <nav class="menu" aria-label="주요 메뉴"><a href="#svc">서비스</a><a href="#price">수리 가격</a><a href="#flow">이용 순서</a><a href="#store">매장</a><a href="#loc">오시는 길</a></nav>
+    <a class="kbtn" href="[카카오톡 채널 주소]" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3C6.5 3 2 6.6 2 11c0 2.8 1.9 5.3 4.7 6.7l-1 3.6c-.1.4.3.7.6.5l4.3-2.8c.5.1 1 .1 1.4.1 5.5 0 10-3.6 10-8S17.5 3 12 3z"/></svg>카톡 상담</a>
+  </div>
+</header>
+
+<main>
+<section class="wrap hero" aria-labelledby="h1">
+  <div>
+    <span class="open" id="open"><i></i><span id="openTxt">영업시간 확인 중</span></span>
+    <h1 id="h1">요금제 상담부터<br><span>액정·배터리 수리</span>까지<br>한 매장에서</h1>
+    <p class="sub">지금 쓰는 요금이 맞는지 먼저 같이 봐 드려요. 수리는 접수 전에 가격과 시간을 알려 드리고, 동의하신 뒤에 시작합니다.</p>
+    <div class="acts">
+      <a class="btn l" href="[카카오톡 채널 주소]" target="_blank" rel="noopener">카톡으로 견적 받기</a>
+      <a class="btn o" href="tel:[전화번호]">전화하기</a>
+    </div>
+  </div>
+  <div class="hero-vis">
+    <img src="/templates/store-phone/img/hero.webp" alt="수리 기사가 스마트폰 내부 부품을 정비하는 모습" fetchpriority="high">
+    <div class="chipset"><span>당일 수리 가능(부품 재고 시)</span><span>요금제 비교 상담</span><span>데이터 옮기기</span></div>
+  </div>
+</section>
+
+<section class="sec" id="svc" aria-labelledby="t1">
+  <div class="wrap">
+    <p class="kick">Services</p>
+    <h2 class="t" id="t1">무엇을 도와드릴까요</h2>
+    <div class="svc">
+      <article class="sv big"><div class="ic" aria-hidden="true"><svg class="lic" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20v-3M9 20v-7M14 20V9M19 20V5"/></svg></div><h3>요금제 상담</h3><p>최근 3개월 사용량을 보고 통신사별 요금제를 비교해 드려요.</p><ul><li>가족 결합·인터넷 결합 확인</li><li>알뜰폰 요금제 비교</li><li>약정 남은 기간 위약금 확인</li></ul></article>
+      <article class="sv"><div class="ic" aria-hidden="true"><svg class="lic" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.5h2"/></svg></div><h3>기기변경·신규</h3><p>공시지원금과 선택약정 할인 중 어느 쪽이 나은지 금액으로 비교해 보여 드려요.</p><ul><li>월 납부액 총액으로 안내</li><li>부가서비스 가입 조건 사전 고지</li><li>개통 후 데이터 옮기기</li></ul></article>
+      <article class="sv"><div class="ic" aria-hidden="true"><svg class="lic" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4a5 5 0 0 0-4.5 7L4 17.5 6.5 20l6.5-6.5A5 5 0 0 0 20 9l-3 1-3-3z"/></svg></div><h3>수리</h3><p>액정, 배터리, 충전 단자, 카메라 유리 교체를 매장에서 바로 진행해요.</p><ul><li>정품·호환 부품 선택 안내</li><li>수리 전 데이터 백업 안내</li><li>수리 부위 [90]일 보증(예시)</li></ul></article>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="price" aria-labelledby="t2" style="padding-top:0">
+  <div class="wrap">
+    <p class="kick">Repair price</p>
+    <h2 class="t" id="t2">수리 가격표</h2>
+    <p class="lead">아래 가격은 예시예요. 기종과 부품 재고에 따라 달라서, 접수 전에 확정 가격을 먼저 알려 드립니다.</p>
+    <div class="price">
+      <div class="ptabs" role="tablist" aria-label="제조사">
+        <button type="button" role="tab" aria-selected="true" data-b="a">[제조사 A]</button>
+        <button type="button" role="tab" aria-selected="false" data-b="b">[제조사 B]</button>
+        <button type="button" role="tab" aria-selected="false" data-b="c">기타</button>
+      </div>
+      <table>
+        <thead><tr><th>수리 항목</th><th>소요 시간</th><th style="text-align:right">가격(예시)</th></tr></thead>
+        <tbody id="ptb"></tbody>
+      </table>
+      <p class="pnote">부가세 포함 · 부품비와 공임 포함 · 침수 기기는 점검 후 안내</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="flow" aria-labelledby="t3" style="padding-top:0">
+  <div class="wrap">
+    <p class="kick">How it works</p>
+    <h2 class="t" id="t3">이용 순서</h2>
+    <ol class="flow">
+      <li><b>카톡·전화 문의</b><span>기종과 증상, 원하는 상담을 알려 주세요.</span></li>
+      <li><b>가격·시간 안내</b><span>수리비와 걸리는 시간을 먼저 알려 드려요.</span></li>
+      <li><b>방문·진행</b><span>동의하신 뒤 수리나 개통을 시작해요.</span></li>
+      <li><b>확인·보증</b><span>작동을 같이 확인하고 영수증과 보증 내용을 드려요.</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec" id="store" aria-labelledby="t4" style="padding-top:0">
+  <div class="wrap">
+    <p class="kick">Store</p>
+    <h2 class="t" id="t4">매장 둘러보기</h2>
+    <div class="gal">
+      <figure class="w"><img src="/templates/store-phone/img/counter.webp" alt="매장 카운터에서 직원이 고객과 상담하는 모습" loading="lazy"><figcaption>상담 테이블</figcaption></figure>
+      <figure><img src="/templates/store-phone/img/devices.webp" alt="테이블 위에 놓인 여러 스마트폰" loading="lazy"><figcaption>전시 기기</figcaption></figure>
+      <figure><img src="/templates/store-phone/img/parts.webp" alt="정리된 작은 나사와 수리 부품" loading="lazy"><figcaption>수리 부품</figcaption></figure>
+      <figure><img src="/templates/store-phone/img/desk.webp" alt="밝은 매장 안 결제 카운터" loading="lazy"><figcaption>접수 카운터</figcaption></figure>
+      <figure><img src="/templates/store-phone/img/front.webp" alt="거리에서 본 매장 앞 모습" loading="lazy"><figcaption>매장 입구</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="loc" aria-labelledby="t5" style="padding-top:0">
+  <div class="wrap">
+    <p class="kick">Location</p>
+    <h2 class="t" id="t5">오시는 길</h2>
+    <div class="loc">
+      <div class="map">[지도 영역: 네이버·카카오 지도 퍼가기 코드]</div>
+      <div class="info">
+        <dl>
+          <dt>주소</dt><dd>[도로명 주소] [건물명] 1층</dd>
+          <dt>전화</dt><dd><a href="tel:[전화번호]">[전화번호]</a></dd>
+          <dt>영업</dt><dd class="hours" id="hours"></dd>
+          <dt>주차</dt><dd>[건물 뒤편 공영주차장 이용]</dd>
+        </dl>
+      </div>
+    </div>
+    <div class="faq">
+      <details><summary>수리 맡기면 데이터가 지워지나요?</summary><p>액정·배터리 교체는 보통 데이터가 남아 있지만, 고장 상태에 따라 지워질 수 있어요. 가능하면 수리 전에 백업해 주세요. 백업이 어려우면 매장에서 도와드려요.</p></details>
+      <details><summary>개통하면 꼭 부가서비스에 가입해야 하나요?</summary><p>조건이 있는 경우 상담 때 미리 알려 드리고, 원하지 않으시면 조건 없는 방법으로 안내해 드려요. 해지 시점도 같이 적어 드립니다.</p></details>
+      <details><summary>예약 없이 가도 되나요?</summary><p>네, 방문하셔도 됩니다. 부품 재고 확인을 위해 카톡으로 기종을 먼저 알려 주시면 기다리는 시간이 줄어요.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><b>바로폰 [지역]점</b> · 대표 [대표자명] · 사업자등록번호 [000-00-00000] · 통신판매업 [제0000-지역-0000호] · [사업장 주소]</p>
+    <p>휴대폰 판매 가격과 지원금은 통신사 정책과 요금제에 따라 달라지며 매장에서 서면으로 안내합니다. 수리 가격과 보증 기간은 예시입니다.</p>
+    <p>© 바로폰</p>
+  </div>
+</footer>
+
+<div class="fab">
+  <a class="k" href="[카카오톡 채널 주소]" target="_blank" rel="noopener" aria-label="카카오톡 상담"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3C6.5 3 2 6.6 2 11c0 2.8 1.9 5.3 4.7 6.7l-1 3.6c-.1.4.3.7.6.5l4.3-2.8c.5.1 1 .1 1.4.1 5.5 0 10-3.6 10-8S17.5 3 12 3z"/></svg></a>
+  <a class="t" href="tel:[전화번호]" aria-label="전화하기">☎</a>
+</div>
+
+<script>
+(() => {
+  const P = {
+    a: [['액정 교체', '최신 기종', '60~90분', '[000,000]원'], ['액정 교체', '2~3년 전 기종', '60분', '[000,000]원'], ['배터리 교체', '', '40분', '[00,000]원'], ['충전 단자', '', '60분', '[00,000]원'], ['후면 유리', '', '당일~1일', '[00,000]원']],
+    b: [['액정 교체', '최신 기종', '60분', '[000,000]원'], ['배터리 교체', '', '30~40분', '[00,000]원'], ['카메라 유리', '', '30분', '[00,000]원'], ['스피커·마이크', '', '40분', '[00,000]원']],
+    c: [['태블릿 액정', '점검 후 안내', '1~2일', '문의'], ['침수 점검', '', '1일', '[00,000]원'], ['데이터 옮기기', '기기변경 고객은 무료(예시)', '30분', '[00,000]원']],
+  };
+  const tb = document.getElementById('ptb');
+  const draw = (k) => { tb.innerHTML = P[k].map(([a, s, t, p]) => `<tr><td>${a}${s ? `<small>${s}</small>` : ''}</td><td>${t}</td><td class="n">${p}</td></tr>`).join(''); };
+  document.querySelectorAll('.ptabs button').forEach((b) => b.addEventListener('click', () => {
+    document.querySelectorAll('.ptabs button').forEach((x) => x.setAttribute('aria-selected', String(x === b)));
+    draw(b.dataset.b);
+  }));
+  draw('a');
+  // 영업시간(예시): 일=0
+  const H = [null, [10, 21], [10, 21], [10, 21], [10, 21], [10, 21], [10, 19]];
+  const D = ['일', '월', '화', '수', '목', '금', '토'];
+  const now = new Date(), d = now.getDay(), h = now.getHours() + now.getMinutes() / 60;
+  document.getElementById('hours').innerHTML = [1, 2, 3, 4, 5, 6, 0].map((i) => `<span class="${i === d ? 'today' : ''}">${D[i]} ${H[i] ? `${H[i][0]}:00~${H[i][1]}:00` : '휴무'}${i === d ? ' (오늘)' : ''}</span>`).join('');
+  const on = H[d] && h >= H[d][0] && h < H[d][1];
+  document.getElementById('open').classList.toggle('on', !!on);
+  document.getElementById('openTxt').textContent = on ? `지금 영업 중 · ${H[d][1]}:00까지` : '지금은 영업 준비 중 · 카톡 문의 가능';
+})();
+</script>
+<script src="/assets/preview-bar.js" data-slug="store-phone" data-name="휴대폰 매장·수리점" defer></script>
+</body>
+</html>

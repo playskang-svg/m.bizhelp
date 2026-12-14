@@ -1,12 +1,15 @@
 // m.bizhelp.kr — 정적 페이지 + 상담 신청 API. 접수는 on.bizhelp.kr과 같은 D1(bizhelp-leads)에 쌓여 db.bizhelp.kr에서 본다.
 // 주문·결제(/order, /admin)는 orders.js. 같은 D1의 orders 테이블을 쓴다.
-import templates from './templates.json';
-import sians from './sians.json';
+import templates from './templates.json' with { type: 'json' };
+import sians from './sians.json' with { type: 'json' };
 import { orderRoutes } from './orders.js';
 import { withRef } from './partners.js';
 import { freeRoutes } from './free.js';
 import { prdRoutes } from './prd.js';
+import { chatRoutes } from './chat.js';
 import { seoCheckRoutes } from './seo-check.js';
+import { trafficRoutes, injectTracker } from './traffic.js';
+import { gaTag } from './ga4.js';
 export { FreeMailer } from './free.js'; // Durable Object(wrangler.jsonc FREE_MAILER)
 
 const MAX_BODY_BYTES = 12_000;
@@ -49,7 +52,9 @@ async function readSmallBody(request, max = MAX_BODY_BYTES) {
 
 const clip = (v, n) => (typeof v === 'string' ? v.trim().slice(0, n) : '');
 
-async function lead(request, env, url) {
+// 업체 사이트별 문의 알림 메일(2026-12-10): 페이지 주소 앞부분 → 받는 사람들. Apps Script mail은 받는 사람 1명씩이라 따로 보낸다
+const LEAD_MAIL = { '/h/eoullim/': ['mirandapark@kakao.com', 'playskang@gmail.com'] };
+async function lead(request, env, url, ctx) {
   if (!env.LEADS) return json({ error: '접수 저장소를 준비 중이에요.' }, 503);
   if (request.headers.get('origin') !== url.origin) return json({ error: '허용되지 않은 요청이에요.' }, 403);
   const raw = await readSmallBody(request);
@@ -68,6 +73,14 @@ async function lead(request, env, url) {
   }
   await env.LEADS.prepare('INSERT INTO leads (name, phone, email, message, page) VALUES (?, ?, ?, ?, ?)')
     .bind(clip(body?.name, 50), phone, email, clip(body?.message, 1000), clip(body?.page, 200)).run();
+  const page = clip(body?.page, 200), tos = Object.entries(LEAD_MAIL).find(([k]) => page.includes(k))?.[1];
+  if (tos && env.FORM_URL && env.FORM_SECRET) {
+    const name = clip(body?.name, 50), msg = clip(body?.message, 1000);
+    const text = [msg, '', `담당자: ${name || '-'}`, `이메일: ${email}`, `전화: ${phone || '-'}`, `페이지: https://m.bizhelp.kr${page.replace(/^https?:\/\/[^/]+/, '')}`].join('\n');
+    const send = Promise.all(tos.map((to) => fetch(env.FORM_URL, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ secret: env.FORM_SECRET, action: 'mail', to, replyTo: email, name: '어울림마당 홈페이지', subject: `[비즈헬프] 어울림마당 출강 문의 · ${name || email}`, text, html: `<div style="font:15px/1.7 sans-serif">${text.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]).replace(/\n/g, '<br>')}</div>` }) }).then((r) => r.json()).catch((e) => ({ ok: false, error: String(e) }))))
+      .then((rs) => rs.forEach((r, i) => { if (!r?.ok) console.error('lead mail', tos[i], r?.error); }));
+    if (ctx) ctx.waitUntil(send); else await send;
+  }
   return json({ ok: true });
 }
 
@@ -110,7 +123,7 @@ export default {
       url.protocol = 'https:';
       return new Response(null, { status: 301, headers: { location: url.toString(), 'strict-transport-security': HSTS } });
     }
-    const res = await route(request, env, ctx, url);
+    const res = gaTag(request, url, injectTracker(request, url, await route(request, env, ctx, url))); // GA4 태그(ga4.js) + 자체 수집 // 유입 분석 수집 스크립트(/traffic)
     const out = new Response(res.body, res);
     out.headers.set('strict-transport-security', HSTS);
     return out;
@@ -123,9 +136,13 @@ async function route(request, env, ctx, url) {
       const rest = url.pathname.replace(/^\/+|\/+$/g, '');
       return Response.redirect(`https://m.bizhelp.kr/partner${rest ? '/' + rest : ''}${url.search}`, 301);
     }
+    const tr = await trafficRoutes(request, env, url, ctx); // 유입 분석(/t.js, /t, /traffic)
+    if (tr) return tr;
     if (url.pathname === '/api/lead') {
-      return request.method === 'POST' ? lead(request, env, url) : json({ error: '허용되지 않은 요청이에요.' }, 405);
+      return request.method === 'POST' ? lead(request, env, url, ctx) : json({ error: '허용되지 않은 요청이에요.' }, 405);
     }
+    const chat = await chatRoutes(request, env, url); // 상담 채팅(/api/chat/*, /admin/chat)
+    if (chat) return chat;
     const seo = await seoCheckRoutes(request, env, url, ctx, readSmallBody); // 검색 진단(/api/seo-check)
     if (seo) return seo;
     const prd = await prdRoutes(request, env, url, ctx, readSmallBody); // 홈페이지 PRD 마법사(/free, /api/prd, /prd/<token>, /h/<슬러그>)

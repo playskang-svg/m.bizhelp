@@ -1,0 +1,30 @@
+G|google-site-register|구글 사이트 등록 방법|구글에 우리 사이트 등록하는 방법, 등록 없이도 되는지|SEO
+G|robots-txt-meaning|robots.txt 설정|robots.txt 뜻과 기본 설정 예시|SEO
+G|robots-txt-blocked|robots.txt 해제방법|robots.txt 때문에 검색에 안 나올 때 해제 방법|SEO
+G|noindex-check|noindex|페이지에 noindex가 붙어 검색에서 빠진 경우 찾기|SEO
+G|sitemap-meaning|사이트맵뜻|사이트맵 뜻(XML 사이트맵과 사이트맵 페이지 차이)|SEO
+G|sitemap-make-how|사이트맵 만드는법|사이트맵 만드는 법과 들어가야 할 주소·빠져야 할 주소|SEO
+G|sitemap-only-home|사이트맵 주소 하나|사이트맵에 첫 화면 주소 하나만 있을 때 생기는 문제|SEO
+G|404-error-meaning|404 에러 뜻|404 에러 뜻과 방문자에게 보이는 화면|홈페이지,SEO
+G|404-error-fix|404 에러 해결|운영자가 404를 줄이는 법: 깨진 링크 찾기·리디렉션|SEO
+G|custom-404-page|404 페이지|친절한 404 페이지에 넣을 것|홈페이지
+G|redirect-meaning|리다이렉트 뜻|리다이렉트 뜻과 301·302 차이|SEO
+G|redirect-forward-difference|리다이렉트 포워드 차이|리다이렉트와 포워드 차이(웹 개발 용어를 사장님 버전으로)|SEO
+G|soft-404|소프트 404|서치콘솔 '소프트 404' 뜻과 해결|SEO
+G|redirect-chain-loop|리디렉션 오류|리디렉션 오류(너무 많은 리디렉션) 원인과 해결|SEO,홈페이지
+G|blank-page-links|빈 화면 페이지|링크를 눌렀는데 빈 화면이 나오는 페이지가 검색에 주는 손해|SEO
+G|javascript-seo-basics|자바스크립트 SEO|화면은 보이는데 검색엔진은 못 읽는 페이지(자바스크립트 렌더링)|SEO,GEO
+G|indexnow-meaning|IndexNow|IndexNow로 빙·네이버에 새 글 알리는 법|SEO
+G|search-console-ownership-lost|서치콘솔 소유권 확인 실패|서치콘솔 소유권 확인이 풀렸을 때 다시 확인하는 법|SEO
+G|search-console-coverage-errors|서치콘솔 오류|서치콘솔에서 자주 보는 오류 메시지 모음과 뜻|SEO
+H|site-speed-check|사이트속도|홈페이지 속도 재는 법(PageSpeed Insights)과 점수 읽기|SEO,홈페이지
+H|site-speed-improve|홈페이지 속도 개선|느린 홈페이지 빠르게 만드는 순서|SEO,홈페이지
+H|core-web-vitals|코어 웹 바이탈|Core Web Vitals(LCP·INP·CLS) 뜻을 쉽게|SEO
+H|lcp-improve|LCP 개선|LCP(가장 큰 화면 그리기) 느릴 때 고칠 것|SEO
+H|cls-layout-shift|CLS 레이아웃 이동|화면이 밀리는 현상(CLS) 원인과 해결|SEO
+H|image-optimization|이미지최적화|홈페이지 이미지 최적화: 크기·형식·지연 로딩|SEO,홈페이지
+H|webp-meaning|webp 뜻|webp 뜻과 홈페이지 이미지에 쓰는 이유, jpg 변환|홈페이지
+H|responsive-web-meaning|반응형 웹 뜻|반응형 웹 뜻과 우리 홈페이지가 반응형인지 확인하는 법|홈페이지
+H|responsive-web-sizes|반응형웹 사이즈|반응형 웹 사이즈 기준(휴대폰·태블릿·PC)|홈페이지
+H|mobile-optimization-site|모바일 최적화 방법|홈페이지 모바일 최적화 방법: 글자 크기·버튼·가로 넘침|SEO,홈페이지
+H|mobile-first-indexing|모바일 우선 색인|구글 모바일 우선 색인 뜻과 PC 전용 사이트의 문제|SEO

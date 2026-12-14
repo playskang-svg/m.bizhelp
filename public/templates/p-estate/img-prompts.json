@@ -1,0 +1,96 @@
+[
+  {
+    "id": "hero",
+    "src": "https://images.unsplash.com/photo-1602161100872-7daa350808e3?auto=format&fit=crop&w=1800&h=1100&q=72",
+    "ratio": "16:9",
+    "prompt": "Golden-hour aerial view of a new premium high-rise apartment complex along the Han River in Seoul, terraced landscaping, warm sunlight on glass facades, cinematic, photorealistic, Korean apartment complex, Korean setting, no text, no logo, no watermark",
+    "alt": "해 질 녘 강변 고층 아파트 단지",
+    "out": "/templates/p-estate/img/hero.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/0a300bec-a78a-4549-a6ec-01a3ad322cd4/image-studio-0a300bec-a78a-4549-a6ec-01a3ad322cd4-1.png",
+    "cost": 97
+  },
+  {
+    "id": "hero-video",
+    "type": "video",
+    "src": "https://assets.mixkit.co/videos/4854/4854-720.mp4",
+    "from": "hero",
+    "prompt": "Slow 5-second aerial drone push-in toward the complex at golden hour, gentle descending motion, river shimmering, steady cinematic movement"
+  },
+  {
+    "id": "scrub",
+    "src": "https://images.unsplash.com/photo-1743906487902-a9ce042ecc5c?auto=format&fit=crop&w=1800&h=1100&q=72",
+    "ratio": "16:9",
+    "prompt": "Wide aerial of a Korean riverside district with bridges, subway line, school and park around an apartment complex, clear day, photorealistic, Korean apartment complex, Korean setting, no text, no logo, no watermark",
+    "alt": "강과 다리가 보이는 단지 주변 항공 전경",
+    "out": "/templates/p-estate/img/scrub.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/b99d99c9-fd18-47b9-8bd7-1d753ff8d488/image-studio-b99d99c9-fd18-47b9-8bd7-1d753ff8d488-1.png",
+    "cost": 97
+  },
+  {
+    "id": "scrub-video",
+    "type": "video",
+    "src": "https://assets.mixkit.co/videos/49871/49871-720.mp4",
+    "from": "scrub",
+    "prompt": "Smooth 5-second constant-speed aerial glide along the river toward the apartment complex, no sudden turns, suitable for scroll scrubbing"
+  },
+  {
+    "id": "unit-84a",
+    "src": "https://images.unsplash.com/photo-1677568554453-ae5baf28da6c?auto=format&fit=crop&w=1200&h=900&q=72",
+    "ratio": "4:3",
+    "prompt": "Bright modern living room of a Korean 84㎡ apartment with river view through wide windows, white sofa, oak floor, photorealistic, Korean apartment complex, Korean setting, no text, no logo, no watermark",
+    "alt": "84A 타입 거실",
+    "out": "/templates/p-estate/img/unit-84a.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/0a2e6329-86cc-4dd2-9073-a14507ffad38/image-studio-0a2e6329-86cc-4dd2-9073-a14507ffad38-1.png",
+    "cost": 97
+  },
+  {
+    "id": "unit-84b",
+    "src": "https://images.unsplash.com/photo-1772475385350-d130ebe22bf5?auto=format&fit=crop&w=1200&h=900&q=72",
+    "ratio": "4:3",
+    "prompt": "Premium Korean apartment kitchen with island table, warm white cabinets, pendant lights, corner windows, photorealistic, Korean apartment complex, Korean setting, no text, no logo, no watermark",
+    "alt": "84B 타입 주방",
+    "out": "/templates/p-estate/img/unit-84b.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/f314a60d-ac87-482c-802d-c73bc9626883/image-studio-f314a60d-ac87-482c-802d-c73bc9626883-1.png",
+    "cost": 97
+  },
+  {
+    "id": "unit-114",
+    "src": "https://images.unsplash.com/photo-1597554031118-c5852b661724?auto=format&fit=crop&w=1200&h=900&q=72",
+    "ratio": "4:3",
+    "prompt": "Spacious master bedroom in a Korean apartment with walk-in dressing room glimpse, soft linen, morning light, photorealistic, Korean apartment complex, Korean setting, no text, no logo, no watermark",
+    "alt": "114 타입 침실",
+    "out": "/templates/p-estate/img/unit-114.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/d9f1ae15-5878-4efa-8fbd-adad59a99ef9/image-studio-d9f1ae15-5878-4efa-8fbd-adad59a99ef9-1.png",
+    "cost": 97
+  },
+  {
+    "id": "gal-bath",
+    "src": "https://images.unsplash.com/photo-1733426107854-ee00a25d72a7?auto=format&fit=crop&w=700&h=560&q=72",
+    "ratio": "4:3",
+    "prompt": "Calm bathroom with freestanding tub beside a window, beige stone tiles, Korean apartment, photorealistic, Korean apartment complex, Korean setting, no text, no logo, no watermark",
+    "alt": "창가 욕조가 있는 욕실",
+    "out": "/templates/p-estate/img/gal-bath.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/36b9051e-d741-44fa-8744-715602ca3c4a/image-studio-36b9051e-d741-44fa-8744-715602ca3c4a-1.png",
+    "cost": 97
+  },
+  {
+    "id": "gal-window",
+    "src": "https://images.unsplash.com/photo-1588768829390-afc43256d440?auto=format&fit=crop&w=700&h=560&q=72",
+    "ratio": "4:3",
+    "prompt": "Sunlight through sheer curtains by a large apartment window overlooking a river park, photorealistic, Korean apartment complex, Korean setting, no text, no logo, no watermark",
+    "alt": "햇빛이 드는 창가",
+    "out": "/templates/p-estate/img/gal-window.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/7b91b84c-4a66-468e-917b-d3484dbcaeb3/image-studio-7b91b84c-4a66-468e-917b-d3484dbcaeb3-1.png",
+    "cost": 97
+  },
+  {
+    "id": "gal-night",
+    "src": "https://images.unsplash.com/photo-1576613443548-c586abb1e2f4?auto=format&fit=crop&w=700&h=560&q=72",
+    "ratio": "4:3",
+    "prompt": "Night view of a lit Korean apartment complex with landscaped central plaza, photorealistic, Korean apartment complex, Korean setting, no text, no logo, no watermark",
+    "alt": "단지 야경",
+    "out": "/templates/p-estate/img/gal-night.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/5bed2c1a-e2e9-4a71-a555-616c0ca0df3e/image-studio-5bed2c1a-e2e9-4a71-a555-616c0ca0df3e-1.png",
+    "cost": 97
+  }
+]

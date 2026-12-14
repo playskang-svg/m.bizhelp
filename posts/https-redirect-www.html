@@ -1,0 +1,69 @@
+<!--{
+"slug": "https-redirect-www",
+"title": "www 있는 주소 없는 주소, http·https까지 네 가지 주소를 하나로 모으는 법",
+"h1": "www 붙은 주소와 안 붙은 주소, 하나로 모으기",
+"desc": "www 있는 주소 없는 주소, http와 https가 섞이면 한 홈페이지가 네 개 주소로 열려요. 대표 주소를 정하고 301 리디렉션과 canonical로 하나로 모으는 순서를 정리했어요.",
+"keywords": ["www 있는 주소 없는 주소", "www 리디렉션", "http https 리디렉션", "대표 주소 설정", "301 리디렉션"],
+"cats": ["SEO"],
+"date": "2026-12-11",
+"cover": "/img/posts/https-redirect-www.jpg",
+"coverAlt": "네 개의 주소 화살표가 하나의 https 대표 주소로 모이는 그림",
+"coverText": "주소 네 개를\n하나로 모으기",
+"faq": [["www를 붙이는 게 좋아요, 빼는 게 좋아요?", "검색에 유리한 쪽이 정해져 있지는 않아요. 명함과 간판에 이미 쓰고 있는 쪽, 회사가 부르기 편한 쪽으로 정하고 끝까지 일관되게 쓰는 게 중요해요."], ["이미 www로 서치콘솔에 등록했는데 바꿔야 하나요?", "도메인 속성으로 등록하면 www 유무와 http·https를 한 번에 볼 수 있어요. 대표 주소를 바꿨다면 사이트맵도 새 주소로 다시 제출하세요."], ["리디렉션이 너무 많다는 오류가 나요.", "서버 설정과 홈페이지 프로그램 설정이 서로 반대 방향으로 보내는 경우가 많아요. 둘 중 한 곳에서만 리디렉션을 걸어 보세요."]]
+}-->
+<p class="lede">회사도메인, www.회사도메인, 거기에 http와 https까지 곱하면 같은 홈페이지가 네 가지 주소로 열릴 수 있어요. www 있는 주소 없는 주소가 둘 다 따로 열리는 상태라면, 검색엔진도 방문자도 어느 쪽이 진짜인지 헷갈려요.</p>
+
+<h2>네 가지 주소는 이렇게 생겨요</h2>
+<ul>
+<li>http://회사도메인</li>
+<li>http://www.회사도메인</li>
+<li>https://회사도메인</li>
+<li>https://www.회사도메인</li>
+</ul>
+<p>사람 눈에는 같은 사이트지만, 검색엔진에게는 주소가 다르면 서로 다른 페이지예요. 네이버 서치어드바이저 고객센터도 같은 내용을 여러 주소로 등록하면 중복 사이트로 판단될 수 있다고 안내해요.</p>
+
+<h2>지금 상태 확인하기</h2>
+<ol>
+<li>브라우저 주소창에 위 네 주소를 하나씩 직접 입력해요.</li>
+<li>엔터 후 최종적으로 도착한 주소를 적어 둬요.</li>
+<li>네 개 모두 같은 주소에 도착하면 정상이에요.</li>
+<li>둘 이상 다른 곳에 머무르거나, 하나라도 오류가 나면 정리가 필요해요.</li>
+</ol>
+
+<h2>하나로 모으는 순서</h2>
+<ol>
+<li><b>대표 주소 정하기</b> · https는 필수, www 유무는 회사 사정에 맞게 하나만 골라요.</li>
+<li><b>인증서에 두 이름 모두 담기</b> · www가 없는 주소로 접속했을 때도 인증서가 맞아야 리디렉션 전에 오류가 안 나요.</li>
+<li><b>DNS 확인</b> · www 주소에도 연결 기록이 있어야 접속이 돼요.</li>
+<li><b>301 리디렉션</b> · 나머지 세 주소를 대표 주소로 영구 이동시켜요. 주소 뒤 경로도 그대로 따라가게 해요(예: /about → 대표주소/about).</li>
+<li><b>canonical 태그</b> · 각 페이지 머리에 대표 주소 기준 canonical을 넣어요. 개념은 <a href="/posts/canonical-meaning/">canonical 태그 글</a>을 참고하세요.</li>
+<li><b>검색엔진 정리</b> · 서치콘솔에 사이트맵을 대표 주소로 제출하고, 서치어드바이저도 대표 주소로 등록해요.</li>
+</ol>
+
+<h2>리디렉션은 '한 번에' 보내야 해요</h2>
+<p>http://회사도메인 → https://회사도메인 → https://www.회사도메인처럼 여러 번 거치는 걸 리디렉션 체인이라고 해요.</p>
+<p>구글 문서에 따르면 구글봇은 체인을 10단계까지 따라가지만, 최종 주소로 바로 보내라고 권해요. 어쩔 수 없다면 3단계 이하로 줄이는 게 좋다고 안내해요. 순환 오류가 생겼다면 <a href="/posts/redirect-chain-loop/">리디렉션 오류 글</a>을 보세요.</p>
+
+<div class="tbl"><table>
+<thead><tr><th>들어온 주소</th><th>나쁜 예</th><th>좋은 예</th></tr></thead>
+<tbody>
+<tr><td>http://회사도메인</td><td>https://회사도메인을 거쳐 www로</td><td>https://www.회사도메인으로 바로</td></tr>
+<tr><td>http://www.회사도메인</td><td>그대로 http로 열림</td><td>https://www.회사도메인으로 바로</td></tr>
+<tr><td>https://회사도메인</td><td>그대로 열림(중복)</td><td>https://www.회사도메인으로 바로</td></tr>
+</tbody></table></div>
+<p>(위 표는 www를 대표 주소로 정한 경우 예시예요.)</p>
+
+<h2>서치콘솔 주소 변경 도구는 필요 없어요</h2>
+<p>구글 문서는 http에서 https로 옮기거나 같은 도메인 안에서 www를 붙이고 떼는 경우에는 '주소 변경' 도구가 필요 없다고 밝혀요. 이 도구는 도메인 자체를 바꿀 때만 써요.</p>
+
+<h2>결론</h2>
+<div class="sumbox">✅ 대표 주소를 하나 정하고, 나머지 세 주소를 301로 한 번에 보내고, canonical과 사이트맵을 같은 주소로 맞추면 네 갈래 주소 문제가 정리돼요.</div>
+
+<p class="cta"><a class="btn" href="/#seo-check">우리 홈페이지 무료 점검</a><a class="btn line" href="/posts/https-apply-how/">HTTPS 적용 6단계 보기</a></p>
+
+<h2>참고 자료</h2>
+<ul class="src">
+<li><a href="https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes" rel="noopener" target="_blank">Google 검색 센터: URL 변경이 있는 사이트 이전</a></li>
+<li><a href="https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls" rel="noopener" target="_blank">Google 검색 센터: 중복 URL 통합</a></li>
+<li><a href="https://help.naver.com/service/30010/contents/17584?lang=ko" rel="noopener" target="_blank">서치어드바이저 고객센터: 사이트 추가 방법</a></li>
+</ul>

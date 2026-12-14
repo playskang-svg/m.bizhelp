@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ChatGPT 검색 노출, 우리 회사가 나오게 하려면(OAI-SearchBot 공식 안내 기준) | 비즈헬프 웹솔루션</title>
+<meta name="description" content="ChatGPT 검색 답변에 회사 홈페이지가 출처로 나오려면 무엇을 허용해야 하는지 OpenAI 공식 크롤러 문서 기준으로 정리했어요. OAI-SearchBot·GPTBot·ChatGPT-User 차이와 점검 순서를 담았어요.">
+<link rel="canonical" href="https://m.bizhelp.kr/posts/chatgpt-search-company/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="비즈헬프 웹솔루션">
+<meta property="og:title" content="ChatGPT 검색 노출, 우리 회사가 나오게 하려면(OAI-SearchBot 공식 안내 기준)">
+<meta property="og:description" content="ChatGPT 검색 답변에 회사 홈페이지가 출처로 나오려면 무엇을 허용해야 하는지 OpenAI 공식 크롤러 문서 기준으로 정리했어요. OAI-SearchBot·GPTBot·ChatGPT-User 차이와 점검 순서를 담았어요.">
+<meta property="og:url" content="https://m.bizhelp.kr/posts/chatgpt-search-company/">
+<meta property="og:image" content="https://m.bizhelp.kr/img/posts/chatgpt-search-company.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="비즈헬프 웹솔루션 블로그" href="https://m.bizhelp.kr/posts/rss.xml">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/posts.css?v=2">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"BlogPosting","headline":"ChatGPT 검색 노출, 우리 회사가 나오게 하려면(OAI-SearchBot 공식 안내 기준)","description":"ChatGPT 검색 답변에 회사 홈페이지가 출처로 나오려면 무엇을 허용해야 하는지 OpenAI 공식 크롤러 문서 기준으로 정리했어요. OAI-SearchBot·GPTBot·ChatGPT-User 차이와 점검 순서를 담았어요.","datePublished":"2026-12-11","dateModified":"2026-12-11","image":"https://m.bizhelp.kr/img/posts/chatgpt-search-company.jpg","mainEntityOfPage":"https://m.bizhelp.kr/posts/chatgpt-search-company/","keywords":"ChatGPT 검색 노출, OAI-SearchBot, ChatGPT 검색 robots.txt, GPTBot 차단, 챗GPT 회사 노출","author":{"@type":"Organization","name":"비즈헬프 웹솔루션"},"publisher":{"@type":"Organization","name":"애드블스","url":"https://bizhelp.kr/"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"GPTBot을 막으면 ChatGPT 검색에서도 빠지나요?","acceptedAnswer":{"@type":"Answer","text":"OpenAI는 두 설정이 서로 독립적이라고 안내해요. OAI-SearchBot을 허용하고 GPTBot만 막으면 검색 결과에는 나올 수 있고, 학습에는 쓰지 말라는 뜻이 돼요."}},{"@type":"Question","name":"robots.txt를 고치면 바로 반영되나요?","acceptedAnswer":{"@type":"Answer","text":"OpenAI 문서에 따르면 검색 결과 쪽은 robots.txt 변경 후 시스템에 반영되기까지 약 24시간이 걸릴 수 있어요."}},{"@type":"Question","name":"돈을 내면 ChatGPT 검색 상단에 나올 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"검색 답변의 출처 선정은 광고와 별개예요. OpenAI는 광고 랜딩페이지를 확인하는 OAI-AdsBot을 따로 안내하고 있어요."}}]}]</script>
+</head>
+<body>
+<header class="ph-top"><div class="ph-in"><a class="ph-brand" href="/"><span class="ph-mark" aria-hidden="true"></span>비즈헬프 <span>웹솔루션</span></a>
+<nav aria-label="주요 메뉴"><a href="/posts/">블로그</a><a href="/#templates">템플릿</a><a href="/#sians">업체 시안</a><a href="/#price">가격</a><a class="ph-cta" href="/#contact">상담 신청</a></nav></div></header>
+<main class="post">
+<article>
+<p class="crumb"><a href="/posts/">블로그</a> · <a href="/posts/?cat=GEO">GEO</a> · <time datetime="2026-12-11">2026.12.11</time></p>
+<h1>ChatGPT 검색에 우리 회사가 나오려면</h1>
+<figure class="cover"><img src="/img/posts/chatgpt-search-company.jpg" width="1280" height="800" alt="ChatGPT 검색 답변 아래 출처 목록에 회사 홈페이지가 보이는 화면" fetchpriority="high"></figure>
+<p class="lede">손님이 ChatGPT에 "천안 홈페이지 제작 업체 알려 줘"라고 물었을 때, 답 아래 출처에 우리 회사가 보이면 좋겠죠. 그 첫 관문은 의외로 기술 설정 한 줄이에요. OpenAI가 공식 문서에서 밝힌 기준으로, 무엇을 허용하고 무엇을 확인해야 하는지 정리했어요.</p>
+
+<h2>ChatGPT가 쓰는 로봇은 셋</h2>
+<p>OpenAI는 웹사이트를 방문하는 로봇(크롤러)을 용도별로 나눠 두었어요. robots.txt에서 각각 따로 허용하거나 막을 수 있어요.</p>
+<div class="tbl"><table>
+<thead><tr><th>이름</th><th>용도</th><th>막으면</th></tr></thead>
+<tbody>
+<tr><td>OAI-SearchBot</td><td>ChatGPT 검색 기능에 웹사이트를 보여 주기 위한 수집</td><td>ChatGPT 검색 답변에 나오지 않음(탐색용 링크로는 나올 수 있음)</td></tr>
+<tr><td>GPTBot</td><td>생성형 AI 기초 모델 학습용 수집</td><td>학습에 쓰지 말라는 뜻. 검색 노출과는 별개</td></tr>
+<tr><td>ChatGPT-User</td><td>사용자가 요청할 때 페이지를 방문</td><td>사용자 요청이라 robots.txt가 적용되지 않을 수 있음. 검색 노출 판단에는 안 씀</td></tr>
+</tbody></table></div>
+<p>핵심은 <b>OAI-SearchBot</b>이에요. OpenAI는 검색 결과에 나오길 원하면 robots.txt에서 OAI-SearchBot을 허용하고, 공개한 IP 대역에서 오는 요청도 허용하라고 권해요.</p>
+
+<h2>우리 사이트 점검 순서</h2>
+<ol>
+<li>브라우저 주소창에 <code>우리도메인/robots.txt</code>를 넣어 파일을 열어요.</li>
+<li><code>User-agent: OAI-SearchBot</code> 아래에 <code>Disallow: /</code>가 있는지 봐요. 있으면 ChatGPT 검색에서 빠지는 설정이에요.</li>
+<li><code>User-agent: *</code> 전체 차단이 걸려 있지 않은지도 확인해요. 이러면 모든 로봇이 막혀요.</li>
+<li>호스팅이나 보안 서비스에 '봇 차단', 'AI 크롤러 차단' 기능이 켜져 있는지 관리 화면에서 봐요. robots.txt와 따로 작동할 수 있어요.</li>
+<li>고친 뒤 하루 정도 지나서 ChatGPT 검색으로 회사 이름을 물어 출처를 확인해요. OpenAI는 반영에 약 24시간이 걸릴 수 있다고 안내해요.</li>
+</ol>
+<p>robots.txt 기본 문법이 낯설다면 <a href="/posts/robots-txt-meaning/">robots.txt 설정</a> 글을 먼저 보세요.</p>
+
+<h2>허용만으로 끝나지 않는 이유</h2>
+<p>로봇이 들어올 수 있게 하는 건 출발선이에요. 답변 출처로 뽑히려면 질문에 맞는 내용이 페이지에 글로 있어야 해요.</p>
+<ul>
+<li>회사가 무엇을 하는지, 어느 지역에서 하는지 첫 화면에 글로 적어요.</li>
+<li>가격 기준, 진행 기간처럼 손님이 묻는 내용을 서비스 페이지에 구체적으로 써요.</li>
+<li>이름·주소·전화를 모든 채널에서 똑같이 맞춰요. 이유는 <a href="/posts/nap-consistency/">업체 정보 일치</a> 글에 있어요.</li>
+</ul>
+
+<h2>학습은 막고 검색은 열고 싶다면</h2>
+<div class="callout"><code>User-agent: OAI-SearchBot</code><br><code>Allow: /</code><br><br><code>User-agent: GPTBot</code><br><code>Disallow: /</code></div>
+<p>OpenAI 문서는 이렇게 둘을 다르게 설정하는 예를 직접 들고 있어요. 다만 이 설정이 노출을 보장하지는 않아요. 다른 AI 크롤러까지 함께 정리하려면 <a href="/posts/ai-crawler-robots/">AI 검색로봇 허용</a> 글을 이어서 보세요.</p>
+
+<h2>결론</h2>
+<div class="sumbox">✅ ChatGPT 검색에 나오려면 robots.txt와 보안 설정에서 OAI-SearchBot을 막지 않는 게 먼저예요. 그 위에 회사 정보와 손님 질문에 대한 답을 글로 채우세요.</div>
+
+<p class="cta"><a class="btn" href="/#seo-check">우리 홈페이지 무료 점검</a><a class="btn line" href="/posts/ai-crawler-robots/">AI 크롤러 구분 보기</a></p>
+
+<h2>참고 자료</h2>
+<ul class="src">
+<li><a href="https://platform.openai.com/docs/bots" rel="noopener" target="_blank">OpenAI: Overview of OpenAI Crawlers</a></li>
+<li><a href="https://openai.com/searchbot.json" rel="noopener" target="_blank">OpenAI: OAI-SearchBot IP 주소 목록</a></li>
+</ul>
+
+<section class="faq"><h2>자주 묻는 질문</h2><details><summary>GPTBot을 막으면 ChatGPT 검색에서도 빠지나요?</summary><p>OpenAI는 두 설정이 서로 독립적이라고 안내해요. OAI-SearchBot을 허용하고 GPTBot만 막으면 검색 결과에는 나올 수 있고, 학습에는 쓰지 말라는 뜻이 돼요.</p></details><details><summary>robots.txt를 고치면 바로 반영되나요?</summary><p>OpenAI 문서에 따르면 검색 결과 쪽은 robots.txt 변경 후 시스템에 반영되기까지 약 24시간이 걸릴 수 있어요.</p></details><details><summary>돈을 내면 ChatGPT 검색 상단에 나올 수 있나요?</summary><p>검색 답변의 출처 선정은 광고와 별개예요. OpenAI는 광고 랜딩페이지를 확인하는 OAI-AdsBot을 따로 안내하고 있어요.</p></details></section>
+<aside class="free-box"><p class="free-k">SEO 최적화 웹사이트, 무료 제작</p><p>검색에 잘 걸리게 짜인 우리 업체 소개 페이지를 무료로 먼저 만들어 보세요. 업체 정보와 사진만 넣으면 돼요.</p><a class="btn" href="/free">무료로 만들기</a></aside>
+<nav class="more" aria-label="다른 글"><h2>함께 보면 좋은 글</h2><ul><li><a href="/posts/nap-consistency/">업체 정보 일치: 이름·주소·전화를 모든 채널에서 똑같이 맞춰야 하는 이유</a></li><li><a href="/posts/local-business-schema/">LocalBusiness 구조화 데이터, 가게 주소·영업시간·전화 넣는 법</a></li><li><a href="/posts/javascript-seo-basics/">자바스크립트 SEO: 화면엔 보이는데 검색엔진은 못 읽는 페이지, 왜 그럴까?</a></li><li><a href="/posts/google-business-profile/">구글 비즈니스 프로필 등록과 홈페이지 연결: 인증부터 지역 순위 요소까지</a></li></ul></nav>
+</article>
+</main>
+<footer class="ph-foot"><div class="ph-in"><p>운영 애드블스 · 대표 박서희 · 사업자등록번호 479-93-02093</p><p><a href="/terms">이용약관</a> · <a href="/privacy">개인정보처리방침</a> · <a href="https://bizhelp.kr/">bizhelp.kr</a></p></div></footer>
+</body>
+</html>

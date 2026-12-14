@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>robots.txt 해제방법: 'robots.txt에 의해 차단됨'으로 검색에 안 나올 때 푸는 순서 | 비즈헬프 웹솔루션</title>
+<meta name="description" content="서치콘솔에 'URL이 robots.txt에 의해 차단됨'이 뜨거나 검색 결과에 설명 없이 주소만 나올 때, 막힌 줄을 찾고 풀고 다시 알리는 순서를 정리했어요.">
+<link rel="canonical" href="https://m.bizhelp.kr/posts/robots-txt-blocked/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="비즈헬프 웹솔루션">
+<meta property="og:title" content="robots.txt 해제방법: 'robots.txt에 의해 차단됨'으로 검색에 안 나올 때 푸는 순서">
+<meta property="og:description" content="서치콘솔에 'URL이 robots.txt에 의해 차단됨'이 뜨거나 검색 결과에 설명 없이 주소만 나올 때, 막힌 줄을 찾고 풀고 다시 알리는 순서를 정리했어요.">
+<meta property="og:url" content="https://m.bizhelp.kr/posts/robots-txt-blocked/">
+<meta property="og:image" content="https://m.bizhelp.kr/img/posts/robots-txt-blocked.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="비즈헬프 웹솔루션 블로그" href="https://m.bizhelp.kr/posts/rss.xml">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/posts.css?v=2">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"BlogPosting","headline":"robots.txt 해제방법: 'robots.txt에 의해 차단됨'으로 검색에 안 나올 때 푸는 순서","description":"서치콘솔에 'URL이 robots.txt에 의해 차단됨'이 뜨거나 검색 결과에 설명 없이 주소만 나올 때, 막힌 줄을 찾고 풀고 다시 알리는 순서를 정리했어요.","datePublished":"2026-12-11","dateModified":"2026-12-11","image":"https://m.bizhelp.kr/img/posts/robots-txt-blocked.jpg","mainEntityOfPage":"https://m.bizhelp.kr/posts/robots-txt-blocked/","keywords":"robots.txt 해제방법, robots.txt에 의해 차단됨, robots.txt 차단 해제, Disallow 삭제, 검색 안됨","author":{"@type":"Organization","name":"비즈헬프 웹솔루션"},"publisher":{"@type":"Organization","name":"애드블스","url":"https://bizhelp.kr/"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"차단을 풀면 바로 검색에 나오나요?","acceptedAnswer":{"@type":"Answer","text":"구글이 robots.txt를 다시 읽고, 막혔던 페이지를 다시 방문해야 반영돼요. 며칠에서 그 이상 걸릴 수 있고 정확한 기간은 정해져 있지 않아요."}},{"@type":"Question","name":"호스팅 업체 화면에서 robots.txt를 못 찾겠어요.","acceptedAnswer":{"@type":"Answer","text":"아임웹·윅스 같은 제작 도구는 파일 대신 '검색엔진 노출 허용' 같은 설정으로 관리해요. 도구의 SEO 설정 메뉴를 먼저 찾아보세요."}},{"@type":"Question","name":"설명 없이 주소만 검색에 나오는 건 왜 그런가요?","acceptedAnswer":{"@type":"Answer","text":"robots.txt로 막힌 페이지라도 다른 곳에 링크가 있으면 주소만 검색에 뜰 수 있어요. 구글이 내용을 읽지 못해서 설명이 비어 있는 거예요."}}]}]</script>
+</head>
+<body>
+<header class="ph-top"><div class="ph-in"><a class="ph-brand" href="/"><span class="ph-mark" aria-hidden="true"></span>비즈헬프 <span>웹솔루션</span></a>
+<nav aria-label="주요 메뉴"><a href="/posts/">블로그</a><a href="/#templates">템플릿</a><a href="/#sians">업체 시안</a><a href="/#price">가격</a><a class="ph-cta" href="/#contact">상담 신청</a></nav></div></header>
+<main class="post">
+<article>
+<p class="crumb"><a href="/posts/">블로그</a> · <a href="/posts/?cat=SEO">SEO</a> · <time datetime="2026-12-11">2026.12.11</time></p>
+<h1>robots.txt 때문에 검색에 안 나올 때 해제 방법</h1>
+<figure class="cover"><img src="/img/posts/robots-txt-blocked.jpg" width="1280" height="800" alt="검색 로봇을 막고 있던 차단 줄을 지우는 모습을 표현한 이미지" fetchpriority="high"></figure>
+<p class="lede">구글에 회사 이름을 쳤더니 우리 사이트가 '이 페이지에 대한 정보가 없습니다'처럼 설명 없이 나오거나, 서치콘솔에 'URL이 robots.txt에 의해 차단됨'이 잔뜩 보인다면 차단 줄 하나가 원인일 가능성이 커요. 어디를 고치면 되는지 순서대로 볼게요.</p>
+
+<h2>왜 이런 일이 생길까요</h2>
+<p>robots.txt는 검색 로봇에게 '이 주소는 들르지 마세요'라고 알리는 파일이에요(<a href="/posts/robots-txt-meaning/">robots.txt 뜻과 기본 설정</a> 참고). 흔한 원인은 세 가지예요.</p>
+<ul>
+<li><b>오픈 전 설정이 남음</b> · 제작 중에 걸어 둔 <code>Disallow: /</code>를 지우지 않았어요.</li>
+<li><b>너무 넓게 막음</b> · <code>Disallow: /p</code>처럼 짧게 적어서 /products, /portfolio까지 함께 막혔어요.</li>
+<li><b>제작 도구 설정</b> · 사이트 빌더의 '검색엔진 노출 차단' 옵션이 켜져 있어요.</li>
+</ul>
+
+<h2>막힌 줄을 찾는 순서</h2>
+<ol>
+<li>주소창에 <code>우리도메인/robots.txt</code>를 쳐서 내용을 봐요.</li>
+<li><code>User-agent: *</code> 바로 아래 <code>Disallow: /</code>가 있으면 사이트 전체가 막힌 상태예요.</li>
+<li>Search Console 상단 검색창(URL 검사)에 막힌 페이지 주소를 넣고, '크롤링 허용 여부' 항목을 확인해요.</li>
+<li>Search Console의 robots.txt 보고서에서 구글이 마지막으로 가져온 파일 내용과 시간을 봐요. 파일을 고쳤는데 옛 내용이 보이면 아직 다시 읽지 않은 거예요.</li>
+<li>네이버 노출도 문제라면 서치어드바이저의 robots.txt 도구에서 같은 주소를 검증해요.</li>
+</ol>
+
+<h2>상황별로 푸는 방법</h2>
+<div class="tbl"><table>
+<thead><tr><th>지금 상황</th><th>고칠 곳</th><th>바꿀 내용</th></tr></thead>
+<tbody>
+<tr><td>파일에 Disallow: / 한 줄</td><td>사이트 맨 앞 폴더의 robots.txt</td><td><code>Allow: /</code>로 바꾸거나 그 줄 삭제</td></tr>
+<tr><td>특정 폴더만 잘못 막힘</td><td>해당 Disallow 줄</td><td>막을 폴더 끝에 / 를 붙여 범위를 좁힘</td></tr>
+<tr><td>사이트 빌더 사용</td><td>관리 화면의 SEO 또는 검색엔진 설정</td><td>검색 노출 허용으로 변경</td></tr>
+<tr><td>워드프레스 사용</td><td>설정 &gt; 읽기</td><td>'검색엔진이 이 사이트를 색인하지 않도록 합니다' 체크 해제</td></tr>
+</tbody></table></div>
+<p>파일을 직접 고칠 권한이 없으면 호스팅 업체나 제작 업체에 '사이트 전체 Disallow 줄을 지워 주세요'라고 요청하면 돼요. 이 한 문장이면 대부분 알아들어요.</p>
+
+<h2>푼 다음에 할 일</h2>
+<h3>구글에 다시 읽어 달라고 하기</h3>
+<p>보통은 구글이 robots.txt를 알아서 다시 가져가요. 급하다면 robots.txt 보고서에서 파일 옆 더보기 아이콘을 눌러 <b>재크롤링 요청</b>을 할 수 있어요. 구글 도움말은 이 요청이 막혔던 주소의 즉시 재방문을 보장하지는 않는다고 적어 두었어요.</p>
+<h3>중요한 페이지는 색인 요청</h3>
+<p>첫 화면, 서비스 소개, 문의 페이지 정도는 URL 검사에서 '색인 생성 요청'을 눌러 두세요. 사이트맵도 다시 제출해 두면 좋아요.</p>
+<h3>네이버에도 알리기</h3>
+<p>서치어드바이저 robots.txt 도구의 수집 요청을 누르면 네이버 로봇에게 바뀐 내용을 빨리 알릴 수 있어요.</p>
+
+<div class="callout"><b>검색에서 빼고 싶던 페이지가 있었다면</b> robots.txt 대신 그 페이지에만 noindex를 넣으세요. robots.txt로 막으면 구글이 noindex를 읽지 못해 오히려 주소가 남을 수 있어요.</div>
+
+<h2>결론</h2>
+<div class="sumbox">✅ 'robots.txt에 의해 차단됨'은 대개 오픈 전 차단 줄이 남은 탓이에요. 줄을 지우고, robots.txt 재크롤링과 주요 페이지 색인 요청까지 해 두면 정리돼요.</div>
+
+<p class="cta"><a class="btn" href="/#seo-check">우리 홈페이지 무료 점검</a><a class="btn line" href="/posts/page-indexing-report/">페이지 색인 생성 보고서 보는 법</a></p>
+
+<h2>참고 자료</h2>
+<ul class="src">
+<li><a href="https://support.google.com/webmasters/answer/6062598?hl=ko" rel="noopener" target="_blank">Search Console 도움말: robots.txt 보고서</a></li>
+<li><a href="https://developers.google.com/search/docs/crawling-indexing/robots/submit-updated-robots-txt?hl=ko" rel="noopener" target="_blank">Google 검색 센터: robots.txt 파일 업데이트</a></li>
+<li><a href="https://searchadvisor.naver.com/guide/seo-basic-robots" rel="noopener" target="_blank">네이버 서치어드바이저: robots.txt 설정하기</a></li>
+</ul>
+
+<section class="faq"><h2>자주 묻는 질문</h2><details><summary>차단을 풀면 바로 검색에 나오나요?</summary><p>구글이 robots.txt를 다시 읽고, 막혔던 페이지를 다시 방문해야 반영돼요. 며칠에서 그 이상 걸릴 수 있고 정확한 기간은 정해져 있지 않아요.</p></details><details><summary>호스팅 업체 화면에서 robots.txt를 못 찾겠어요.</summary><p>아임웹·윅스 같은 제작 도구는 파일 대신 '검색엔진 노출 허용' 같은 설정으로 관리해요. 도구의 SEO 설정 메뉴를 먼저 찾아보세요.</p></details><details><summary>설명 없이 주소만 검색에 나오는 건 왜 그런가요?</summary><p>robots.txt로 막힌 페이지라도 다른 곳에 링크가 있으면 주소만 검색에 뜰 수 있어요. 구글이 내용을 읽지 못해서 설명이 비어 있는 거예요.</p></details></section>
+<aside class="free-box"><p class="free-k">SEO 최적화 웹사이트, 무료 제작</p><p>검색에 잘 걸리게 짜인 우리 업체 소개 페이지를 무료로 먼저 만들어 보세요. 업체 정보와 사진만 넣으면 돼요.</p><a class="btn" href="/free">무료로 만들기</a></aside>
+<nav class="more" aria-label="다른 글"><h2>함께 보면 좋은 글</h2><ul><li><a href="/posts/cdn-meaning/">CDN 뜻, 홈페이지 속도와 안정성에 정말 도움이 될까?</a></li><li><a href="/posts/canonical-meaning/">canonical 태그 뜻, 같은 페이지 주소가 여러 개일 때 대표 주소 정하는 법</a></li><li><a href="/posts/blank-page-links/">빈 화면 페이지가 검색에 주는 손해: 링크를 눌렀는데 하얀 화면만 나올 때</a></li><li><a href="/posts/bing-webmaster-register/">빙 웹마스터도구 등록: 구글 서치콘솔에서 가져오기로 5분 만에 끝내는 법</a></li></ul></nav>
+</article>
+</main>
+<footer class="ph-foot"><div class="ph-in"><p>운영 애드블스 · 대표 박서희 · 사업자등록번호 479-93-02093</p><p><a href="/terms">이용약관</a> · <a href="/privacy">개인정보처리방침</a> · <a href="https://bizhelp.kr/">bizhelp.kr</a></p></div></footer>
+</body>
+</html>

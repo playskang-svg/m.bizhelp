@@ -1,0 +1,86 @@
+[
+  {
+    "id": "hero",
+    "src": "https://images.unsplash.com/photo-1680992046626-418f7e910589?auto=format&fit=crop&w=1800&h=1100&q=70",
+    "ratio": "16:9",
+    "prompt": "Cinematic wide shot of a modern Korean data center at night, rows of server racks with soft violet and teal LED lights, light haze, shallow depth of field, photorealistic, no text, no logos",
+    "alt": "보라색과 청록색 불빛이 켜진 서버 랙이 늘어선 전산실",
+    "out": "/templates/p-corp-ai/img/hero.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/144242d3-320f-4806-b51f-422b031e6c18/image-studio-144242d3-320f-4806-b51f-422b031e6c18-1.png",
+    "cost": 97
+  },
+  {
+    "id": "hero-video",
+    "type": "video",
+    "src": "https://videos.pexels.com/video-files/5028622/5028622-hd_1280_720_25fps.mp4",
+    "from": "hero",
+    "prompt": "Slow dolly forward between the server racks, LED lights flicker gently, subtle haze drifts, 5 seconds, smooth cinematic camera"
+  },
+  {
+    "id": "product",
+    "src": "https://images.unsplash.com/photo-1738566061688-47e66a008254?auto=format&fit=crop&w=1200&h=700&q=70",
+    "ratio": "16:9",
+    "prompt": "Korean office worker in her 30s reading a document answer on a large monitor in a bright modern Seoul office, screen content blurred and unreadable, natural light, photorealistic, no text",
+    "alt": "모니터 화면의 문서를 확인하며 일하는 직원",
+    "out": "/templates/p-corp-ai/img/product.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/39fb2c2f-a937-413a-bc58-f5ee90ba1a0f/image-studio-39fb2c2f-a937-413a-bc58-f5ee90ba1a0f-1.png",
+    "cost": 97
+  },
+  {
+    "id": "flow",
+    "src": "https://images.unsplash.com/photo-1680992044138-ce4864c2b962?auto=format&fit=crop&w=1600&h=900&q=70",
+    "ratio": "16:9",
+    "prompt": "Macro close-up of blue network cables plugged into a server switch with glowing status LEDs, dark background, photorealistic, no text",
+    "alt": "서버 장비의 단자와 케이블",
+    "out": "/templates/p-corp-ai/img/flow.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/63916dd5-6cea-445d-a6d7-d6b0da31d22a/image-studio-63916dd5-6cea-445d-a6d7-d6b0da31d22a-1.png",
+    "cost": 97
+  },
+  {
+    "id": "flow-video",
+    "type": "video",
+    "src": "https://videos.pexels.com/video-files/1085656/1085656-hd_1280_720_25fps.mp4",
+    "from": "flow",
+    "prompt": "Slow lateral tracking shot along the cables, focus pulls from front cable to the LEDs behind, 5 seconds"
+  },
+  {
+    "id": "case-1",
+    "src": "https://images.unsplash.com/photo-1693264331854-3b33ab97dcae?auto=format&fit=crop&w=900&h=560&q=70",
+    "ratio": "16:9",
+    "prompt": "Low-angle view of a glass office tower in Pangyo, Korea at dusk with lit windows, photorealistic, no signage text",
+    "alt": "불이 켜진 오피스 빌딩",
+    "out": "/templates/p-corp-ai/img/case-1.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/43a74bfe-0f2f-4771-989f-e0e648a7866e/image-studio-43a74bfe-0f2f-4771-989f-e0e648a7866e-1.png",
+    "cost": 97
+  },
+  {
+    "id": "case-2",
+    "src": "https://images.unsplash.com/photo-1680992046626-418f7e910589?auto=format&fit=crop&w=900&h=560&q=70",
+    "ratio": "16:9",
+    "prompt": "Korean logistics center office with a staff member checking a work manual on a tablet beside warehouse racks, photorealistic, no text",
+    "alt": "물류센터에서 태블릿으로 매뉴얼을 확인하는 직원",
+    "out": "/templates/p-corp-ai/img/case-2.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/c0419e63-bd97-4c19-ae88-232da21bc251/image-studio-c0419e63-bd97-4c19-ae88-232da21bc251-1.png",
+    "cost": 97
+  },
+  {
+    "id": "case-3",
+    "src": "https://images.unsplash.com/photo-1738566061688-47e66a008254?auto=format&fit=crop&w=900&h=560&q=70",
+    "ratio": "16:9",
+    "prompt": "Young Korean instructor preparing lessons on a laptop in a training room, warm light, photorealistic, no text",
+    "alt": "교육장에서 노트북으로 수업을 준비하는 강사",
+    "out": "/templates/p-corp-ai/img/case-3.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/a0c726d5-8718-42ff-abe2-7b824bee30ce/image-studio-a0c726d5-8718-42ff-abe2-7b824bee30ce-1.png",
+    "cost": 97
+  },
+  {
+    "id": "office",
+    "src": "https://images.unsplash.com/photo-1693264331854-3b33ab97dcae?auto=format&fit=crop&w=1200&h=600&q=60",
+    "ratio": "16:9",
+    "prompt": "Street-level view of a modern office building entrance in Seoul Gangnam on a clear day, photorealistic, no readable signage",
+    "alt": "본사가 있는 오피스 빌딩",
+    "out": "/templates/p-corp-ai/img/office.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/0993d122-6be2-41a9-9bc7-f29d5350ae7f/image-studio-0993d122-6be2-41a9-9bc7-f29d5350ae7f-1.png",
+    "cost": 97
+  }
+]

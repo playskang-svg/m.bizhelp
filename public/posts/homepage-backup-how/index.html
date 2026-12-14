@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>홈페이지 백업방법, 무엇을 얼마나 자주 어디에 보관해야 할까 | 비즈헬프 웹솔루션</title>
+<meta name="description" content="홈페이지 백업방법을 파일과 데이터베이스로 나눠 설명하고, 사이트 규모별 백업 주기, 보관 장소, 복구 시험까지 워드프레스 공식 문서 기준으로 정리했어요.">
+<link rel="canonical" href="https://m.bizhelp.kr/posts/homepage-backup-how/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="비즈헬프 웹솔루션">
+<meta property="og:title" content="홈페이지 백업방법, 무엇을 얼마나 자주 어디에 보관해야 할까">
+<meta property="og:description" content="홈페이지 백업방법을 파일과 데이터베이스로 나눠 설명하고, 사이트 규모별 백업 주기, 보관 장소, 복구 시험까지 워드프레스 공식 문서 기준으로 정리했어요.">
+<meta property="og:url" content="https://m.bizhelp.kr/posts/homepage-backup-how/">
+<meta property="og:image" content="https://m.bizhelp.kr/img/posts/homepage-backup-how.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="비즈헬프 웹솔루션 블로그" href="https://m.bizhelp.kr/posts/rss.xml">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/posts.css?v=2">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"BlogPosting","headline":"홈페이지 백업방법, 무엇을 얼마나 자주 어디에 보관해야 할까","description":"홈페이지 백업방법을 파일과 데이터베이스로 나눠 설명하고, 사이트 규모별 백업 주기, 보관 장소, 복구 시험까지 워드프레스 공식 문서 기준으로 정리했어요.","datePublished":"2026-12-11","dateModified":"2026-12-11","image":"https://m.bizhelp.kr/img/posts/homepage-backup-how.jpg","mainEntityOfPage":"https://m.bizhelp.kr/posts/homepage-backup-how/","keywords":"홈페이지 백업방법, 홈페이지 백업 주기, 워드프레스 백업, 데이터베이스 백업, 홈페이지 복구","author":{"@type":"Organization","name":"비즈헬프 웹솔루션"},"publisher":{"@type":"Organization","name":"애드블스","url":"https://bizhelp.kr/"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"호스팅 업체가 백업해 주면 따로 안 해도 되나요?","acceptedAnswer":{"@type":"Answer","text":"업체 백업은 복구 요청에 시간이 걸리거나 비용이 들 수 있어요. 워드프레스 문서도 호스트 백업과 별개로 직접 백업하는 법을 익히라고 권해요."}},{"@type":"Question","name":"빌더로 만든 사이트도 백업이 필요한가요?","acceptedAnswer":{"@type":"Answer","text":"빌더가 서버 백업을 해 주더라도, 글과 사진 원본, 문의 내역은 따로 내려받아 두는 게 안전해요. 빌더를 옮길 때도 필요해요."}},{"@type":"Question","name":"백업 파일에 개인정보가 들어 있어요.","acceptedAnswer":{"@type":"Answer","text":"문의 내역 같은 개인정보가 들어 있다면 백업 파일도 암호를 걸고 접근할 사람을 정해 관리하세요. 개인정보보호법상 안전조치 대상이 될 수 있으니 자세한 건 전문가에게 확인하세요."}}]}]</script>
+</head>
+<body>
+<header class="ph-top"><div class="ph-in"><a class="ph-brand" href="/"><span class="ph-mark" aria-hidden="true"></span>비즈헬프 <span>웹솔루션</span></a>
+<nav aria-label="주요 메뉴"><a href="/posts/">블로그</a><a href="/#templates">템플릿</a><a href="/#sians">업체 시안</a><a href="/#price">가격</a><a class="ph-cta" href="/#contact">상담 신청</a></nav></div></header>
+<main class="post">
+<article>
+<p class="crumb"><a href="/posts/">블로그</a> · <a href="/posts/?cat=%ED%99%88%ED%8E%98%EC%9D%B4%EC%A7%80">홈페이지</a> · <time datetime="2026-12-11">2026.12.11</time></p>
+<h1>홈페이지 백업방법과 주기</h1>
+<figure class="cover"><img src="/img/posts/homepage-backup-how.jpg" width="1280" height="800" alt="홈페이지 파일과 데이터베이스 백업을 서로 다른 장소에 보관하는 그림" fetchpriority="high"></figure>
+<p class="lede">플러그인 업데이트 한 번에 사이트가 깨졌는데 백업이 없다면, 몇 년 동안 올린 글과 사진을 다시 만들어야 해요. 백업은 사고가 난 뒤에는 할 수 없는 일이에요. 무엇을, 얼마나 자주, 어디에 둬야 하는지 정리했어요.</p>
+
+<h2>홈페이지는 두 덩어리로 되어 있어요</h2>
+<p>워드프레스 공식 문서는 사이트를 완전히 되살리려면 <b>파일</b>과 <b>데이터베이스</b> 둘 다 필요하다고 설명해요. 파일만 내려받는다고 데이터베이스까지 백업되지 않아요.</p>
+<div class="tbl"><table>
+<thead><tr><th>구분</th><th>들어 있는 것</th><th>백업 방법</th></tr></thead>
+<tbody>
+<tr><td>파일</td><td>디자인(테마), 플러그인, 올린 사진·PDF, 설정 파일</td><td>호스팅 파일 관리자나 FTP로 내려받아 압축</td></tr>
+<tr><td>데이터베이스</td><td>글, 페이지 내용, 댓글, 설정값, 문의 내역</td><td>phpMyAdmin 등에서 내보내기(.sql 파일)</td></tr>
+</tbody></table></div>
+<p>정적 사이트나 빌더라면 구조가 단순해요. 사이트 파일 묶음과 글·사진 원본, 받은 문의 내역을 챙기면 돼요.</p>
+
+<h2>얼마나 자주 해야 할까</h2>
+<p>워드프레스 문서는 글이 적은 작은 사이트는 주 1회, 글이 많고 활발한 사이트는 매일 백업하라고 제안해요. 그리고 업데이트 전에는 꼭 백업하라고 해요.</p>
+<ul>
+<li>회사 소개 위주, 한 달에 몇 번 수정 → 수정할 때마다 + 정기적으로</li>
+<li>매주 글을 올리는 사이트 → 주 1회 이상</li>
+<li>문의·예약이 매일 쌓이는 사이트 → 매일</li>
+<li>플러그인·테마 업데이트, 서버 이전 직전 → 꼭 한 번 더</li>
+</ul>
+
+<h2>어디에 보관할까</h2>
+<p>같은 문서는 최근 백업을 3~5개 보관하고, 서로 다른 곳에 나눠 두라고 권해요. 예를 들면 이렇게요.</p>
+<ol>
+<li>호스팅 서버 안(빠른 복구용)</li>
+<li>클라우드 드라이브(회사 계정)</li>
+<li>회사 PC나 외장 드라이브</li>
+</ol>
+<p>한 곳에만 있으면 그곳에 문제가 생겼을 때 백업도 같이 사라져요.</p>
+
+<h2>백업하는 순서</h2>
+<ol>
+<li>데이터베이스를 먼저 내보냅니다.</li>
+<li>이어서 사이트 파일을 내려받습니다. 같은 시점의 한 세트로 묶어 두면 복구가 쉬워요.</li>
+<li>파일 이름에 날짜를 붙입니다. 예: <code>site-2026-12-11.zip</code></li>
+<li>세 곳에 나눠 저장합니다.</li>
+<li>자동 백업을 쓰더라도 가끔 수동 백업을 해서 자동 백업이 실제로 되는지 확인합니다.</li>
+</ol>
+
+<div class="callout"><b>복구 시험을 해 보세요</b> · 백업 파일이 있어도 열어 보니 깨져 있으면 소용없어요. 1년에 한두 번은 시험용 공간에 실제로 복구해 보세요. 복구할 때는 보통 파일을 먼저, 데이터베이스를 그다음에 되살려요.</div>
+
+<h2>자주 하는 실수</h2>
+<ul>
+<li>파일만 받고 데이터베이스를 빼먹기</li>
+<li>백업을 같은 서버에만 두기</li>
+<li>제작업체만 백업을 갖고 있기. 업체와 관계가 끝나면 접근이 어려워요. 소유권 문제는 <a href="/posts/homepage-source-ownership/">홈페이지 소유권</a> 글을 보세요.</li>
+</ul>
+
+<h2>결론</h2>
+<div class="sumbox">✅ 홈페이지 백업은 파일과 데이터베이스를 한 세트로, 사이트 활동량에 맞춰 주 1회에서 매일, 서로 다른 세 곳에 보관하세요. 가끔 실제로 복구해 봐야 진짜 백업이에요.</div>
+
+<p class="cta"><a class="btn" href="/#contact">제작 상담 신청</a><a class="btn line" href="/posts/homepage-migration/">홈페이지 이전 체크리스트</a></p>
+
+<h2>참고 자료</h2>
+<ul class="src">
+<li><a href="https://developer.wordpress.org/advanced-administration/security/backup/" rel="noopener" target="_blank">WordPress 문서: WordPress Backups</a></li>
+</ul>
+
+<section class="faq"><h2>자주 묻는 질문</h2><details><summary>호스팅 업체가 백업해 주면 따로 안 해도 되나요?</summary><p>업체 백업은 복구 요청에 시간이 걸리거나 비용이 들 수 있어요. 워드프레스 문서도 호스트 백업과 별개로 직접 백업하는 법을 익히라고 권해요.</p></details><details><summary>빌더로 만든 사이트도 백업이 필요한가요?</summary><p>빌더가 서버 백업을 해 주더라도, 글과 사진 원본, 문의 내역은 따로 내려받아 두는 게 안전해요. 빌더를 옮길 때도 필요해요.</p></details><details><summary>백업 파일에 개인정보가 들어 있어요.</summary><p>문의 내역 같은 개인정보가 들어 있다면 백업 파일도 암호를 걸고 접근할 사람을 정해 관리하세요. 개인정보보호법상 안전조치 대상이 될 수 있으니 자세한 건 전문가에게 확인하세요.</p></details></section>
+<aside class="free-box"><p class="free-k">SEO 최적화 웹사이트, 무료 제작</p><p>검색에 잘 걸리게 짜인 우리 업체 소개 페이지를 무료로 먼저 만들어 보세요. 업체 정보와 사진만 넣으면 돼요.</p><a class="btn" href="/free">무료로 만들기</a></aside>
+<nav class="more" aria-label="다른 글"><h2>함께 보면 좋은 글</h2><ul><li><a href="/posts/small-business-homepage-support/">소상공인 홈페이지 제작 지원, 지원사업 공고 찾는 법과 원문 확인 순서</a></li><li><a href="/posts/site-speed-improve/">홈페이지 속도 개선, 느린 사이트 빠르게 만드는 순서(돈 안 드는 것부터)</a></li><li><a href="/posts/site-speed-check/">사이트속도 재는 법: PageSpeed Insights 점수와 실제 사용자 데이터 읽는 법</a></li><li><a href="/posts/site-down-check/">사이트 접속 안됨, 우리 홈페이지만 안 열릴 때 나만 그런지 확인하는 법</a></li></ul></nav>
+</article>
+</main>
+<footer class="ph-foot"><div class="ph-in"><p>운영 애드블스 · 대표 박서희 · 사업자등록번호 479-93-02093</p><p><a href="/terms">이용약관</a> · <a href="/privacy">개인정보처리방침</a> · <a href="https://bizhelp.kr/">bizhelp.kr</a></p></div></footer>
+</body>
+</html>

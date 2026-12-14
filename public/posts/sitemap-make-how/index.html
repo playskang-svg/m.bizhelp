@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>사이트맵 만드는법: 들어가야 할 주소와 빼야 할 주소, 제출까지 한 번에 | 비즈헬프 웹솔루션</title>
+<meta name="description" content="sitemap.xml을 직접 만들거나 자동 생성할 때 어떤 주소를 넣고 어떤 주소를 빼야 하는지, 형식 규칙과 서치콘솔·서치어드바이저 제출 순서까지 정리했어요.">
+<link rel="canonical" href="https://m.bizhelp.kr/posts/sitemap-make-how/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="비즈헬프 웹솔루션">
+<meta property="og:title" content="사이트맵 만드는법: 들어가야 할 주소와 빼야 할 주소, 제출까지 한 번에">
+<meta property="og:description" content="sitemap.xml을 직접 만들거나 자동 생성할 때 어떤 주소를 넣고 어떤 주소를 빼야 하는지, 형식 규칙과 서치콘솔·서치어드바이저 제출 순서까지 정리했어요.">
+<meta property="og:url" content="https://m.bizhelp.kr/posts/sitemap-make-how/">
+<meta property="og:image" content="https://m.bizhelp.kr/img/posts/sitemap-make-how.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="비즈헬프 웹솔루션 블로그" href="https://m.bizhelp.kr/posts/rss.xml">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/posts.css?v=2">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"BlogPosting","headline":"사이트맵 만드는법: 들어가야 할 주소와 빼야 할 주소, 제출까지 한 번에","description":"sitemap.xml을 직접 만들거나 자동 생성할 때 어떤 주소를 넣고 어떤 주소를 빼야 하는지, 형식 규칙과 서치콘솔·서치어드바이저 제출 순서까지 정리했어요.","datePublished":"2026-12-11","dateModified":"2026-12-11","image":"https://m.bizhelp.kr/img/posts/sitemap-make-how.jpg","mainEntityOfPage":"https://m.bizhelp.kr/posts/sitemap-make-how/","keywords":"사이트맵 만드는법, sitemap.xml 만들기, 사이트맵 생성, 사이트맵 제출, lastmod","author":{"@type":"Organization","name":"비즈헬프 웹솔루션"},"publisher":{"@type":"Organization","name":"애드블스","url":"https://bizhelp.kr/"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"사이트맵에 이미지 주소도 넣어야 하나요?","acceptedAnswer":{"@type":"Answer","text":"일반 회사 홈페이지라면 페이지 주소만으로 충분해요. 이미지 검색 노출이 중요할 때만 이미지 사이트맵 확장을 고려하면 돼요."}},{"@type":"Question","name":"priority와 changefreq 값은 꼭 써야 하나요?","acceptedAnswer":{"@type":"Answer","text":"구글은 이 두 값을 무시한다고 안내해요. 쓰지 않아도 되고, lastmod만 정확하게 적는 편이 나아요."}},{"@type":"Question","name":"페이지를 추가할 때마다 다시 제출해야 하나요?","acceptedAnswer":{"@type":"Answer","text":"같은 주소의 파일 내용만 바뀐 거라면 다시 제출하지 않아도 검색엔진이 주기적으로 가져가요. 자동 갱신되게 만들어 두는 게 가장 편해요."}}]}]</script>
+</head>
+<body>
+<header class="ph-top"><div class="ph-in"><a class="ph-brand" href="/"><span class="ph-mark" aria-hidden="true"></span>비즈헬프 <span>웹솔루션</span></a>
+<nav aria-label="주요 메뉴"><a href="/posts/">블로그</a><a href="/#templates">템플릿</a><a href="/#sians">업체 시안</a><a href="/#price">가격</a><a class="ph-cta" href="/#contact">상담 신청</a></nav></div></header>
+<main class="post">
+<article>
+<p class="crumb"><a href="/posts/">블로그</a> · <a href="/posts/?cat=SEO">SEO</a> · <time datetime="2026-12-11">2026.12.11</time></p>
+<h1>사이트맵 만드는 법과 넣을 주소·뺄 주소</h1>
+<figure class="cover"><img src="/img/posts/sitemap-make-how.jpg" width="1280" height="800" alt="사이트맵 파일에 넣을 주소와 뺄 주소를 골라 담는 과정을 보여 주는 이미지" fetchpriority="high"></figure>
+<p class="lede">'사이트맵을 만들어 제출하세요'라는 말은 많이 들었는데, 막상 파일을 열어 보면 무엇을 넣고 빼야 하는지 막막하죠. 만드는 방법 세 가지와 주소 고르는 기준, 제출 순서를 차례로 볼게요.</p>
+
+<h2>먼저, 만드는 방법 고르기</h2>
+<div class="tbl"><table>
+<thead><tr><th>사이트 종류</th><th>추천 방법</th></tr></thead>
+<tbody>
+<tr><td>워드프레스</td><td>기본 기능(<code>/wp-sitemap.xml</code>)이나 SEO 플러그인이 자동으로 만들어요.</td></tr>
+<tr><td>아임웹·윅스 같은 빌더</td><td>대부분 자동 생성돼요. 관리 화면 SEO 설정에서 주소를 확인하세요.</td></tr>
+<tr><td>직접 코딩한 사이트</td><td>빌드할 때 페이지 목록으로 자동 생성되게 하거나, 몇 장뿐이면 손으로 써도 돼요.</td></tr>
+</tbody></table></div>
+<p>어떤 방법이든 결과물은 같은 형식의 XML 파일이에요. 사이트맵 자체가 처음이라면 <a href="/posts/sitemap-meaning/">사이트맵 뜻</a>부터 보고 오셔도 좋아요.</p>
+
+<h2>파일 모양은 이렇게 생겼어요</h2>
+<p><code>&lt;urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"&gt;</code> 안에 페이지마다 <code>&lt;url&gt;</code> 묶음이 하나씩 들어가요. 묶음 안에는 주소(<code>&lt;loc&gt;</code>)와 마지막 수정일(<code>&lt;lastmod&gt;</code>)이면 충분해요.</p>
+<p>구글 검색 센터가 정한 형식 규칙은 이래요.</p>
+<ul>
+<li>파일은 UTF-8로 저장해요.</li>
+<li>주소는 <code>https://www.example.com/about</code>처럼 전체 주소로 써요. <code>/about</code> 같은 상대 주소는 안 돼요.</li>
+<li>파일 하나에 주소 50,000개, 압축 전 50MB까지예요. 넘으면 여러 파일로 나누고 사이트맵 색인 파일로 묶어요.</li>
+<li>사이트 맨 앞 폴더에 두는 걸 권장해요.</li>
+<li>lastmod는 <code>2026-12-11</code> 같은 날짜 형식으로, 실제로 내용이 바뀐 날을 적어요.</li>
+</ul>
+
+<h2>넣어야 할 주소</h2>
+<ol>
+<li>검색으로 사람이 들어왔으면 하는 페이지: 첫 화면, 회사 소개, 서비스·제품 상세, 블로그 글, 오시는 길</li>
+<li>정상적으로 열리는(200 응답) 주소</li>
+<li>대표 주소 하나만: www 있는 주소와 없는 주소, http와 https 중 실제로 쓰는 하나로 통일</li>
+</ol>
+
+<h2>빼야 할 주소</h2>
+<ul>
+<li><b>다른 곳으로 넘어가는 주소</b> · 리디렉션되는 옛 주소는 도착 주소로 바꿔 적어요.</li>
+<li><b>없는 주소</b> · 404가 나는 삭제된 페이지</li>
+<li><b>noindex 페이지</b> · 검색에서 빼기로 한 페이지를 사이트맵에 넣으면 신호가 엇갈려요.</li>
+<li><b>로그인·관리자·장바구니</b> · 검색으로 들어올 일이 없는 화면</li>
+<li><b>필터·정렬 주소</b> · <code>?sort=price</code>처럼 같은 내용을 다른 주소로 보여 주는 것</li>
+<li><b>문의 완료·감사 페이지</b> · 폼을 보낸 사람만 봐야 하는 화면</li>
+</ul>
+
+<h2>제출하는 순서</h2>
+<ol>
+<li>브라우저에서 <code>우리도메인/sitemap.xml</code>이 열리는지 확인해요.</li>
+<li>robots.txt 아무 줄에 <code>Sitemap: https://우리도메인/sitemap.xml</code>을 추가해요. 구글과 네이버 모두 이 줄을 읽어요.</li>
+<li>Search Console 왼쪽 메뉴 <b>Sitemaps</b>에 주소를 넣고 제출해요. 상태가 '성공'인지 봐요.</li>
+<li>네이버 서치어드바이저의 <b>요청 &gt; 사이트맵 제출</b>에도 같은 주소를 넣어요(2026년 12월 기준 메뉴).</li>
+</ol>
+
+<div class="callout"><b>자주 하는 실수:</b> 사이트를 리뉴얼한 뒤 옛 사이트맵을 그대로 두는 경우예요. 옛 주소가 전부 404나 리디렉션이 되면 서치콘솔에 오류가 쌓여요. 리뉴얼 직후 사이트맵부터 새로 만드세요.</div>
+
+<h2>결론</h2>
+<div class="sumbox">✅ 사이트맵에는 검색으로 들어와야 할 정상 페이지의 대표 주소만 넣고, 리디렉션·404·noindex·관리 화면은 빼세요. 자동 생성되게 만들어 두면 관리가 가장 편해요.</div>
+
+<p class="cta"><a class="btn" href="/#seo-check">우리 홈페이지 무료 점검</a><a class="btn line" href="/posts/search-console-sitemap/">서치콘솔 사이트맵 제출하기</a></p>
+
+<h2>참고 자료</h2>
+<ul class="src">
+<li><a href="https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap?hl=ko" rel="noopener" target="_blank">Google 검색 센터: 사이트맵 만들기 및 제출</a></li>
+<li><a href="https://www.sitemaps.org/ko/protocol.html" rel="noopener" target="_blank">sitemaps.org: 사이트맵 프로토콜</a></li>
+<li><a href="https://searchadvisor.naver.com/guide/request-feed" rel="noopener" target="_blank">네이버 서치어드바이저: 사이트맵 제출</a></li>
+</ul>
+
+<section class="faq"><h2>자주 묻는 질문</h2><details><summary>사이트맵에 이미지 주소도 넣어야 하나요?</summary><p>일반 회사 홈페이지라면 페이지 주소만으로 충분해요. 이미지 검색 노출이 중요할 때만 이미지 사이트맵 확장을 고려하면 돼요.</p></details><details><summary>priority와 changefreq 값은 꼭 써야 하나요?</summary><p>구글은 이 두 값을 무시한다고 안내해요. 쓰지 않아도 되고, lastmod만 정확하게 적는 편이 나아요.</p></details><details><summary>페이지를 추가할 때마다 다시 제출해야 하나요?</summary><p>같은 주소의 파일 내용만 바뀐 거라면 다시 제출하지 않아도 검색엔진이 주기적으로 가져가요. 자동 갱신되게 만들어 두는 게 가장 편해요.</p></details></section>
+<aside class="free-box"><p class="free-k">SEO 최적화 웹사이트, 무료 제작</p><p>검색에 잘 걸리게 짜인 우리 업체 소개 페이지를 무료로 먼저 만들어 보세요. 업체 정보와 사진만 넣으면 돼요.</p><a class="btn" href="/free">무료로 만들기</a></aside>
+<nav class="more" aria-label="다른 글"><h2>함께 보면 좋은 글</h2><ul><li><a href="/posts/naver-web-collection-request/">네이버 웹페이지 수집 요청 쓰는 법: 언제 쓰고, 반영됐는지 어떻게 확인하나</a></li><li><a href="/posts/naver-site-not-showing/">홈페이지 네이버 노출이 안 될 때: 우리 사이트가 네이버에 안 나오는 이유 점검 순서</a></li><li><a href="/posts/naver-search-advisor-sitemap/">서치어드바이저 사이트맵 제출 방법: 사이트맵과 RSS 둘 다 내야 할까?</a></li><li><a href="/posts/naver-search-advisor-report/">네이버 서치어드바이저 보는 법: 노출·클릭 리포트와 수집 현황, 숫자 읽는 순서</a></li></ul></nav>
+</article>
+</main>
+<footer class="ph-foot"><div class="ph-in"><p>운영 애드블스 · 대표 박서희 · 사업자등록번호 479-93-02093</p><p><a href="/terms">이용약관</a> · <a href="/privacy">개인정보처리방침</a> · <a href="https://bizhelp.kr/">bizhelp.kr</a></p></div></footer>
+</body>
+</html>

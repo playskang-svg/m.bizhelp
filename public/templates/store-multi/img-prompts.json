@@ -1,0 +1,112 @@
+[
+  {
+    "id": "hero",
+    "src": "https://images.unsplash.com/photo-1677568554453-ae5baf28da6c?auto=format&fit=crop&w=1000&h=1100&q=75",
+    "ratio": "10:11",
+    "prompt": "Korean interior contractor in work clothes measuring a wall with a tape measure in a bright empty apartment living room under renovation, Korean setting, Korean people where people appear, no text, no letters, no logos, no signage, photorealistic photo, natural light, 35mm",
+    "alt": "햇빛이 드는 거실",
+    "page": "index",
+    "out": "/templates/store-multi/img/hero.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/88cf5208-7bac-49a0-888e-cd7fb6307084/image-studio-88cf5208-7bac-49a0-888e-cd7fb6307084-1.png",
+    "cost": 119
+  },
+  {
+    "id": "before",
+    "src": "https://images.unsplash.com/photo-1444419988131-046ed4e5ffd6?auto=format&fit=crop&w=900&h=675&q=75",
+    "ratio": "4:3",
+    "prompt": "Old worn Korean apartment room before renovation with peeling wallpaper and damaged floor, empty, Korean setting, Korean people where people appear, no text, no letters, no logos, no signage, photorealistic photo, natural light, 35mm",
+    "alt": "시공 전: 벽지가 벗겨진 방",
+    "page": "index",
+    "out": "/templates/store-multi/img/before.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/a56f375e-966b-42d3-b1b5-32f786fcc86a/image-studio-a56f375e-966b-42d3-b1b5-32f786fcc86a-1.png",
+    "cost": 97
+  },
+  {
+    "id": "after",
+    "src": "https://images.unsplash.com/photo-1677568556685-09e40967e1f4?auto=format&fit=crop&w=900&h=675&q=75",
+    "ratio": "4:3",
+    "prompt": "Same Korean apartment room after renovation, clean white walls and new light wood flooring, bright, Korean setting, Korean people where people appear, no text, no letters, no logos, no signage, photorealistic photo, natural light, 35mm",
+    "alt": "시공 후: 정돈된 거실",
+    "page": "index",
+    "out": "/templates/store-multi/img/after.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/e542f7ad-5842-493b-a971-ea1c7a7a08c5/image-studio-e542f7ad-5842-493b-a971-ea1c7a7a08c5-1.png",
+    "cost": 97
+  },
+  {
+    "id": "w1",
+    "src": "https://images.unsplash.com/photo-1610276173132-c47d148ab626?auto=format&fit=crop&w=480&h=360&q=75",
+    "ratio": "4:3",
+    "prompt": "Renovated Korean apartment kitchen with white cabinets, wooden countertop and pendant lights, Korean setting, Korean people where people appear, no text, no letters, no logos, no signage, photorealistic photo, natural light, 35mm",
+    "alt": "흰색 상하부장 주방",
+    "page": "index",
+    "out": "/templates/store-multi/img/w1.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/565205cc-b924-49e0-9a75-08df06f32cde/image-studio-565205cc-b924-49e0-9a75-08df06f32cde-1.png",
+    "cost": 97
+  },
+  {
+    "id": "w2",
+    "src": "https://images.unsplash.com/photo-1733426107854-ee00a25d72a7?auto=format&fit=crop&w=480&h=360&q=75",
+    "ratio": "4:3",
+    "prompt": "Newly renovated bright Korean bathroom with large tiles, vanity and glass shower partition, Korean setting, Korean people where people appear, no text, no letters, no logos, no signage, photorealistic photo, natural light, 35mm",
+    "alt": "밝은 욕실",
+    "page": "index",
+    "out": "/templates/store-multi/img/w2.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/5afdca99-fa91-4e1c-97ad-3ba47bb1e71f/image-studio-5afdca99-fa91-4e1c-97ad-3ba47bb1e71f-1.png",
+    "cost": 97
+  },
+  {
+    "id": "w3",
+    "src": "https://images.unsplash.com/photo-1677568556685-09e40967e1f4?auto=format&fit=crop&w=480&h=360&q=75",
+    "ratio": "4:3",
+    "prompt": "Freshly renovated bright Korean apartment living room with light wood floor and white walls, large window, Korean setting, Korean people where people appear, no text, no letters, no logos, no signage, photorealistic photo, natural light, 35mm",
+    "alt": "정돈된 거실",
+    "page": "index",
+    "out": "/templates/store-multi/img/w3.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/d7cd96f5-c227-4e0e-afde-17443bc754af/image-studio-d7cd96f5-c227-4e0e-afde-17443bc754af-1.png",
+    "cost": 97
+  },
+  {
+    "id": "w4",
+    "src": "https://images.unsplash.com/photo-1625585598750-3535fe40efb3?auto=format&fit=crop&w=480&h=360&q=75",
+    "ratio": "4:3",
+    "prompt": "Korean repairman on a ladder fixing a water-damaged ceiling in an apartment room, tools on drop cloth, Korean setting, Korean people where people appear, no text, no letters, no logos, no signage, photorealistic photo, natural light, 35mm",
+    "alt": "공사 중인 방",
+    "page": "index",
+    "out": "/templates/store-multi/img/w4.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/3db8a522-28ec-49d2-8df5-2f03a474db80/image-studio-3db8a522-28ec-49d2-8df5-2f03a474db80-1.png",
+    "cost": 97
+  },
+  {
+    "id": "w5",
+    "src": "https://images.unsplash.com/photo-1592106163564-ff2e75907459?auto=format&fit=crop&w=900&h=675&q=75",
+    "ratio": "4:3",
+    "prompt": "Newly finished small Korean cafe interior with wooden counter, plants and warm lighting, no people, Korean setting, Korean people where people appear, no text, no letters, no logos, no signage, photorealistic photo, natural light, 35mm",
+    "alt": "카페 내부",
+    "page": "works/",
+    "out": "/templates/store-multi/img/w5.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/aee0e20a-3b93-4a43-bd8e-e30d0ee1816d/image-studio-aee0e20a-3b93-4a43-bd8e-e30d0ee1816d-1.png",
+    "cost": 97
+  },
+  {
+    "id": "w6",
+    "src": "https://images.unsplash.com/photo-1733425844220-feab971190ff?auto=format&fit=crop&w=900&h=675&q=75",
+    "ratio": "4:3",
+    "prompt": "Calm toned renovated small bathroom with mirror and sink in a Korean officetel, Korean setting, Korean people where people appear, no text, no letters, no logos, no signage, photorealistic photo, natural light, 35mm",
+    "alt": "차분한 톤 욕실",
+    "page": "works/",
+    "out": "/templates/store-multi/img/w6.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/d2a6554e-0894-4522-ac9d-27f8bdede995/image-studio-d2a6554e-0894-4522-ac9d-27f8bdede995-1.png",
+    "cost": 97
+  },
+  {
+    "id": "contact",
+    "src": "https://images.unsplash.com/photo-1625585598750-3535fe40efb3?auto=format&fit=crop&w=900&h=675&q=75",
+    "ratio": "4:3",
+    "prompt": "Close-up of a Korean contractor taking a smartphone photo of a cracked bathroom tile for an estimate, Korean setting, Korean people where people appear, no text, no letters, no logos, no signage, photorealistic photo, natural light, 35mm",
+    "alt": "공사 중인 방",
+    "page": "contact/",
+    "out": "/templates/store-multi/img/contact.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/a625e0fc-03eb-4a77-98e4-00889005d8b1/image-studio-a625e0fc-03eb-4a77-98e4-00889005d8b1-1.png",
+    "cost": 97
+  }
+]

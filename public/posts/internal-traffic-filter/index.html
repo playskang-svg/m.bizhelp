@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>내부 트래픽 제외 방법: 내가 들어간 방문을 GA4·Clarity 통계에서 빼기 | 비즈헬프 웹솔루션</title>
+<meta name="description" content="사장님과 직원의 방문이 통계를 부풀릴 때 GA4 내부 트래픽 정의와 데이터 필터, Microsoft Clarity IP 차단으로 빼는 방법, 테스트 상태로 먼저 확인하는 순서를 정리했어요.">
+<link rel="canonical" href="https://m.bizhelp.kr/posts/internal-traffic-filter/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="비즈헬프 웹솔루션">
+<meta property="og:title" content="내부 트래픽 제외 방법: 내가 들어간 방문을 GA4·Clarity 통계에서 빼기">
+<meta property="og:description" content="사장님과 직원의 방문이 통계를 부풀릴 때 GA4 내부 트래픽 정의와 데이터 필터, Microsoft Clarity IP 차단으로 빼는 방법, 테스트 상태로 먼저 확인하는 순서를 정리했어요.">
+<meta property="og:url" content="https://m.bizhelp.kr/posts/internal-traffic-filter/">
+<meta property="og:image" content="https://m.bizhelp.kr/img/posts/internal-traffic-filter.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="비즈헬프 웹솔루션 블로그" href="https://m.bizhelp.kr/posts/rss.xml">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/posts.css?v=2">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"BlogPosting","headline":"내부 트래픽 제외 방법: 내가 들어간 방문을 GA4·Clarity 통계에서 빼기","description":"사장님과 직원의 방문이 통계를 부풀릴 때 GA4 내부 트래픽 정의와 데이터 필터, Microsoft Clarity IP 차단으로 빼는 방법, 테스트 상태로 먼저 확인하는 순서를 정리했어요.","datePublished":"2026-12-11","dateModified":"2026-12-11","image":"https://m.bizhelp.kr/img/posts/internal-traffic-filter.jpg","mainEntityOfPage":"https://m.bizhelp.kr/posts/internal-traffic-filter/","keywords":"내부 트래픽 제외, GA4 IP 제외, GA4 데이터 필터, Clarity IP 차단, 내 방문 제외","author":{"@type":"Organization","name":"비즈헬프 웹솔루션"},"publisher":{"@type":"Organization","name":"애드블스","url":"https://bizhelp.kr/"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"집이나 카페에서 접속하는 것도 빠지나요?","acceptedAnswer":{"@type":"Answer","text":"아니요. IP 기준이라 등록한 사무실 인터넷에서 들어간 방문만 빠져요. 휴대폰 데이터나 다른 장소 방문은 그대로 잡혀요."}},{"@type":"Question","name":"사무실 IP가 바뀌면 어떻게 하나요?","acceptedAnswer":{"@type":"Answer","text":"통신사 사정으로 IP가 바뀔 수 있어요. 몇 달에 한 번 '내 IP 주소'를 다시 확인해 등록값과 같은지 보세요."}},{"@type":"Question","name":"필터를 잘못 걸면 되돌릴 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"GA4 데이터 필터를 활성으로 둔 기간에 제외된 데이터는 다시 살릴 수 없어요. 그래서 테스트 상태로 먼저 확인해요."}}]}]</script>
+</head>
+<body>
+<header class="ph-top"><div class="ph-in"><a class="ph-brand" href="/"><span class="ph-mark" aria-hidden="true"></span>비즈헬프 <span>웹솔루션</span></a>
+<nav aria-label="주요 메뉴"><a href="/posts/">블로그</a><a href="/#templates">템플릿</a><a href="/#sians">업체 시안</a><a href="/#price">가격</a><a class="ph-cta" href="/#contact">상담 신청</a></nav></div></header>
+<main class="post">
+<article>
+<p class="crumb"><a href="/posts/">블로그</a> · <a href="/posts/?cat=%EB%A7%88%EC%BC%80%ED%8C%85">마케팅</a> · <time datetime="2026-12-11">2026.12.11</time></p>
+<h1>내 방문은 통계에서 빼세요</h1>
+<figure class="cover"><img src="/img/posts/internal-traffic-filter.jpg" width="1280" height="800" alt="사무실 IP 주소를 GA4와 Clarity 통계에서 제외하는 설정 설명" fetchpriority="high"></figure>
+<p class="lede">홈페이지를 고칠 때마다 수십 번 새로고침하고, 직원들이 가격표를 확인하러 들어가면 그 방문이 모두 손님처럼 집계돼요. 작은 회사일수록 이 내부 방문이 통계의 큰 몫을 차지해요. GA4와 Clarity 각각에서 내 방문을 빼는 방법을 알려 드릴게요.</p>
+
+<h2>먼저 사무실 IP를 알아 두세요</h2>
+
+<p>두 도구 모두 IP 주소로 내부 방문을 구분해요. IP는 인터넷에 연결된 기기의 주소 같은 숫자예요. 사무실 와이파이에 연결한 상태에서 GA4 설정 화면의 '내 IP 주소는 무엇인가요?' 링크나 Clarity의 'Block my current IP' 체크로 바로 확인할 수 있어요.</p>
+
+<h2>GA4: 두 단계로 나눠서 해요 (2026년 12월 기준 화면)</h2>
+
+<h3>1단계. 내부 트래픽 정의</h3>
+<ol>
+<li><b>관리 &gt; 데이터 수집 및 수정 &gt; 데이터 스트림</b>에서 웹 스트림을 눌러요.</li>
+<li><b>태그 설정 구성 &gt; 더보기 &gt; 내부 트래픽 정의</b>로 들어가 <b>만들기</b>를 눌러요.</li>
+<li>규칙 이름을 쓰고 <code>traffic_type</code> 값은 기본값 <code>internal</code>을 그대로 둬요.</li>
+<li>IP 주소 조건을 '다음과 같음'으로 두고 사무실 IP를 넣은 뒤 <b>만들기</b>를 눌러요.</li>
+</ol>
+
+<p>이 단계만으로는 아직 아무것도 빠지지 않아요. 내부 방문에 '내부'라는 표시만 붙여요.</p>
+
+<h3>2단계. 데이터 필터 켜기</h3>
+<ol>
+<li><b>관리 &gt; 데이터 수집 및 수정 &gt; 데이터 필터</b>로 들어가요.</li>
+<li><b>필터 만들기 &gt; 내부 트래픽</b>을 고르고 <b>제외</b>를 선택해요.</li>
+<li>상태를 먼저 <b>테스트</b>로 저장해요.</li>
+<li>며칠 뒤 탐색 보고서에서 '테스트 데이터 필터 이름' 측정기준으로 내 방문이 제대로 표시되는지 확인해요.</li>
+<li>맞으면 상태를 <b>활성</b>으로 바꿔요.</li>
+</ol>
+
+<div class="callout"><b>활성은 되돌릴 수 없어요.</b> Google 도움말 기준으로 활성 필터로 제외된 데이터는 처리되지 않고 나중에 복구할 수 없어요. 그래서 테스트 단계를 건너뛰지 마세요. 필터는 속성당 최대 10개까지 만들 수 있어요.</div>
+
+<h2>Clarity: IP 차단 한 번이면 돼요</h2>
+
+<ol>
+<li>Clarity 프로젝트에서 <b>Settings &gt; IP blocking</b>으로 들어가요.</li>
+<li><b>Block IP address</b>를 누르고 이름을 적어요.</li>
+<li><b>Block my current IP</b>에 체크하거나 IP를 직접 넣고 <b>Add</b>를 눌러요.</li>
+<li>약 15분 뒤부터 적용돼요.</li>
+</ol>
+
+<p>적용됐는지는 사무실에서 홈페이지를 연 뒤 브라우저 개발자 도구 콘솔을 보면 알 수 있어요. 'Data from this session isn't being collected by Microsoft Clarity…'라는 문구가 보이면 성공이에요. Clarity 자체가 처음이라면 <a href="/posts/clarity-meaning/">클라리티 소개 글</a>을 먼저 보세요.</p>
+
+<h2>IP로 안 빠지는 방문도 있어요</h2>
+
+<div class="tbl"><table>
+<thead><tr><th>상황</th><th>GA4</th><th>Clarity</th></tr></thead>
+<tbody>
+<tr><td>사무실 와이파이 PC</td><td>제외 가능</td><td>제외 가능(IPv4만)</td></tr>
+<tr><td>직원 휴대폰 데이터</td><td>IP가 자주 바뀌어 어려움</td><td>모바일은 IP가 안정적이지 않아 어려움</td></tr>
+<tr><td>VPN 사용</td><td>VPN 주소 기준</td><td>동적 IP·VPN은 지원 안 함</td></tr>
+</tbody></table></div>
+
+<p>휴대폰으로 자주 확인한다면, 확인용으로는 사무실 와이파이에 연결해 두는 습관이 가장 간단해요.</p>
+
+<h2>설치 직후에 하면 좋은 이유</h2>
+
+<p>필터는 켠 뒤부터의 데이터에만 적용돼요. 제작 기간과 오픈 첫 주처럼 내부 방문이 가장 많을 때가 바로 설치 직후예요. <a href="/posts/ga4-install/">GA4 설치</a>를 마쳤다면 같은 날 내부 트래픽 정의까지 해 두세요.</p>
+
+<h2>결론</h2>
+
+<div class="sumbox">✅ GA4는 내부 트래픽 정의 후 데이터 필터를 테스트로 확인하고 활성화, Clarity는 IP 차단에 등록하면 사장님과 직원 방문이 통계에서 빠져요.</div>
+
+<p class="cta"><a class="btn" href="/#seo-check">우리 홈페이지 무료 점검</a><a class="btn line" href="/posts/ga4-install/">GA4 설치 방법</a></p>
+
+<h2>참고 자료</h2>
+<ul class="src">
+<li><a href="https://support.google.com/analytics/answer/10104470?hl=ko" rel="noopener" target="_blank">Google 애널리틱스 고객센터: 내부 트래픽 필터링</a></li>
+<li><a href="https://learn.microsoft.com/en-us/clarity/setup-and-installation/ip-exclusion" rel="noopener" target="_blank">Microsoft Learn: Block IP addresses(Clarity)</a></li>
+</ul>
+
+<section class="faq"><h2>자주 묻는 질문</h2><details><summary>집이나 카페에서 접속하는 것도 빠지나요?</summary><p>아니요. IP 기준이라 등록한 사무실 인터넷에서 들어간 방문만 빠져요. 휴대폰 데이터나 다른 장소 방문은 그대로 잡혀요.</p></details><details><summary>사무실 IP가 바뀌면 어떻게 하나요?</summary><p>통신사 사정으로 IP가 바뀔 수 있어요. 몇 달에 한 번 '내 IP 주소'를 다시 확인해 등록값과 같은지 보세요.</p></details><details><summary>필터를 잘못 걸면 되돌릴 수 있나요?</summary><p>GA4 데이터 필터를 활성으로 둔 기간에 제외된 데이터는 다시 살릴 수 없어요. 그래서 테스트 상태로 먼저 확인해요.</p></details></section>
+<aside class="free-box"><p class="free-k">SEO 최적화 웹사이트, 무료 제작</p><p>검색에 잘 걸리게 짜인 우리 업체 소개 페이지를 무료로 먼저 만들어 보세요. 업체 정보와 사진만 넣으면 돼요.</p><a class="btn" href="/free">무료로 만들기</a></aside>
+<nav class="more" aria-label="다른 글"><h2>함께 보면 좋은 글</h2><ul><li><a href="/posts/utm-parameter/">UTM 파라미터 사용법: 블로그·인스타·광고 유입을 GA4에서 구분하는 꼬리표</a></li><li><a href="/posts/smartplace-waiting-time/">스마트플레이스 등록대기, 얼마나 걸리나: 심사 시간과 노출까지의 흐름</a></li><li><a href="/posts/smartplace-register/">네이버 스마트플레이스 등록 방법과 홈페이지 연결까지 한 번에</a></li><li><a href="/posts/small-business-homepage-support/">소상공인 홈페이지 제작 지원, 지원사업 공고 찾는 법과 원문 확인 순서</a></li></ul></nav>
+</article>
+</main>
+<footer class="ph-foot"><div class="ph-in"><p>운영 애드블스 · 대표 박서희 · 사업자등록번호 479-93-02093</p><p><a href="/terms">이용약관</a> · <a href="/privacy">개인정보처리방침</a> · <a href="https://bizhelp.kr/">bizhelp.kr</a></p></div></footer>
+</body>
+</html>

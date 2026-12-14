@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>이미지 속 글자만 있는 홈페이지, 검색과 AI가 못 읽는 문제와 고치는 법 | 비즈헬프 웹솔루션</title>
+<meta name="description" content="가격표·메뉴·공지를 이미지 안 글자로만 넣은 홈페이지가 검색과 AI 답변, 화면낭독기에서 어떤 손해를 보는지 구글 이미지 SEO 문서 기준으로 정리하고 HTML 글로 바꾸는 순서를 알려 드려요.">
+<link rel="canonical" href="https://m.bizhelp.kr/posts/text-vs-image-content/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="비즈헬프 웹솔루션">
+<meta property="og:title" content="이미지 속 글자만 있는 홈페이지, 검색과 AI가 못 읽는 문제와 고치는 법">
+<meta property="og:description" content="가격표·메뉴·공지를 이미지 안 글자로만 넣은 홈페이지가 검색과 AI 답변, 화면낭독기에서 어떤 손해를 보는지 구글 이미지 SEO 문서 기준으로 정리하고 HTML 글로 바꾸는 순서를 알려 드려요.">
+<meta property="og:url" content="https://m.bizhelp.kr/posts/text-vs-image-content/">
+<meta property="og:image" content="https://m.bizhelp.kr/img/posts/text-vs-image-content.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="비즈헬프 웹솔루션 블로그" href="https://m.bizhelp.kr/posts/rss.xml">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/posts.css?v=2">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"BlogPosting","headline":"이미지 속 글자만 있는 홈페이지, 검색과 AI가 못 읽는 문제와 고치는 법","description":"가격표·메뉴·공지를 이미지 안 글자로만 넣은 홈페이지가 검색과 AI 답변, 화면낭독기에서 어떤 손해를 보는지 구글 이미지 SEO 문서 기준으로 정리하고 HTML 글로 바꾸는 순서를 알려 드려요.","datePublished":"2026-12-11","dateModified":"2026-12-11","image":"https://m.bizhelp.kr/img/posts/text-vs-image-content.jpg","mainEntityOfPage":"https://m.bizhelp.kr/posts/text-vs-image-content/","keywords":"이미지 속 글자, 이미지 텍스트 SEO, 통이미지 홈페이지, 상세페이지 텍스트, 대체 텍스트 alt","author":{"@type":"Organization","name":"비즈헬프 웹솔루션"},"publisher":{"@type":"Organization","name":"애드블스","url":"https://bizhelp.kr/"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"대체 텍스트(alt)에 이미지 속 글을 다 적으면 되지 않나요?","acceptedAnswer":{"@type":"Answer","text":"대체 텍스트는 이미지를 짧게 설명하는 용도예요. 가격표 전체처럼 긴 내용은 본문 HTML 글로 쓰고, 이미지는 보조로 두는 게 맞아요."}},{"@type":"Question","name":"디자인 때문에 꼭 이미지로 넣어야 하는 문구는요?","acceptedAnswer":{"@type":"Answer","text":"배너 문구처럼 짧은 장식 문구는 이미지로 둘 수 있어요. 다만 같은 내용을 근처 본문이나 대체 텍스트로도 제공하세요. 웹 글꼴과 CSS로 비슷한 디자인을 내는 방법도 있어요."}},{"@type":"Question","name":"구글 렌즈처럼 이미지 글자를 읽는 기술이 있지 않나요?","acceptedAnswer":{"@type":"Answer","text":"기술이 있더라도 구글은 중요한 텍스트를 이미지에 넣지 말라고 안내해요. 모든 사용자가 읽을 수 있는 것이 아니고 번역 도구도 이미지에는 작동하지 않기 때문이에요."}}]}]</script>
+</head>
+<body>
+<header class="ph-top"><div class="ph-in"><a class="ph-brand" href="/"><span class="ph-mark" aria-hidden="true"></span>비즈헬프 <span>웹솔루션</span></a>
+<nav aria-label="주요 메뉴"><a href="/posts/">블로그</a><a href="/#templates">템플릿</a><a href="/#sians">업체 시안</a><a href="/#price">가격</a><a class="ph-cta" href="/#contact">상담 신청</a></nav></div></header>
+<main class="post">
+<article>
+<p class="crumb"><a href="/posts/">블로그</a> · <a href="/posts/?cat=%ED%99%88%ED%8E%98%EC%9D%B4%EC%A7%80">홈페이지</a>·<a href="/posts/?cat=SEO">SEO</a> · <time datetime="2026-12-11">2026.12.11</time></p>
+<h1>이미지 속 글자, 검색엔진은 못 읽어요</h1>
+<figure class="cover"><img src="/img/posts/text-vs-image-content.jpg" width="1280" height="800" alt="글자가 통째로 들어간 이미지와 같은 내용을 글로 쓴 화면 비교" fetchpriority="high"></figure>
+<p class="lede">디자이너가 만든 예쁜 가격표 이미지 한 장, 공지문 캡처 한 장으로 페이지를 채우셨나요? 보기엔 깔끔하지만 검색엔진과 AI, 그리고 눈이 불편한 방문자에게는 빈 페이지와 비슷해요. 왜 그런지와 고치는 순서를 정리했어요.</p>
+
+<h2>무엇이 문제인가</h2>
+<p>구글 이미지 SEO 문서는 <b>중요한 텍스트를 이미지 안에 넣지 말라</b>고 안내해요. 특히 페이지 제목이나 메뉴 항목 같은 중요한 요소는 더 그래요. 이유로 모든 사용자가 이미지 속 글을 이용할 수 있는 것이 아니고, 페이지 번역 도구도 이미지에는 작동하지 않는다는 점을 들어요.</p>
+<div class="tbl"><table>
+<thead><tr><th>누가</th><th>이미지 속 글자만 있을 때</th></tr></thead>
+<tbody>
+<tr><td>검색엔진</td><td>페이지에 어떤 내용이 있는지 글로 파악하기 어려움</td></tr>
+<tr><td>AI 검색</td><td>답변 근거로 인용할 글이 없음</td></tr>
+<tr><td>화면낭독기 사용자</td><td>대체 텍스트가 없으면 내용을 알 수 없음</td></tr>
+<tr><td>휴대폰 사용자</td><td>작은 글자를 확대해야 하고, 복사·번역이 안 됨</td></tr>
+</tbody></table></div>
+<p>구글은 생성형 AI 기능도 검색 색인의 페이지 내용을 근거로 답을 만든다고 설명해요. 가격과 조건이 이미지 속에만 있으면 그 정보가 AI 답변에 쓰이기 어려워요.</p>
+
+<h2>우리 홈페이지 확인하기</h2>
+<ol>
+<li>페이지에서 마우스로 글자를 드래그해 봐요. 선택되지 않으면 이미지예요.</li>
+<li>휴대폰 브라우저의 번역 기능을 켜 봐요. 번역되지 않는 부분이 이미지 속 글자예요.</li>
+<li>서치콘솔 <b>URL 검사</b> → <b>크롤링된 페이지 보기</b>에서 HTML에 가격·연락처 글이 들어 있는지 찾아봐요. 방법은 <a href="/posts/url-inspection-tool/">URL 검사 도구</a> 글에 있어요.</li>
+</ol>
+
+<h2>글로 바꾸는 순서</h2>
+<ol>
+<li><b>꼭 글이어야 할 것부터</b> · 가격, 영업시간, 주소·전화, 서비스 목록, 공지 내용, FAQ.</li>
+<li><b>표는 HTML 표로</b> · 가격표는 표로 만들면 휴대폰에서도 읽기 좋아요.</li>
+<li><b>이미지는 보조로</b> · 디자인 이미지는 남기되 같은 내용을 근처 본문에 글로 적어요.</li>
+<li><b>대체 텍스트 쓰기</b> · 남은 이미지에는 무엇을 보여 주는지 짧게 설명하는 alt를 달아요. 웹 접근성 지침의 '적절한 대체 텍스트 제공' 항목과도 같은 이야기예요. 자세한 점검은 <a href="/posts/web-accessibility-check/">웹 접근성 점검</a> 글에 있어요.</li>
+</ol>
+
+<h2>쇼핑몰 상세페이지라면</h2>
+<p>상세페이지를 통이미지 한 장으로 올리는 경우가 많아요. 전부 바꾸기 어렵다면 최소한 상품명, 핵심 사양, 가격·배송 조건, 주의사항은 이미지 위나 아래에 글로 따로 적어 두세요. 통이미지는 용량도 커서 휴대폰에서 느려지기 쉬워요. 이미지 용량 줄이는 법은 <a href="/posts/webp-meaning/">WebP 뜻</a>에 있어요.</p>
+
+<h2>결론</h2>
+<div class="sumbox">✅ 가격·연락처·공지 같은 중요한 정보는 이미지 속 글자가 아니라 HTML 글로 쓰세요. 이미지는 보조로 남기고 대체 텍스트를 달면 검색, AI, 방문자 모두 읽을 수 있어요.</div>
+
+<p class="cta"><a class="btn" href="/#seo-check">우리 홈페이지 무료 점검</a><a class="btn line" href="/posts/web-accessibility-check/">웹 접근성 점검 보기</a></p>
+
+<h2>참고 자료</h2>
+<ul class="src">
+<li><a href="https://developers.google.com/search/docs/appearance/google-images?hl=ko" rel="noopener" target="_blank">Google 검색 센터: 이미지 SEO 권장사항</a></li>
+<li><a href="https://developers.google.com/search/docs/fundamentals/ai-optimization-guide?hl=ko" rel="noopener" target="_blank">Google 검색 센터: 생성형 AI 기능에 맞게 웹사이트 최적화하기</a></li>
+<li><a href="https://nia-a11y.github.io/kwcag22tech/" rel="noopener" target="_blank">한국형 웹 콘텐츠 접근성 지침 2.2 기술 문서</a></li>
+</ul>
+
+<section class="faq"><h2>자주 묻는 질문</h2><details><summary>대체 텍스트(alt)에 이미지 속 글을 다 적으면 되지 않나요?</summary><p>대체 텍스트는 이미지를 짧게 설명하는 용도예요. 가격표 전체처럼 긴 내용은 본문 HTML 글로 쓰고, 이미지는 보조로 두는 게 맞아요.</p></details><details><summary>디자인 때문에 꼭 이미지로 넣어야 하는 문구는요?</summary><p>배너 문구처럼 짧은 장식 문구는 이미지로 둘 수 있어요. 다만 같은 내용을 근처 본문이나 대체 텍스트로도 제공하세요. 웹 글꼴과 CSS로 비슷한 디자인을 내는 방법도 있어요.</p></details><details><summary>구글 렌즈처럼 이미지 글자를 읽는 기술이 있지 않나요?</summary><p>기술이 있더라도 구글은 중요한 텍스트를 이미지에 넣지 말라고 안내해요. 모든 사용자가 읽을 수 있는 것이 아니고 번역 도구도 이미지에는 작동하지 않기 때문이에요.</p></details></section>
+<aside class="free-box"><p class="free-k">SEO 최적화 웹사이트, 무료 제작</p><p>검색에 잘 걸리게 짜인 우리 업체 소개 페이지를 무료로 먼저 만들어 보세요. 업체 정보와 사진만 넣으면 돼요.</p><a class="btn" href="/free">무료로 만들기</a></aside>
+<nav class="more" aria-label="다른 글"><h2>함께 보면 좋은 글</h2><ul><li><a href="/posts/naver-site-not-showing/">홈페이지 네이버 노출이 안 될 때: 우리 사이트가 네이버에 안 나오는 이유 점검 순서</a></li><li><a href="/posts/naver-search-advisor-sitemap/">서치어드바이저 사이트맵 제출 방법: 사이트맵과 RSS 둘 다 내야 할까?</a></li><li><a href="/posts/naver-search-advisor-report/">네이버 서치어드바이저 보는 법: 노출·클릭 리포트와 수집 현황, 숫자 읽는 순서</a></li><li><a href="/posts/naver-search-advisor-register/">네이버 서치어드바이저 등록 따라하기: 사이트 등록과 소유확인이 실패할 때 확인할 것</a></li></ul></nav>
+</article>
+</main>
+<footer class="ph-foot"><div class="ph-in"><p>운영 애드블스 · 대표 박서희 · 사업자등록번호 479-93-02093</p><p><a href="/terms">이용약관</a> · <a href="/privacy">개인정보처리방침</a> · <a href="https://bizhelp.kr/">bizhelp.kr</a></p></div></footer>
+</body>
+</html>

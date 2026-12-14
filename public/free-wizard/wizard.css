@@ -257,3 +257,36 @@ button.wide{width:100%;margin-top:12px}
 @media (prefers-reduced-motion:reduce){.g-svg *{animation:none !important}}
 .foot button{white-space:nowrap}
 @media (max-width:420px){.foot .ghost,.foot .skip{padding-left:12px;padding-right:12px}}
+
+.tp.locked img{filter:grayscale(.55) brightness(.8)}.tp.locked{cursor:not-allowed}.tpl-lock{position:absolute;top:6px;left:6px;background:#18191b;color:#ffd24d;font-size:11px;font-weight:700;border-radius:6px;padding:2px 7px}.tpw.pro .tp{border-color:#e8c45a}.tpk{display:block;font-style:normal;font-size:11px;color:var(--muted);margin-top:2px}.tpl-h{margin:18px 0 6px;font-size:15px}.tpl-h small{font-weight:400;color:var(--muted);font-size:12px}
+
+/* 템플릿 고르기: 무료·유료를 섞은 가로 넘김 줄, 번호(F/P) 배지 */
+.tpstrip{position:relative;margin:0 -4px}
+.tpstrip .tpls{display:grid;grid-auto-flow:column;grid-auto-columns:min(46%,180px);grid-template-columns:none;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:4px;padding:4px 4px 10px;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+.tpstrip .tpw{scroll-snap-align:start}
+.tps-b{position:absolute;top:38%;z-index:3;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:20px;line-height:1;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.tps-b.prev{left:-6px}.tps-b.next{right:-6px}
+@media (hover:none){.tps-b{display:none}}
+.tpc{position:absolute;top:6px;left:6px;z-index:2;background:#fff;color:#18191b;font:700 11px/1 ui-monospace,Menlo,monospace;border:1px solid #18191b;border-radius:4px;padding:3px 5px}
+.tpc.p{background:#18191b;color:#ffd24d}
+.tpw.pro .tpl-lock{top:30px;left:6px}
+.tp.locked img{filter:none}.tp.locked{cursor:pointer}
+.tp .tpl-lock{display:inline-flex;align-items:center;gap:4px}
+.tpl-pick{margin:0 0 8px;font-size:14px}.tpl-pick b{font-family:ui-monospace,Menlo,monospace}
+.adds{display:grid;gap:8px;margin:14px 0 4px}.adds-h{margin:0 0 2px;font-weight:700}.adds-h small{display:block;font-weight:400;font-size:13px;color:var(--muted)}.ad{display:flex;align-items:center;gap:12px;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff}.ad>div{flex:1;min-width:0}.ad b{display:block;font-size:15px}.ad small{font-size:13px;color:var(--muted)}.stp{display:inline-flex;align-items:center;border:1.5px solid var(--line);border-radius:999px;flex:none}.stp button{width:36px;height:36px;border:0;background:none;font-size:19px;cursor:pointer;color:var(--ink)}.stp button:disabled{opacity:.3;cursor:default}.stp output{min-width:26px;text-align:center;font-weight:800}.ad .tg{flex:none;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font:inherit;font-size:14px;font-weight:700;cursor:pointer}.ad .tg[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}.ad .auto{flex:none;font-size:14px;font-weight:700;color:var(--ok)}
+
+.tpw.pro .tpl-lock{top:6px;left:6px;width:30px;height:30px;padding:0;display:grid;place-items:center;color:#fff}
+.tpw.pro .tp:not(.locked){border-color:inherit}
+
+/* 추천 문구 콤보박스 · SNS 아이콘 · 무료 표시 · 연락처 요약 */
+.sug-sel{width:100%;margin:0 0 8px;padding:11px 12px;border:1.5px dashed var(--btn,#d23f0a);border-radius:10px;background:var(--tint,#fff6f1);font-size:15px;font-weight:600;color:var(--ink,#222);cursor:pointer}
+.sns{display:grid;gap:8px}
+.sns-r{display:grid;grid-template-columns:28px 92px 1fr;align-items:center;gap:8px;margin:0}
+.sns-i{display:flex}
+.sns-l{font-size:14px;font-weight:700}
+.sns-r input{width:100%}
+@media (max-width:520px){.sns-r{grid-template-columns:28px 1fr}.sns-r input{grid-column:1/-1}}
+.free-tag{display:inline-block;margin-left:6px;padding:2px 8px;border-radius:999px;background:#e7f7ee;color:#0b7a3e;font-size:12px;font-weight:800;vertical-align:middle}
+.me-box{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;background:#f6f7f9;border-radius:12px;padding:12px 14px;margin:0 0 12px}
+.me-box span{font-size:13px;color:var(--muted,#666);width:100%}
+.hr select{padding:8px;font-size:15px;min-width:0}

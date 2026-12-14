@@ -1,0 +1,65 @@
+<!--{
+"slug": "ssl-certificate-name-mismatch",
+"title": "인증서 이름 불일치, NET::ERR_CERT_COMMON_NAME_INVALID 오류 원인과 해결",
+"h1": "인증서 이름 불일치 오류, 왜 생길까?",
+"desc": "인증서 이름 불일치(ERR_CERT_COMMON_NAME_INVALID) 오류는 인증서에 지금 접속한 주소가 없을 때 생겨요. www 누락, 하위 주소, 호스팅 기본 인증서 등 원인별 확인법과 해결 순서를 정리했어요.",
+"keywords": ["인증서 이름 불일치", "ERR_CERT_COMMON_NAME_INVALID", "NET::ERR_CERT_COMMON_NAME_INVALID", "ssl 도메인 불일치", "www 인증서 오류"],
+"cats": ["홈페이지"],
+"date": "2026-12-11",
+"cover": "/img/posts/ssl-certificate-name-mismatch.jpg",
+"coverAlt": "인증서에 적힌 도메인 이름과 주소창 도메인이 서로 다른 모습을 비교한 그림",
+"coverText": "인증서 이름 불일치\n원인과 해결",
+"faq": [["www 없는 주소는 안 쓰니까 그냥 둬도 되나요?", "방문자가 직접 www를 빼고 입력하거나, 예전 링크가 그 주소로 걸려 있을 수 있어요. 인증서에 함께 넣고 대표 주소로 리디렉션하는 게 안전해요."], ["와일드카드 인증서면 모든 주소가 되나요?", "*.회사도메인 와일드카드는 한 단계 하위 주소만 담아요. 회사도메인 자체나 두 단계 아래 주소는 따로 넣어야 하는 경우가 있어요."], ["오류가 난 주소를 아예 안 쓰려면요?", "DNS에서 그 주소의 연결을 지우면 접속 자체가 안 돼요. 다만 예전 명함이나 링크가 그 주소를 쓰고 있지 않은지 먼저 확인하세요."]]
+}-->
+<p class="lede">우리 홈페이지인데 어떤 주소로 들어가면 정상이고, 다른 주소로 들어가면 "연결이 비공개로 설정되어 있지 않습니다"와 함께 <code>NET::ERR_CERT_COMMON_NAME_INVALID</code>가 뜬다면 인증서 이름 불일치예요. 인증서에 적힌 이름과 지금 접속한 주소가 다르다는 뜻이에요.</p>
+
+<h2>왜 '이름'이 중요할까요</h2>
+<p>인증서는 "이 주소들을 위한 신분증"이에요. 인증서 안의 '주체 대체 이름(SAN)' 항목에 담긴 도메인에서만 유효해요.</p>
+<p>브라우저는 접속한 주소가 그 목록에 있는지 확인하고, 없으면 가짜 서버일 수 있다고 보고 접속을 멈춰요. 크롬 도움말도 이 코드를 인증서·비공개 연결 오류로 분류해요.</p>
+
+<h2>흔한 원인 다섯 가지</h2>
+<div class="tbl"><table>
+<thead><tr><th>상황</th><th>예시</th><th>해결</th></tr></thead>
+<tbody>
+<tr><td>www 누락</td><td>인증서에는 회사도메인만, 접속은 www.회사도메인</td><td>두 이름을 함께 담아 재발급</td></tr>
+<tr><td>하위 주소 추가</td><td>shop.회사도메인을 새로 만들고 인증서 없음</td><td>하위 주소용 인증서 추가 또는 와일드카드</td></tr>
+<tr><td>도메인 변경</td><td>새 도메인으로 바꿨는데 예전 도메인 인증서 남음</td><td>새 도메인으로 발급</td></tr>
+<tr><td>호스팅 기본 인증서</td><td>공유 호스팅 서버의 기본 이름 인증서가 보임</td><td>호스팅 관리 화면에서 우리 도메인 SSL 적용</td></tr>
+<tr><td>CDN·빌더 연결 미완료</td><td>도메인을 연결했지만 서비스 쪽 인증서 발급 대기</td><td>서비스 관리 화면에서 도메인·SSL 상태 확인</td></tr>
+</tbody></table></div>
+
+<h2>확인하는 순서</h2>
+<ol>
+<li>오류가 난 주소를 정확히 적어요. www 유무, 하위 주소까지요.</li>
+<li>오류 화면에서 '고급'을 누르면 인증서가 어떤 도메인용인지 안내가 나오는 경우가 있어요. 읽기만 하고 들어가지는 마세요.</li>
+<li>정상으로 열리는 주소에서 주소창 아이콘을 누르고 인증서를 열어요.</li>
+<li>인증서의 발급 대상과 주체 대체 이름 목록에 오류 난 주소가 있는지 비교해요.</li>
+<li>목록에 없으면 이름 불일치가 맞아요.</li>
+</ol>
+
+<h2>해결 순서</h2>
+<ol>
+<li><b>필요한 이름 목록 만들기</b> · 회사도메인, www.회사도메인, 실제로 쓰는 하위 주소를 모두 적어요.</li>
+<li><b>인증서 재발급</b> · 목록 전체를 담아 다시 발급해요. Let's Encrypt도 한 인증서에 여러 이름을 담을 수 있어요. 와일드카드는 DNS 기록으로 확인하는 방식(DNS-01)으로만 발급돼요.</li>
+<li><b>설치 후 확인</b> · 목록의 모든 주소를 하나씩 열어 봐요.</li>
+<li><b>대표 주소로 모으기</b> · 쓰지 않는 주소는 대표 주소로 301 리디렉션해요. 방법은 <a href="/posts/https-redirect-www/">www·http 주소 하나로 모으기</a>를 보세요.</li>
+</ol>
+
+<h2>헷갈리기 쉬운 점</h2>
+<ul>
+<li><b>리디렉션만으로는 해결이 안 돼요.</b> 브라우저는 리디렉션 전에 인증서부터 검사해요. 그래서 넘겨 보낼 주소에도 맞는 인증서가 있어야 해요.</li>
+<li><b>'일반 이름(CN)'만 보면 틀릴 수 있어요.</b> 요즘 브라우저는 주체 대체 이름 목록을 기준으로 판단해요.</li>
+</ul>
+<p>인증서 종류와 발급 절차는 <a href="/posts/ssl-certificate-issue/">SSL 인증서 발급 글</a>에 정리했어요.</p>
+
+<h2>결론</h2>
+<div class="sumbox">✅ 인증서 이름 불일치는 인증서에 접속 주소가 빠진 문제예요. 쓰는 주소를 모두 담아 재발급하고, 안 쓰는 주소는 대표 주소로 리디렉션하세요.</div>
+
+<p class="cta"><a class="btn" href="/#seo-check">우리 홈페이지 무료 점검</a><a class="btn line" href="/posts/connection-not-private-site-owner/">다른 인증서 오류도 보기</a></p>
+
+<h2>참고 자료</h2>
+<ul class="src">
+<li><a href="https://support.google.com/chrome/answer/95669?hl=ko" rel="noopener" target="_blank">Chrome 고객센터: 일반적인 오류 메시지 관련 도움말</a></li>
+<li><a href="https://letsencrypt.org/docs/faq/" rel="noopener" target="_blank">Let's Encrypt FAQ</a></li>
+<li><a href="https://web.dev/articles/enable-https" rel="noopener" target="_blank">web.dev: Enable HTTPS on your servers</a></li>
+</ul>

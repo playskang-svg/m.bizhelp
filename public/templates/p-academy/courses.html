@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,follow">
+<title>과정·시간표 | 다온 수학·입시학원 프리미엄 템플릿 · 비즈헬프</title>
+<meta name="description" content="학년별 커리큘럼 흐름, 주간 시간표, 교습비를 정리한 학원 과정 페이지 예시">
+<meta name="theme-color" content="#0b1533">
+<meta property="og:type" content="website">
+<meta property="og:title" content="과정·시간표 | 입시·수학 학원 프리미엄 템플릿 · 비즈헬프">
+<meta property="og:description" content="학년별 커리큘럼 흐름, 주간 시간표, 교습비를 정리한 학원 과정 페이지 예시">
+<meta property="og:url" content="https://m.bizhelp.kr/templates/p-academy/courses.html">
+<meta property="og:image" content="https://m.bizhelp.kr/img/shots/p-academy-og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="style.css">
+<style>
+.jump{display:flex;gap:8px;flex-wrap:wrap;margin-top:24px}
+.jump a{padding:10px 16px;border-radius:10px;background:rgba(255,255,255,.1);text-decoration:none;font-weight:700;font-size:14px}
+.jump a:hover{background:var(--ac)}
+.course{display:grid;gap:30px;padding:70px 0;border-bottom:1px solid var(--line)}
+@media(min-width:960px){.course{grid-template-columns:340px 1fr}}
+.course .meta{position:relative}
+@media(min-width:960px){.course .meta>div{position:sticky;top:100px}}
+.course .g{font-weight:800;color:var(--ac);font-size:14px}
+.course h2{font-size:clamp(28px,3.6vw,40px);margin-top:6px}
+.course .meta p{color:var(--sub);margin-top:12px}
+.course dl{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;margin:20px 0 0;font-size:15px}
+.course dt{font-weight:800}.course dd{margin:0;color:var(--sub)}
+.tl{list-style:none;margin:0;padding:0;position:relative}
+.tl::before{content:"";position:absolute;left:19px;top:8px;bottom:8px;width:2px;background:var(--line)}
+.tl li{position:relative;padding:0 0 28px 60px}
+.tl li::before{content:attr(data-m);position:absolute;left:0;top:0;width:40px;height:40px;border-radius:12px;background:#fff;border:2px solid var(--ink);display:grid;place-items:center;font-size:12px;font-weight:900}
+.tl li.now::before{background:var(--ac);border-color:var(--ac);color:#fff}
+.tl h3{font-size:19px;padding-top:6px}
+.tl p{color:var(--sub);font-size:15px;margin-top:4px}
+.tt td{font-size:14px}
+.tt td b{display:block}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">본문 바로가기</a>
+<header class="hd">
+  <div class="wrap">
+    <a class="logo" href="index.html"><i aria-hidden="true">∑</i>다온 수학·입시</a>
+    <nav aria-label="주요 메뉴"><ul class="gnb"><li><a href="index.html">홈</a></li><li><a href="courses.html" aria-current="page">과정·시간표</a></li><li><a href="teachers.html">강사·관리</a></li><li><a href="contact.html">상담·오시는 길</a></li></ul></nav>
+    <a class="btn btn-a cta-d" href="contact.html">입학 상담 예약</a>
+    <button class="mbtn" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="drawer"><span></span></button>
+  </div>
+</header>
+<nav class="drawer" id="drawer" hidden aria-label="모바일 메뉴"><a href="index.html">홈</a><a href="courses.html" aria-current="page">과정·시간표</a><a href="teachers.html">강사·관리</a><a href="contact.html">상담·오시는 길</a></nav>
+
+<main id="main">
+<section class="phero">
+  <div class="wrap">
+    <p class="crumb"><a href="index.html">홈</a> / 과정·시간표</p>
+    <h1>학년별 과정과 시간표</h1>
+    <p>반마다 한 해의 흐름을 먼저 보여 드립니다. 지금 시점은 주황색으로 표시돼요.</p>
+    <div class="jump"><a href="#mid">중등</a><a href="#high">고1~고2</a><a href="#exam">고3·N수</a><a href="#time">주간 시간표</a><a href="#fee">교습비</a></div>
+  </div>
+</section>
+
+<div class="wrap">
+  <section class="course" id="mid">
+    <div class="meta"><div>
+      <p class="g">중1~중3</p><h2>내신·선행 기초반</h2>
+      <p>학교 진도 + 한 학기 선행. 개념을 말로 설명할 수 있을 때까지 다룹니다.</p>
+      <dl><dt>정원</dt><dd>12명</dd><dt>수업</dt><dd>주 2회 · 120분</dd><dt>클리닉</dt><dd>주 1회 20분</dd></dl>
+    </div></div>
+    <ol class="tl">
+      <li data-m="1~2"><h3>겨울 방학 · 다음 학년 1학기 선행</h3><p>새 학년 첫 단원을 미리 끝내고, 기초 연산을 점검합니다.</p></li>
+      <li data-m="3~4"><h3>1학기 중간고사 대비</h3><p>학교별 기출을 분석해 서술형 답안 쓰기를 연습합니다.</p></li>
+      <li data-m="5~6"><h3>1학기 기말고사 대비</h3><p>단원 종합 문제와 실수 유형 정리.</p></li>
+      <li data-m="7~8"><h3>여름 방학 · 2학기 선행</h3><p>함수 단원 집중. 그래프를 그려 보며 이해합니다.</p></li>
+      <li data-m="9~12"><h3>2학기 내신과 학년 정리</h3><p>한 해 오답 노트를 묶어 다음 학년 준비로 연결해요.</p></li>
+    </ol>
+  </section>
+
+  <section class="course" id="high">
+    <div class="meta"><div>
+      <p class="g">고1~고2</p><h2>내신·수능 병행반</h2>
+      <p>내신 4주 전부터는 학교별 대비, 그 외 기간에는 수능 개념과 유형을 쌓습니다.</p>
+      <dl><dt>정원</dt><dd>10명</dd><dt>수업</dt><dd>주 2회 · 150분</dd><dt>클리닉</dt><dd>주 1회 30분</dd></dl>
+    </div></div>
+    <ol class="tl">
+      <li data-m="1~2"><h3>겨울 방학 · 공통수학·수학Ⅰ 개념</h3><p>학년별 핵심 단원 개념 완성과 기본 유형.</p></li>
+      <li data-m="3~6"><h3>1학기 내신 집중</h3><p>학교별 반 편성, 기출 변형 문제와 서술형 대비.</p></li>
+      <li data-m="7~8"><h3>여름 방학 · 수능형 문제 훈련</h3><p>모의고사 3점·4점 문항 접근법.</p></li>
+      <li data-m="9~12"><h3>2학기 내신과 겨울 준비</h3><p>내신 마무리 후 다음 학년 선택 과목 진입.</p></li>
+    </ol>
+  </section>
+
+  <section class="course" id="exam">
+    <div class="meta"><div>
+      <p class="g">고3·N수</p><h2>수능 실전반</h2>
+      <p>매주 실전 모의고사와 해설 수업. 시간 배분과 문항 선택 전략을 몸에 익힙니다.</p>
+      <dl><dt>정원</dt><dd>12명</dd><dt>수업</dt><dd>주 3회 · 150분</dd><dt>모의고사</dt><dd>매주 토요일</dd></dl>
+    </div></div>
+    <ol class="tl">
+      <li data-m="1~3"><h3>개념 재정리와 기출 분석</h3><p>최근 기출을 단원별로 다시 묶어 빈 곳을 찾습니다.</p></li>
+      <li data-m="4~6"><h3>유형 완성 · 6월 모의평가 대비</h3><p>단원별 고난도 문항과 오답 클리닉.</p></li>
+      <li data-m="7~9"><h3>실전 훈련 · 9월 모의평가 대비</h3><p>주 1회 실전 모의고사, 시간 배분 점검.</p></li>
+      <li data-m="10~11"><h3>최종 점검</h3><p>개인별 약점 단원 보충과 마무리 모의고사.</p></li>
+    </ol>
+  </section>
+</div>
+
+<section class="sec" id="time">
+  <div class="wrap">
+    <p class="eyebrow">TIMETABLE</p>
+    <h2 class="h2">주간 시간표</h2>
+    <p class="sub">오늘 요일 열이 주황색으로 표시돼요. 시간과 반은 예시입니다.</p>
+    <div class="tbl">
+      <table class="tt">
+        <thead><tr><th scope="col">시간</th><th scope="col" data-d="1">월</th><th scope="col" data-d="2">화</th><th scope="col" data-d="3">수</th><th scope="col" data-d="4">목</th><th scope="col" data-d="5">금</th><th scope="col" data-d="6">토</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">16:00~18:00</th><td data-d="1"><b>중1 기초</b><span class="chip">개념</span></td><td data-d="2"><b>중2 기초</b><span class="chip">개념</span></td><td data-d="3"><b>중1 기초</b><span class="chip">유형</span></td><td data-d="4"><b>중2 기초</b><span class="chip">유형</span></td><td data-d="5"><span class="chip o">오답 클리닉</span></td><td data-d="6"><b>중등 주간 테스트</b></td></tr>
+          <tr><th scope="row">18:30~21:00</th><td data-d="1"><b>고1 병행</b><span class="chip">개념</span></td><td data-d="2"><b>고2 병행</b><span class="chip">개념</span></td><td data-d="3"><b>고1 병행</b><span class="chip">유형</span></td><td data-d="4"><b>고2 병행</b><span class="chip">유형</span></td><td data-d="5"><span class="chip o">오답 클리닉</span></td><td data-d="6"><b>고3 실전 모의고사</b><span class="chip o">10:00~</span></td></tr>
+          <tr><th scope="row">21:00~22:00</th><td data-d="1"><b>고3 실전</b></td><td data-d="2"><span class="chip">자습·질문</span></td><td data-d="3"><b>고3 실전</b></td><td data-d="4"><span class="chip">자습·질문</span></td><td data-d="5"><b>고3 실전</b></td><td data-d="6">-</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="fine">교습 시간은 시·도 조례의 학원 교습시간 제한을 따릅니다.</p>
+  </div>
+</section>
+
+<section class="sec alt" id="fee">
+  <div class="wrap">
+    <p class="eyebrow">TUITION</p>
+    <h2 class="h2">교습비</h2>
+    <div class="tbl">
+      <table>
+        <thead><tr><th scope="col">과정</th><th scope="col">수업</th><th scope="col">교습비(월)</th><th scope="col">기타경비</th></tr></thead>
+        <tbody>
+          <tr><td>중등 내신·선행 기초반</td><td>주 2회 · 120분</td><td>[000,000원]</td><td>교재비 [금액]</td></tr>
+          <tr><td>고1~고2 내신·수능 병행반</td><td>주 2회 · 150분</td><td>[000,000원]</td><td>교재비 [금액]</td></tr>
+          <tr><td>고3·N수 수능 실전반</td><td>주 3회 · 150분</td><td>[000,000원]</td><td>모의고사비 [금액]</td></tr>
+          <tr><td>방학 특강</td><td>4주 집중</td><td>[000,000원]</td><td>교재비 [금액]</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="fine">금액은 예시입니다. 실제 운영 시 교육지원청에 등록한 교습비와 기타경비를 그대로 표시하고, 환불은 학원법 시행령 기준을 따릅니다.</p>
+  </div>
+</section>
+
+<section class="wrap" style="margin-top:96px">
+  <div class="band">
+    <div><h2>어느 반이 맞는지 모르겠다면</h2><p>무료 진단 테스트 결과로 반과 시작 시기를 추천해 드려요.</p></div>
+    <a class="btn btn-w" href="contact.html">진단 테스트 예약</a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><b>다온 수학·입시학원</b><p>학원 등록번호 [제0000호] | 교습과목 [수학] | 대표 [이름]<br>사업자등록번호 [000-00-00000] | 주소 [주소] | 전화 [전화번호]</p></div>
+    <ul><li><a href="courses.html">과정·시간표</a></li><li><a href="courses.html#fee">교습비</a></li><li><a href="teachers.html">강사·관리</a></li></ul>
+    <ul><li><a href="contact.html">상담 예약</a></li><li><a href="contact.html#faq">자주 묻는 질문</a></li><li>화면 속 이름과 수치는 예시입니다.</li></ul>
+  </div>
+</footer>
+<script src="app.js" defer></script>
+<script>
+(function(){var m=new Date().getMonth()+1;document.querySelectorAll('.tl li').forEach(function(li){var r=li.dataset.m.split('~').map(Number);if(m>=r[0]&&m<=(r[1]||r[0]))li.classList.add('now')})})();
+</script>
+<script src="/assets/preview-bar.js" data-slug="p-academy" data-name="입시·수학 학원 (프리미엄·여러 페이지)" defer></script>
+</body>
+</html>

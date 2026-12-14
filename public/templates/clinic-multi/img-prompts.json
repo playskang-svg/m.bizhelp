@@ -1,0 +1,92 @@
+[
+  {
+    "id": "hero",
+    "src": "https://images.unsplash.com/photo-1666214280557-f1b5022eb634?auto=format&fit=crop&w=1600&h=1000&q=70",
+    "ratio": "4:5",
+    "prompt": "Bright, clean waiting room of a small neighborhood internal medicine clinic in Seoul, Korea, light wood and white interior, green plants, comfortable chairs, reception desk in background, calm and warm atmosphere, photorealistic, soft natural light, no text, no logos, no watermark",
+    "alt": "밝고 깨끗한 의원 대기실",
+    "out": "/templates/clinic-multi/img/hero.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/0af4823a-c054-4a86-9a81-27aa3af6f054/image-studio-0af4823a-c054-4a86-9a81-27aa3af6f054-1.png",
+    "cost": 97
+  },
+  {
+    "id": "lobby",
+    "src": "https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=1400&h=700&q=70",
+    "ratio": "1:1",
+    "prompt": "Corridor of a modern Korean clinic with soft daylight, white walls and wood accents, treatment room doors, calm, photorealistic, soft natural light, no text, no logos, no watermark",
+    "alt": "의원 복도",
+    "out": "/templates/clinic-multi/img/lobby.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/d93a8ffe-5805-4fd4-8bca-bda8ba61b592/image-studio-d93a8ffe-5805-4fd4-8bca-bda8ba61b592-1.png",
+    "cost": 119
+  },
+  {
+    "id": "doc",
+    "src": "https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=900&h=1100&q=70",
+    "ratio": "4:5",
+    "prompt": "Friendly Korean male internal medicine doctor in his 40s wearing a white coat and stethoscope, standing in a bright Korean clinic consultation room, warm smile, waist-up portrait, photorealistic, soft natural light, no text, no logos, no watermark",
+    "alt": "대표원장 사진",
+    "out": "/templates/clinic-multi/img/doc.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/4687bb67-a11c-4cfc-8a17-034f66a82624/image-studio-4687bb67-a11c-4cfc-8a17-034f66a82624-1.png",
+    "cost": 97
+  },
+  {
+    "id": "doc2",
+    "src": "https://images.unsplash.com/photo-1559757148-5c350d0d3c56?auto=format&fit=crop&w=900&h=1100&q=70",
+    "ratio": "4:5",
+    "prompt": "Kind Korean female family medicine doctor in her 30s in a white coat, talking with an elderly Korean patient in a bright clinic room, waist-up, photorealistic, soft natural light, no text, no logos, no watermark",
+    "alt": "진료원장 사진",
+    "out": "/templates/clinic-multi/img/doc2.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/f2a4cb66-0b06-49ab-be7e-6eaa5c1b53d9/image-studio-f2a4cb66-0b06-49ab-be7e-6eaa5c1b53d9-1.png",
+    "cost": 97
+  },
+  {
+    "id": "exam",
+    "src": "https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?auto=format&fit=crop&w=900&h=640&q=70",
+    "ratio": "1:1",
+    "prompt": "Clean examination room of a Korean neighborhood clinic, examination bed, blood pressure monitor, organized medical cabinet, soft daylight, photorealistic, soft natural light, no text, no logos, no watermark",
+    "alt": "깨끗한 진료실",
+    "out": "/templates/clinic-multi/img/exam.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/683f7ae9-4ab7-4c75-aa4d-f36a43c93501/image-studio-683f7ae9-4ab7-4c75-aa4d-f36a43c93501-1.png",
+    "cost": 119
+  },
+  {
+    "id": "tablet",
+    "src": "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=900&h=640&q=70",
+    "ratio": "4:3",
+    "prompt": "Korean doctor explaining blood test results on a tablet to a middle-aged Korean patient across a desk in a clinic, reassuring mood, photorealistic, soft natural light, no text, no logos, no watermark",
+    "alt": "검사 결과를 설명하는 의사",
+    "out": "/templates/clinic-multi/img/tablet.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/98faacb8-72da-4551-9c9b-a8bb5f4e0e29/image-studio-98faacb8-72da-4551-9c9b-a8bb5f4e0e29-1.png",
+    "cost": 97
+  },
+  {
+    "id": "steth",
+    "src": "https://images.unsplash.com/photo-1584515933487-779824d29309?auto=format&fit=crop&w=900&h=640&q=70",
+    "ratio": "4:3",
+    "prompt": "Close-up of a Korean doctor listening to a patient chest with a stethoscope in a clinic, gentle light, hands and stethoscope focus, photorealistic, soft natural light, no text, no logos, no watermark",
+    "alt": "청진기로 진찰하는 모습",
+    "out": "/templates/clinic-multi/img/steth.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/2bb98778-1965-4240-b684-81f35445c0b0/image-studio-2bb98778-1965-4240-b684-81f35445c0b0-1.png",
+    "cost": 97
+  },
+  {
+    "id": "room",
+    "src": "https://images.unsplash.com/photo-1538108149393-fbbd81895907?auto=format&fit=crop&w=900&h=640&q=70",
+    "ratio": "4:3",
+    "prompt": "Clean modern endoscopy room in a Korean clinic, patient bed, monitor, medical equipment neatly arranged, calm blue-green tones, photorealistic, soft natural light, no text, no logos, no watermark",
+    "alt": "내시경 검사실",
+    "out": "/templates/clinic-multi/img/room.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/b18a77e1-096f-4f51-ae32-674c32094811/image-studio-b18a77e1-096f-4f51-ae32-674c32094811-1.png",
+    "cost": 97
+  },
+  {
+    "id": "check",
+    "src": "https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=900&h=640&q=70",
+    "ratio": "4:3",
+    "prompt": "Korean nurse in scrubs guiding a smiling Korean woman in her 50s for a health checkup at a clinic reception, bright friendly atmosphere, photorealistic, soft natural light, no text, no logos, no watermark",
+    "alt": "건강검진 안내 모습",
+    "out": "/templates/clinic-multi/img/check.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/a6d93da3-5db8-48a4-bcb2-8738b9ad333d/image-studio-a6d93da3-5db8-48a4-bcb2-8738b9ad333d-1.png",
+    "cost": 97
+  }
+]

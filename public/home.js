@@ -3,6 +3,8 @@
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+// iframe 안 템플릿 문서가 그려지기 시작하면 바로(사진·영상 다 받기 전에) 실행
+const whenReady = (fr, cb) => { let done = false; const go = () => { if (!done) { done = true; cb(); } }; const t = setInterval(() => { if (!fr.isConnected) return clearInterval(t); try { const d = fr.contentDocument; if (d && d.URL.includes('/templates/') && d.readyState !== 'loading' && d.body) { clearInterval(t); go(); } } catch { clearInterval(t); } }, 150); fr.addEventListener('load', () => { clearInterval(t); go(); }, { once: true }); };
   // 휴대폰 목업 속 공사 과정 영상: 움직임 줄이기·데이터 절약이면 멈춘 첫 장면만
   if (reduce || (navigator.connection && navigator.connection.saveData)) document.querySelectorAll('.ph-vid video').forEach((v) => { v.removeAttribute('autoplay'); v.preload = 'none'; v.pause(); });
   const fine = matchMedia('(hover: hover) and (pointer: fine)');
@@ -23,8 +25,19 @@
   $$('img[loading="lazy"]').forEach(markImg);
 
   // 히어로 영상: 모든 화면에서 재생을 시도하고, 실제로 재생될 때만 사진 위로 서서히 올린다. 움직임 줄이기·데이터 절약·재생 거부(iOS 저전력)면 사진만.
-  const hero = $('.hero');
-  const video = $('.hero-video');
+  const hero = $('#top');
+  const vids = $$('#top .hv-v');
+  let video = vids[0] || $('#top video');
+  // 영상 여러 개면 차례로 이어 재생(끝나면 다음 영상으로 서서히 바뀜, 마지막 뒤엔 처음으로)
+  if (vids.length > 1) vids.forEach((v, i) => v.addEventListener('ended', () => {
+    const nx = vids[(i + 1) % vids.length];
+    if (nx.preload === 'none') nx.preload = 'auto';
+    nx.currentTime = 0;
+    const p = nx.play(); if (p && p.catch) p.catch(() => {});
+    nx.classList.add('is-on'); v.classList.remove('is-on'); video = nx;
+  }));
+  if (vids.length > 1) vids[0].addEventListener('timeupdate', function pre() { if (this.duration && this.currentTime > this.duration - 3) { vids[1].preload = 'auto'; vids[1].load(); this.removeEventListener('timeupdate', pre); } });
+  if (vids.length === 1) vids[0].loop = true;
   const tryPlay = () => { const p = video.play(); if (p && p.catch) p.catch(() => {}); };
   if (video) {
     if (reduce || (navigator.connection && navigator.connection.saveData)) { video.removeAttribute('autoplay'); video.preload = 'none'; video.pause(); }
@@ -37,7 +50,7 @@
 
   // 히어로 앞쪽 물체(휴대폰·칩)는 마우스 위치를 따라 살짝 기울어진다 (8° 이하)
   const heroFloat = $('#hero-float');
-  if (fine.matches && !reduce) {
+  if (heroFloat && fine.matches && !reduce) {
     hero.addEventListener('pointermove', (e) => {
       heroFloat.style.setProperty('--rx', `${((0.5 - e.clientY / innerHeight) * 6).toFixed(2)}deg`);
       heroFloat.style.setProperty('--ry', `${((e.clientX / innerWidth - 0.5) * 8).toFixed(2)}deg`);
@@ -97,7 +110,7 @@
   }
   // 움직이는 화면(띠 슬라이드·히어로 영상·빛 영상) 멈추기/다시 재생
   const motionBtn = $('#motion-btn');
-  motionBtn.addEventListener('click', () => {
+  if (motionBtn) motionBtn.addEventListener('click', () => {
     const still = root.classList.toggle('is-still');
     motionBtn.setAttribute('aria-pressed', still);
     motionBtn.setAttribute('aria-label', still ? '움직이는 화면 다시 재생' : '움직이는 화면 멈추기');
@@ -139,7 +152,7 @@
   });
 
   // 업종 고르기 + 키워드 찾기 + 휴대폰에서는 처음 8개만 보여 주고 'N종 모두 보기'
-  const FOLD = 8;
+  const FOLD = matchMedia('(min-width: 760px)').matches ? 12 : 6;
   const grid = $('#tpl-grid');
   const chips = $$('.chip');
   const cards = $$('.card');
@@ -150,7 +163,7 @@
   const q = $('#tpl-q');
   const qx = $('#tpl-qx');
   const slugOf = (card) => $('.card-dev', card).getAttribute('href').split('/')[2];
-  const haystack = new Map(cards.map((c) => [c, [c.dataset.cat, $('.card-name', c).textContent, $('h3', c).textContent, $('.card-desc', c).textContent, slugOf(c)].join(' ').toLowerCase()]));
+  const haystack = new Map(cards.map((c) => [c, [c.dataset.cat, c.dataset.tier === 'pro' ? '유료 영상 프리미엄' : '무료', $('.card-name', c).textContent, $('h3', c).textContent, $('.card-desc', c).textContent, slugOf(c)].join(' ').toLowerCase()]));
   let cat = 'all';
   let open = false;
   let query = '';
@@ -175,7 +188,7 @@
     more.hidden = !folded();
     let n = 0;
     cards.forEach((card) => {
-      const show = (cat === 'all' || card.dataset.cat === cat) && hit(card);
+      const show = (cat === 'all' || card.dataset.cat === cat || (cat === 'pro' && card.dataset.tier === 'pro')) && hit(card);
       card.hidden = !show;
       if (!show || reduce || !animate) return;
       card.classList.remove('rv', 'in', 'pop');
@@ -187,7 +200,7 @@
     const shown = cards.filter((c) => !c.hidden).length;
     empty.hidden = shown > 0;
     tile.hidden = shown === 0;
-    count.textContent = `${cards.length}종 중 ${shown}종을 보고 있어요`;
+    count.textContent = !query ? `${shown}종을 보고 있어요` : shown ? `'${query}'에 맞는 ${shown}종` : `'${query}'에 맞는 템플릿이 없어요`;
     fitTile();
   };
   chips.forEach((b) => b.addEventListener('click', () => filter(b.dataset.cat)));
@@ -204,7 +217,7 @@
     if (e.key === 'Escape' && q.value) { e.stopPropagation(); q.value = ''; setQuery(''); }
   });
   qx.addEventListener('click', () => { q.value = ''; setQuery(''); q.focus(); });
-  if (!narrow.matches) q.placeholder = '업종을 검색해 보세요. 예: 치과, 학원, 인테리어'; // 좁은 화면은 HTML의 짧은 안내문 그대로
+  if (!narrow.matches) q.placeholder = '업종이나 키워드로 찾기 (예: 치과, 쇼핑몰, 펜션)'; // 좁은 화면은 HTML의 짧은 안내문 그대로
   filter('all', false);
   addEventListener('resize', fitTile);
 
@@ -256,6 +269,45 @@
     });
   }
 
+  // 템플릿 카드 실화면: 화면에 보이는 카드에 실제 템플릿을 띄워 영상·연출이 그대로 움직이게 한다.
+  // 동시에 PC 6개, 휴대폰 2개까지만. 화면 밖으로 나가면 내려서 가볍게 유지. 데이터 절약·움직임 줄이기면 사진 그대로.
+  if (!reduce && !(navigator.connection && navigator.connection.saveData) && 'IntersectionObserver' in window) {
+    const MAX = matchMedia('(min-width: 768px)').matches ? 6 : 2;
+    const seen = new Set(), off = new Map();
+    const unmount = (card) => { const fr = $('iframe.live', card); if (fr) { fr.classList.remove('is-on'); setTimeout(() => fr.remove(), 500); } };
+    const mount = (card) => {
+      const box = $('.bw-img', card); if (!box || $('iframe.live', box)) return;
+      const W = 1280, H = 800, slug = slugOf(card);
+      const fr = document.createElement('iframe');
+      fr.className = 'live'; fr.tabIndex = -1; fr.title = ''; fr.setAttribute('aria-hidden', 'true');
+      fr.style.width = W + 'px'; fr.style.height = H + 'px';
+      const fit = () => { fr.style.transform = `scale(${box.clientWidth / W})`; };
+      fit(); if ('ResizeObserver' in window) new ResizeObserver(fit).observe(box);
+      whenReady(fr, () => {
+        try { const st = fr.contentDocument.createElement('style'); st.textContent = 'html{scrollbar-width:none;scroll-behavior:auto!important}html::-webkit-scrollbar{display:none}'; fr.contentDocument.head.append(st); } catch {}
+        setTimeout(() => fr.classList.add('is-on'), 200);
+        let y = 0, t0 = 0;
+        const step = (ts) => {
+          if (!fr.isConnected) return;
+          const win = fr.contentWindow; if (!win) return;
+          if (!t0) t0 = ts;
+          if (ts - t0 > 2500) { const max = Math.min(2400, (win.document.documentElement.scrollHeight || 0) - H); y += 1.4; if (y > max) { y = 0; t0 = ts; } win.scrollTo({ top: y, behavior: 'instant' }); }
+          requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+      });
+      fr.src = `/templates/${slug}/?embed=1`;
+      box.appendChild(fr);
+    };
+    const sync = () => {
+      const vis = cards.filter((c) => seen.has(c) && !c.hidden && c.offsetParent).slice(0, MAX);
+      cards.forEach((c) => { if (vis.includes(c)) { clearTimeout(off.get(c)); mount(c); } else if ($('iframe.live', c)) { if (!off.has(c) || !off.get(c)) off.set(c, setTimeout(() => { off.set(c, 0); if (!vis.includes(c)) unmount(c); }, 800)); } });
+    };
+    let st = 0; const later = () => { clearTimeout(st); st = setTimeout(sync, 250); };
+    const io = new IntersectionObserver((ents) => { ents.forEach((en) => (en.isIntersecting ? seen.add(en.target) : seen.delete(en.target))); later(); }, { threshold: 0.4 });
+    cards.forEach((c) => io.observe(c));
+  }
+
   // 가격 카드와 템플릿 카드의 입체감. 마우스: 위치를 따라 기울어진다 (6° 이하). 터치: 화면에 들어오며 스크롤에 따라 살짝 기울었다 펴진다
   const tiltEls = [...$$('.plan'), ...cards.map((c) => $('.bw', c))];
   const tilt = (hover, target, max = 6) => {
@@ -292,55 +344,77 @@
     $('#stage-num').textContent = String(i + 1).padStart(2, '0');
     $('#stage-name').textContent = chapters[i].dataset.name;
     $('#stage-prog').style.transform = `scaleX(${(i + 1) / chapters.length})`;
+    queueLive();
   };
+  // 실화면: 지금 장의 템플릿을 노트북·휴대폰 안에 실제로 띄워(영상·연출이 그대로 움직임) 천천히 내려 보여 준다.
+  // 쇼케이스가 화면에 들어온 뒤에만, 지금 장 하나만 불러온다. 좁은 화면은 휴대폰만. 움직임 줄이기면 사진 그대로.
+  const LIVE = [[$('.laptop-glass'), 1280, 800, matchMedia('(min-width: 640px)')], [$('.phone-glass'), 390, 845, null]];
+  let liveOn = false, liveT = 0;
+  const mountLive = () => {
+    if (reduce || !liveOn) return;
+    const slug = chapterSlug(cur);
+    LIVE.forEach(([box, w, hgt, mq]) => {
+      if (!box || (mq && !mq.matches)) return;
+      let fr = box.querySelector('iframe.live');
+      if (fr && fr.dataset.slug === slug) return;
+      if (fr) { fr.classList.remove('is-on'); const old = fr; setTimeout(() => old.remove(), 600); }
+      fr = document.createElement('iframe');
+      fr.className = 'live'; fr.dataset.slug = slug; fr.tabIndex = -1; fr.title = '';
+      fr.setAttribute('aria-hidden', 'true');
+      fr.style.width = `${w}px`; fr.style.height = `${hgt}px`;
+      const fit = () => { fr.style.transform = `scale(${box.clientWidth / w})`; };
+      fit(); if ('ResizeObserver' in window) new ResizeObserver(fit).observe(box);
+      whenReady(fr, () => {
+        try { const st = fr.contentDocument.createElement('style'); st.textContent = 'html{scrollbar-width:none}html::-webkit-scrollbar{display:none}'; fr.contentDocument.head.append(st); } catch {}
+        setTimeout(() => fr.classList.add('is-on'), 250);
+        // 첫 화면을 3초 보여 준 뒤 천천히 내려가며 섹션 연출을 보여 주고, 끝나면 맨 위로 돌아간다
+        let y = 0, t0 = 0;
+        const step = (ts) => {
+          if (!fr.isConnected) return;
+          const win = fr.contentWindow; if (!win) return;
+          if (!t0) t0 = ts;
+          if (ts - t0 > 3000) {
+            const max = Math.min(2600, (win.document.documentElement.scrollHeight || 0) - hgt);
+            y += 1.1; if (y > max) { y = 0; t0 = ts; }
+            win.scrollTo({ top: y, behavior: 'instant' });
+          }
+          requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+      });
+      fr.src = `/templates/${slug}/?embed=1`;
+      box.appendChild(fr);
+    });
+  };
+  const queueLive = () => { clearTimeout(liveT); liveT = setTimeout(mountLive, 350); };
+  if ('IntersectionObserver' in window) new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting) && !liveOn) { liveOn = true; queueLive(); } }, { rootMargin: '200px 0px' }).observe(stage);
+
   // '기업형 5종 보기': 갤러리를 그 업종으로 걸러 두고, 대표 템플릿부터 미리보기로 넘겨 본다
   $$('.ch-go').forEach((b, i) => b.addEventListener('click', () => {
     filter(b.dataset.go, false);
     openViewer(cards.find((c) => slugOf(c) === chapterSlug(i)), b);
   }));
 
-  // 첫 결제 총액 계산 (상품 + 추가 기능 1회 비용, 개발비 0원)
-  const addonBoxes = $$('.calc-addons input[type="checkbox"]');
-  const addonTotal = () => addonBoxes.filter((b) => b.checked).reduce((sum, b) => sum + Number(b.value), 0);
+  // 금액 계산기: 기본형 1년 유지비 358,800원(월 29,900원×12, 개발비 0원) + 추가 개발·도메인 1회 비용 (서버 pricing.js 와 같은 값)
   const won = (n) => `${n.toLocaleString('ko-KR')}원`;
-  const tabs = $$('.seg [role="tab"]');
-  const out = $('#calc-out');
-  const pickPlan = (b, focus) => {
-    tabs.forEach((t) => { const on = t === b; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; });
-    out.setAttribute('aria-labelledby', b.id);
-    const price = Number(b.dataset.price);
-    const addons = addonTotal();
-    $('#c-name').textContent = b.dataset.name;
-    [['#c-price', price], ['#c-addons', addons], ['#c-total', price + addons]].forEach(([s, v]) => {
-      const el = $(s);
-      if (!el) return;
-      el.textContent = won(v);
-      if (!reduce) { el.classList.remove('tick'); void el.offsetWidth; el.classList.add('tick'); }
-    });
-    const consult = $('#calc-consult');
-    if (consult) consult.href = `/?plan=${b.dataset.plan}#consult`;
-    try {
-      const picked = addonBoxes.filter((x) => x.checked).map((x) => x.dataset.addon);
-      sessionStorage.setItem('bizhelpCalc', JSON.stringify({ product: b.dataset.plan, addons: picked, total: price + addons }));
-    } catch (e) { /* storage unavailable */ }
-    document.dispatchEvent(new CustomEvent('bizhelp:calc', { detail: { product: b.dataset.plan, total: price + addons } }));
-    if (focus) b.focus();
-  };
-  addonBoxes.forEach((box) => box.addEventListener('change', () => pickPlan(tabs.find((t) => t.getAttribute('aria-selected') === 'true') || tabs[0])));
-  tabs.forEach((b, i) => {
-    b.addEventListener('click', () => pickPlan(b));
-    b.addEventListener('keydown', (e) => {
-      const k = { ArrowRight: 1, ArrowLeft: -1, Home: -i, End: tabs.length - 1 - i }[e.key];
-      if (k === undefined) return;
-      e.preventDefault();
-      pickPlan(tabs[(i + k + tabs.length) % tabs.length], true);
-    });
-  });
+  const calcBox = $('#calc');
+  if (calcBox) {
+    const BASE = 358800;
+    const ins = $$('[data-k]', calcBox);
+    const tickEl = (el, v) => { el.textContent = won(v); if (!reduce) { el.classList.remove('tick'); void el.offsetWidth; el.classList.add('tick'); } };
+    const calc = () => {
+      let add = 0; const q = [];
+      ins.forEach((i) => { const n = i.type === 'checkbox' ? (i.checked ? 1 : 0) : Math.max(0, Math.min(+i.max, Math.floor(+i.value || 0))); add += n * +i.dataset.unit; if (n) q.push(`add_${i.dataset.k}=${n}`); });
+      tickEl($('#c-add'), add); tickEl($('#c-total'), BASE + add);
+      $('#c-go').href = `/order?plan=pro${q.length ? '&' + q.join('&') : ''}`;
+    };
+    calcBox.addEventListener('input', calc); calcBox.addEventListener('change', calc); calc();
+  }
 
   // 주소에 담긴 상품·템플릿을 폼에 미리 넣기 (?plan= / ?tpl=)
   const form = $('#lead-form');
   const f = form.elements;
-  const PLAN = { 'landing-basic': 'landing-basic', 'landing-premium': 'landing-premium', 'homepage-basic': 'homepage-basic', one: '원페이지형', tpl: '템플릿형', biz: '기업형', shop: '쇼핑몰형', gw: '맞춤 그룹웨어', etc: '기타 상담(게시판,유지보수 등)', other: '기타 상담(게시판,유지보수 등)' };
+  const PLAN = { landing: '랜딩페이지', landing_pro: '랜딩페이지 고급형', free: '유료 제작', pro: '유료 제작', one: '유료 제작', tpl: '유료 제작', biz: '유료 제작', shop: '쇼핑몰', gw: '맞춤 그룹웨어', b2: '홈페이지 + 24시간 상담봇', b3: '다페이지 + 예약·문의 자동화', etc: '기타 상담(게시판,유지보수 등)', other: '기타 상담(게시판,유지보수 등)' };
   const applyParams = (qs) => {
     const p = qs.get('plan');
     if (PLAN[p]) f.plan.value = PLAN[p];
@@ -355,7 +429,7 @@
     applyParams(u.searchParams);
     history.replaceState(null, '', location.pathname + u.search + u.hash);
     // 1열 화면에서는 고른 값이 보이도록 신청서로 바로 간다
-    (matchMedia('(max-width: 1023px)').matches ? $('#form-card') : $('#consult')).scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+    (matchMedia('(max-width: 1023px)').matches ? $('#form-card') : $('#contact')).scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
     [f.plan, f.tpl].forEach((el) => { el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash'); });
   };
   document.addEventListener('click', (e) => {
@@ -508,12 +582,17 @@
   const done = $('#form-done');
   const RULES = {
     name: () => (f.name.value.trim() ? '' : '상호나 성함을 적어 주세요.'),
-    industry: () => (f.industry && f.industry.value.trim() ? '' : '업종을 적어 주세요.'),
-    phone: () => (f.phone && f.phone.value.replace(/\D/g, '').length >= 9 ? '' : '연락처를 확인해 주세요.'),
+    phone: () => {
+      const raw = f.phone.value.trim();
+      if (!raw) return '문자로 답드릴 연락처를 적어 주세요.';
+      const len = raw.replace(/\D/g, '').length;
+      return len >= 8 && len <= 11 ? '' : '연락처를 정확히 적어 주세요.';
+    },
     email: () => (!f.email.value.trim() ? '답장 받을 이메일을 적어 주세요.' : f.email.validity.valid ? '' : '이메일 주소 형식을 확인해 주세요.'),
-    agree: () => (f.agree.checked ? '' : '이메일 수집 동의에 체크해 주세요.'),
+    agree: () => (f.agree.checked ? '' : '연락처·이메일 수집 동의에 체크해 주세요.'),
   };
-  const complete = { email: () => /^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(f.email.value) };
+  const digits = () => f.phone.value.replace(/\D/g, '').length;
+  const complete = { phone: () => { const n = digits(); return n >= 8 && n <= 11; }, email: () => /^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(f.email.value) };
   const check = (k) => {
     const m = RULES[k]();
     $(`#e-${k}`).textContent = m;
@@ -535,9 +614,14 @@
     const m = d.startsWith('010') || r.length > 7 ? 4 : 3;
     return `${d.slice(0, a)}-${r.slice(0, m)}-${r.slice(m, m + 4)}`;
   };
+  f.phone.addEventListener('input', () => {
+    const v = hyphen(f.phone.value);
+    if (v !== f.phone.value) f.phone.value = v;
+    live('phone');
+  });
   f.email.addEventListener('input', () => live('email'));
   Object.keys(RULES).forEach((k) => {
-    if (k === 'name' || k === 'industry' || k === 'phone' || k === 'agree') f[k].addEventListener(k === 'agree' ? 'change' : 'input', () => { if (tried) check(k); });
+    if (k === 'name' || k === 'agree') f[k].addEventListener(k === 'agree' ? 'change' : 'input', () => { if (tried) check(k); });
     // 칸을 떠날 때 바로 알려 준다 (비어 있는 첫 방문은 건너뜀)
     if (k !== 'agree') f[k].addEventListener('blur', () => { if (tried || f[k].value) check(k); });
   });
@@ -551,9 +635,7 @@
     const bad = Object.keys(RULES).filter((k) => !check(k));
     if (bad.length) return f[bad[0]].focus();
     const tplName = f.tpl.selectedOptions[0]?.textContent || '';
-    let calcNote = '';
-    try { const c = JSON.parse(sessionStorage.getItem('bizhelpCalc') || 'null'); if (c && c.product === f.plan.value) calcNote = `\n[계산기] 추가 기능 ${c.addons.length ? c.addons.join(', ') : '없음'} · 첫 결제 합계 ${c.total.toLocaleString('ko-KR')}원`; } catch (e) { /* ignore */ }
-    const message = `[상품] ${f.plan.value}\n[업종] ${f.industry ? f.industry.value.trim() : ''}\n[연락처] ${f.phone ? f.phone.value.trim() : ''}\n[템플릿] ${f.tpl.value ? tplName : '미정'}${calcNote}\n${f.message.value.trim()}`.slice(0, 1000);
+    const message = `[상품] ${f.plan.value}\n[템플릿] ${f.tpl.value ? tplName : '미정'}\n${f.message.value.trim()}`.slice(0, 1000);
     btn.disabled = true;
     btn.classList.add('is-busy');
     btnText.textContent = '보내는 중이에요…';
@@ -561,13 +643,12 @@
       const r = await fetch('/api/lead', {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ name: f.name.value, email: f.email.value, message, page: `m.bizhelp.kr${location.pathname}`, website: f.website.value }),
+        body: JSON.stringify({ name: f.name.value, phone: f.phone.value.trim(), email: f.email.value, message, page: `m.bizhelp.kr${location.pathname}`, website: f.website.value }),
       });
       const data = await r.json().catch(() => ({}));
       if (!r.ok || data.error) throw new Error(data.error || '접수하지 못했어요.');
-      document.dispatchEvent(new CustomEvent('bizhelp:consult-submit', { detail: { product: f.plan.value, template: f.tpl.value } }));
       form.reset();
-      f.email.classList.remove('is-ok');
+      [f.phone, f.email].forEach((el) => el.classList.remove('is-ok'));
       tried = false;
       msg.textContent = '';
       form.hidden = true;
@@ -608,7 +689,7 @@
 
   // 휴대폰 상담 바: 히어로를 지나면 나타나고, 상담 신청 영역이 보이는 동안은 숨는다
   const mbar = $('#mbar');
-  const contact = $('#consult');
+  const contact = $('#contact');
   let contactIn = false;
   if ('IntersectionObserver' in window) new IntersectionObserver(([en]) => { contactIn = en.isIntersecting; onScroll(); }).observe(contact);
 
@@ -643,15 +724,15 @@
     if (reduce) return;
     // 깊이감 (모든 화면). 읽기(getBoundingClientRect)를 먼저 모으고 쓰기는 뒤에 몰아서 레이아웃을 다시 계산하지 않게 한다
     const cr = chaptersEl.getBoundingClientRect();
-    const br = band.getBoundingClientRect();
-    const tr = ctImg.getBoundingClientRect();
+    const br = band ? band.getBoundingClientRect() : { top: 0, bottom: 0, height: 0 };
+    const tr = ctImg ? ctImg.getBoundingClientRect() : { top: 0, bottom: 0, height: 0 };
     const tilts = [...tiltVis].map((el) => [el, el.getBoundingClientRect()]);
     // 히어로: 사진은 천천히(0.35), 빛은 조금(0.18), 앞쪽 물체와 숫자 카드는 반대로 빠르게 지나간다
     if (y < hero.offsetHeight) {
       hero.style.setProperty('--py', px(y * 0.35));
       hero.style.setProperty('--my', px(y * 0.18));
       hero.style.setProperty('--fy', px(-y * 0.12));
-      statsEl.style.setProperty('--sy', px(-y * 0.06));
+      if (statsEl) statsEl.style.setProperty('--sy', px(-y * 0.06));
     }
     const cp = clamp((vh - cr.top) / (vh + cr.height), 0, 1) - 0.5;
     laptop.style.setProperty('--ly', px(cp * -20));
@@ -674,134 +755,13 @@
   fit(); if (window.ResizeObserver) new ResizeObserver(fit).observe(s);
 })();
 
-/* 고객 전환 개편: 업종 칩, 카드 배지·가격, 업체명 미리보기, 분석 이벤트 */
+// PR #1 전환 개편 재적용: data-event 클릭을 GA4(gtag/dataLayer)로 전달
 (function () {
-  const $ = (s, r = document) => r.querySelector(s);
-  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-  const track = (name, params = {}) => {
-    if (typeof window.gtag === 'function') window.gtag('event', name, params);
-    if (Array.isArray(window.dataLayer)) window.dataLayer.push({ event: name, ...params });
-  };
-  document.addEventListener('click', (e) => {
-    const el = e.target.closest('[data-event]');
+  document.addEventListener('click', function (e) {
+    var el = e.target.closest && e.target.closest('[data-event]');
     if (!el) return;
-    track(el.dataset.event, {
-      cta_label: el.dataset.ctaLabel || el.textContent.trim().slice(0, 60),
-      destination: el.dataset.destination || el.getAttribute('href') || '',
-      source_section: el.dataset.sourceSection || '',
-      product: el.dataset.product || '',
-      template_slug: el.dataset.templateSlug || '',
-      industry: el.dataset.industry || '',
-    });
-  });
-
-  const cards = $$('#tpl-grid .card');
-  $$('[data-template-count]').forEach((el) => { el.textContent = cards.length; });
-  const slugOf = (card) => ($('.card-dev', card)?.getAttribute('href') || '').split('/')[2] || '';
-  cards.forEach((card) => {
-    const slug = slugOf(card);
-    const title = $('h3', card)?.textContent.trim() || '';
-    const cat = card.dataset.cat || '';
-    const isShop = cat === '쇼핑몰' || slug.startsWith('shop-');
-    const isLanding = slug.includes('landing') || title.includes('랜딩');
-    const form = isShop ? '쇼핑몰' : isLanding ? '랜딩' : '한 페이지';
-    const price = isShop ? '상담 후 견적' : isLanding ? '랜딩 30,000원부터' : '홈페이지 월 29,900원';
-    const product = isLanding ? 'landing-basic' : 'homepage-basic';
-    card.dataset.slug = slug;
-    card.dataset.product = product;
-    $$('img', card).forEach((img) => { if (!img.alt) img.alt = `${title} 홈페이지 디자인 예시`; img.loading = 'lazy'; img.decoding = 'async'; });
-    if (!$('.card-meta', card)) {
-      const meta = document.createElement('p');
-      meta.className = 'card-meta';
-      meta.innerHTML = `<span class="card-badge">${form}</span><span class="card-price">${price}</span>`;
-      $('.card-act', card)?.before(meta);
-    }
-    const cta = $('.pill', card);
-    if (cta) {
-      cta.textContent = '이 디자인으로 시작하기';
-      cta.href = `/?plan=${product}&tpl=${slug}#consult`;
-      cta.dataset.event = 'template_start_click';
-      cta.dataset.templateSlug = slug;
-      cta.dataset.industry = cat;
-      cta.dataset.product = product;
-    }
-    $('.card-dev', card)?.addEventListener('click', () => track('template_preview_open', { template_slug: slug, industry: cat }));
-  });
-
-  const industryBtns = $$('.industry-chips button');
-  const queryMap = { interior: '인테리어', 'manufacturing-logistics': '제조' };
-  industryBtns.forEach((btn) => btn.addEventListener('click', () => {
-    industryBtns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
-    track('industry_filter_select', { industry: btn.dataset.industry });
-    const chip = $(`.chip[data-cat="${btn.dataset.filterCat}"]`);
-    if (chip) chip.click();
-    const q = $('#tpl-q');
-    if (q) {
-      q.value = queryMap[btn.dataset.industry] || '';
-      q.dispatchEvent(new Event('input', { bubbles: true }));
-    }
-    document.getElementById('templates')?.scrollIntoView({ behavior: 'smooth' });
-  }));
-
-  const bizForm = $('#biz-preview-form');
-  const applyBiz = (name) => {
-    if (!name) return;
-    try { sessionStorage.setItem('bizhelpBizName', name); } catch (e) { /* ignore */ }
-    const note = $('#biz-preview-note');
-    if (note) note.textContent = `${name}에 맞게 색·사진·문구를 바꿔 드립니다. 아래 디자인에서 마음에 드는 화면을 골라 보세요.`;
-    $$('.biz-applied').forEach((el) => el.remove());
-    const first = cards.find((c) => !c.hidden) || cards[0];
-    if (first) {
-      const badge = document.createElement('p');
-      badge.className = 'biz-applied';
-      badge.textContent = `${name} 맞춤 예시`;
-      $('.card-body', first)?.prepend(badge);
-    }
-    const nameInput = document.getElementById('f-name');
-    if (nameInput && !nameInput.value) nameInput.value = name;
-  };
-  bizForm?.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const name = document.getElementById('biz-name')?.value.trim();
-    if (!name) { document.getElementById('biz-name')?.focus(); return; }
-    applyBiz(name);
-    document.getElementById('templates')?.scrollIntoView({ behavior: 'smooth' });
-  });
-  try { applyBiz(sessionStorage.getItem('bizhelpBizName') || ''); } catch (e) { /* ignore */ }
-
-  // 사례 구분 배지: 제안 시안 vs 운영 중
-  $$('#cases .sian-body').forEach((body) => {
-    if ($('.case-badge', body)) return;
-    const b = document.createElement('p');
-    b.className = 'case-badge is-sian';
-    b.textContent = '제안 시안 · 공개 자료 기반 예시';
-    body.prepend(b);
-    const act = $('.pill', body);
-    if (act) act.textContent = '비슷하게 만들기';
-  });
-  $$('#sites a[href^="http"], #sites a[href^="/"]').forEach((a) => {
-    if (a.textContent.includes('사이트 보기')) a.dataset.event = 'case_site_click';
-  });
-  $$('#sites li, #sites article, #sites .site-card').forEach((card) => {
-    if ($('.case-badge', card)) return;
-    const b = document.createElement('p');
-    b.className = 'case-badge is-live';
-    b.textContent = '운영 중';
-    card.prepend(b);
-  });
-
-  document.addEventListener('bizhelp:calc', (e) => track('pricing_calculator_change', { product: e.detail.product, total_first_payment: e.detail.total }));
-  document.addEventListener('bizhelp:consult-submit', (e) => track('consult_submit', { product: e.detail.product, template_slug: e.detail.template }));
-  const form = document.getElementById('lead-form');
-  let consultStarted = false;
-  form?.addEventListener('focusin', () => {
-    if (consultStarted) return;
-    consultStarted = true;
-    track('consult_start', { product: form.elements.plan?.value || '', template_slug: form.elements.tpl?.value || '' });
-  });
-  const phone = document.getElementById('f-phone');
-  phone?.addEventListener('input', () => {
-    const d = phone.value.replace(/\D/g, '').slice(0, 11);
-    phone.value = d.length > 7 ? `${d.slice(0, 3)}-${d.slice(3, 7)}-${d.slice(7)}` : d.length > 3 ? `${d.slice(0, 3)}-${d.slice(3)}` : d;
+    var payload = { event: el.getAttribute('data-event'), source_section: el.getAttribute('data-source-section') || '' };
+    if (window.dataLayer) window.dataLayer.push(payload);
+    if (typeof window.gtag === 'function') window.gtag('event', payload.event, { source_section: payload.source_section });
   });
 })();

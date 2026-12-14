@@ -18,6 +18,21 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Service","name":"상품 상세페이지 제작","serviceType":"상세페이지 제작, 상세페이지 디자인","provider":{"@type":"Organization","name":"애드블스","url":"https://bizhelp.kr/","email":"playskang@gmail.com"},"areaServed":{"@type":"Country","name":"대한민국"},"url":"https://m.bizhelp.kr/detail"}</script>
 <link rel="stylesheet" href="/svc.css">
+<style>
+.sx{background:#121614;color:#fff}
+.sx h2{color:#fff}.sx .sec-lead{color:#c3cbc6}.sx .kicker{color:#ffb38f}
+.sx-in{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+.sx-pts{list-style:none;padding:0;margin:26px 0 30px;display:grid;gap:12px}
+.sx-pts li{background:#1c221f;border:1px solid #2b332f;border-radius:14px;padding:14px 16px;color:#c3cbc6;font-size:15.5px;line-height:1.6}
+.sx-pts b{display:block;color:#fff;font-size:16.5px}
+.sx .btn-g{background:transparent;color:#fff;border:1.5px solid #55605a}
+.sx-phone{justify-self:center;width:min(340px,80vw);aspect-ratio:390/800;border-radius:46px;background:#000;padding:12px;box-shadow:0 40px 80px -30px rgba(0,0,0,.8),0 0 0 2px #2b332f}
+.sx-glass{position:relative;width:100%;height:100%;border-radius:36px;overflow:hidden;background:#f6f3ec}
+.sx-glass img{width:100%;height:100%;object-fit:cover}
+.sx-glass iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0;opacity:0;transition:opacity .6s}
+.sx-glass iframe.on{opacity:1}
+@media (max-width:860px){.sx-in{grid-template-columns:1fr}.sx-phone{order:-1}}
+</style>
 </head>
 <body>
 <header class="nav">
@@ -38,6 +53,24 @@
     <ul class="chips" aria-label="포함되는 작업"><li>구성 기획</li><li>카피</li><li>이미지</li><li>영상</li></ul>
   </div>
 </div>
+
+<section id="sample" class="sx">
+  <div class="wrap sx-in">
+    <div class="sx-txt">
+      <p class="kicker">예시로 먼저 보세요</p>
+      <h2>3D 상품 영상이 들어간<br>상세페이지 예시</h2>
+      <p class="sec-lead">가상 브랜드 텀블러로 실제처럼 만들었어요. 휴대폰 화면이 저절로 내려가며 처음부터 끝까지 보여 드려요.</p>
+      <ul class="sx-pts">
+        <li><b>3D 상품 영상</b>첫 화면에서 제품이 돌아가며 질감과 색을 보여 줘요</li>
+        <li><b>설득 순서</b>공감, 근거, 비교, 걱정 풀기, 가격, 구매 권하기 순으로 놓았어요</li>
+        <li><b>읽기 쉬운 글자</b>휴대폰에서 16~17px 본문, 짧은 줄, 굵은 제목으로 한눈에 읽혀요</li>
+        <li><b>기법 표시</b>각 부분에 어떤 마케팅 기법을 썼는지 주황 표시로 적어 두었어요</li>
+      </ul>
+      <div class="btns"><a class="btn btn-p" href="/detail-sample/" target="_blank" rel="noopener">예시 전체 화면으로 보기</a><a class="btn btn-g" href="#ask">우리 상품도 상담</a></div>
+    </div>
+    <div class="sx-phone" aria-hidden="true"><div class="sx-glass"><img src="/detail-sample/img/hero.webp" alt="" loading="lazy"></div></div>
+  </div>
+</section>
 
 <section id="flow">
   <div class="wrap">
@@ -99,16 +132,17 @@
     <p class="sec-lead">어떤 상품인지만 적어 주셔도 돼요. 평일 하루 안에 남겨 주신 이메일로 답장드릴게요.</p>
     <form class="form" id="f" data-tag="상세페이지 제작" novalidate>
       <div><label for="name">상호 또는 성함 <span class="req">*</span></label><input id="name" name="name" data-err="상호 또는 성함을 적어 주세요." maxlength="50" autocomplete="organization" placeholder="예) 온담 한식당"><p class="err" id="e-name" aria-live="polite"></p></div>
+      <div><label for="phone">연락처 <span class="req">*</span> <small>문자로 답드릴 번호예요</small></label><input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" data-err="문자로 답드릴 연락처를 적어 주세요." placeholder="010-0000-0000"><p class="err" id="e-phone" aria-live="polite"></p></div>
       <div><label for="email">답장 받을 이메일 <span class="req">*</span></label><input id="email" name="email" data-err="답장 받을 이메일을 정확히 적어 주세요." type="email" maxlength="100" autocomplete="email" placeholder="name@example.com"><p class="err" id="e-email" aria-live="polite"></p></div>
       <div><label for="item">어떤 상품인가요? <span class="req">*</span></label><input id="item" name="item" data-m="상품" data-min="2" data-err="상품을 간단히 적어 주세요." maxlength="100" placeholder="예) 수제 과일청, 반려동물 간식"><p class="err" id="e-item" aria-live="polite"></p></div>
       <div><label for="shop">판매처 또는 상품 주소</label><input id="shop" name="shop" data-m="판매처" maxlength="200" placeholder="예) 스마트스토어 주소, 자사몰 주소"></div>
       <div><label for="msg">더 알려 주실 내용</label><textarea id="msg" name="message" maxlength="700" placeholder="원하는 분위기, 참고 상세페이지, 영상 필요 여부, 희망 일정 등"></textarea></div>
       <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <div><label class="agree"><input type="checkbox" id="agree" data-err="동의해 주셔야 상담을 신청할 수 있어요."><span>상담 회신을 위해 이름·이메일을 수집·이용하는 데 동의해요. <a href="/terms">이용약관</a> · <a href="/privacy">개인정보처리방침</a></span></label><p class="err" id="e-agree" aria-live="polite"></p></div>
+      <div><label class="agree"><input type="checkbox" id="agree" data-err="동의해 주셔야 상담을 신청할 수 있어요."><span>상담 회신을 위해 이름·연락처·이메일을 수집·이용하는 데 동의해요. <a href="/terms">이용약관</a> · <a href="/privacy">개인정보처리방침</a></span></label><p class="err" id="e-agree" aria-live="polite"></p></div>
       <p class="msg" id="f-msg" role="alert"></p>
       <div><button class="btn btn-p" id="f-btn" type="submit">상담 신청 보내기</button></div>
     </form>
-    <div class="done" id="done" hidden tabindex="-1"><h3>신청됐어요</h3><p>평일 하루 안에 남겨 주신 이메일로 답장드릴게요.</p></div>
+    <div class="done" id="done" hidden tabindex="-1"><h3>신청됐어요</h3><p>평일 하루 안에 남겨 주신 연락처로 문자드리거나 이메일로 답장드릴게요.</p></div>
   </div>
 </section>
 </main>
@@ -120,6 +154,34 @@
   </div>
 </footer>
 
-<script src="/svc.js"></script>
+<script>
+// 예시 상세페이지를 휴대폰 틀 안에 실제로 띄워 천천히 내려 보여 준다
+(() => {
+  const box = document.querySelector('.sx-glass'); if (!box || matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+  const W = 390, H = 800;
+  const io = new IntersectionObserver(([e]) => {
+    if (!e.isIntersecting) return; io.disconnect();
+    const fr = document.createElement('iframe'); fr.tabIndex = -1; fr.title = '';
+    fr.style.width = W + 'px'; fr.style.height = H + 'px';
+    const fit = () => { fr.style.transform = 'scale(' + box.clientWidth / W + ')'; fr.style.height = (box.clientHeight / (box.clientWidth / W)) + 'px'; };
+    fit(); addEventListener('resize', fit);
+    let started = false;
+    const start = () => {
+      if (started) return; started = true; fr.classList.add('on');
+      const win = fr.contentWindow; let y = 0, t0 = 0;
+      try { const st = win.document.createElement('style'); st.textContent = 'html{scrollbar-width:none;scroll-behavior:auto!important}html::-webkit-scrollbar{display:none}'; win.document.head.append(st); } catch (x) {}
+      const step = (ts) => { if (!t0) t0 = ts; if (ts - t0 > 2500) { const max = win.document.documentElement.scrollHeight - win.innerHeight; y += 1.6; if (y > max) { y = 0; t0 = ts; } win.scrollTo({ top: y, behavior: 'instant' }); } requestAnimationFrame(step); };
+      requestAnimationFrame(step);
+    };
+    const poll = setInterval(() => { try { const d = fr.contentDocument; if (d && d.URL.includes('/detail-sample/') && d.readyState !== 'loading' && d.body) { clearInterval(poll); start(); } } catch (x) { clearInterval(poll); } }, 150);
+    fr.addEventListener('load', () => { clearInterval(poll); start(); }, { once: true });
+    fr.src = '/detail-sample/?embed=1';
+    box.appendChild(fr);
+  }, { rootMargin: '200px 0px' });
+  io.observe(box);
+})();
+</script>
+<script src="/svc.js?v=2"></script>
+<script src="/chat/chat.js?v=2" defer></script>
 </body>
 </html>

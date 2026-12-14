@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,follow">
+<title>바른길수학학원 | 입시 설명회·레벨테스트 신청 랜딩 템플릿 · 비즈헬프</title>
+<meta name="description" content="입시 설명회 일정 카드, 남은 좌석, 무료 레벨테스트 신청폼, 커리큘럼 요약, 자주 묻는 질문을 담은 학원 신청 랜딩 페이지">
+<meta property="og:type" content="website">
+<meta property="og:title" content="학원 설명회·레벨테스트 신청 랜딩 템플릿 · 비즈헬프">
+<meta property="og:description" content="입시 설명회 일정 카드, 남은 좌석, 무료 레벨테스트 신청폼, 커리큘럼 요약, 자주 묻는 질문을 담은 학원 신청 랜딩 페이지">
+<meta property="og:url" content="https://m.bizhelp.kr/templates/edu-landing/">
+<meta property="og:image" content="https://m.bizhelp.kr/img/shots/edu-landing-og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0f1d3a">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{--navy:#0f1d3a;--navy2:#182b55;--ink:#121826;--sub:#5a6478;--line:#e2e6ee;--bg:#f5f7fb;--y:#ffd23f;--blue:#2f6bff;--r:18px}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:"Pretendard Variable",Pretendard,system-ui,-apple-system,"Malgun Gothic",sans-serif;color:var(--ink);background:#fff;line-height:1.7;font-size:16.5px;word-break:keep-all;overflow-wrap:anywhere;padding-bottom:80px}
+img{max-width:100%;display:block;height:auto}
+h1,h2,h3{margin:0;line-height:1.28;letter-spacing:-.03em}
+p{margin:0}
+.wrap{width:min(1140px,100% - 36px);margin-inline:auto}
+:focus-visible{outline:3px solid var(--y);outline-offset:3px;border-radius:8px}
+.skip{position:absolute;left:-9999px}.skip:focus{left:8px;top:8px;background:#fff;padding:8px 12px;z-index:99}
+/* 첫 화면 */
+.hero{background:radial-gradient(1200px 500px at 85% -10%,#2d4f9e 0,transparent 60%),var(--navy);color:#fff;padding:0 0 56px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:36px 36px;mask-image:linear-gradient(180deg,#000,transparent 85%)}
+.top{display:flex;justify-content:space-between;align-items:center;padding:18px 0;position:relative}
+.logo{font-weight:800;font-size:19px;text-decoration:none;color:#fff;display:flex;gap:8px;align-items:center}
+.logo i{width:28px;height:28px;border-radius:8px;background:var(--y);color:var(--navy);display:grid;place-items:center;font-style:normal;font-size:16px}
+.top a.tel{color:#fff;font-size:14px;font-weight:600;text-decoration:none;opacity:.85}
+.hgrid{display:grid;gap:26px;position:relative;padding-top:18px}
+.badge{display:inline-flex;gap:6px;align-items:center;background:rgba(255,210,63,.14);color:var(--y);border:1px solid rgba(255,210,63,.4);border-radius:999px;padding:5px 12px;font-size:13px;font-weight:700}
+.badge::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--y);animation:pulse 1.6s infinite}
+@keyframes pulse{50%{opacity:.3}}
+.hero h1{font-size:clamp(30px,7vw,54px);font-weight:800;margin:14px 0 12px}
+.hero h1 mark{background:none;color:var(--y)}
+.hero .sub{color:#c7d2ea;max-width:520px}
+.sessions{display:grid;gap:10px;margin-top:22px}
+.ses{display:grid;grid-template-columns:70px 1fr auto;gap:14px;align-items:center;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:12px 14px;cursor:pointer;color:#fff;font:inherit;text-align:left;width:100%}
+.ses[aria-pressed="true"]{background:#fff;color:var(--ink);border-color:#fff}
+.ses .d{text-align:center;border-right:1px solid rgba(255,255,255,.18);padding-right:10px}
+.ses[aria-pressed="true"] .d{border-color:var(--line)}
+.ses .d b{display:block;font-size:22px;line-height:1.1}
+.ses .d small{font-size:12px;opacity:.8}
+.ses strong{display:block;font-size:15.5px}
+.ses span.m{font-size:13px;opacity:.75}
+.seat{font-size:12.5px;font-weight:700;white-space:nowrap;border-radius:8px;padding:4px 8px;background:rgba(255,210,63,.18);color:var(--y)}
+.ses[aria-pressed="true"] .seat{background:#fff4cc;color:#8a6200}
+.seat.low{background:#ff5d5d22;color:#ff8a8a}
+.ses[aria-pressed="true"] .seat.low{background:#ffe1e1;color:#c0392b}
+.formcard{background:#fff;color:var(--ink);border-radius:22px;padding:22px;box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
+.formcard h2{font-size:20px}
+.formcard .chosen{font-size:14px;color:var(--sub);margin:4px 0 14px}
+.formcard .chosen b{color:var(--blue)}
+.tabs{display:grid;grid-template-columns:1fr 1fr;background:var(--bg);border-radius:12px;padding:4px;margin-bottom:14px}
+.tabs button{border:0;background:none;font:inherit;font-weight:700;padding:10px;border-radius:9px;cursor:pointer;color:var(--sub)}
+.tabs button[aria-selected="true"]{background:#fff;color:var(--ink);box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.f{display:grid;gap:10px}
+.f label{font-size:13.5px;font-weight:600;color:var(--sub)}
+.f input,.f select{width:100%;font:inherit;padding:13px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+.f input:focus,.f select:focus{border-color:var(--blue);outline:none}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.agree{display:flex;gap:8px;font-size:13px;color:var(--sub);align-items:flex-start}
+.agree input{width:auto;margin-top:4px}
+.btn{display:inline-flex;justify-content:center;align-items:center;width:100%;background:var(--blue);color:#fff;border:0;border-radius:14px;padding:16px 20px;font:inherit;font-size:17px;font-weight:800;cursor:pointer;text-decoration:none}
+.btn:hover{background:#1f55dd}
+.btn.y{background:var(--y);color:var(--navy)}
+.ok{display:none;background:#eaf7ee;border:1px solid #c7e8d0;color:#1e5b30;border-radius:12px;padding:12px;font-size:14px}
+.note{font-size:12.5px;color:var(--sub);text-align:center}
+/* 섹션 */
+.sec{padding:68px 0}
+.sec.alt{background:var(--bg)}
+.kick{font-size:13px;font-weight:800;color:var(--blue);letter-spacing:.06em}
+.sec h2.t{font-size:clamp(24px,4.8vw,36px);margin:6px 0 10px}
+.lead{color:var(--sub);max-width:600px}
+.agenda{display:grid;gap:12px;margin-top:26px}
+.ag{display:grid;grid-template-columns:64px 1fr;gap:14px;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.ag time{font-weight:800;color:var(--navy2);font-size:15px}
+.ag b{display:block}
+.ag span{color:var(--sub);font-size:14.5px}
+.curri{display:grid;gap:14px;margin-top:26px}
+.lv{border-radius:var(--r);overflow:hidden;background:#fff;border:1px solid var(--line);display:grid}
+.lv img{aspect-ratio:16/9;object-fit:cover;width:100%}
+.lv .in{padding:18px}
+.lv .tag{display:inline-block;font-size:12px;font-weight:800;border-radius:6px;padding:2px 8px;background:#e8efff;color:var(--blue)}
+.lv h3{font-size:19px;margin:8px 0 6px}
+.lv ul{margin:0;padding-left:18px;color:var(--sub);font-size:15px}
+.lt{display:grid;gap:18px;align-items:center;margin-top:26px}
+.lt img{border-radius:22px;aspect-ratio:4/3;object-fit:cover;width:100%}
+.lt ol{margin:0;padding:0;list-style:none;display:grid;gap:12px;counter-reset:n}
+.lt li{counter-increment:n;display:grid;grid-template-columns:36px 1fr;gap:12px}
+.lt li::before{content:counter(n);width:32px;height:32px;border-radius:50%;background:var(--navy);color:var(--y);display:grid;place-items:center;font-weight:800}
+.lt li span{color:var(--sub);font-size:14.5px;display:block}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:22px}
+.nums div{background:var(--navy);color:#fff;border-radius:16px;padding:16px;text-align:center}
+.nums b{display:block;font-size:clamp(22px,5vw,30px);color:var(--y)}
+.nums small{opacity:.8;font-size:12.5px}
+.faq{display:grid;gap:10px;margin-top:22px}
+.faq details{border:1px solid var(--line);border-radius:14px;padding:2px 18px;background:#fff}
+.faq summary{cursor:pointer;font-weight:700;padding:14px 0;list-style:none;display:flex;justify-content:space-between;gap:10px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--blue);font-size:22px;line-height:1}
+.faq details[open] summary::after{content:"−"}
+.faq p{color:var(--sub);padding-bottom:14px;font-size:15px}
+.cta{background:var(--navy);color:#fff;border-radius:26px;padding:34px 24px;text-align:center;display:grid;gap:14px;justify-items:center}
+.cta h2{font-size:clamp(22px,4.4vw,32px)}
+.cta p{color:#c7d2ea}
+.cta .btn{max-width:360px}
+footer{padding:28px 0 36px;font-size:13px;color:var(--sub);border-top:1px solid var(--line)}
+footer p+p{margin-top:6px}
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:50;background:#fff;border-top:1px solid var(--line);box-shadow:0 -8px 24px rgba(0,0,0,.06);padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:flex;gap:10px;align-items:center;transform:translateY(110%);transition:transform .3s}
+.sticky.on{transform:none}
+.sticky div{flex:1;font-size:13px;line-height:1.35}
+.sticky b{display:block;font-size:15px}
+.sticky .btn{width:auto;padding:13px 18px;font-size:15px}
+@media (min-width:880px){
+  .hgrid{grid-template-columns:1.05fr .95fr;align-items:start;padding-top:36px}
+  .formcard{padding:28px;margin-top:8px}
+  .agenda{grid-template-columns:repeat(4,1fr)}
+  .ag{grid-template-columns:1fr}
+  .curri{grid-template-columns:repeat(3,1fr)}
+  .lt{grid-template-columns:1fr 1fr;gap:40px}
+  .cta{padding:52px}
+  .sticky{display:none}
+  body{padding-bottom:0}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#apply">신청폼으로 바로가기</a>
+<section class="hero">
+  <div class="wrap">
+    <header class="top">
+      <a class="logo" href="#"><i>∑</i>바른길수학학원</a>
+      <a class="tel" href="tel:[전화번호]">상담 [전화번호]</a>
+    </header>
+    <div class="hgrid">
+      <div>
+        <span class="badge">[연도] 겨울방학 입시 설명회 신청 중</span>
+        <h1>예비 고1 수학,<br><mark>방학 8주</mark> 로드맵을<br>설명회에서 보여 드려요</h1>
+        <p class="sub">달라진 입시 일정과 내신 준비 순서, 우리 아이 수준에 맞는 반 배정까지 한 번에 안내합니다. 설명회 뒤 원하시면 무료 레벨테스트를 이어서 볼 수 있어요.</p>
+        <div class="sessions" role="group" aria-label="설명회 일정 고르기">
+          <button type="button" class="ses" data-ses="[12월 14일 토] 오전 11시 · 예비 고1" aria-pressed="true"><div class="d"><b>[14]</b><small>[12월 토]</small></div><div><strong>예비 고1 내신·선행 설명회</strong><span class="m">오전 11:00~12:30 · 본원 3층</span></div><span class="seat">잔여 [12]석</span></button>
+          <button type="button" class="ses" data-ses="[12월 17일 화] 저녁 7시 · 중등" aria-pressed="false"><div class="d"><b>[17]</b><small>[12월 화]</small></div><div><strong>중등 심화·특목 준비 설명회</strong><span class="m">저녁 7:00~8:30 · 본원 3층</span></div><span class="seat low">잔여 [3]석</span></button>
+          <button type="button" class="ses" data-ses="[12월 21일 토] 오후 2시 · 고2·고3" aria-pressed="false"><div class="d"><b>[21]</b><small>[12월 토]</small></div><div><strong>고2·고3 수능 수학 전략</strong><span class="m">오후 2:00~3:30 · 온라인 동시 진행</span></div><span class="seat">잔여 [20]석</span></button>
+        </div>
+        <p style="font-size:12.5px;color:#9fb0d3;margin-top:8px">날짜와 잔여 좌석은 예시예요. 실제 일정으로 바꿔 드립니다.</p>
+      </div>
+
+      <div class="formcard" id="apply">
+        <h2>신청하기</h2>
+        <p class="chosen">선택한 일정: <b id="chosen">[12월 14일 토] 오전 11시 · 예비 고1</b></p>
+        <div class="tabs" role="tablist" aria-label="신청 종류">
+          <button type="button" role="tab" aria-selected="true" data-kind="설명회">설명회 좌석 예약</button>
+          <button type="button" role="tab" aria-selected="false" data-kind="레벨테스트">무료 레벨테스트</button>
+        </div>
+        <form class="f" id="form" novalidate>
+          <div class="row2">
+            <div><label for="pn">학부모 이름</label><input id="pn" autocomplete="name" placeholder="홍길동" required></div>
+            <div><label for="pp">연락처</label><input id="pp" type="tel" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000" required></div>
+          </div>
+          <div class="row2">
+            <div><label for="gr">학년</label><select id="gr"><option>중1</option><option>중2</option><option selected>중3(예비 고1)</option><option>고1</option><option>고2</option><option>고3</option></select></div>
+            <div><label for="cnt">참석 인원</label><select id="cnt"><option>1명</option><option selected>2명(학부모+학생)</option><option>3명</option></select></div>
+          </div>
+          <div><label for="sc">학교(선택)</label><input id="sc" placeholder="예) [OO중학교]"></div>
+          <label class="agree"><input type="checkbox" id="ag" required> 설명회 안내 연락을 위한 개인정보(이름·연락처·학년) 수집·이용에 동의합니다. 설명회 후 1년 뒤 파기합니다.</label>
+          <button class="btn" type="submit" id="sbtn">설명회 좌석 예약하기</button>
+          <p class="ok" id="ok" role="status"></p>
+          <p class="note">신청 후 문자로 장소·준비물을 보내 드려요.</p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<main>
+<section class="sec" aria-labelledby="t1">
+  <div class="wrap">
+    <p class="kick">설명회 순서</p>
+    <h2 class="t" id="t1">90분 동안 이런 이야기를 나눠요</h2>
+    <div class="agenda">
+      <div class="ag"><time>00:00</time><div><b>달라진 입시 일정</b><span>[연도] 대입 일정과 학년별 준비 시기</span></div></div>
+      <div class="ag"><time>00:25</time><div><b>내신 수학 준비 순서</b><span>학교별 시험 범위와 단원별 우선순위</span></div></div>
+      <div class="ag"><time>00:50</time><div><b>방학 8주 로드맵</b><span>수준별 반 구성과 주간 학습량</span></div></div>
+      <div class="ag"><time>01:10</time><div><b>개별 질문</b><span>상담 테이블에서 학생별 질문 받기</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec alt" aria-labelledby="t2">
+  <div class="wrap">
+    <p class="kick">커리큘럼 요약</p>
+    <h2 class="t" id="t2">수준에 맞춰 세 반으로 나눠요</h2>
+    <p class="lead">레벨테스트 결과와 학교 진도를 같이 보고 반을 정합니다. 반은 중간에 바꿀 수 있어요.</p>
+    <div class="curri">
+      <article class="lv"><img src="/templates/edu-landing/img/lv-basic.webp" alt="연습장에 수학 문제를 푸는 학생의 손" loading="lazy"><div class="in"><span class="tag">기본반</span><h3>개념 다지기</h3><ul><li>교과서 개념을 예제로 다시 정리</li><li>주 2회 · 회당 [120]분</li><li>주간 오답 노트 점검</li></ul></div></article>
+      <article class="lv"><img src="/templates/edu-landing/img/lv-school.webp" alt="선생님 설명을 듣는 학생들이 있는 교실" loading="lazy"><div class="in"><span class="tag">내신반</span><h3>학교 시험 대비</h3><ul><li>학교별 기출 유형 분석</li><li>주 3회 · 회당 [120]분</li><li>시험 4주 전 집중 대비</li></ul></div></article>
+      <article class="lv"><img src="/templates/edu-landing/img/lv-adv.webp" alt="책장이 늘어선 조용한 자습 공간" loading="lazy"><div class="in"><span class="tag">심화반</span><h3>선행·심화</h3><ul><li>다음 학기 단원 선행</li><li>주 3회 · 회당 [150]분</li><li>서술형 풀이 첨삭</li></ul></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="t3">
+  <div class="wrap">
+    <p class="kick">무료 레벨테스트</p>
+    <h2 class="t" id="t3">40분 테스트, 결과는 상담으로 설명해 드려요</h2>
+    <div class="lt">
+      <img src="/templates/edu-landing/img/seminar.webp" alt="설명회장에서 발표를 듣는 학부모와 학생들" loading="lazy">
+      <div>
+        <ol>
+          <li><div><b>날짜 고르기</b><span>위 신청폼에서 '무료 레벨테스트'를 골라 신청해요.</span></div></li>
+          <li><div><b>테스트 40분</b><span>현재 학년 범위 문제로 개념·계산·서술을 봅니다.</span></div></li>
+          <li><div><b>결과 상담 20분</b><span>단원별 강약점과 맞는 반을 설명해 드려요.</span></div></li>
+        </ol>
+        <div class="nums">
+          <div><b>[8]명</b><small>반 정원(예시)</small></div>
+          <div><b>[주 1회]</b><small>학부모 리포트</small></div>
+          <div><b>[12]년</b><small>운영(예시)</small></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec alt" aria-labelledby="t4">
+  <div class="wrap">
+    <p class="kick">자주 묻는 질문</p>
+    <h2 class="t" id="t4">신청 전에 많이 물어보세요</h2>
+    <div class="faq">
+      <details><summary>설명회에 학생도 같이 가야 하나요?</summary><p>같이 오시면 좋지만 학부모님만 오셔도 됩니다. 학생은 설명회 뒤 레벨테스트만 따로 볼 수도 있어요.</p></details>
+      <details><summary>설명회 후에 등록을 권하나요?</summary><p>설명회는 정보 안내 자리예요. 등록은 레벨테스트 결과를 보고 천천히 결정하시면 됩니다.</p></details>
+      <details><summary>성적이 오른다고 보장하나요?</summary><p>학생마다 출발점과 학습량이 달라 결과를 약속하지는 않아요. 대신 매주 학습 상황을 리포트로 보내 드립니다.</p></details>
+      <details><summary>수강료는 얼마인가요?</summary><p>반과 주당 수업 횟수에 따라 달라요. 교습비는 [관할 교육지원청]에 신고한 금액으로 안내하며 학원 안에 게시해 두었어요.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="cta">
+      <h2>좌석이 차기 전에 일정을 골라 두세요</h2>
+      <p>신청은 1분이면 끝나요. 문자로 장소와 시간을 보내 드립니다.</p>
+      <a class="btn y" href="#apply">설명회 신청하기</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><b>바른길수학학원</b> · 대표 [대표자명] · 학원등록번호 [제0000호] · 사업자등록번호 [000-00-00000]</p>
+    <p>[학원 주소] · 교습과목 [수학] · 교습비는 학원 내 게시표를 확인해 주세요. 일정·좌석·수치는 예시입니다.</p>
+    <p>© 바른길수학학원</p>
+  </div>
+</footer>
+
+<div class="sticky" id="sticky" aria-hidden="true">
+  <div><b>입시 설명회 신청 중</b><span id="sk">[12월 14일 토] 오전 11시</span></div>
+  <a class="btn" href="#apply" tabindex="-1">신청하기</a>
+</div>
+
+<script>
+(() => {
+  const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
+  let kind = '설명회';
+  $$('.ses').forEach((b) => b.addEventListener('click', () => {
+    $$('.ses').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    $('#chosen').textContent = b.dataset.ses; $('#sk').textContent = b.dataset.ses;
+    if (window.innerWidth < 880) $('#apply').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  }));
+  $$('.tabs button').forEach((b) => b.addEventListener('click', () => {
+    $$('.tabs button').forEach((x) => x.setAttribute('aria-selected', String(x === b)));
+    kind = b.dataset.kind;
+    $('#sbtn').textContent = kind === '설명회' ? '설명회 좌석 예약하기' : '레벨테스트 신청하기';
+    $('#cnt').closest('div').style.display = kind === '설명회' ? '' : 'none';
+  }));
+  $('#form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const n = $('#pn'), p = $('#pp'), a = $('#ag');
+    if (!n.value.trim()) return n.focus();
+    if (p.value.replace(/\D/g, '').length < 9) return p.focus();
+    if (!a.checked) return a.focus();
+    const ok = $('#ok');
+    ok.textContent = `${kind} 신청이 접수됐어요(${$('#chosen').textContent}). 문자로 안내해 드려요. (미리보기 화면이라 실제로 접수되지는 않아요)`;
+    ok.style.display = 'block';
+  });
+  const st = $('#sticky');
+  if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => { const on = !e.isIntersecting && e.boundingClientRect.top < 0; st.classList.toggle('on', on); st.setAttribute('aria-hidden', String(!on)); }).observe($('#apply'));
+})();
+</script>
+<script src="/assets/preview-bar.js" data-slug="edu-landing" data-name="학원 설명회 신청 랜딩" defer></script>
+</body>
+</html>

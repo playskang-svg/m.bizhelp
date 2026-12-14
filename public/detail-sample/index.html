@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ONDO 진공 텀블러 500 · 상세페이지 예시 | 비즈헬프</title>
+<meta name="description" content="3D 상품 영상과 설득 흐름을 담은 상품 상세페이지 예시입니다. 가상 브랜드로 만든 예시예요.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&display=swap">
+<style>
+:root{--ink:#1d211f;--ink2:#4a514d;--mute:#7b827e;--bg:#f6f3ec;--card:#fffdf8;--sage:#6f8a76;--sage-d:#3f5a48;--accent:#d9542b;--line:#e3ddd0;--dark:#121614;--w:860px;--ease:cubic-bezier(.2,.7,.2,1)}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:#e9e5db;color:var(--ink);font-family:"Pretendard Variable",Pretendard,system-ui,sans-serif;font-size:17px;line-height:1.8;letter-spacing:-.01em;word-break:keep-all;overflow-wrap:break-word}
+img,video{display:block;max-width:100%}
+.pg{max-width:var(--w);margin:0 auto;background:var(--bg);overflow:hidden;box-shadow:0 0 60px rgba(0,0,0,.08)}
+.serif{font-family:"Gowun Batang",serif;font-weight:700;letter-spacing:-.02em}
+.sec{padding:96px 40px;position:relative}
+.eye{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.14em;color:var(--sage-d);text-transform:uppercase;margin:0 0 14px}
+h1,h2,h3{margin:0;font-weight:800;letter-spacing:-.045em;line-height:1.22}
+h2{font-size:clamp(30px,5.4vw,46px)}
+h2 em,h1 em{font-style:normal;color:var(--sage-d)}
+.lead{font-size:18px;color:var(--ink2);margin:18px 0 0;max-width:30em}
+.c{text-align:center}.c .lead{margin-left:auto;margin-right:auto}
+/* 예시 띠 */
+.demo{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 16px;background:var(--dark);color:#fff;font-size:13px}
+.demo b{color:#ffd24d;font-weight:700}
+.demo a{color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:4px 12px;white-space:nowrap}
+.tip-t{background:none;border:0;color:#cfd6d1;font:inherit;font-size:12px;cursor:pointer;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+/* 마케팅 포인트 표시 */
+.tip{position:absolute;right:18px;top:18px;z-index:5;display:inline-flex;align-items:center;gap:6px;background:#fff;border:1.5px dashed var(--accent);color:var(--accent);border-radius:999px;padding:4px 12px;font-size:12.5px;font-weight:700;line-height:1.4;box-shadow:0 6px 16px -10px rgba(0,0,0,.3)}
+.tip::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent)}
+body.no-tip .tip{display:none}
+/* 1 첫 화면 */
+.hero{position:relative;padding:84px 40px 64px;background:radial-gradient(120% 80% at 50% 0,#fffdf6 0,#efe9dc 70%);text-align:center}
+.hero h1{font-size:clamp(40px,8vw,72px);margin:6px 0 0}
+.hero h1 .serif{display:block;font-size:.78em;color:var(--sage-d);margin-bottom:6px}
+.hero .sub{font-size:19px;color:var(--ink2);margin:20px auto 0;max-width:24em}
+.stage{position:relative;margin:36px auto 0;width:min(560px,100%);aspect-ratio:1/1;border-radius:32px;overflow:hidden;background:#ece6d8}
+.stage video,.stage img{width:100%;height:100%;object-fit:cover}
+.stage::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(0,0,0,.05)}
+.badges{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:26px 0 0;padding:0;list-style:none}
+.badges li{background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 16px;font-size:15px;font-weight:600}
+.price-mini{margin:26px 0 0;font-size:16px;color:var(--ink2)}
+.price-mini s{color:var(--mute);margin-right:8px}
+.price-mini b{font-size:28px;color:var(--ink);letter-spacing:-.03em}
+.price-mini .off{display:inline-block;background:var(--accent);color:#fff;border-radius:6px;font-size:14px;font-weight:800;padding:2px 8px;margin-right:8px;vertical-align:4px}
+.buy{display:inline-flex;align-items:center;justify-content:center;gap:8px;margin-top:22px;background:var(--dark);color:#fff;border:0;border-radius:16px;padding:18px 34px;font:inherit;font-size:18px;font-weight:800;text-decoration:none;cursor:pointer;transition:transform .2s var(--ease),background .2s}
+.buy:hover{transform:translateY(-2px);background:#000}
+.buy.acc{background:var(--accent)}
+/* 2 공감 */
+.pain{background:#fff}
+.pain-img{margin:36px 0 0;border-radius:24px;overflow:hidden;aspect-ratio:4/3}
+.pain-img img{width:100%;height:100%;object-fit:cover}
+.checks{list-style:none;padding:0;margin:30px 0 0;display:grid;gap:12px}
+.checks li{display:flex;gap:14px;align-items:flex-start;background:var(--bg);border-radius:16px;padding:18px 20px;font-size:18px;font-weight:600}
+.checks li i{flex:none;width:26px;height:26px;border-radius:50%;background:#e6e1d6;display:grid;place-items:center;font-style:normal;font-size:14px;color:var(--ink2);margin-top:2px}
+.turn{margin:48px 0 0;text-align:center;font-size:clamp(24px,4.4vw,34px);font-weight:800;letter-spacing:-.04em;line-height:1.4}
+.turn em{font-style:normal;background:linear-gradient(transparent 60%,#dfe8cf 0)}
+/* 3 기술 */
+.tech{background:var(--bg)}
+.tech-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center;margin-top:40px}
+.tech-img{border-radius:24px;overflow:hidden;background:#fff;aspect-ratio:1/1}
+.tech-img img{width:100%;height:100%;object-fit:cover}
+.layers{list-style:none;padding:0;margin:0;display:grid;gap:14px}
+.layers li{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.layers b{display:block;font-size:18px}
+.layers span{font-size:15.5px;color:var(--ink2);line-height:1.65}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:44px 0 0}
+.stat{background:var(--dark);color:#fff;border-radius:20px;padding:26px 12px;text-align:center}
+.stat b{display:block;font-size:clamp(34px,6vw,52px);font-weight:800;letter-spacing:-.05em;line-height:1}
+.stat b small{font-size:.45em;margin-left:2px;font-weight:700}
+.stat span{display:block;margin-top:10px;font-size:14.5px;color:#c9d2cc}
+.fine{font-size:13px;color:var(--mute);margin:14px 0 0;line-height:1.6}
+/* 4 얼음 영상 */
+.ice{background:var(--dark);color:#fff;padding-bottom:0}
+.ice h2 em{color:#a9cdb4}
+.ice .lead{color:#c3cbc6}
+.ice-v{margin:40px -40px 0;aspect-ratio:1/1;overflow:hidden}
+.ice-v video,.ice-v img{width:100%;height:100%;object-fit:cover}
+/* 5 비교 */
+.cmp{background:#fff}
+.tbl{width:100%;border-collapse:separate;border-spacing:0;margin:36px 0 0;font-size:16px;text-align:center}
+.tbl th,.tbl td{padding:16px 8px;border-bottom:1px solid var(--line)}
+.tbl thead th{font-size:15px;color:var(--mute);font-weight:600}
+.tbl thead th.me{color:#fff;background:var(--sage-d);border-radius:14px 14px 0 0;font-weight:800;font-size:16px}
+.tbl td.me{background:#eef3ec;font-weight:800;color:var(--sage-d)}
+.tbl tbody tr:last-child td.me{border-radius:0 0 14px 14px}
+.tbl td:first-child{text-align:left;font-weight:600;color:var(--ink)}
+.o{color:var(--sage-d)}.x{color:#b9b3a6}
+/* 6 누수 */
+.leak{background:var(--bg)}
+.leak-img{margin:36px 0 0;border-radius:24px;overflow:hidden;aspect-ratio:4/3}
+.leak-img img{width:100%;height:100%;object-fit:cover}
+.pts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:22px 0 0;padding:0;list-style:none}
+.pts li{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 14px;text-align:center;font-size:15.5px;line-height:1.55}
+.pts b{display:block;font-size:17px;margin-bottom:4px}
+/* 7 일상 */
+.life{background:#fff}
+.life-g{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:36px 0 0}
+.life-g figure{margin:0;border-radius:22px;overflow:hidden;position:relative;aspect-ratio:4/5}
+.life-g img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.life-g figure:hover img{transform:scale(1.04)}
+.life-g figcaption{position:absolute;left:14px;bottom:14px;right:14px;color:#fff;font-weight:700;font-size:16px;text-shadow:0 2px 10px rgba(0,0,0,.45)}
+/* 8 색상 */
+.colors{background:var(--bg)}
+.col-img{margin:36px 0 0;border-radius:24px;overflow:hidden;aspect-ratio:16/9}
+.col-img img{width:100%;height:100%;object-fit:cover}
+.sw{display:flex;justify-content:center;gap:14px;margin:24px 0 0}
+.sw button{width:46px;height:46px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1.5px var(--line);cursor:pointer;transition:transform .2s var(--ease),box-shadow .2s}
+.sw button[aria-pressed=true]{transform:scale(1.12);box-shadow:0 0 0 2.5px var(--ink)}
+.sw-name{text-align:center;margin:12px 0 0;font-weight:700}
+/* 9 후기 */
+.rev{background:#fff}
+.rev-note{display:inline-block;margin:14px 0 0;background:#fff4e8;color:#a3461f;border-radius:8px;padding:6px 12px;font-size:13.5px;font-weight:600}
+.rv-list{display:grid;gap:12px;margin:30px 0 0}
+.rv-c{background:var(--bg);border-radius:18px;padding:20px 22px}
+.rv-c .st{color:#e3a008;letter-spacing:2px;font-size:15px}
+.rv-c p{margin:6px 0 0;font-size:17px}
+.rv-c small{display:block;margin-top:8px;color:var(--mute);font-size:13.5px}
+/* 10 선물 */
+.gift{background:var(--sage-d);color:#fff}
+.gift h2 em{color:#e4efd9}
+.gift .lead{color:#d6e2d8}
+.gift-img{margin:36px 0 0;border-radius:24px;overflow:hidden;aspect-ratio:1/1;max-width:560px;margin-left:auto;margin-right:auto}
+.gift-img img{width:100%;height:100%;object-fit:cover}
+/* 11 구성·가격 */
+.offer{background:var(--bg)}
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:36px 0 0}
+.pl{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:26px 22px;position:relative}
+.pl.best{border-color:var(--ink)}
+.pl .tag{position:absolute;top:-13px;left:20px;background:var(--accent);color:#fff;font-size:13px;font-weight:800;border-radius:999px;padding:3px 12px}
+.pl h3{font-size:20px}
+.pl .pr{margin:10px 0 0}
+.pl .pr s{color:var(--mute);font-size:15px;margin-right:6px}
+.pl .pr b{font-size:30px;letter-spacing:-.04em}
+.pl ul{margin:14px 0 0;padding:0;list-style:none;font-size:15.5px;color:var(--ink2);line-height:1.9}
+.pl ul li::before{content:"✓ ";color:var(--sage-d);font-weight:800}
+.ship{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:22px 0 0}
+.ship div{background:#fff;border-radius:14px;padding:14px 10px;text-align:center;font-size:14.5px;line-height:1.5}
+.ship b{display:block;font-size:16px}
+/* 12 FAQ */
+.faq{background:#fff}
+.faq details{border-bottom:1px solid var(--line);padding:4px 0}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:12px;padding:18px 2px;font-size:18px;font-weight:700}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-weight:400;font-size:24px;line-height:1;color:var(--mute);transition:transform .25s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{margin:0 0 18px;color:var(--ink2);font-size:16.5px}
+/* 13 마무리 */
+.end{background:var(--dark);color:#fff;text-align:center;padding-bottom:140px}
+.end h2{font-size:clamp(32px,6vw,52px)}
+.end h2 em{color:#a9cdb4}
+.end .lead{color:#c3cbc6}
+.end .made{margin:56px auto 0;max-width:30em;border-top:1px solid #2d3430;padding-top:28px;font-size:15px;color:#c3cbc6}
+.end .made a{color:#ffd24d;font-weight:700}
+/* 하단 고정 구매 */
+.bar{position:fixed;left:50%;bottom:0;transform:translate(-50%,110%);width:min(var(--w),100%);z-index:40;display:flex;align-items:center;gap:12px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:rgba(255,253,248,.96);backdrop-filter:blur(10px);border-top:1px solid var(--line);transition:transform .45s var(--ease)}
+.bar.on{transform:translate(-50%,0)}
+.bar .bp{flex:1;line-height:1.3;font-size:13px;color:var(--mute)}
+.bar .bp b{display:block;font-size:20px;color:var(--ink);letter-spacing:-.03em}
+.bar .buy{margin:0;padding:14px 26px;font-size:16px}
+/* 등장 */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--dark);color:#fff;border-radius:12px;padding:12px 18px;font-size:15px;z-index:50;opacity:0;pointer-events:none;transition:opacity .3s}
+.toast.on{opacity:1}
+@media (max-width:640px){
+  body{font-size:16px}
+  .sec{padding:72px 22px}.hero{padding:52px 22px 48px}
+  .ice-v{margin:36px -22px 0}
+  .tech-grid{grid-template-columns:1fr}
+  .stats{gap:8px}.stat{padding:20px 6px}.stat span{font-size:13px}
+  .pts{grid-template-columns:1fr}
+  .plans{grid-template-columns:1fr;gap:20px}
+  .ship{grid-template-columns:1fr 1fr 1fr;gap:6px}.ship div{font-size:13px;padding:12px 6px}
+  .tbl{font-size:14.5px}.tbl th,.tbl td{padding:13px 4px}
+  .tip{right:12px;top:12px;font-size:11.5px;padding:3px 10px}
+  .lead{font-size:16.5px}
+  .checks li{font-size:16.5px;padding:15px 16px}
+  .demo{font-size:12px;padding:8px 12px}
+}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="demo"><span><b>예시</b> 가상 브랜드로 만든 상세페이지</span><span><button type="button" class="tip-t" id="tipT">기법 표시 끄기</button> <a href="/detail#ask" target="_top">이렇게 만들기</a></span></div>
+
+<main class="pg">
+
+<!-- 1 첫 화면: 누구에게, 무엇이 좋은지 3초 안에 -->
+<section class="hero" aria-labelledby="h-top">
+  <span class="tip">훅: 3초 안에 결과를 약속</span>
+  <p class="eye">ONDO · 진공 텀블러 500</p>
+  <h1 id="h-top"><span class="serif">아침에 담은 커피,</span>점심까지 <em>따뜻하게</em></h1>
+  <p class="sub">출근길에 담아 두면 회의 끝나고 마셔도 처음 온도 그대로예요.</p>
+  <div class="stage rv">
+    <video autoplay muted loop playsinline preload="metadata" poster="img/hero.webp" aria-label="받침대 위에서 천천히 돌아가는 세이지색 텀블러"><source src="vid/hero-3d.mp4" type="video/mp4"></video>
+  </div>
+  <ul class="badges" aria-label="핵심 특징"><li>보온 6시간</li><li>보냉 12시간</li><li>눕혀도 새지 않는 뚜껑</li><li>280g</li></ul>
+  <p class="price-mini"><s>39,000원</s><span class="off">26%</span><b>29,000원</b></p>
+  <a class="buy" href="#offer">구성 보고 고르기</a>
+</section>
+
+<!-- 2 공감 -->
+<section class="sec pain" aria-labelledby="h-pain">
+  <span class="tip">공감: 손님의 불편부터</span>
+  <p class="eye">이런 적 있으시죠</p>
+  <h2 id="h-pain">한 모금 마시려는데,<br>벌써 <em>미지근해요</em></h2>
+  <div class="pain-img rv"><img src="img/problem.webp" width="1200" height="900" alt="식어 버린 커피 컵을 바라보는 직장인" loading="lazy" decoding="async"></div>
+  <ul class="checks">
+    <li class="rv"><i>1</i>바쁜 오전, 커피는 늘 반쯤 남은 채로 식어요</li>
+    <li class="rv"><i>2</i>얼음 음료는 한 시간만 지나도 밍밍해져요</li>
+    <li class="rv"><i>3</i>가방에 넣었다가 뚜껑 틈으로 샐까 봐 불안해요</li>
+  </ul>
+  <p class="turn rv">그래서 온도를 <em>오래 붙잡아 두는 구조</em>부터 다시 만들었어요.</p>
+</section>
+
+<!-- 3 해결·근거 -->
+<section class="sec tech" aria-labelledby="h-tech">
+  <span class="tip">근거: 구조와 숫자로 설명</span>
+  <p class="eye">왜 오래 가나요</p>
+  <h2 id="h-tech">두 겹 사이를 <em>비워 둔</em><br>진공 이중벽</h2>
+  <p class="lead">열은 공기를 타고 빠져나가요. 안쪽과 바깥쪽 벽 사이 공기를 빼서, 열이 건너갈 길을 막았어요.</p>
+  <div class="tech-grid">
+    <div class="tech-img rv"><img src="img/layer.webp" width="1024" height="1024" alt="진공 이중벽이 보이는 텀블러 단면" loading="lazy" decoding="async"></div>
+    <ul class="layers">
+      <li class="rv"><b>진공 이중벽</b><span>안팎 온도가 서로 섞이지 않아 손에 쥐어도 뜨겁지 않아요.</span></li>
+      <li class="rv"><b>안쪽 구리 도금층</b><span>남은 열이 밖으로 퍼져 나가는 것을 한 번 더 막아요.</span></li>
+      <li class="rv"><b>식품용 스테인리스 304</b><span>커피 향이 배지 않고 세척이 쉬워요.</span></li>
+    </ul>
+  </div>
+  <div class="stats">
+    <div class="stat rv"><b data-n="6">6<small>시간</small></b><span>보온</span></div>
+    <div class="stat rv"><b data-n="12">12<small>시간</small></b><span>보냉</span></div>
+    <div class="stat rv"><b data-n="280">280<small>g</small></b><span>가벼운 무게</span></div>
+  </div>
+  <p class="fine">예시 페이지의 수치예요. 실제 제작 때는 시험 성적서나 제조사 자료에 있는 수치만 써요.</p>
+</section>
+
+<!-- 4 영상 -->
+<section class="sec ice" aria-labelledby="h-ice">
+  <span class="tip">시연: 말보다 영상</span>
+  <div class="c">
+    <p class="eye" style="color:#a9cdb4">보냉도 그대로</p>
+    <h2 id="h-ice">아침에 넣은 얼음이<br><em>퇴근길까지</em></h2>
+    <p class="lead">바깥에 물방울이 맺히지 않아 책상도 가방도 젖지 않아요.</p>
+  </div>
+  <div class="ice-v"><video autoplay muted loop playsinline preload="none" poster="img/hero.webp" aria-label="텀블러에 얼음이 떨어지는 슬로모션"><source src="vid/ice.mp4" type="video/mp4"></video></div>
+</section>
+
+<!-- 5 비교 -->
+<section class="sec cmp" aria-labelledby="h-cmp">
+  <span class="tip">비교: 고르는 기준을 대신 정리</span>
+  <p class="eye">한눈에 비교</p>
+  <h2 id="h-cmp">흔한 컵과 <em>무엇이</em> 다를까요</h2>
+  <table class="tbl rv">
+    <thead><tr><th scope="col"></th><th scope="col">머그컵</th><th scope="col">일반 텀블러</th><th scope="col" class="me">ONDO</th></tr></thead>
+    <tbody>
+      <tr><td>오전 내내 따뜻함</td><td class="x">✕</td><td>△</td><td class="me">○</td></tr>
+      <tr><td>얼음 오래 유지</td><td class="x">✕</td><td>△</td><td class="me">○</td></tr>
+      <tr><td>눕혀도 새지 않음</td><td class="x">✕</td><td>△</td><td class="me">○</td></tr>
+      <tr><td>겉면 물방울 없음</td><td class="x">✕</td><td>○</td><td class="me">○</td></tr>
+      <tr><td>무게</td><td>-</td><td>350g 안팎</td><td class="me">280g</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- 6 불안 없애기 -->
+<section class="sec leak" aria-labelledby="h-leak">
+  <span class="tip">걱정 풀기: 망설이는 이유 먼저</span>
+  <p class="eye">가방에 넣어도</p>
+  <h2 id="h-leak">눕혀 넣어도<br><em>새지 않게</em></h2>
+  <div class="leak-img rv"><img src="img/lid.webp" width="1200" height="900" alt="노트북과 함께 가방에 눕혀 넣은 텀블러" loading="lazy" decoding="async"></div>
+  <ul class="pts">
+    <li class="rv"><b>이중 실리콘 패킹</b>뚜껑 안쪽을 두 번 막았어요</li>
+    <li class="rv"><b>잠금 버튼</b>가방 속에서 저절로 열리지 않아요</li>
+    <li class="rv"><b>통째 분리 세척</b>패킹까지 빼서 씻어요</li>
+  </ul>
+</section>
+
+<!-- 7 일상 -->
+<section class="sec life" aria-labelledby="h-life">
+  <span class="tip">상상: 내 하루에 들어온 모습</span>
+  <p class="eye">이런 날 함께</p>
+  <h2 id="h-life">출근길부터<br><em>주말 피크닉</em>까지</h2>
+  <div class="life-g">
+    <figure class="rv"><img src="img/life-1.webp" width="800" height="1000" alt="지하철 승강장에서 텀블러를 든 직장인" loading="lazy" decoding="async"><figcaption>아침 지하철, 한 손에 쏙</figcaption></figure>
+    <figure class="rv"><img src="img/life-2.webp" width="800" height="1000" alt="한강에서 아이스 음료를 마시는 두 사람" loading="lazy" decoding="async"><figcaption>한강 피크닉, 얼음 그대로</figcaption></figure>
+  </div>
+</section>
+
+<!-- 8 색상 -->
+<section class="sec colors c" aria-labelledby="h-col">
+  <span class="tip">선택: 고르는 재미</span>
+  <p class="eye">네 가지 색</p>
+  <h2 id="h-col">책상 위에 두고 싶은 <em>색</em></h2>
+  <div class="col-img rv"><img src="img/colors.webp" width="1600" height="900" alt="세이지, 아이보리, 차콜, 블러시 핑크 네 가지 색 텀블러" loading="lazy" decoding="async"></div>
+  <div class="sw" role="group" aria-label="색상 고르기">
+    <button type="button" style="background:#7f9a85" aria-pressed="true" data-n="세이지 그린" aria-label="세이지 그린"></button>
+    <button type="button" style="background:#efe7d6" aria-pressed="false" data-n="아이보리" aria-label="아이보리"></button>
+    <button type="button" style="background:#3a3d3c" aria-pressed="false" data-n="차콜" aria-label="차콜"></button>
+    <button type="button" style="background:#e9c4bd" aria-pressed="false" data-n="블러시 핑크" aria-label="블러시 핑크"></button>
+  </div>
+  <p class="sw-name" id="swName" aria-live="polite">세이지 그린</p>
+</section>
+
+<!-- 9 후기 -->
+<section class="sec rev" aria-labelledby="h-rev">
+  <span class="tip">사회적 증거: 먼저 써 본 사람</span>
+  <p class="eye">써 본 분들 이야기</p>
+  <h2 id="h-rev">매일 들고 다니는<br><em>이유</em>가 있어요</h2>
+  <p class="rev-note">예시 문구예요. 실제 제작 때는 고객님 쇼핑몰의 실제 후기만 옮겨요.</p>
+  <div class="rv-list">
+    <div class="rv-c rv"><span class="st" aria-label="별 5개">★★★★★</span><p>9시에 담은 커피를 점심 먹고 마셨는데 아직 따뜻했어요.</p><small>직장인 · 세이지 그린</small></div>
+    <div class="rv-c rv"><span class="st" aria-label="별 5개">★★★★★</span><p>가방에 눕혀 넣고 다녀도 한 번도 안 샜어요. 그게 제일 좋아요.</p><small>대학원생 · 차콜</small></div>
+    <div class="rv-c rv"><span class="st" aria-label="별 5개">★★★★★</span><p>선물 상자가 예뻐서 포장 안 하고 그대로 드렸어요.</p><small>선물 구매 · 아이보리</small></div>
+  </div>
+</section>
+
+<!-- 10 선물 -->
+<section class="sec gift c" aria-labelledby="h-gift">
+  <span class="tip">용도 넓히기: 선물로도</span>
+  <p class="eye" style="color:#e4efd9">선물하기 좋게</p>
+  <h2 id="h-gift">상자 그대로<br><em>건네기만 하면</em> 돼요</h2>
+  <p class="lead">리본을 두른 선물 상자에 담아 보내 드려요. 따로 포장하지 않아도 돼요.</p>
+  <div class="gift-img rv"><img src="img/gift.webp" width="1024" height="1024" alt="리본을 두른 선물 상자에 담긴 텀블러" loading="lazy" decoding="async"></div>
+</section>
+
+<!-- 11 구성·가격 -->
+<section class="sec offer" id="offer" aria-labelledby="h-offer">
+  <span class="tip">가격 기준점: 정가 옆에 할인가, 2개 묶음</span>
+  <p class="eye">구성과 가격</p>
+  <h2 id="h-offer">필요한 만큼<br><em>골라 담으세요</em></h2>
+  <div class="plans">
+    <div class="pl rv"><h3>1개</h3><p class="pr"><s>39,000원</s><b>29,000원</b></p><ul><li>텀블러 500ml 1개</li><li>선물 상자 포함</li><li>세척 솔 1개</li></ul></div>
+    <div class="pl best rv"><span class="tag">함께 쓰기 좋아요</span><h3>2개 묶음</h3><p class="pr"><s>78,000원</s><b>52,000원</b></p><ul><li>텀블러 500ml 2개 (색상 각각 선택)</li><li>선물 상자 2개</li><li>세척 솔 2개</li></ul></div>
+  </div>
+  <div class="ship">
+    <div><b>오후 2시</b>전 주문 오늘 출발</div>
+    <div><b>무료 배송</b>3만 원 이상</div>
+    <div><b>7일 안</b>단순 변심 교환·반품</div>
+  </div>
+  <p class="fine">예시 가격이에요. 실제 가격·배송·교환 조건은 판매자 정책에 맞춰 넣어요.</p>
+  <p class="c"><button type="button" class="buy acc" data-buy>장바구니에 담기</button></p>
+</section>
+
+<!-- 12 FAQ -->
+<section class="sec faq" aria-labelledby="h-faq">
+  <span class="tip">마지막 망설임 풀기</span>
+  <p class="eye">자주 묻는 질문</p>
+  <h2 id="h-faq">사기 전에 <em>궁금한 것</em></h2>
+  <div style="margin-top:28px">
+    <details><summary>식기세척기에 넣어도 되나요?</summary><p>몸통은 손세척을 권해요. 뜨거운 물과 세제가 진공층 밀봉 부분에 오래 닿으면 보온 성능이 떨어질 수 있어요. 뚜껑과 패킹은 넣어도 괜찮아요.</p></details>
+    <details><summary>탄산음료를 담아도 되나요?</summary><p>탄산은 안쪽 압력이 올라가 뚜껑이 세게 열릴 수 있어 담지 않는 걸 권해요.</p></details>
+    <details><summary>차량 컵홀더에 들어가나요?</summary><p>아래 지름이 7cm라 대부분의 승용차 컵홀더에 들어가요.</p></details>
+    <details><summary>각인을 넣을 수 있나요?</summary><p>2개 이상 주문하시면 이름이나 짧은 문구 각인을 넣어 드려요.</p></details>
+  </div>
+</section>
+
+<!-- 13 마무리 -->
+<section class="sec end" aria-labelledby="h-end">
+  <span class="tip">정리 후 한 번 더 권하기</span>
+  <p class="eye" style="color:#a9cdb4">오늘부터</p>
+  <h2 id="h-end">내일 아침 커피는<br><em>끝까지 따뜻하게</em></h2>
+  <p class="lead" style="margin-left:auto;margin-right:auto">보온 6시간, 보냉 12시간, 눕혀도 새지 않는 뚜껑. 지금 고르면 오늘 오후 출발해요.</p>
+  <button type="button" class="buy acc" data-buy>29,000원에 구매하기</button>
+  <p class="made">이 페이지는 비즈헬프가 만든 상세페이지 예시예요. 3D 상품 영상, 설득 흐름, 카피, 이미지까지 이렇게 만들어 드려요. <a href="/detail#ask" target="_top">우리 상품도 상담 받기</a></p>
+</section>
+</main>
+
+<div class="bar" id="bar" aria-hidden="true"><div class="bp">ONDO 진공 텀블러 500<b>29,000원</b></div><button type="button" class="buy acc" data-buy tabindex="-1">구매하기</button></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // 기법 표시 켜고 끄기 (홈 미리보기 안에서는 기본으로 켜 둔다)
+  const tipT = document.getElementById('tipT');
+  tipT.addEventListener('click', () => { const off = document.body.classList.toggle('no-tip'); tipT.textContent = off ? '기법 표시 켜기' : '기법 표시 끄기'; });
+  // 등장
+  const els = document.querySelectorAll('.rv');
+  if (reduce || !('IntersectionObserver' in window)) els.forEach((e) => e.classList.add('in'));
+  else { const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' }); els.forEach((e) => io.observe(e)); }
+  // 숫자 올라가기
+  document.querySelectorAll('.stat b[data-n]').forEach((b) => {
+    if (reduce || !('IntersectionObserver' in window)) return;
+    const n = +b.dataset.n, unit = b.querySelector('small').outerHTML;
+    const io = new IntersectionObserver(([e]) => { if (!e.isIntersecting) return; io.disconnect(); const t0 = performance.now(); const f = (t) => { const p = Math.min(1, (t - t0) / 1100), v = Math.round(n * (1 - Math.pow(1 - p, 3))); b.innerHTML = v + unit; if (p < 1) requestAnimationFrame(f); }; requestAnimationFrame(f); });
+    io.observe(b);
+  });
+  // 영상: 화면에 보일 때만 재생, 움직임 줄이기면 포스터만
+  document.querySelectorAll('video').forEach((v) => {
+    if (reduce) { v.removeAttribute('autoplay'); v.pause(); return; }
+    if (!('IntersectionObserver' in window)) return;
+    new IntersectionObserver(([e]) => { if (e.isIntersecting) { v.preload = 'auto'; const p = v.play(); if (p && p.catch) p.catch(() => {}); } else v.pause(); }, { threshold: .2 }).observe(v);
+  });
+  // 색상 고르기
+  const sw = document.querySelectorAll('.sw button'), swName = document.getElementById('swName');
+  sw.forEach((b) => b.addEventListener('click', () => { sw.forEach((x) => x.setAttribute('aria-pressed', x === b)); swName.textContent = b.dataset.n; }));
+  // 하단 구매 바: 첫 화면을 지나면 나타남
+  const bar = document.getElementById('bar'), hero = document.querySelector('.hero');
+  if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => { const on = !e.isIntersecting; bar.classList.toggle('on', on); bar.setAttribute('aria-hidden', !on); bar.querySelector('button').tabIndex = on ? 0 : -1; }).observe(hero);
+  // 예시라 구매 대신 안내
+  const toast = document.getElementById('toast'); let tt = 0;
+  document.querySelectorAll('[data-buy]').forEach((b) => b.addEventListener('click', () => { toast.textContent = '예시 페이지라 실제 구매는 되지 않아요.'; toast.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => toast.classList.remove('on'), 2200); }));
+  // 홈·소개 페이지 안에 들어가 있을 때는 예시 띠를 숨긴다
+  if (/[?&]embed=1/.test(location.search)) { document.querySelector('.demo').style.display = 'none'; bar.style.display = 'none'; }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>호스팅 만료로 홈페이지가 사라졌을 때, 복구 순서와 다시 안 겪는 법 | 비즈헬프 웹솔루션</title>
+<meta name="description" content="호스팅 만료로 홈페이지가 안 열릴 때 도메인 만료와 구분하는 법, 호스팅 업체에 연락해 되살리는 순서, 데이터가 지워졌을 때 쓸 수 있는 백업 경로를 정리했어요.">
+<link rel="canonical" href="https://m.bizhelp.kr/posts/hosting-expired-site-down/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="비즈헬프 웹솔루션">
+<meta property="og:title" content="호스팅 만료로 홈페이지가 사라졌을 때, 복구 순서와 다시 안 겪는 법">
+<meta property="og:description" content="호스팅 만료로 홈페이지가 안 열릴 때 도메인 만료와 구분하는 법, 호스팅 업체에 연락해 되살리는 순서, 데이터가 지워졌을 때 쓸 수 있는 백업 경로를 정리했어요.">
+<meta property="og:url" content="https://m.bizhelp.kr/posts/hosting-expired-site-down/">
+<meta property="og:image" content="https://m.bizhelp.kr/img/posts/hosting-expired-site-down.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="비즈헬프 웹솔루션 블로그" href="https://m.bizhelp.kr/posts/rss.xml">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/posts.css?v=2">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"BlogPosting","headline":"호스팅 만료로 홈페이지가 사라졌을 때, 복구 순서와 다시 안 겪는 법","description":"호스팅 만료로 홈페이지가 안 열릴 때 도메인 만료와 구분하는 법, 호스팅 업체에 연락해 되살리는 순서, 데이터가 지워졌을 때 쓸 수 있는 백업 경로를 정리했어요.","datePublished":"2026-12-11","dateModified":"2026-12-11","image":"https://m.bizhelp.kr/img/posts/hosting-expired-site-down.jpg","mainEntityOfPage":"https://m.bizhelp.kr/posts/hosting-expired-site-down/","keywords":"호스팅 만료, 홈페이지 사라짐, 호스팅 연장, 홈페이지 복구, 호스팅 데이터 삭제","author":{"@type":"Organization","name":"비즈헬프 웹솔루션"},"publisher":{"@type":"Organization","name":"애드블스","url":"https://bizhelp.kr/"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"호스팅이 만료되면 데이터는 바로 지워지나요?","acceptedAnswer":{"@type":"Answer","text":"업체마다 보관 기간이 달라요. 바로 삭제하지 않고 일정 기간 정지 상태로 두는 곳이 많으니, 발견 즉시 연락하는 게 가장 중요해요."}},{"@type":"Question","name":"예전 제작업체가 연락이 안 돼요.","acceptedAnswer":{"@type":"Answer","text":"호스팅 업체에 직접 계약 명의와 결제 방법을 문의하세요. 명의가 제작업체라면 권한 확인 절차가 필요할 수 있어요."}},{"@type":"Question","name":"검색 노출도 같이 사라지나요?","acceptedAnswer":{"@type":"Answer","text":"사이트가 오래 응답하지 않으면 검색엔진이 페이지를 점차 색인에서 뺄 수 있어요. 며칠 안에 되살리면 대개 다시 크롤링되며 돌아와요."}}]}]</script>
+</head>
+<body>
+<header class="ph-top"><div class="ph-in"><a class="ph-brand" href="/"><span class="ph-mark" aria-hidden="true"></span>비즈헬프 <span>웹솔루션</span></a>
+<nav aria-label="주요 메뉴"><a href="/posts/">블로그</a><a href="/#templates">템플릿</a><a href="/#sians">업체 시안</a><a href="/#price">가격</a><a class="ph-cta" href="/#contact">상담 신청</a></nav></div></header>
+<main class="post">
+<article>
+<p class="crumb"><a href="/posts/">블로그</a> · <a href="/posts/?cat=%ED%99%88%ED%8E%98%EC%9D%B4%EC%A7%80">홈페이지</a> · <time datetime="2026-12-11">2026.12.11</time></p>
+<h1>호스팅 만료, 홈페이지 복구 순서</h1>
+<figure class="cover"><img src="/img/posts/hosting-expired-site-down.jpg" width="1280" height="800" alt="호스팅 만료 안내 화면이 뜬 회사 홈페이지와 복구 체크리스트" fetchpriority="high"></figure>
+<p class="lede">어제까지 열리던 회사 홈페이지가 오늘 '계정이 정지되었습니다' 또는 호스팅 업체 안내 화면으로 바뀌었다면 호스팅 만료를 먼저 의심해 보세요. 당황해서 새로 만들기 전에, 되살릴 수 있는지부터 순서대로 확인하면 돼요.</p>
+
+<h2>도메인 만료인지 호스팅 만료인지 먼저 구분</h2>
+<div class="tbl"><table>
+<thead><tr><th>증상</th><th>도메인 만료</th><th>호스팅 만료</th></tr></thead>
+<tbody>
+<tr><td>홈페이지</td><td>안 열리거나 등록업체 안내 화면</td><td>호스팅 업체 정지 안내나 빈 화면</td></tr>
+<tr><td>회사 메일</td><td>대개 같이 멈춤</td><td>메일이 다른 곳에 있으면 멀쩡함</td></tr>
+<tr><td>후이즈 사용 종료일</td><td>지났음</td><td>남아 있음</td></tr>
+</tbody></table></div>
+<p>후이즈 검색(whois.kr)에서 사용 종료일이 지났다면 <a href="/posts/domain-expired-what-happens/">도메인 만료</a> 글을 먼저 보세요.</p>
+
+<h2>호스팅 만료 복구 순서</h2>
+<ol>
+<li><b>업체 찾기</b> · 카드 내역, 예전 메일함에서 '호스팅', '서버', '연장 안내'를 검색해 업체 이름을 찾습니다. 못 찾으면 후이즈의 네임서버 이름을 단서로 써요.</li>
+<li><b>즉시 연락</b> · 고객센터에 "만료된 호스팅 연장, 데이터 보관 여부"를 묻습니다. 계약 명의, 아이디, 도메인을 함께 알려 주세요.</li>
+<li><b>연장 결제</b> · 연장하면 대부분 정지가 풀려요. 만료 후 연장에 추가 비용이 있는지 확인하세요.</li>
+<li><b>정상 확인</b> · 첫 화면뿐 아니라 이미지, 문의 폼, https 자물쇠까지 열어 봅니다.</li>
+<li><b>백업부터</b> · 살아나면 그날 바로 사이트 파일과 데이터베이스를 내려받아 둡니다.</li>
+</ol>
+
+<h2>데이터가 이미 지워졌다면</h2>
+<p>업체 보관 기간이 지나 삭제됐다면 다른 곳에 남은 사본을 찾아야 해요.</p>
+<ul>
+<li><b>내 PC나 제작업체 PC</b> · 처음 제작 때 받은 파일이나 업체가 보관한 원본</li>
+<li><b>예전에 받은 백업 파일</b> · 메일 첨부, 클라우드 드라이브</li>
+<li><b>인터넷 아카이브</b> · 공개 페이지가 저장돼 있으면 글과 사진을 옮겨 적을 수 있어요. 방법은 <a href="/posts/homepage-old-version/">홈페이지 이전 버전 보는 법</a>에 있어요.</li>
+</ul>
+<p>사본이 하나도 없다면 새로 만드는 수밖에 없어요. 이때 도메인과 주소 구조를 예전과 같게 맞추면 검색 노출 회복이 빨라요.</p>
+
+<h2>검색 노출은 어떻게 되나</h2>
+<p>Google 문서에 따르면 서버 오류(5xx)가 나면 구글은 크롤링 속도를 늦추고, 이미 색인된 주소는 한동안 유지하지만 오류가 계속되면 결국 색인에서 빼요. 그리고 다시 정상 응답이 오면 크롤링을 점차 늘려요.</p>
+<p>정지 화면이 200(정상) 응답으로 나가면 그 안내 문구가 색인될 수도 있으니, 복구는 빠를수록 좋아요.</p>
+
+<div class="callout"><b>다시 안 겪으려면</b> · 호스팅 계약을 회사 명의·법인카드 자동 결제로 바꾸고, 도메인·호스팅·SSL 만료일을 한 표에 적어 공용 캘린더에 알림을 걸어 두세요. 백업 주기는 <a href="/posts/homepage-backup-how/">홈페이지 백업방법</a>을 참고하세요.</div>
+
+<h2>결론</h2>
+<div class="sumbox">✅ 홈페이지가 사라지면 후이즈로 도메인 만료부터 배제하고, 호스팅 업체에 바로 연락해 연장과 데이터 보관 여부를 확인하세요. 살아나면 그날 바로 백업을 받아 두세요.</div>
+
+<p class="cta"><a class="btn" href="/#contact">제작 상담 신청</a><a class="btn line" href="/posts/site-down-check/">사이트 접속 안 될 때 확인법</a></p>
+
+<h2>참고 자료</h2>
+<ul class="src">
+<li><a href="https://developers.google.com/search/docs/crawling-indexing/http-network-errors" rel="noopener" target="_blank">Google 검색 센터: HTTP 상태 코드와 크롤링</a></li>
+<li><a href="https://whois.kr/" rel="noopener" target="_blank">KISA 후이즈 검색</a></li>
+</ul>
+
+<section class="faq"><h2>자주 묻는 질문</h2><details><summary>호스팅이 만료되면 데이터는 바로 지워지나요?</summary><p>업체마다 보관 기간이 달라요. 바로 삭제하지 않고 일정 기간 정지 상태로 두는 곳이 많으니, 발견 즉시 연락하는 게 가장 중요해요.</p></details><details><summary>예전 제작업체가 연락이 안 돼요.</summary><p>호스팅 업체에 직접 계약 명의와 결제 방법을 문의하세요. 명의가 제작업체라면 권한 확인 절차가 필요할 수 있어요.</p></details><details><summary>검색 노출도 같이 사라지나요?</summary><p>사이트가 오래 응답하지 않으면 검색엔진이 페이지를 점차 색인에서 뺄 수 있어요. 며칠 안에 되살리면 대개 다시 크롤링되며 돌아와요.</p></details></section>
+<aside class="free-box"><p class="free-k">SEO 최적화 웹사이트, 무료 제작</p><p>검색에 잘 걸리게 짜인 우리 업체 소개 페이지를 무료로 먼저 만들어 보세요. 업체 정보와 사진만 넣으면 돼요.</p><a class="btn" href="/free">무료로 만들기</a></aside>
+<nav class="more" aria-label="다른 글"><h2>함께 보면 좋은 글</h2><ul><li><a href="/posts/privacy-policy-meaning/">개인정보처리방침 뜻: 작은 회사 홈페이지에도 꼭 있어야 하는 경우</a></li><li><a href="/posts/privacy-policy-make/">개인정보처리방침 만들기: 공식 작성지침으로 우리 회사 초안 쓰는 순서</a></li><li><a href="/posts/personal-info-encryption-https/">홈페이지 보안 https 벌금? 문의 폼이 http면 생기는 법적 문제, 안전성 확보조치 기준으로 정리</a></li><li><a href="/posts/onepage-homepage/">원페이지 홈페이지, 우리 업종에 맞을까? 맞는 업종과 안 맞는 업종 구분법</a></li></ul></nav>
+</article>
+</main>
+<footer class="ph-foot"><div class="ph-in"><p>운영 애드블스 · 대표 박서희 · 사업자등록번호 479-93-02093</p><p><a href="/terms">이용약관</a> · <a href="/privacy">개인정보처리방침</a> · <a href="https://bizhelp.kr/">bizhelp.kr</a></p></div></footer>
+</body>
+</html>

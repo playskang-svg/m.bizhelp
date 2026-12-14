@@ -1,0 +1,66 @@
+[
+  {
+    "id": "hero",
+    "src": "/img/logi/hero.webp",
+    "ratio": "16:9",
+    "prompt": "Dawn at a large Korean logistics center, row of 11-ton wing-body trucks lined at loading docks, one truck with wings open being loaded, blue hour sky with yellow dock lights, cinematic wide shot, photorealistic, no readable text or logos",
+    "alt": "새벽 물류센터 도크 앞에 줄지어 선 윙바디 화물차",
+    "out": "/templates/p-logi/img/hero.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/a423a30c-c743-43ea-9b5e-5cd01f40ed8a/image-studio-a423a30c-c743-43ea-9b5e-5cd01f40ed8a-1.png",
+    "cost": 97
+  },
+  {
+    "id": "hero-video",
+    "type": "video",
+    "src": "https://videos.pexels.com/video-files/32312093/13780544_1280_720_30fps.mp4",
+    "from": "hero",
+    "prompt": "Slow aerial pull-back revealing the trucks and the warehouse, a forklift moves at the open truck, 5 seconds, smooth drone camera"
+  },
+  {
+    "id": "flow",
+    "src": "/img/logi/warehouse.webp",
+    "ratio": "16:9",
+    "prompt": "Inside a tall Korean fulfillment warehouse, blue racks, worker in safety vest scanning a pallet barcode with a handheld scanner, photorealistic, no readable text",
+    "alt": "랙 사이에서 바코드를 찍는 센터 직원",
+    "out": "/templates/p-logi/img/flow.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/1826aa5e-7260-49a0-9729-609f9db270d0/image-studio-1826aa5e-7260-49a0-9729-609f9db270d0-1.png",
+    "cost": 97
+  },
+  {
+    "id": "flow-video",
+    "type": "video",
+    "src": "https://videos.pexels.com/video-files/32243654/13751475_1280_720_25fps.mp4",
+    "from": "flow",
+    "prompt": "Slow dolly down the rack aisle following the worker, boxes move on a conveyor in the background, 5 seconds"
+  },
+  {
+    "id": "svc-storage",
+    "src": "/img/logi/loading.webp",
+    "ratio": "4:3",
+    "prompt": "Forklift loading pallets into an 11-ton wing-body truck at a Korean warehouse dock, photorealistic, no text",
+    "alt": "지게차가 화물차에 팔레트를 싣는 모습",
+    "out": "/templates/p-logi/img/svc-storage.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/c3b15506-993b-453a-9bc6-16d86633c9cb/image-studio-c3b15506-993b-453a-9bc6-16d86633c9cb-1.png",
+    "cost": 97
+  },
+  {
+    "id": "svc-precision",
+    "src": "/img/logi/precision.webp",
+    "ratio": "4:3",
+    "prompt": "Equipment crate wrapped in silver anti-static film being unloaded from a lift-gate truck at a semiconductor factory dock in Korea, photorealistic, no text",
+    "alt": "정전기 방지 필름으로 감싼 장비를 리프트 차량에서 내리는 모습",
+    "out": "/templates/p-logi/img/svc-precision.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/c159a174-35fa-4716-9471-d1fdaf2c128c/image-studio-c159a174-35fa-4716-9471-d1fdaf2c128c-1.png",
+    "cost": 97
+  },
+  {
+    "id": "control",
+    "src": "/img/logi/control.webp",
+    "ratio": "4:3",
+    "prompt": "Korean dispatcher wearing a headset watching a wall of screens with a map of Korea and vehicle locations, control room, photorealistic, screens without readable text",
+    "alt": "관제실에서 차량 위치를 보는 직원",
+    "out": "/templates/p-logi/img/control.webp",
+    "mono": "https://monogpt-media.s3.ap-northeast-2.amazonaws.com/media/0eb84a73-fa8a-4231-a694-8b6db186124c/7c3586c0-965e-46f1-aebc-275ccdf1b8e1/image-studio-7c3586c0-965e-46f1-aebc-275ccdf1b8e1-1.png",
+    "cost": 97
+  }
+]

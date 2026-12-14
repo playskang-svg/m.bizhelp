@@ -13,7 +13,10 @@
     dlg.querySelector('.sd-name').textContent = li.querySelector('h3').textContent;
     dlg.querySelector('.sd-ind').textContent = li.querySelector('.sian-ind').textContent;
     body.replaceChildren(li.querySelector('template.sian-more').content.cloneNode(true));
-    dlg.querySelector('.sd-order').href = `/order?plan=sian&sian=${encodeURIComponent(slug)}`;
+    const od = dlg.querySelector('.sd-order'), live = li.dataset.url;
+  od.href = live || `/sian/${encodeURIComponent(slug)}/?req=1`;
+  if (live) { od.target = '_blank'; od.rel = 'noopener'; } else { od.removeAttribute('target'); }
+  od.firstChild.textContent = live ? '사이트 보기 ' : '제작 의뢰';
     back = b;
     dlg.showModal();
   });
