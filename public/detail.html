@@ -132,16 +132,17 @@
     <p class="sec-lead">어떤 상품인지만 적어 주셔도 돼요. 평일 하루 안에 남겨 주신 이메일로 답장드릴게요.</p>
     <form class="form" id="f" data-tag="상세페이지 제작" novalidate>
       <div><label for="name">상호 또는 성함 <span class="req">*</span></label><input id="name" name="name" data-err="상호 또는 성함을 적어 주세요." maxlength="50" autocomplete="organization" placeholder="예) 온담 한식당"><p class="err" id="e-name" aria-live="polite"></p></div>
+      <div><label for="phone">연락처 <span class="req">*</span> <small>문자로 답드릴 번호예요</small></label><input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" data-err="문자로 답드릴 연락처를 적어 주세요." placeholder="010-0000-0000"><p class="err" id="e-phone" aria-live="polite"></p></div>
       <div><label for="email">답장 받을 이메일 <span class="req">*</span></label><input id="email" name="email" data-err="답장 받을 이메일을 정확히 적어 주세요." type="email" maxlength="100" autocomplete="email" placeholder="name@example.com"><p class="err" id="e-email" aria-live="polite"></p></div>
       <div><label for="item">어떤 상품인가요? <span class="req">*</span></label><input id="item" name="item" data-m="상품" data-min="2" data-err="상품을 간단히 적어 주세요." maxlength="100" placeholder="예) 수제 과일청, 반려동물 간식"><p class="err" id="e-item" aria-live="polite"></p></div>
       <div><label for="shop">판매처 또는 상품 주소</label><input id="shop" name="shop" data-m="판매처" maxlength="200" placeholder="예) 스마트스토어 주소, 자사몰 주소"></div>
       <div><label for="msg">더 알려 주실 내용</label><textarea id="msg" name="message" maxlength="700" placeholder="원하는 분위기, 참고 상세페이지, 영상 필요 여부, 희망 일정 등"></textarea></div>
       <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <div><label class="agree"><input type="checkbox" id="agree" data-err="동의해 주셔야 상담을 신청할 수 있어요."><span>상담 회신을 위해 이름·이메일을 수집·이용하는 데 동의해요. <a href="/terms">이용약관</a> · <a href="/privacy">개인정보처리방침</a></span></label><p class="err" id="e-agree" aria-live="polite"></p></div>
+      <div><label class="agree"><input type="checkbox" id="agree" data-err="동의해 주셔야 상담을 신청할 수 있어요."><span>상담 회신을 위해 이름·연락처·이메일을 수집·이용하는 데 동의해요. <a href="/terms">이용약관</a> · <a href="/privacy">개인정보처리방침</a></span></label><p class="err" id="e-agree" aria-live="polite"></p></div>
       <p class="msg" id="f-msg" role="alert"></p>
       <div><button class="btn btn-p" id="f-btn" type="submit">상담 신청 보내기</button></div>
     </form>
-    <div class="done" id="done" hidden tabindex="-1"><h3>신청됐어요</h3><p>평일 하루 안에 남겨 주신 이메일로 답장드릴게요.</p></div>
+    <div class="done" id="done" hidden tabindex="-1"><h3>신청됐어요</h3><p>평일 하루 안에 남겨 주신 연락처로 문자드리거나 이메일로 답장드릴게요.</p></div>
   </div>
 </section>
 </main>
@@ -180,7 +181,7 @@
   io.observe(box);
 })();
 </script>
-<script src="/svc.js"></script>
+<script src="/svc.js?v=2"></script>
 <script src="/chat/chat.js?v=2" defer></script>
 </body>
 </html>

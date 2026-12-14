@@ -414,7 +414,7 @@ const whenReady = (fr, cb) => { let done = false; const go = () => { if (!done) 
   // 주소에 담긴 상품·템플릿을 폼에 미리 넣기 (?plan= / ?tpl=)
   const form = $('#lead-form');
   const f = form.elements;
-  const PLAN = { landing: '랜딩페이지', landing_pro: '랜딩페이지 고급형', free: '유료 제작', pro: '유료 제작', one: '유료 제작', tpl: '유료 제작', biz: '유료 제작', shop: '쇼핑몰', gw: '맞춤 그룹웨어', etc: '기타 상담(게시판,유지보수 등)', other: '기타 상담(게시판,유지보수 등)' };
+  const PLAN = { landing: '랜딩페이지', landing_pro: '랜딩페이지 고급형', free: '유료 제작', pro: '유료 제작', one: '유료 제작', tpl: '유료 제작', biz: '유료 제작', shop: '쇼핑몰', gw: '맞춤 그룹웨어', b2: '홈페이지 + 24시간 상담봇', b3: '다페이지 + 예약·문의 자동화', etc: '기타 상담(게시판,유지보수 등)', other: '기타 상담(게시판,유지보수 등)' };
   const applyParams = (qs) => {
     const p = qs.get('plan');
     if (PLAN[p]) f.plan.value = PLAN[p];
@@ -582,12 +582,17 @@ const whenReady = (fr, cb) => { let done = false; const go = () => { if (!done) 
   const done = $('#form-done');
   const RULES = {
     name: () => (f.name.value.trim() ? '' : '상호나 성함을 적어 주세요.'),
-    phone: () => (f.phone.value.replace(/\D/g, '').length >= 9 ? '' : '연락처를 정확히 적어 주세요.'),
+    phone: () => {
+      const raw = f.phone.value.trim();
+      if (!raw) return '문자로 답드릴 연락처를 적어 주세요.';
+      const len = raw.replace(/\D/g, '').length;
+      return len >= 8 && len <= 11 ? '' : '연락처를 정확히 적어 주세요.';
+    },
     email: () => (!f.email.value.trim() ? '답장 받을 이메일을 적어 주세요.' : f.email.validity.valid ? '' : '이메일 주소 형식을 확인해 주세요.'),
     agree: () => (f.agree.checked ? '' : '연락처·이메일 수집 동의에 체크해 주세요.'),
   };
   const digits = () => f.phone.value.replace(/\D/g, '').length;
-  const complete = { phone: () => digits() >= 10, email: () => /^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(f.email.value) };
+  const complete = { phone: () => { const n = digits(); return n >= 8 && n <= 11; }, email: () => /^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(f.email.value) };
   const check = (k) => {
     const m = RULES[k]();
     $(`#e-${k}`).textContent = m;
@@ -638,7 +643,7 @@ const whenReady = (fr, cb) => { let done = false; const go = () => { if (!done) 
       const r = await fetch('/api/lead', {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ name: f.name.value, phone: f.phone.value, email: f.email.value, message, page: `m.bizhelp.kr${location.pathname}`, website: f.website.value }),
+        body: JSON.stringify({ name: f.name.value, phone: f.phone.value.trim(), email: f.email.value, message, page: `m.bizhelp.kr${location.pathname}`, website: f.website.value }),
       });
       const data = await r.json().catch(() => ({}));
       if (!r.ok || data.error) throw new Error(data.error || '접수하지 못했어요.');

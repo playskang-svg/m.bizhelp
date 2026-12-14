@@ -7,3 +7,4 @@ node_modules/
 
 # PRD 원본·고객 첨부(개인정보)
 orders/
+*.raw.mp4
