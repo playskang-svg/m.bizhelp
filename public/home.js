@@ -187,7 +187,7 @@
     const shown = cards.filter((c) => !c.hidden).length;
     empty.hidden = shown > 0;
     tile.hidden = shown === 0;
-    count.textContent = !query ? `${shown}종을 보고 있어요` : shown ? `'${query}'에 맞는 ${shown}종` : `'${query}'에 맞는 템플릿이 없어요`;
+    count.textContent = `${cards.length}종 중 ${shown}종을 보고 있어요`;
     fitTile();
   };
   chips.forEach((b) => b.addEventListener('click', () => filter(b.dataset.cat)));
@@ -204,7 +204,7 @@
     if (e.key === 'Escape' && q.value) { e.stopPropagation(); q.value = ''; setQuery(''); }
   });
   qx.addEventListener('click', () => { q.value = ''; setQuery(''); q.focus(); });
-  if (!narrow.matches) q.placeholder = '업종이나 키워드로 찾기 (예: 치과, 쇼핑몰, 펜션)'; // 좁은 화면은 HTML의 짧은 안내문 그대로
+  if (!narrow.matches) q.placeholder = '업종을 검색해 보세요. 예: 치과, 학원, 인테리어'; // 좁은 화면은 HTML의 짧은 안내문 그대로
   filter('all', false);
   addEventListener('resize', fitTile);
 
@@ -299,8 +299,9 @@
     openViewer(cards.find((c) => slugOf(c) === chapterSlug(i)), b);
   }));
 
-  // 3년 동안 드는 돈 계산 (도메인 3년 66,000원, 서버·SSL 0원)
-  const DOMAIN3 = 66000;
+  // 첫 결제 총액 계산 (상품 + 추가 기능 1회 비용, 개발비 0원)
+  const addonBoxes = $$('.calc-addons input[type="checkbox"]');
+  const addonTotal = () => addonBoxes.filter((b) => b.checked).reduce((sum, b) => sum + Number(b.value), 0);
   const won = (n) => `${n.toLocaleString('ko-KR')}원`;
   const tabs = $$('.seg [role="tab"]');
   const out = $('#calc-out');
@@ -308,14 +309,24 @@
     tabs.forEach((t) => { const on = t === b; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; });
     out.setAttribute('aria-labelledby', b.id);
     const price = Number(b.dataset.price);
+    const addons = addonTotal();
     $('#c-name').textContent = b.dataset.name;
-    [['#c-price', price], ['#c-total', price + DOMAIN3], ['#c-free', price]].forEach(([s, v]) => { // c-free: 무료 주소(bizhelp 하위)면 도메인 0원
+    [['#c-price', price], ['#c-addons', addons], ['#c-total', price + addons]].forEach(([s, v]) => {
       const el = $(s);
+      if (!el) return;
       el.textContent = won(v);
       if (!reduce) { el.classList.remove('tick'); void el.offsetWidth; el.classList.add('tick'); }
     });
+    const consult = $('#calc-consult');
+    if (consult) consult.href = `/?plan=${b.dataset.plan}#consult`;
+    try {
+      const picked = addonBoxes.filter((x) => x.checked).map((x) => x.dataset.addon);
+      sessionStorage.setItem('bizhelpCalc', JSON.stringify({ product: b.dataset.plan, addons: picked, total: price + addons }));
+    } catch (e) { /* storage unavailable */ }
+    document.dispatchEvent(new CustomEvent('bizhelp:calc', { detail: { product: b.dataset.plan, total: price + addons } }));
     if (focus) b.focus();
   };
+  addonBoxes.forEach((box) => box.addEventListener('change', () => pickPlan(tabs.find((t) => t.getAttribute('aria-selected') === 'true') || tabs[0])));
   tabs.forEach((b, i) => {
     b.addEventListener('click', () => pickPlan(b));
     b.addEventListener('keydown', (e) => {
@@ -329,7 +340,7 @@
   // 주소에 담긴 상품·템플릿을 폼에 미리 넣기 (?plan= / ?tpl=)
   const form = $('#lead-form');
   const f = form.elements;
-  const PLAN = { one: '원페이지형', tpl: '템플릿형', biz: '기업형', shop: '쇼핑몰형', gw: '맞춤 그룹웨어', etc: '기타 상담(게시판,유지보수 등)', other: '기타 상담(게시판,유지보수 등)' };
+  const PLAN = { 'landing-basic': 'landing-basic', 'landing-premium': 'landing-premium', 'homepage-basic': 'homepage-basic', one: '원페이지형', tpl: '템플릿형', biz: '기업형', shop: '쇼핑몰형', gw: '맞춤 그룹웨어', etc: '기타 상담(게시판,유지보수 등)', other: '기타 상담(게시판,유지보수 등)' };
   const applyParams = (qs) => {
     const p = qs.get('plan');
     if (PLAN[p]) f.plan.value = PLAN[p];
@@ -344,7 +355,7 @@
     applyParams(u.searchParams);
     history.replaceState(null, '', location.pathname + u.search + u.hash);
     // 1열 화면에서는 고른 값이 보이도록 신청서로 바로 간다
-    (matchMedia('(max-width: 1023px)').matches ? $('#form-card') : $('#contact')).scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+    (matchMedia('(max-width: 1023px)').matches ? $('#form-card') : $('#consult')).scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
     [f.plan, f.tpl].forEach((el) => { el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash'); });
   };
   document.addEventListener('click', (e) => {
@@ -497,6 +508,8 @@
   const done = $('#form-done');
   const RULES = {
     name: () => (f.name.value.trim() ? '' : '상호나 성함을 적어 주세요.'),
+    industry: () => (f.industry && f.industry.value.trim() ? '' : '업종을 적어 주세요.'),
+    phone: () => (f.phone && f.phone.value.replace(/\D/g, '').length >= 9 ? '' : '연락처를 확인해 주세요.'),
     email: () => (!f.email.value.trim() ? '답장 받을 이메일을 적어 주세요.' : f.email.validity.valid ? '' : '이메일 주소 형식을 확인해 주세요.'),
     agree: () => (f.agree.checked ? '' : '이메일 수집 동의에 체크해 주세요.'),
   };
@@ -524,7 +537,7 @@
   };
   f.email.addEventListener('input', () => live('email'));
   Object.keys(RULES).forEach((k) => {
-    if (k === 'name' || k === 'agree') f[k].addEventListener(k === 'agree' ? 'change' : 'input', () => { if (tried) check(k); });
+    if (k === 'name' || k === 'industry' || k === 'phone' || k === 'agree') f[k].addEventListener(k === 'agree' ? 'change' : 'input', () => { if (tried) check(k); });
     // 칸을 떠날 때 바로 알려 준다 (비어 있는 첫 방문은 건너뜀)
     if (k !== 'agree') f[k].addEventListener('blur', () => { if (tried || f[k].value) check(k); });
   });
@@ -538,7 +551,9 @@
     const bad = Object.keys(RULES).filter((k) => !check(k));
     if (bad.length) return f[bad[0]].focus();
     const tplName = f.tpl.selectedOptions[0]?.textContent || '';
-    const message = `[상품] ${f.plan.value}\n[템플릿] ${f.tpl.value ? tplName : '미정'}\n${f.message.value.trim()}`.slice(0, 1000);
+    let calcNote = '';
+    try { const c = JSON.parse(sessionStorage.getItem('bizhelpCalc') || 'null'); if (c && c.product === f.plan.value) calcNote = `\n[계산기] 추가 기능 ${c.addons.length ? c.addons.join(', ') : '없음'} · 첫 결제 합계 ${c.total.toLocaleString('ko-KR')}원`; } catch (e) { /* ignore */ }
+    const message = `[상품] ${f.plan.value}\n[업종] ${f.industry ? f.industry.value.trim() : ''}\n[연락처] ${f.phone ? f.phone.value.trim() : ''}\n[템플릿] ${f.tpl.value ? tplName : '미정'}${calcNote}\n${f.message.value.trim()}`.slice(0, 1000);
     btn.disabled = true;
     btn.classList.add('is-busy');
     btnText.textContent = '보내는 중이에요…';
@@ -550,6 +565,7 @@
       });
       const data = await r.json().catch(() => ({}));
       if (!r.ok || data.error) throw new Error(data.error || '접수하지 못했어요.');
+      document.dispatchEvent(new CustomEvent('bizhelp:consult-submit', { detail: { product: f.plan.value, template: f.tpl.value } }));
       form.reset();
       f.email.classList.remove('is-ok');
       tried = false;
@@ -592,7 +608,7 @@
 
   // 휴대폰 상담 바: 히어로를 지나면 나타나고, 상담 신청 영역이 보이는 동안은 숨는다
   const mbar = $('#mbar');
-  const contact = $('#contact');
+  const contact = $('#consult');
   let contactIn = false;
   if ('IntersectionObserver' in window) new IntersectionObserver(([en]) => { contactIn = en.isIntersecting; onScroll(); }).observe(contact);
 
@@ -656,4 +672,136 @@
   const f = s.querySelector('iframe');
   function fit() { const k = s.clientWidth / 375; f.style.transform = `scale(${k})`; f.style.height = `${s.clientHeight / k}px`; }
   fit(); if (window.ResizeObserver) new ResizeObserver(fit).observe(s);
+})();
+
+/* 고객 전환 개편: 업종 칩, 카드 배지·가격, 업체명 미리보기, 분석 이벤트 */
+(function () {
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const track = (name, params = {}) => {
+    if (typeof window.gtag === 'function') window.gtag('event', name, params);
+    if (Array.isArray(window.dataLayer)) window.dataLayer.push({ event: name, ...params });
+  };
+  document.addEventListener('click', (e) => {
+    const el = e.target.closest('[data-event]');
+    if (!el) return;
+    track(el.dataset.event, {
+      cta_label: el.dataset.ctaLabel || el.textContent.trim().slice(0, 60),
+      destination: el.dataset.destination || el.getAttribute('href') || '',
+      source_section: el.dataset.sourceSection || '',
+      product: el.dataset.product || '',
+      template_slug: el.dataset.templateSlug || '',
+      industry: el.dataset.industry || '',
+    });
+  });
+
+  const cards = $$('#tpl-grid .card');
+  $$('[data-template-count]').forEach((el) => { el.textContent = cards.length; });
+  const slugOf = (card) => ($('.card-dev', card)?.getAttribute('href') || '').split('/')[2] || '';
+  cards.forEach((card) => {
+    const slug = slugOf(card);
+    const title = $('h3', card)?.textContent.trim() || '';
+    const cat = card.dataset.cat || '';
+    const isShop = cat === '쇼핑몰' || slug.startsWith('shop-');
+    const isLanding = slug.includes('landing') || title.includes('랜딩');
+    const form = isShop ? '쇼핑몰' : isLanding ? '랜딩' : '한 페이지';
+    const price = isShop ? '상담 후 견적' : isLanding ? '랜딩 30,000원부터' : '홈페이지 월 29,900원';
+    const product = isLanding ? 'landing-basic' : 'homepage-basic';
+    card.dataset.slug = slug;
+    card.dataset.product = product;
+    $$('img', card).forEach((img) => { if (!img.alt) img.alt = `${title} 홈페이지 디자인 예시`; img.loading = 'lazy'; img.decoding = 'async'; });
+    if (!$('.card-meta', card)) {
+      const meta = document.createElement('p');
+      meta.className = 'card-meta';
+      meta.innerHTML = `<span class="card-badge">${form}</span><span class="card-price">${price}</span>`;
+      $('.card-act', card)?.before(meta);
+    }
+    const cta = $('.pill', card);
+    if (cta) {
+      cta.textContent = '이 디자인으로 시작하기';
+      cta.href = `/?plan=${product}&tpl=${slug}#consult`;
+      cta.dataset.event = 'template_start_click';
+      cta.dataset.templateSlug = slug;
+      cta.dataset.industry = cat;
+      cta.dataset.product = product;
+    }
+    $('.card-dev', card)?.addEventListener('click', () => track('template_preview_open', { template_slug: slug, industry: cat }));
+  });
+
+  const industryBtns = $$('.industry-chips button');
+  const queryMap = { interior: '인테리어', 'manufacturing-logistics': '제조' };
+  industryBtns.forEach((btn) => btn.addEventListener('click', () => {
+    industryBtns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+    track('industry_filter_select', { industry: btn.dataset.industry });
+    const chip = $(`.chip[data-cat="${btn.dataset.filterCat}"]`);
+    if (chip) chip.click();
+    const q = $('#tpl-q');
+    if (q) {
+      q.value = queryMap[btn.dataset.industry] || '';
+      q.dispatchEvent(new Event('input', { bubbles: true }));
+    }
+    document.getElementById('templates')?.scrollIntoView({ behavior: 'smooth' });
+  }));
+
+  const bizForm = $('#biz-preview-form');
+  const applyBiz = (name) => {
+    if (!name) return;
+    try { sessionStorage.setItem('bizhelpBizName', name); } catch (e) { /* ignore */ }
+    const note = $('#biz-preview-note');
+    if (note) note.textContent = `${name}에 맞게 색·사진·문구를 바꿔 드립니다. 아래 디자인에서 마음에 드는 화면을 골라 보세요.`;
+    $$('.biz-applied').forEach((el) => el.remove());
+    const first = cards.find((c) => !c.hidden) || cards[0];
+    if (first) {
+      const badge = document.createElement('p');
+      badge.className = 'biz-applied';
+      badge.textContent = `${name} 맞춤 예시`;
+      $('.card-body', first)?.prepend(badge);
+    }
+    const nameInput = document.getElementById('f-name');
+    if (nameInput && !nameInput.value) nameInput.value = name;
+  };
+  bizForm?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = document.getElementById('biz-name')?.value.trim();
+    if (!name) { document.getElementById('biz-name')?.focus(); return; }
+    applyBiz(name);
+    document.getElementById('templates')?.scrollIntoView({ behavior: 'smooth' });
+  });
+  try { applyBiz(sessionStorage.getItem('bizhelpBizName') || ''); } catch (e) { /* ignore */ }
+
+  // 사례 구분 배지: 제안 시안 vs 운영 중
+  $$('#cases .sian-body').forEach((body) => {
+    if ($('.case-badge', body)) return;
+    const b = document.createElement('p');
+    b.className = 'case-badge is-sian';
+    b.textContent = '제안 시안 · 공개 자료 기반 예시';
+    body.prepend(b);
+    const act = $('.pill', body);
+    if (act) act.textContent = '비슷하게 만들기';
+  });
+  $$('#sites a[href^="http"], #sites a[href^="/"]').forEach((a) => {
+    if (a.textContent.includes('사이트 보기')) a.dataset.event = 'case_site_click';
+  });
+  $$('#sites li, #sites article, #sites .site-card').forEach((card) => {
+    if ($('.case-badge', card)) return;
+    const b = document.createElement('p');
+    b.className = 'case-badge is-live';
+    b.textContent = '운영 중';
+    card.prepend(b);
+  });
+
+  document.addEventListener('bizhelp:calc', (e) => track('pricing_calculator_change', { product: e.detail.product, total_first_payment: e.detail.total }));
+  document.addEventListener('bizhelp:consult-submit', (e) => track('consult_submit', { product: e.detail.product, template_slug: e.detail.template }));
+  const form = document.getElementById('lead-form');
+  let consultStarted = false;
+  form?.addEventListener('focusin', () => {
+    if (consultStarted) return;
+    consultStarted = true;
+    track('consult_start', { product: form.elements.plan?.value || '', template_slug: form.elements.tpl?.value || '' });
+  });
+  const phone = document.getElementById('f-phone');
+  phone?.addEventListener('input', () => {
+    const d = phone.value.replace(/\D/g, '').slice(0, 11);
+    phone.value = d.length > 7 ? `${d.slice(0, 3)}-${d.slice(3, 7)}-${d.slice(7)}` : d.length > 3 ? `${d.slice(0, 3)}-${d.slice(3)}` : d;
+  });
 })();

@@ -973,3 +973,59 @@ img.is-broken { visibility: hidden; }
 .hero h1 .rot-i:not(.is-on) em { animation: none; background-size: 0 2px; }
 .hero h1 .rot-i.is-on:not(.is-first) em { animation: sweep 1s var(--ease) .55s both; }
 .hero h1 .rot-i.is-on em { text-shadow: 0 0 28px rgba(255, 120, 60, .35); }
+
+/* ===== 고객 전환 개편 (feat/conversion-home-v1) ===== */
+.nav-free{font-weight:700}
+.hero-free-link{color:#fff;text-decoration:underline;text-underline-offset:4px;align-self:center;min-height:44px;display:inline-flex;align-items:center}
+.hero-trust{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 18px;margin:18px 0 0;padding:0;color:#fff;font-size:14px}
+.hero-trust li{padding-left:18px;position:relative}
+.hero-trust li::before{content:"✓";position:absolute;left:0;font-weight:800}
+.hero-cta .btn{min-height:48px}
+.trust-strip{padding:28px 0;background:#f6f7f9}
+.trust-grid{list-style:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin:0;padding:0}
+.trust-grid li{background:#fff;border:1px solid #e5e8ee;border-radius:16px;padding:16px}
+.trust-grid b{display:block;font-size:18px;margin-bottom:6px}
+.trust-grid span{color:#5b6472;font-size:14px;line-height:1.45}
+.industry-chips{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0}
+.industry-chips button{min-height:44px;border:1px solid #cfd6e2;background:#fff;border-radius:999px;padding:10px 16px;font:inherit;font-weight:700;cursor:pointer}
+.industry-chips button[aria-pressed="true"]{background:#111827;color:#fff;border-color:#111827}
+.biz-preview{border:1px solid #e5e8ee;border-radius:18px;padding:18px;background:#fbfcfe}
+.biz-preview label{font-weight:800;display:block;margin-bottom:10px}
+.biz-preview>div{display:flex;gap:10px}
+.biz-preview input{flex:1;min-height:48px;border:1px solid #cfd6e2;border-radius:12px;padding:0 14px;font:inherit;min-width:0}
+.biz-preview p{margin:10px 0 0;color:#374151}
+.conversion-plans{grid-template-columns:repeat(3,minmax(0,1fr))}
+.plan-badge-soft{background:#eef2ff!important;color:#1e3a8a!important}
+.plan-list li{line-height:1.5}
+.card-meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.card-badge{background:#eef2ff;color:#1e3a8a;border-radius:999px;padding:4px 9px;font-size:12px;font-weight:800}
+.card-price{font-weight:800;color:#111827}
+.biz-applied{background:#111827;color:#fff;border-radius:999px;padding:5px 10px;font-size:12px;font-weight:800;display:inline-block;margin:0 0 8px}
+.case-badge{display:inline-block;border-radius:999px;padding:4px 9px;font-size:12px;font-weight:800;margin:0 0 8px}
+.case-badge.is-sian{background:#fff7ed;color:#9a3412}
+.case-badge.is-live{background:#ecfdf5;color:#065f46}
+.calc-addons{border:1px solid rgba(255,255,255,.25);border-radius:14px;padding:14px;display:grid;gap:10px;margin:16px 0}
+.calc-addons label{display:flex;gap:8px;align-items:center;min-height:32px}
+.calc-note{line-height:1.6}
+.calc-act{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.calc-free-link{color:inherit;text-decoration:underline;text-underline-offset:4px}
+.maint-table-wrap{overflow-x:auto;margin:24px 0}
+.maint-table{width:100%;border-collapse:collapse;background:#fff}
+.maint-table th,.maint-table td{border:1px solid #e5e8ee;padding:12px;text-align:left;vertical-align:top;line-height:1.5}
+.maint-table thead th{background:#111827;color:#fff}
+.mbar{display:none}
+@media (max-width:900px){
+ .trust-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .conversion-plans{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+ .hero-trust{grid-template-columns:1fr}
+ .biz-preview>div{flex-direction:column}
+ .biz-preview .btn{width:100%}
+ body{padding-bottom:76px}
+ .mbar{position:fixed;left:10px;right:10px;bottom:10px;z-index:60;display:flex;gap:10px;padding:10px;background:rgba(17,24,39,.96);border-radius:18px;transform:translateY(120%);transition:transform .25s ease}
+ .mbar.is-on{transform:none}
+ .mbar .btn{flex:1;min-height:48px;justify-content:center}
+ .btn-glass-dark{background:#fff;color:#111827}
+}
+:focus-visible{outline:3px solid #2563eb;outline-offset:2px}
