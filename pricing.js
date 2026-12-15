@@ -11,7 +11,7 @@ export const PRO_BASE = { name: '기본형', price: MONTHLY * MIN_MONTHS, pages:
 // 기본형 정가 60,000원 → 30,000원 / 고급형(주력 상품) 정가 100,000원 → 80,000원. 내 도메인 연결은 기술료 1회 추가
 export const LANDINGS = {
   basic: { key: 'basic', name: '랜딩페이지 기본형', list: 60000, price: 30000, monthly: 0,
-    desc: '한 페이지, 문의·신청 폼, 휴대폰 화면 맞춤, HTTPS 보안인증서(SSL), GA4 검색·방문 통계, 무료 주소(m.bizhelp.kr/h/상호), 수정 2회 · 서버유지비 0원' },
+    desc: '한 페이지, 문의·신청 폼, 휴대폰 화면 맞춤, HTTPS 보안인증서(SSL), GA4 검색·방문 통계, 기본 주소(m.bizhelp.kr/h/상호), 수정 2회 · 서버유지비 0원' },
   premium: { key: 'premium', name: '랜딩페이지 고급형', list: 100000, price: 80000, monthly: 0,
     desc: '기본형 전부 + 업종 맞춤 디자인(첫 화면 시안 확인), 홍보 문구 대신 작성, 이미지 5장 제작, 검색·AI 답변 노출 설정, 수정 3회 · 서버유지비 0원' },
 };

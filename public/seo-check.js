@@ -20,9 +20,9 @@
     { id: 'plus', name: '검색 + AI 노출 패키지', price: 190000, unit: '1회', covers: ['basic', 'plus'],
       desc: '네이버·구글에 더해 ChatGPT·제미나이 같은 AI 답변에 인용되게 만들어요.',
       inc: ['검색 기본 손질 전부', '업체 정보 구조화 데이터(LocalBusiness·Organization)', '고객 질문 5개 FAQ 작성 + FAQ 구조화', '소제목·목록 구조 정리, 본문 보강(업종·지역)', 'AI 검색로봇 허용, llms.txt 만들기', '네이버 플레이스·블로그·SNS 연결(sameAs)'] },
-    { id: 'rebuild', name: '새로 만들기', price: 0, unit: '무료부터', covers: [],
+    { id: 'rebuild', name: '새로 만들기', price: 0, unit: '개발비 0원부터', covers: [],
       desc: '블로그·빌더 주소라 손댈 수 있는 곳이 적거나, 화면이 오래돼 고치는 비용이 더 들 때.',
-      inc: ['무료 소개 페이지(1장) 0원', '원페이지형 29만원 · 템플릿형 39만원', 'SEO·AEO·GEO 기본 설정이 처음부터 들어감', '지금 주소의 내용·사진 옮겨 드림'] },
+      inc: ['기본형 개발비 0원 · 서버유지비 월 29,900원', '원페이지형 29만원 · 템플릿형 39만원', 'SEO·AEO·GEO 기본 설정이 처음부터 들어감', '지금 주소의 내용·사진 옮겨 드림'] },
   ];
   var CAT = { seo: '검색 기본(SEO)', aeo: '답변 최적화(AEO)', geo: 'AI 노출(GEO)' };
   var CAT_HELP = { seo: '네이버·구글이 페이지를 찾고 이해하는 기본기', aeo: '"얼마예요?" 같은 질문에 우리 답이 뽑혀 나오는 구조', geo: 'ChatGPT·제미나이·퍼플렉시티 답변에 업체가 인용되는 조건' };
@@ -141,8 +141,8 @@
       }).join('') + '</ol>' : '<p class="sc-good">' + (P ? '구글이 짚은 큰 개선점은 없어요.' : '구글 측정값이 아직 없어요. 진단 결과로 돌아가 측정이 끝난 뒤 다시 열어 보세요.') + '</p>';
       h += '<p class="sc-fine">점수는 구글 PageSpeed Insights 모바일 측정값이에요. 작업 범위는 사이트 관리 방식(관리자 접속 가능 여부)을 보고 메일로 확정해 드려요. 고칠 수 없는 구조면 비용을 받지 않아요.</p>';
     } else {
-      h += '<p class="sc-good">새 페이지는 제목·설명·사이트맵·구조화 데이터·FAQ·AI 로봇 허용을 기본으로 갖춰요. 무료 페이지는 바로 만들 수 있어요.</p>' +
-        '<div class="sc-cta"><a class="btn btn-primary" href="/free">무료 페이지 만들기 <span aria-hidden="true">→</span></a><a class="btn btn-line-dark" href="#price" data-sc-close>요금표 보기</a></div>' +
+      h += '<p class="sc-good">새 페이지는 제목·설명·사이트맵·구조화 데이터·FAQ·AI 로봇 허용을 기본으로 갖춰요. 신청서는 바로 작성할 수 있어요.</p>' +
+        '<div class="sc-cta"><a class="btn btn-primary" href="/free">신청서 작성하기 <span aria-hidden="true">→</span></a><a class="btn btn-line-dark" href="#price" data-sc-close>요금표 보기</a></div>' +
         '<p class="sc-fine">유료형(원페이지형 이상)으로 옮기고 싶으면 아래로 신청해 주세요. 지금 주소의 글·사진을 보고 메일로 견적을 드려요.</p>';
     }
     h += '<form class="sc-form" id="sc-apply" novalidate><h3 class="sc-h3">신청서 <small>메일로만 답장드려요</small></h3>' +

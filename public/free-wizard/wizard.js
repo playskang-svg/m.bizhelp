@@ -265,7 +265,7 @@ ${Q('경쟁·참고 업체', '단답', inp('seo.competitors', { ph: '업체명�
     const d = S.domain, fee = CFG.domainFee.toLocaleString('ko-KR');
     return `<div class="card">${head('10단계', '홈페이지 주소는 어떻게 할까요?', '')}
 ${Q('도메인', '선택', `<div class="cards">
-<button type="button" class="opt" data-act="dom" data-v="free" aria-pressed="${d.type === 'free'}"><b>무료 주소 사용</b><span>m.bizhelp.kr/h/상호 · 0원</span></button>
+<button type="button" class="opt" data-act="dom" data-v="free" aria-pressed="${d.type === 'free'}"><b>기본 주소 사용</b><span>m.bizhelp.kr/h/상호 · 0원</span></button>
 <button type="button" class="opt" data-act="dom" data-v="connect" aria-pressed="${d.type === 'connect'}"><b>가진 도메인 연결</b><span>작업비 ${fee}원</span></button>
 <button type="button" class="opt" data-act="dom" data-v="buy" aria-pressed="${d.type === 'buy'}"><b>새로 사고 싶어요</b><span>구매 실비 + 연결 ${fee}원 · 상담</span></button></div>`, { req: true })}
 ${d.type === 'free' ? F('원하는 주소', `<div class="slug"><span>m.bizhelp.kr/h/</span><input type="text" id="i-slug" data-k="domain.slug" value="${esc(d.slug)}" maxlength="30" autocapitalize="off" spellcheck="false" placeholder="영문 주소"></div><p class="note" id="slug-st" aria-live="polite">${d.slug ? (d.slugOk ? `<span class="st-ok">쓸 수 있어요 · https://m.bizhelp.kr/h/${esc(d.slug)}</span>` : '확인 중…') : '영문 소문자·숫자·하이픈으로 4~30자. 상호를 적으셨다면 자동으로 채워져요.'}</p><div class="alts" id="slug-alts"></div>`) : ''}
@@ -311,7 +311,7 @@ ${Q('개발자에게 전할 말', '서술', `${area('applicant.note', { ph: '앞
     });
     const modeL = { free: '기본형으로 신청', pro: '기본형으로 신청', landing: '랜딩페이지 기본형', landing_pro: '랜딩페이지 고급형', sian: '시안 먼저 받기' }[S.mode] || '';
     const LD = LANDP(S.mode);
-    const domL = { free: '무료 주소', connect: '가진 도메인 연결', buy: '도메인 새로 구매 상담' }[dm.type] || '';
+    const domL = { free: '기본 주소', connect: '가진 도메인 연결', buy: '도메인 새로 구매 상담' }[dm.type] || '';
     const prd = [
       { h: '1. 개요', rows: [['상호', b.name], ['업종', S.cat?.key === 'etc' ? `기타 / ${S.catOther || '미입력'}` : [S.cat?.label, S.sub?.label === '기타' ? S.subOther : S.sub?.label].filter(Boolean).join(' / ')], ['홈페이지 목적', S.goals], ['한 줄 소개', b.tagline], ['영업 지역', [b.region1, b.region2].filter(Boolean).join(' ')], ['주요 고객', b.customers], ['업력', b.years], ['SNS·쓰고 있는 주소', D.SNS.map(([k, l]) => (b.sns?.[k] ? `${l}: ${snsUrl(k, b.sns[k])}` : '')).filter(Boolean)]] },
       { h: '2. 정보 구조', rows: [['페이지 구조', { one: '한 페이지 스크롤형', multi: '메뉴별 여러 페이지', shop: '쇼핑몰형', landing: '랜딩(신청 한 화면)' }[S.pageType] || '한 페이지 스크롤형'], ['메뉴(순서대로)', onMenus().map((m) => m.label)]] },
@@ -339,7 +339,7 @@ ${Q('개발자에게 전할 말', '서술', `${area('applicant.note', { ph: '앞
     if (!PHONE_RE.test(a.phone.replace(/\s/g, ''))) miss.push(['휴대폰', 7]);
     if (!a.agree) miss.push(['개인정보 동의', 11]);
     if (!d.type) miss.push(['도메인 선택', 10]);
-    else if (d.type === 'free' && !d.slugOk) miss.push(['무료 주소 확인', 10]);
+    else if (d.type === 'free' && !d.slugOk) miss.push(['기본 주소 확인', 10]);
     else if (d.type === 'connect' && !/\.[a-z]{2,}$/i.test(d.domain.trim())) miss.push(['연결할 도메인', 10]);
     if (!S.mode) miss.push(['진행 방식', 12]);
     return miss;
@@ -358,7 +358,7 @@ ${row('page', stp('page', c.q.page, c.minPage), c.minPage ? `지금 ${c.n}페이
 ${row('board', stp('board', c.q.board, 0))}
 ${['login', 'member', 'booking'].map((k) => row(k, `<button type="button" class="tg" data-act="addtog" data-k="${k}" aria-pressed="${!!c.q[k]}">${c.q[k] ? '넣음' : '넣기'}</button>`)).join('')}
 ${row('shop', S.pageType === 'shop' ? '<span class="auto">포함</span>' : '<button type="button" class="tg" data-act="go" data-v="4">쇼핑몰형 고르기</button>', S.pageType === 'shop' ? '쇼핑몰형을 골라 포함됐어요' : '')}
-${row('dom', c.q.dom ? '<span class="auto">포함</span>' : '<button type="button" class="tg" data-act="go" data-v="10">주소 고르기</button>', c.q.dom ? '10단계에서 내 도메인을 골라 포함됐어요' : '무료 주소(m.bizhelp.kr/h/상호)를 쓰면 0원, 내 도메인이면 연결 기술료가 1회 더해져요')}
+${row('dom', c.q.dom ? '<span class="auto">포함</span>' : '<button type="button" class="tg" data-act="go" data-v="10">주소 고르기</button>', c.q.dom ? '10단계에서 내 도메인을 골라 포함됐어요' : '기본 주소(m.bizhelp.kr/h/상호)를 쓰면 0원, 내 도메인이면 연결 기술료가 1회 더해져요')}
 </div>`;
   }
   function stepReview() {
