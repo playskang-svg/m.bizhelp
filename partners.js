@@ -226,7 +226,7 @@ function payFlow(plan = 'tpl') {
 const BANNED = ['맘카페·육아 커뮤니티, 지역 맘카페와 아파트·동네 주민 카페', '단톡방·오픈채팅·밴드에 반복 올리기, 댓글·쪽지 도배', '지식인·카페에서 질문과 답변을 혼자 꾸미는 셀프 홍보', '"무료", "100% 보장", "1등" 같은 사실 아닌 표현', '비즈헬프 직원·공식 계정인 척하기', '검색광고에 "비즈헬프" 키워드 입찰'];
 
 function landing(p) {
-  const plans = Object.entries(PLANS).map(([k, v]) => `<div class="plan"><div class="ph"><b>${v.name}</b><span>${won(v.price)}원 · ${PLAN_INFO[k].days}</span></div>
+  const plans = Object.entries(PLANS).filter(([k]) => PLAN_INFO[k]).map(([k, v]) => `<div class="plan"><div class="ph"><b>${v.name}</b><span>${won(v.price)}원 · ${PLAN_INFO[k].days}</span></div>
 <p class="sub">${PLAN_INFO[k].what}</p><ul>${PLAN_INFO[k].items.map((i) => `<li>${i}</li>`).join('')}</ul><p class="fee">내 수수료 <b>${ex(k)}원</b></p></div>`).join('');
   const shots = SHOTS.map(([slug, label]) => `<a href="/templates/${slug}/" target="_blank" rel="noopener"><img src="/img/shots/${slug}-d.webp" alt="${label} 템플릿 화면" loading="lazy" width="640" height="400"><span>${label}</span></a>`).join('');
   const cta = p ? '<a class="btn" href="/partner/dashboard">내 파트너 화면</a>' : '<a class="btn" href="/partner/join">링크 발급 받기</a><p style="text-align:center;margin:12px 0 0"><a href="/partner/login">이미 가입했어요 · 로그인</a></p>';
