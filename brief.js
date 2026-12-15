@@ -12,7 +12,7 @@ const BASIC = (nameLabel) => [
 const COMMON_TAIL = [
   ['sns', '블로그·인스타·스토어 주소', 'textarea', false, '한 줄에 하나씩. 글과 사진을 참고해요'],
   ['reference', '참고 템플릿·사이트', 'text', false, ''],
-  ['domain', '원하는 주소', 'text', false, '없으면 비워 두세요. 업체이름.bizhelp.kr 무료 주소를 드려요'],
+  ['domain', '원하는 주소', 'text', false, '없으면 비워 두세요. 업체이름.bizhelp.kr 기본 주소를 드려요'],
   ['memo', '하고 싶은 말·요청사항', 'textarea', false, '원하는 색·느낌, 꼭 넣을 내용, 오픈 희망일 등'],
 ];
 const SIAN_TAIL = COMMON_TAIL.filter((f) => f[0] !== 'domain');
@@ -163,7 +163,7 @@ export function buildBrief(o, data) {
   const v = (k) => clean(data[k]);
   const ref = v('reference');
   const own = /m\.bizhelp\.kr\/templates\//.test(ref);
-  const site = v('name') + (v('domain') ? ' / ' + v('domain') : ' / 무료 주소 <영문 업체명>.bizhelp.kr 배정');
+  const site = v('name') + (v('domain') ? ' / ' + v('domain') : ' / 기본 주소 <영문 업체명>.bizhelp.kr 배정');
   const files = data.files || [];
   return [
     `${ref || '고른 템플릿(없으면 업종에 맞는 템플릿)'} 을(를) 참고해서 ${site} 을(를) ${formOf(o.plan).title.split(' · ')[0]}으로 새로 만들어줘.`,

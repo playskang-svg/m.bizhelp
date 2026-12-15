@@ -17,7 +17,7 @@
   bar.setAttribute('aria-label', '홈페이지 시안 안내');
   bar.innerHTML = `
     <span class="sb-t"><b>홈페이지 시안</b>${name} · 비즈헬프 제작</span>
-    <span class="sb-p"><b>기본 무료</b><small>확장 유료</small></span>
+    <span class="sb-p"><b>기본형</b><small>개발비 0원</small></span>
     <a class="sb-c" href="${order}">이 홈페이지 받기</a>`;
 
   const gate = document.createElement('section');
@@ -36,8 +36,8 @@
         <li><b>휴대폰에서 빠른 화면</b>손님 대부분이 보는 모바일을 먼저 맞췄어요</li>
         <li><b>문의로 이어지는 화면</b>견적 폼과 원터치 전화가 첫 화면부터 보여요</li>
       </ul>
-      <a class="sb-go" href="${order}&pick=free">무료로 신청하기</a>
-      <p class="sb-fine">기본 페이지는 무료 · 회원가입·로그인, 게시판 같은 확장 기능은 유료<br>로그인하면 무료와 유료를 비교해 고를 수 있어요</p>
+      <a class="sb-go" href="${order}&pick=free">신청서 작성하기</a>
+      <p class="sb-fine">기본형은 개발비 0원, 서버유지비 월 29,900원 · 회원가입·로그인, 게시판 같은 확장 기능은 1회 비용<br>로그인하면 조건을 비교해 고를 수 있어요</p>
     </div>`;
 
   const css = document.createElement('style');

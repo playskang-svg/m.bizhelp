@@ -47,7 +47,7 @@ ${o.ld || ''}
 <header class="ph-top"><div class="ph-in"><a class="ph-brand" href="/"><span class="ph-mark" aria-hidden="true"></span>비즈헬프 <span>웹솔루션</span></a>
 <nav aria-label="주요 메뉴"><a href="/posts/"${o.type === 'website' ? ' aria-current="page"' : ''}>블로그</a><a href="/#templates">템플릿</a><a href="/#sians">업체 시안</a><a href="/#price">가격</a><a class="ph-cta" href="/#contact">상담 신청</a></nav></div></header>`;
 
-const FREE = `<aside class="free-box"><p class="free-k">SEO 최적화 웹사이트, 무료 제작</p><p>검색에 잘 걸리게 짜인 우리 업체 소개 페이지를 무료로 먼저 만들어 보세요. 업체 정보와 사진만 넣으면 돼요.</p><a class="btn" href="/free">무료로 만들기</a></aside>`;
+const FREE = `<aside class="free-box"><p class="free-k">SEO 최적화 웹사이트, 제작 신청</p><p>검색에 잘 걸리게 짜인 우리 업체 홈페이지를 신청서로 먼저 알아보세요. 업체 정보와 사진만 넣으면 돼요.</p><a class="btn" href="/free">신청서 작성하기</a></aside>`;
 const FOOT = `<footer class="ph-foot"><div class="ph-in"><p>운영 애드블스 · 대표 박서희 · 사업자등록번호 479-93-02093</p><p><a href="/terms">이용약관</a> · <a href="/privacy">개인정보처리방침</a> · <a href="https://bizhelp.kr/">bizhelp.kr</a></p></div></footer>
 </body>
 </html>
