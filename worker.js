@@ -71,8 +71,12 @@ async function lead(request, env, url, ctx) {
     const { success } = await env.LEAD_RATE_LIMITER.limit({ key: `lead:${ip}` });
     if (!success) return json({ error: '잠시 뒤 다시 시도해 주세요.' }, 429);
   }
-  await env.LEADS.prepare('INSERT INTO leads (name, phone, email, message, page) VALUES (?, ?, ?, ?, ?)')
-    .bind(clip(body?.name, 50), phone, email, clip(body?.message, 1000), clip(body?.page, 200)).run();
+  // 애드블스 파트너 링크로 들어온 상담(web.adbles.com, adb_ref 쿠키)은 문의 내용 끝에 파트너 코드를 남긴다(2026-12-17).
+  // 파트너 실적 기록은 web.adbles.com 프록시가 접수 번호(id)로 파트너 시스템에 알린다.
+  const adb = ((request.headers.get('cookie') || '').match(/(?:^|;\s*)adb_ref=(ad[a-z0-9]{5})(?:;|$)/i) || [])[1];
+  const message = clip(body?.message, 1000) + (adb ? `\n[애드블스 파트너 코드] ${adb.toLowerCase()}` : '');
+  const ins = await env.LEADS.prepare('INSERT INTO leads (name, phone, email, message, page) VALUES (?, ?, ?, ?, ?)')
+    .bind(clip(body?.name, 50), phone, email, message, clip(body?.page, 200)).run();
   const page = clip(body?.page, 200), tos = Object.entries(LEAD_MAIL).find(([k]) => page.includes(k))?.[1];
   if (tos && env.FORM_URL && env.FORM_SECRET) {
     const name = clip(body?.name, 50), msg = clip(body?.message, 1000);
@@ -81,7 +85,7 @@ async function lead(request, env, url, ctx) {
       .then((rs) => rs.forEach((r, i) => { if (!r?.ok) console.error('lead mail', tos[i], r?.error); }));
     if (ctx) ctx.waitUntil(send); else await send;
   }
-  return json({ ok: true });
+  return json({ ok: true, id: ins.meta?.last_row_id || null });
 }
 
 // 업체별 시안(sians.json). status 'preview': /sian/<슬러그>/ 에서 결제 띠와 함께 미리보기(검색 제외).

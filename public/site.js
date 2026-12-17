@@ -18,7 +18,7 @@
     tpl: { name: '템플릿형', price: 390000, time: '1주', text: '28종 중 하나를 골라 업체 내용으로 바꿔요. 메뉴 5개, 공지 게시판 하나, 지도와 문의 폼까지 들어가요.' },
     biz: { name: '기업형', price: 690000, time: '2~3주', text: '메뉴 12개와 게시판 3개까지 넣고, 공지와 글을 직접 올리는 관리자 화면을 드려요. 영문 페이지는 따로 견적을 내요.' },
     shop: { name: '쇼핑몰형', price: 990000, time: '3~4주', text: '상품 50개 등록, 장바구니와 주문 관리, 회원 기능이 들어가요. 카드 결제는 고객님 명의로 가입한 결제 대행사(PG)를 연결해요.' },
-    gw: { name: '맞춤 그룹웨어', price: 3000000, time: '4~6주', text: '업무게시판, 사내톡, 사내레터, 회사 도메인 이메일을 회사에 맞춰 한곳에 만들어요. 월 관리비 55,000원.' },
+    gw: { name: '맞춤형 ERP·그룹웨어', price: 900000, time: '4~6주', text: '전자결재, 업무게시판, 사내톡, 사내레터, 회사 이메일 연동을 회사에 맞춰 한곳에 만들어요. 초기 900,000원부터, 유지보수 월 50,000원(부가세 별도, 회사 이메일 외부 유료 계정 실비 별도).' },
   };
   const stage = $('#stage');
   const tabs = $$('.plan');
@@ -101,7 +101,7 @@
       msg.textContent = '접수됐어요. 평일 기준 하루 안에 연락드릴게요.';
       msg.classList.add('ok');
     } catch (err) {
-      msg.textContent = `${err.message} 잠시 뒤 다시 보내시거나 playskang@gmail.com으로 메일 주세요.`;
+      msg.textContent = `${err.message} 잠시 뒤 다시 보내시거나 contact@adbles.com으로 메일 주세요.`;
       msg.classList.add('err');
     } finally {
       btn.disabled = false;

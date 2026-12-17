@@ -395,11 +395,11 @@ const whenReady = (fr, cb) => { let done = false; const go = () => { if (!done) 
     openViewer(cards.find((c) => slugOf(c) === chapterSlug(i)), b);
   }));
 
-  // 금액 계산기: 기본형 1년 유지비 358,800원(월 29,900원×12, 개발비 0원) + 추가 개발·도메인 1회 비용 (서버 pricing.js 와 같은 값)
+  // 금액 계산기: 프리미엄 1년 이용료 588,000원(월 49,000원×12, 개발비 0원, 맞춤 도메인 포함) + 추가 개발 1회 비용 (서버 pricing.js 와 같은 값, 2026-12-17)
   const won = (n) => `${n.toLocaleString('ko-KR')}원`;
   const calcBox = $('#calc');
   if (calcBox) {
-    const BASE = 358800;
+    const BASE = 588000;
     const ins = $$('[data-k]', calcBox);
     const tickEl = (el, v) => { el.textContent = won(v); if (!reduce) { el.classList.remove('tick'); void el.offsetWidth; el.classList.add('tick'); } };
     const calc = () => {
@@ -414,7 +414,7 @@ const whenReady = (fr, cb) => { let done = false; const go = () => { if (!done) 
   // 주소에 담긴 상품·템플릿을 폼에 미리 넣기 (?plan= / ?tpl=)
   const form = $('#lead-form');
   const f = form.elements;
-  const PLAN = { landing: '랜딩페이지', landing_pro: '랜딩페이지 고급형', free: '유료 제작', pro: '유료 제작', one: '유료 제작', tpl: '유료 제작', biz: '유료 제작', shop: '쇼핑몰', gw: '맞춤 그룹웨어', etc: '기타 상담(게시판,유지보수 등)', other: '기타 상담(게시판,유지보수 등)' };
+  const PLAN = { landing: '웹사이트 기본형', landing_pro: '웹사이트 기본형', basic: '웹사이트 기본형', free: '웹사이트 프리미엄', pro: '웹사이트 프리미엄', premium: '웹사이트 프리미엄', one: '웹사이트 기본형', tpl: '웹사이트 프리미엄', biz: '웹사이트 프리미엄', shop: '쇼핑몰', gw: '맞춤형 ERP·그룹웨어', erp: '맞춤형 ERP·그룹웨어', ai_diag: 'AI 업무자동화 진단', ai_poc: 'AI 시범·본 구축', ai: 'AI 업무자동화 진단', auto: 'AI 업무자동화 진단', b2: '홈페이지 + 24시간 상담봇', b3: '다페이지 + 예약·문의 자동화', etc: '기타 상담(게시판,유지보수 등)', other: '기타 상담(게시판,유지보수 등)' };
   const applyParams = (qs) => {
     const p = qs.get('plan');
     if (PLAN[p]) f.plan.value = PLAN[p];
@@ -582,12 +582,17 @@ const whenReady = (fr, cb) => { let done = false; const go = () => { if (!done) 
   const done = $('#form-done');
   const RULES = {
     name: () => (f.name.value.trim() ? '' : '상호나 성함을 적어 주세요.'),
-    phone: () => (f.phone.value.replace(/\D/g, '').length >= 9 ? '' : '연락처를 정확히 적어 주세요.'),
+    phone: () => {
+      const raw = f.phone.value.trim();
+      if (!raw) return '문자로 답드릴 연락처를 적어 주세요.';
+      const len = raw.replace(/\D/g, '').length;
+      return len >= 8 && len <= 11 ? '' : '연락처를 정확히 적어 주세요.';
+    },
     email: () => (!f.email.value.trim() ? '답장 받을 이메일을 적어 주세요.' : f.email.validity.valid ? '' : '이메일 주소 형식을 확인해 주세요.'),
     agree: () => (f.agree.checked ? '' : '연락처·이메일 수집 동의에 체크해 주세요.'),
   };
   const digits = () => f.phone.value.replace(/\D/g, '').length;
-  const complete = { phone: () => digits() >= 10, email: () => /^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(f.email.value) };
+  const complete = { phone: () => { const n = digits(); return n >= 8 && n <= 11; }, email: () => /^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(f.email.value) };
   const check = (k) => {
     const m = RULES[k]();
     $(`#e-${k}`).textContent = m;
@@ -638,7 +643,7 @@ const whenReady = (fr, cb) => { let done = false; const go = () => { if (!done) 
       const r = await fetch('/api/lead', {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ name: f.name.value, phone: f.phone.value, email: f.email.value, message, page: `m.bizhelp.kr${location.pathname}`, website: f.website.value }),
+        body: JSON.stringify({ name: f.name.value, phone: f.phone.value.trim(), email: f.email.value, message, page: `m.bizhelp.kr${location.pathname}`, website: f.website.value }),
       });
       const data = await r.json().catch(() => ({}));
       if (!r.ok || data.error) throw new Error(data.error || '접수하지 못했어요.');
@@ -652,7 +657,7 @@ const whenReady = (fr, cb) => { let done = false; const go = () => { if (!done) 
     } catch (err) {
       // fetch 자체가 실패하면(TypeError) 브라우저의 영어 문구 대신 한국어로 알린다
       const why = err instanceof TypeError ? '인터넷 연결이 잠시 끊겼어요.' : err.message;
-      msg.textContent = `${why} 잠시 뒤 다시 보내시거나 playskang@gmail.com으로 메일 주세요.`;
+      msg.textContent = `${why} 잠시 뒤 다시 보내시거나 contact@adbles.com으로 메일 주세요.`;
       msg.classList.add('is-err');
     } finally {
       btn.disabled = false;

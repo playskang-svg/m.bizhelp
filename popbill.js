@@ -15,10 +15,11 @@ const request = (url, options = {}) => fetch(url, { ...options, signal: AbortSig
 const service = (env) => (env.POPBILL_TEST === 'true' ? 'POPBILL_TEST' : 'POPBILL');
 const apiHost = (env) => (env.POPBILL_TEST === 'true' ? 'https://popbill-test.linkhub.co.kr' : 'https://popbill.linkhub.co.kr');
 
-async function token(env) {
+// scope: 180 = 계좌조회, 150·151·152 = 문자(SMS·LMS·MMS)
+async function token(env, scope = ['member', '180']) {
   if (!popbillConfigured(env)) throw new Error('팝빌 API 키와 회원 사업자번호 설정을 확인해 주세요.');
   const sid = service(env);
-  const body = JSON.stringify({ access_id: env.POPBILL_CORP_NUM, scope: ['member', '180'] });
+  const body = JSON.stringify({ access_id: env.POPBILL_CORP_NUM, scope });
   const xDate = new Date().toISOString();
   const bodyDigest = b64(await crypto.subtle.digest('SHA-256', enc.encode(body)));
   // '*' = 요청 IP 제한 없음(Workers는 나가는 IP가 고정되지 않는다)
@@ -35,10 +36,10 @@ async function token(env) {
   return j.session_token;
 }
 
-async function call(env, tk, method, path) {
+async function call(env, tk, method, path, data) {
   const headers = { Authorization: `Bearer ${tk}`, 'content-type': 'application/json;charset=utf-8' };
   if (env.POPBILL_USER_ID) headers['X-PB-UserID'] = env.POPBILL_USER_ID;
-  const r = await request(apiHost(env) + path, { method, headers });
+  const r = await request(apiHost(env) + path, { method, headers, ...(data ? { body: JSON.stringify(data) } : {}) });
   const j = await r.json().catch(() => ({}));
   if (!r.ok || (typeof j.code === 'number' && j.code < 0)) throw new Error(`팝빌 ${path.split('?')[0]} 실패: ${j.code || r.status} ${j.message || ''}`);
   return j;
@@ -84,6 +85,38 @@ export async function recentDeposits(env, { days = 2, waitMs = 25000 } = {}) {
       text: [t.remark1, t.remark2, t.remark3, t.remark4].filter(Boolean).join(' '),
     };
   }).filter((t) => t.tid && Number.isSafeInteger(t.amount) && t.amount > 0);
+}
+
+/* ---------- 문자(LMS) ----------
+ * 결제 확인 뒤 고객 휴대폰으로 상세 의뢰서 링크를 보낸다(2026-12-17).
+ * 필요한 값: 위 팝빌 키 + SMS_SENDER(팝빌에 미리 등록한 발신번호, 숫자만). 문자 포인트가 있어야 나간다.
+ * 공식 SDK의 sendMessage('LMS')와 같은 요청: POST /LMS {snd, content, subject, msgs:[{rcv, rcvnm}]} */
+const MSG_SCOPE = ['member', '150', '151', '152'];
+export const smsSender = (env) => String(env.SMS_SENDER || '').replace(/\D/g, '');
+export const smsReady = (env) => popbillConfigured(env) && env.POPBILL_TEST !== 'true' && /^0\d{7,10}$/.test(smsSender(env));
+
+export async function sendLms(env, { to, name = '', subject, text }) {
+  if (!smsReady(env)) throw new Error(popbillConfigured(env) ? '문자 발신번호(SMS_SENDER) 미설정' : '팝빌 연결 미설정');
+  const rcv = String(to || '').replace(/\D/g, '');
+  if (!/^01\d{8,9}$/.test(rcv)) throw new Error('받는 휴대폰 번호 오류');
+  const tk = await token(env, MSG_SCOPE);
+  const j = await call(env, tk, 'POST', '/LMS', {
+    snd: smsSender(env), content: String(text).slice(0, 1900), subject: String(subject || '').slice(0, 40),
+    msgs: [{ rcv, rcvnm: String(name || '').slice(0, 20) }],
+  });
+  if (!j.receiptNum) throw new Error('팝빌 문자 접수번호를 받지 못했어요.');
+  return j.receiptNum;
+}
+
+// 발신번호가 팝빌에 등록돼 있는지(관리 화면 점검용)
+export async function checkSender(env) {
+  if (!popbillConfigured(env)) return { ok: false, error: '팝빌 연결 미설정' };
+  if (!smsSender(env)) return { ok: false, error: '문자 발신번호(SMS_SENDER) 미설정' };
+  try {
+    const tk = await token(env, MSG_SCOPE);
+    const j = await call(env, tk, 'GET', `/Message/CheckSenderNumber/${smsSender(env)}`);
+    return { ok: Number(j.code) === 1, error: Number(j.code) === 1 ? '' : `${j.code || ''} ${j.message || ''}`.trim() };
+  } catch (e) { return { ok: false, error: String(e.message).slice(0, 200) }; }
 }
 
 // 연결 확인용(테스트 서버에서 인증이 맞는지)

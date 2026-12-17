@@ -169,7 +169,8 @@ export function buildBrief(o, data) {
     `${ref || '고른 템플릿(없으면 업종에 맞는 템플릿)'} 을(를) 참고해서 ${site} 을(를) ${formOf(o.plan).title.split(' · ')[0]}으로 새로 만들어줘.`,
     '',
     '■ 주문',
-    `- 주문번호 ${o.id} · ${o.plan_name} · ${payState(o)} · 고객 ${o.name} ${fmtPhone(String(o.phone))} ${o.email}`,
+    `- 주문번호 ${o.id} · ${o.plan_name} · ${payState(o)} · 고객 ${o.name} ${fmtPhone(String(o.phone))} ${o.email || ''}`.trim(),
+    ...(o.place ? [`- 주문할 때 적은 네이버 플레이스/상호: ${o.place} (링크면 주소·영업시간·사진을 참고)`] : []),
     '',
     '■ 고객이 적은 내용',
     ...dataLines(o.plan, data),
@@ -204,7 +205,9 @@ function depositCard(o) {
 function formPage(o, templates, prev, sample = false) {
   const form = formOf(o.plan);
   const tpl = templates.find((t) => t.slug === o.tpl);
-  const pre = { name: o.name, phone: fmtPhone(String(o.phone || '')), email: o.email || '', reference: tpl ? `https://m.bizhelp.kr/templates/${tpl.slug}/` : '', ...(prev ? JSON.parse(prev.data) : {}) };
+  // 결제 전 3칸 주문(2026-12-17~): 플레이스 링크는 블로그·스토어 주소 칸에, 임시 이름(고객+번호 4자리)은 비워 둔다
+  const placeUrl = /^https?:\/\//i.test(String(o.place || '')) ? String(o.place) : '';
+  const pre = { name: /^고객\d{4}$/.test(o.name || '') ? '' : o.name, phone: fmtPhone(String(o.phone || '')), email: o.email || '', reference: tpl ? `https://m.bizhelp.kr/templates/${tpl.slug}/` : '', ...(placeUrl ? { sns: placeUrl } : {}), ...(prev ? JSON.parse(prev.data) : {}) };
   let body = '';
   for (const [sec, fields] of form.sections) {
     body += `<div class="card"><h2>${esc(sec)}</h2>`;

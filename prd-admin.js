@@ -12,7 +12,7 @@ import { esc, html, adminToken } from './orders.js';
 import { toSlug } from './free.js';
 
 const STATUS = { new: '접수', contacted: '연락함', building: '제작 중', open: '라이브', canceled: '취소' };
-const MODE = { free: '무료형', pro: '유료형', sian: '시안 먼저', landing: '랜딩 기본형', landing_pro: '랜딩 고급형' };
+const MODE = { free: '무료형', pro: '프리미엄', sian: '시안 먼저', landing: '웹사이트 기본형', landing_pro: '웹사이트 기본형(예전 랜딩 고급형)' };
 const EXT = { 'image/jpeg': 'jpg', 'image/png': 'png', 'application/pdf': 'pdf' };
 const extOf = (f) => EXT[f.mime] || (f.name || '').match(/\.([a-z0-9]{2,5})$/i)?.[1]?.toLowerCase() || 'bin';
 const fileName = (f) => `${f.kind === 'img' ? 'photos' : 'files'}/${f.id}.${extOf(f)}`;
