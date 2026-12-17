@@ -368,7 +368,7 @@ export async function servePage(env, url, slug, tail, prefix = 'p') {
     if (!b64) return new Response('not found', { status: 404 });
     return new Response(Uint8Array.from(atob(b64), (c) => c.charCodeAt(0)), { headers: { 'content-type': 'image/jpeg', 'cache-control': 'public, max-age=3600', 'x-content-type-options': 'nosniff', ...(row.plan === 'demo' && { 'x-robots-tag': 'noindex' }) } });
   }
-  return html(renderPage(row, url.origin, prefix), 200, { 'cache-control': 'public, max-age=60', 'x-frame-options': 'SAMEORIGIN' });
+  return html(renderPage(row, url.origin, prefix), 200, { 'cache-control': 'public, max-age=60', 'x-frame-options': 'SAMEORIGIN', 'x-robots-tag': row.plan === 'demo' ? 'noindex' : 'index, follow' });
 }
 
 export async function freeRoutes(request, env, url, ctx, readBody) {
