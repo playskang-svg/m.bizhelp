@@ -5,7 +5,7 @@
 (() => {
   if (window.__bhChat) return; window.__bhChat = 1;
   const me = document.currentScript;
-  const API = me?.src ? new URL(me.src).origin : location.origin;
+  const API = location.hostname === 'auto.adbles.com' ? location.origin : (me?.src ? new URL(me.src).origin : location.origin);
   const SITE = me?.dataset.site === 'on' ? 'on' : 'm';
   const CFG = {
     m: { title: 'Ai애디', av: '', color: '#14837f',
@@ -29,7 +29,7 @@
   const q = new URLSearchParams(location.search).get('chat');
   if (q && /^[a-z0-9]{20}\.[a-z0-9]{20}$/.test(q)) { const [id, k] = q.split('.'); if (S.live?.id !== id) { S.live = { id, k }; S.lastId = 0; S.msgs = []; } save(); }
 
-  const css = document.createElement('link'); css.rel = 'stylesheet'; css.href = `${API}/chat/chat.css?v=5`; document.head.append(css);
+  const css = document.createElement('link'); css.rel = 'stylesheet'; css.href = `${me?.src ? new URL(me.src).origin : location.origin}/chat/chat.css?v=5`; document.head.append(css);
   const root = document.createElement('div');
   root.className = `bhc bhc-${SITE}`;
   root.style.setProperty('--bhc-c', CFG.color);
