@@ -76,3 +76,22 @@
 .bhc .bhc-new,.bhc .bhc-x{background:none;border:0;box-shadow:none;min-height:0;color:#e5e7eb}
 .bhc .bhc-f label{margin:0;text-transform:none;letter-spacing:0}
 .bhc .bhc-ag span{flex:1;min-width:0}
+
+/* Ai애디 (adbles.com과 같은 모습) */
+body:has(#mbar) .bhc{display:block!important}
+.bhc{--bhc-c:#14837f}
+.bhc-fab{height:60px;padding:0 20px 0 8px;background:linear-gradient(135deg,#123b55,#14837f);font-size:16px;font-weight:800;box-shadow:0 12px 30px rgba(11,29,39,.32)}
+.bhc-fab::after{display:none}
+.bhc-face{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:#fff;overflow:hidden}
+.bhc-face img{width:42px;height:auto;margin-top:4px}
+.bhc-panel{width:min(390px,calc(100vw - 32px));border-radius:22px;box-shadow:0 24px 60px rgba(11,29,39,.28)}
+.bhc-head{padding:14px;background:linear-gradient(135deg,#0b1d27,#123b55)}
+.bhc-av{width:44px;height:44px;border-radius:14px;background:#fff;overflow:hidden}
+.bhc-av img{width:40px;height:auto;margin-top:3px}
+.bhc-ht b{font-size:16px;font-weight:800}
+.bhc-st{color:#a9d8d6}
+.bhc-body{background:#f4f8f8}
+.bhc-m>div{border-color:#dbe7e8;border-radius:16px}
+.bhc-m.me>div{background:#14837f}
+.bhc-chips button{border-color:#bfdfdd;color:#0f5f64;background:#fff}
+@media (max-width:560px){.bhc-fab{height:50px;padding:0 14px 0 5px;font-size:14.5px}.bhc-face{width:40px;height:40px}.bhc-face img{width:36px}}

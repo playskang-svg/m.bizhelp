@@ -1,5 +1,5 @@
-// 떠 있는 상담 버튼. m.bizhelp.kr 과 on.bizhelp.kr 이 같이 쓴다.
-//   <script src="https://m.bizhelp.kr/chat/chat.js?v=2" data-site="on" defer></script>
+// 떠 있는 상담 버튼. web.adbles.com 과 auto.adbles.com 이 같이 쓴다.
+//   <script src="https://web.adbles.com/chat/chat.js?v=2" data-site="on" defer></script>
 // 1) 이메일이나 휴대폰 번호를 남기면 상담이 열린다(/api/chat/start)  2) AI가 답한다  3) '담당자와 대화하기' 또는 담당자가 답하면 사람끼리 대화.
 // 대화는 서버에 남고, 이 기기(localStorage)에 대화 번호만 기억해 다시 와도 이어진다. 메일 링크 ?chat=<id>.<key> 로 열면 그 대화로 바로 들어간다.
 (() => {
@@ -8,13 +8,13 @@
   const API = me?.src ? new URL(me.src).origin : location.origin;
   const SITE = me?.dataset.site === 'on' ? 'on' : 'm';
   const CFG = {
-    m: { title: '비즈헬프 상담', av: 'B', color: '#d23f0a',
-      hello: '안녕하세요, 비즈헬프예요. 홈페이지 비용, 기간, 기본 주소처럼 궁금한 걸 물어보세요. AI가 먼저 답하고, 필요하면 담당자와 바로 대화할 수 있어요.',
-      chips: ['비용이 얼마예요?', '기본 주소도 되나요?', '얼마나 걸려요?', '도메인·서버비는요?', '수정·유지관리는요?'],
+    m: { title: 'Ai애디', av: '', color: '#14837f',
+      hello: '안녕하세요, 애드블스 Ai애디예요. 홈페이지 비용, 기간, 템플릿처럼 궁금한 걸 물어보세요. AI가 먼저 답하고, 필요하면 담당자와 바로 대화할 수 있어요.',
+      chips: ['비용이 얼마예요?', '무료로 만들 수 있나요?', '얼마나 걸려요?', '도메인·서버비는요?', '수정·유지관리는요?'],
       apply: { href: '/free', label: '신청서 쓰기' }, privacy: '/privacy' },
-    on: { title: 'On비즈헬프 상담', av: 'On', color: '#0a6fd6',
-      hello: '안녕하세요, On비즈헬프예요. 사무 업무대행, 업무자동화, AI 상담봇처럼 궁금한 걸 물어보세요. AI가 먼저 답하고, 필요하면 담당자와 바로 대화할 수 있어요.',
-      chips: ['사무 업무 맡기면 얼마예요?', '사업계획서도 써 주나요?', 'AI 상담봇 설치는요?', '얼마나 걸려요?', '업무자동화 진단은요?'],
+    on: { title: 'Ai애디', av: '', color: '#14837f',
+      hello: '안녕하세요, 애드블스 Ai애디예요. 업무자동화, AI 상담 챗봇, 맞춤 프로그램처럼 궁금한 걸 물어보세요. AI가 먼저 답하고, 필요하면 담당자와 바로 대화할 수 있어요.',
+      chips: ['업무자동화는 얼마예요?', 'AI 상담 챗봇 설치는요?', '어떤 업무를 자동화할 수 있나요?', '얼마나 걸려요?', '진단부터 받을 수 있나요?'],
       apply: { href: '/?service=general#apply', label: '문의서 쓰기' }, privacy: '/privacy' },
   }[SITE];
   const LS = 'bh-chat-v2';
@@ -29,13 +29,13 @@
   const q = new URLSearchParams(location.search).get('chat');
   if (q && /^[a-z0-9]{20}\.[a-z0-9]{20}$/.test(q)) { const [id, k] = q.split('.'); if (S.live?.id !== id) { S.live = { id, k }; S.lastId = 0; S.msgs = []; } save(); }
 
-  const css = document.createElement('link'); css.rel = 'stylesheet'; css.href = `${API}/chat/chat.css?v=4`; document.head.append(css);
+  const css = document.createElement('link'); css.rel = 'stylesheet'; css.href = `${API}/chat/chat.css?v=5`; document.head.append(css);
   const root = document.createElement('div');
   root.className = `bhc bhc-${SITE}`;
   root.style.setProperty('--bhc-c', CFG.color);
-  root.innerHTML = `<button type="button" class="bhc-fab" aria-label="상담봇 열기" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 016.5 3h11A2.5 2.5 0 0120 5.5v8a2.5 2.5 0 01-2.5 2.5H10l-4.2 3.6c-.5.4-1.3.1-1.3-.6V16A2.5 2.5 0 014 13.5z"/></svg><span class="bhc-fl">상담봇</span><i class="bhc-badge" hidden></i></button>
+  root.innerHTML = `<button type="button" class="bhc-fab" aria-label="Ai애디 열기" aria-expanded="false"><span class="bhc-face"><img src="https://adbles.com/mascot/addy-wave.svg?v=2" alt="" width="40" height="37"></span><span class="bhc-fl">Ai애디</span><i class="bhc-badge" hidden></i></button>
 <section class="bhc-panel" role="dialog" aria-label="${esc(CFG.title)}" hidden>
-  <header class="bhc-head"><div class="bhc-av" aria-hidden="true">${esc(CFG.av)}</div><div class="bhc-ht"><b>${esc(CFG.title)}</b><span class="bhc-st"></span></div>
+  <header class="bhc-head"><div class="bhc-av" aria-hidden="true"><img src="https://adbles.com/mascot/addy-wave.svg?v=2" alt="" width="44" height="41"></div><div class="bhc-ht"><b>${esc(CFG.title)}</b><span class="bhc-st"></span></div>
     <button type="button" class="bhc-new" title="새 상담">새 상담</button><button type="button" class="bhc-x" aria-label="닫기">×</button></header>
   <div class="bhc-body" aria-live="polite"></div>
   <form class="bhc-in" novalidate><textarea rows="1" maxlength="1000" placeholder="궁금한 점을 적어 주세요" aria-label="메시지"></textarea><button type="submit" aria-label="보내기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.4 20.4l17.4-7.5a1 1 0 000-1.8L3.4 3.6a.9.9 0 00-1.3 1l1.9 6.2 9 1.2-9 1.2-1.9 6.2a.9.9 0 001.3 1z"/></svg></button></form>
@@ -44,7 +44,7 @@
   const fab = $('.bhc-fab', root), panel = $('.bhc-panel', root), body = $('.bhc-body', root), form = $('.bhc-in', root), ta = $('textarea', root), st = $('.bhc-st', root), badge = $('.bhc-badge', root);
   // 아래 고정 바가 있으면 그 위로, 신청서 화면(#wz)은 왼쪽에 둔다(오른쪽엔 위치 안내 미리보기)
   const place = () => {
-    const foot = document.querySelector('nav.foot:not([hidden]), .m-cta, .mcta');
+    const foot = document.querySelector('nav.foot:not([hidden]), .m-cta, .mcta, #mbar');
     const h = foot && getComputedStyle(foot).position === 'fixed' ? foot.getBoundingClientRect().height : 0;
     root.style.setProperty('--bhc-b', `${h + 14}px`);
     root.classList.toggle('left', !!document.querySelector('#wz'));
@@ -163,7 +163,7 @@
     if (!d.agree) { err.textContent = '개인정보 수집·이용에 동의해 주세요.'; return; }
     const btn = $('.bhc-start', f); btn.disabled = true; btn.textContent = '여는 중…';
     try {
-      const { j } = await api('/start', { contact: d.contact, name: d.name, agree: true, website: d.website, page: location.pathname });
+      const { j } = await api('/start', { contact: d.contact, name: d.name, agree: true, website: d.website, page: location.pathname, site: SITE });
       if (!j.ok) throw new Error(j.error);
       S.contact = d.contact.trim(); S.name = (d.name || '').trim(); S.live = { id: j.id, k: j.k }; S.lastId = 0; S.msgs = []; online = !!j.online; mode = 'ai'; via = j.via; save();
       draw(); schedule(); setTimeout(() => ta.focus(), 30);
