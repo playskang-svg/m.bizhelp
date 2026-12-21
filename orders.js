@@ -18,6 +18,8 @@ export const PLANS = {
   biz: { name: '기업형', price: 690000 },
   shop: { name: '쇼핑몰형', price: 990000 },
   gw: { name: '맞춤 그룹웨어', price: 2900000, monthly: 100000 },
+  premium: { name: '웹사이트 프리미엄', price: 805800, monthly: 79000 }, // 월 79,000원, 연간 결제 15% 할인 전액
+  ai_diag: { name: 'AI 업무자동화 진단', price: 199000 }, // 1회 전액, 본 구축 시 차감
 };
 // 업체별 시안(sians.json, /sian/<슬러그>/): 이미 만들어 둔 페이지라 할인가 전액을 한 번에 받는다. 맞춤 도메인 연결은 작업비 5만원 추가
 // 2026-12-08 무료 우선 구조: 무료로 계속 이용(주문 없음, /api/lead) / sian_dom 내 도메인 연결 작업비 5만원 전액(서버·SSL 10년 무료)
@@ -42,7 +44,7 @@ export function sianProTotal(base, add) {
 export const planOf = (k) => PLANS[k] || SIAN_PLANS[k];
 const DEPOSIT_RATE = 0.5;
 // 기본형(pro, 2026-12-09~)은 1년 서버유지비 + 1회 비용 전액을 한 번에 받는다
-const rateOf = (k) => (k === 'sian_dom' || k === 'sian' || k === 'pro' || k === 'landing' ? 1 : DEPOSIT_RATE);
+const rateOf = (k) => (k === 'sian_dom' || k === 'sian' || k === 'pro' || k === 'landing' || k === 'premium' || k === 'ai_diag' ? 1 : DEPOSIT_RATE);
 export const BANK = { name: 'KEB하나은행', number: '676-910744-19007', holder: '박서희' };
 const PAYAPP_ENDPOINT = 'https://api.payapp.kr/oapi/v2';
 const BANK_WATCH_DAYS = 3; // 이 기간이 지난 계좌이체 주문은 자동 확인을 멈추고 관리 화면에서 처리
@@ -142,7 +144,7 @@ async function createOrder(request, env, url) {
       headers: { 'content-type': 'application/x-www-form-urlencoded; charset=utf-8' },
       body: new URLSearchParams({
         cmd: 'payrequest', userid: P.userId,
-        goodname: b.plan === 'sian_dom' ? '홈페이지 시안 내 도메인 연결' : b.plan === 'pro' || b.plan === 'landing' ? `홈페이지 ${plan.name}`.slice(0, 60) : `홈페이지 제작 착수금 (${plan.name})`.slice(0, 60), price: String(amount), recvphone: phone,
+        goodname: b.plan === 'sian_dom' ? '홈페이지 시안 내 도메인 연결' : b.plan === 'pro' || b.plan === 'landing' || b.plan === 'premium' || b.plan === 'ai_diag' ? `${plan.name}`.slice(0, 60) : `홈페이지 제작 착수금 (${plan.name})`.slice(0, 60), price: String(amount), recvphone: phone,
         memo: `비즈헬프 홈페이지 제작 주문 ${id}`, smsuse: 'n',
         feedbackurl: `${url.origin}/api/pay/feedback`, returnurl: `${url.origin}/request/${token}`,
         var1: String(id), checkretry: 'y',
@@ -418,6 +420,7 @@ function orderPage(env, url, templates, request) {
   if (SIAN_PLANS[url.searchParams.get('plan')]) return sianOrderPage(env, url, request);
   if (url.searchParams.get('plan') === 'gw') return gwOrderPage(env, url);
   if (url.searchParams.get('plan') === 'landing') return landingOrderPage(env, url, templates);
+  if (['premium', 'ai_diag'].includes(url.searchParams.get('plan'))) return simpleOrderPage(env, url);
   const tplSlug = (url.searchParams.get('tpl') || '').replace(/[^a-z0-9-]/gi, '');
   const tpl = templates.find((t) => t.slug === tplSlug);
   const card = payappReady(env);
@@ -536,6 +539,37 @@ ${card ? '<label class="opt"><input type="radio" name="method" value="card" chec
 <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
 <button id="go">결제하기</button><p class="err" id="err" role="alert"></p>
 </form>`, orderScript(0.5));
+}
+
+// 프리미엄(연간 결제 전액)·AI 진단(1회 전액) 전용 주문
+function simpleOrderPage(env, url) {
+  const key = url.searchParams.get('plan'), card = payappReady(env), p = PLANS[key];
+  const desc = key === 'premium'
+    ? `5~10페이지·게시판·SEO 관리·맞춤 도메인. 개발비 0원, 월 ${won(p.monthly)}원, 연간 결제 시 연 ${won(p.price)}원(15% 할인)이에요.`
+    : '반복 업무 진단·자동화 흐름도·구축 견적까지 제시해요. 진단비는 본 구축 시 차감됩니다.';
+  const agree = key === 'premium'
+    ? `제작과 운영을 위해 이름·연락처·이메일을 수집·이용하는 데 동의합니다(계약 종료 후 1년 보관). 서버유지비는 월 ${won(p.monthly)}원, 최소 1년 계약이에요. 자료를 보내시기 전에 취소하시면 전액 돌려드리고, 오픈 뒤에는 남은 기간 서버유지비를 돌려드리지 않아요.`
+    : '진단 진행을 위해 이름·연락처·이메일을 수집·이용하는 데 동의합니다(진단 완료 후 1년 보관). 진단을 시작하기 전에 취소하시면 전액 돌려드리고, 진단이 끝난 뒤에는 돌려드리지 않아요.';
+  return shell('결제하고 시작하기', `
+<h1>${p.name} 시작하기</h1>
+<p class="lead">${desc} 결제가 확인되면 제작 의뢰서가 열리고 바로 시작해요.</p>
+<form id="f" novalidate>
+<div class="card"><label>상품</label><div class="opts"><label class="opt"><input type="radio" name="plan" value="${key}" data-price="${p.price}" checked>${p.name}<small>${desc}</small></label></div><input type="hidden" name="tpl" value=""></div>
+<div class="card">
+<div class="f"><label for="name">이름 또는 상호</label><input type="text" id="name" name="name" autocomplete="organization" required></div>
+<div class="f"><label for="phone">연락처</label><input type="tel" id="phone" name="phone" autocomplete="tel" inputmode="tel" placeholder="010-0000-0000" required></div>
+<div class="f" style="margin:0"><label for="email">이메일</label><input type="email" id="email" name="email" autocomplete="email" required><p class="note">결제 확인과 진행 안내에 써요.</p></div>
+</div>
+<div class="card"><label>결제 방법</label><div class="opts">
+${card ? '<label class="opt"><input type="radio" name="method" value="card" checked>카드 결제<small>결제하면 바로 확인</small></label>' : ''}
+<label class="opt"><input type="radio" name="method" value="bank"${card ? '' : ' checked'}><span style="white-space:nowrap;flex:none">계좌이체</span><small>${BANK.name} ${BANK.number} (예금주 ${BANK.holder})<br>${popbillReady(env) ? '입금하면 몇 분 안에 자동 확인' : '입금 뒤 영업시간 안에 확인해 드려요'}</small></label>
+</div></div>
+<div class="card"><div class="sum"><span>지금 결제할 금액</span><b><span id="amt"></span>원</b></div>
+<p class="note">${key === 'premium' ? `프리미엄 연간 결제 1년 서버유지비 ${won(p.price)}원(월 ${won(p.monthly)}원, 연간 결제 15% 할인). 개발비는 0원이에요.` : `AI 업무자동화 진단비 ${won(p.price)}원(본 구축 시 차감).`}<b id="full" hidden></b></p></div>
+<div class="card"><label class="agree"><input type="checkbox" name="agree"><span>${agree}</span></label></div>
+<input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+<button id="go">결제하기</button><p class="err" id="err" role="alert"></p>
+</form>`, orderScript(1));
 }
 
 function statusPage(env, o) {
