@@ -257,7 +257,7 @@ async function sianOrderPage(env, url, request) {
   const s = sians.find((x) => x.slug === (url.searchParams.get('sian') || '').replace(/[^a-z0-9-]/gi, '') && x.status === 'preview');
   if (!s) return shell('시안 없음', '<h1>시안을 찾지 못했어요</h1><p class="lead">이미 열렸거나 내려간 시안이에요. <a href="/#sians">다른 시안 보기</a></p>');
   const pk = url.searchParams.get('pick');
-  // 2026-12-10~: 세 가지 모두 기본형(개발비 0원·월 29,900원, 1년 계약). free=기본형 그대로, dom=기본형+내 도메인 연결, pro=기본형+추가 개발
+  // 2026-12-10~: 세 가지 모두 기본형(개발비 0원·월 19,000원, 1년 계약). free=기본형 그대로, dom=기본형+내 도메인 연결, pro=기본형+추가 개발
   const pick0 = ['free', 'dom', 'pro'].includes(pk) ? pk : ({ sian_dom: 'dom', sian_pro: 'pro' }[url.searchParams.get('plan')] || 'free');
   const social = request ? socialProviders(env) : [];
   const tok = request ? cookieOf(request, MEMBER_COOKIE) : '';
