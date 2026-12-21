@@ -218,7 +218,7 @@ export function parsePrd(body) {
     domain = clip(dm.domain, 100).toLowerCase().replace(/^https?:\/\//, '').replace(/^www\./, '').replace(/\/.*$/, '');
     if (!DOMAIN_RE.test(domain)) return { error: '연결할 도메인 주소를 확인해 주세요. 예) mycompany.co.kr', step: 10, field: 'domain' };
   }
-  // 2026-12-10~: 홈페이지 기본형(개발비 0원·월 29,900원) + 랜딩 기본형·고급형(개발비 1회). 예전 'free' 답은 기본형(pro)으로 받는다
+  // 2026-12-10~: 홈페이지 기본형(개발비 0원·월 19,000원) + 랜딩 기본형·고급형(개발비 1회). 예전 'free' 답은 기본형(pro)으로 받는다
   const mode = d.mode === 'free' ? 'pro' : ['pro', 'sian', 'landing', 'landing_pro'].includes(d.mode) ? d.mode : '';
   if ((mode === 'landing' || mode === 'landing_pro') && !['one', 'landing'].includes(d.pageType)) return { error: '랜딩페이지는 한 페이지형(한 페이지 스크롤·랜딩)만 돼요. 페이지 구조를 바꾸거나 기본형으로 신청해 주세요.', step: 4 };
   if (mode === 'landing' || mode === 'landing_pro') d.add = { dom: domainType === 'free' ? 0 : 1 };
