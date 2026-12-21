@@ -17,7 +17,7 @@ export const PLANS = {
   tpl: { name: '템플릿형', price: 390000 },
   biz: { name: '기업형', price: 690000 },
   shop: { name: '쇼핑몰형', price: 990000 },
-  gw: { name: '맞춤 그룹웨어', price: 3000000, monthly: 55000 },
+  gw: { name: '맞춤 그룹웨어', price: 2900000, monthly: 100000 },
 };
 // 업체별 시안(sians.json, /sian/<슬러그>/): 이미 만들어 둔 페이지라 할인가 전액을 한 번에 받는다. 맞춤 도메인 연결은 작업비 5만원 추가
 // 2026-12-08 무료 우선 구조: 무료로 계속 이용(주문 없음, /api/lead) / sian_dom 내 도메인 연결 작업비 5만원 전액(서버·SSL 10년 무료)
@@ -257,7 +257,7 @@ async function sianOrderPage(env, url, request) {
   const s = sians.find((x) => x.slug === (url.searchParams.get('sian') || '').replace(/[^a-z0-9-]/gi, '') && x.status === 'preview');
   if (!s) return shell('시안 없음', '<h1>시안을 찾지 못했어요</h1><p class="lead">이미 열렸거나 내려간 시안이에요. <a href="/#sians">다른 시안 보기</a></p>');
   const pk = url.searchParams.get('pick');
-  // 2026-12-10~: 세 가지 모두 기본형(개발비 0원·월 19,000원, 1년 계약). free=기본형 그대로, dom=기본형+내 도메인 연결, pro=기본형+추가 개발
+  // 2026-12-10~: 세 가지 모두 기본형(개발비 0원·월 29,900원, 연간 결제 연 304,980원). free=기본형 그대로, dom=기본형+내 도메인 연결, pro=기본형+추가 개발
   const pick0 = ['free', 'dom', 'pro'].includes(pk) ? pk : ({ sian_dom: 'dom', sian_pro: 'pro' }[url.searchParams.get('plan')] || 'free');
   const social = request ? socialProviders(env) : [];
   const tok = request ? cookieOf(request, MEMBER_COOKIE) : '';
@@ -447,7 +447,7 @@ ${card ? '<label class="opt"><input type="radio" name="method" value="card" chec
 <label class="opt"><input type="radio" name="method" value="bank"${card ? '' : ' checked'}><span style="white-space:nowrap;flex:none">계좌이체</span><small>${BANK.name} ${BANK.number} (예금주 ${BANK.holder})<br>${popbillReady(env) ? '입금하면 몇 분 안에 자동 확인' : '입금 뒤 영업시간 안에 확인해 드려요'}</small></label>
 </div></div>
 <div class="card"><div class="sum"><span>지금 결제할 금액</span><b><span id="amt"></span>원</b></div>
-<p class="note">기본형 1년 서버유지비 ${won(PRO_BASE.price)}원(월 ${won(PRO_BASE.monthly)}원 × ${PRO_BASE.months}개월)<span id="once"></span>. 개발비는 0원이에요. (<span id="lbl"></span>)<b id="full" hidden></b></p></div>
+<p class="note">기본형 연간 결제 1년 서버유지비 ${won(PRO_BASE.price)}원(월 ${won(PRO_BASE.monthly)}원, 연간 결제 15% 할인)<span id="once"></span>. 개발비는 0원이에요. (<span id="lbl"></span>)<b id="full" hidden></b></p></div>
 <div class="card"><label class="agree"><input type="checkbox" name="agree"><span>제작과 운영을 위해 이름·연락처·이메일을 수집·이용하는 데 동의합니다(계약 종료 후 1년 보관). 서버유지비는 월 ${won(PRO_BASE.monthly)}원, 최소 1년 계약이에요. 자료를 보내시기 전에 취소하시면 전액 돌려드리고, 오픈 뒤에는 남은 기간 서버유지비와 1회 비용을 돌려드리지 않아요.</span></label></div>
 <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
 <button id="go">결제하기</button><p class="err" id="err" role="alert"></p>

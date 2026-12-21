@@ -1,12 +1,12 @@
 // 제작 요금(2026-12-09 사용자 지시): 한곳에서만 정한다. orders.js(결제)·prd.js(신청서 검사·PRD 비용)·/api/prd/config(신청서 화면)가 함께 쓴다.
-// 기본형(홈페이지): 사이트 제작 개발비 0원, 서버비+유지비 월 19,000원(최소 1년 계약 → 첫 결제 1년치 228,000원). 2026-12-10 사용자 지시
+// 기본형(홈페이지): 사이트 제작 개발비 0원, 서버비+유지비 월 29,900원. 연간 결제 시 15% 할인해 연 304,980원(첫 결제). 2026-12-21 확정 가격표
 // 기본형에 페이지 5개, 게시판 1개, 템플릿 전부(무료·유료 구분 없음)가 들어간다(2026-12-10 사용자 지시: 5페이지 초과부터 추가).
 // 그 밖의 추가 개발(페이지 6개째부터, 게시판 2개째부터, 회원가입·로그인, 회원관리, 온라인 예약, 쇼핑몰)과 내 도메인 연결 기술료는 1회 비용으로 함께 결제한다.
-export const MONTHLY = 19000, MIN_MONTHS = 12;
+export const MONTHLY = 29900, ANNUAL = 304980, MIN_MONTHS = 12; // 연간 결제는 월 요금×12의 15% 할인
 export const PRO_LIST = 1000000; // 비교 표시용 "보통 제작비"(취소선)
 export const BASE_PAGES = 5, BASE_BOARDS = 1;
 export const FREE_MAX_PAGES = BASE_PAGES; // 예전 이름(호환)
-export const PRO_BASE = { name: '기본형', price: MONTHLY * MIN_MONTHS, pages: BASE_PAGES, boards: BASE_BOARDS, monthly: MONTHLY, months: MIN_MONTHS, dev: 0 };
+export const PRO_BASE = { name: '기본형', price: ANNUAL, pages: BASE_PAGES, boards: BASE_BOARDS, monthly: MONTHLY, months: MIN_MONTHS, dev: 0 };
 // 랜딩페이지(원페이지, 2026-12-10 사용자 지시): 개발비 1회만, 유지비 0원. 정가(list)에 취소선을 긋고 할인가(price)로 판다.
 // 기본형 정가 60,000원 → 30,000원 / 고급형(주력 상품) 정가 100,000원 → 80,000원. 내 도메인 연결은 기술료 1회 추가
 export const LANDINGS = {
@@ -37,7 +37,7 @@ export function proTotal(add = {}) {
     total += a.unit * q;
     items.push({ k, name: a.name, q, sum: a.unit * q });
   }
-  const label = `${PRO_BASE.name}(1년 유지비)${items.length ? ' + ' + items.map((i) => (PRO_ADDONS[i.k].max > 1 ? `${i.name} ${i.q}` : i.name)).join(' + ') : ''}`;
+  const label = `${PRO_BASE.name}(연간 결제 1년 유지비)${items.length ? ' + ' + items.map((i) => (PRO_ADDONS[i.k].max > 1 ? `${i.name} ${i.q}` : i.name)).join(' + ') : ''}`;
   return { total, once: total - PRO_BASE.price, items, label, add: Object.fromEntries(items.map((i) => [i.k, i.q])) };
 }
 // 신청서 답(d)에서 페이지 수 세기: 여러 페이지형은 켠 메뉴 수, 나머지(한 페이지·랜딩·쇼핑몰 첫 화면)는 1

@@ -395,11 +395,11 @@ const whenReady = (fr, cb) => { let done = false; const go = () => { if (!done) 
     openViewer(cards.find((c) => slugOf(c) === chapterSlug(i)), b);
   }));
 
-  // 금액 계산기: 기본형 1년 유지비 228,000원(월 19,000원×12, 개발비 0원) + 추가 개발·도메인 1회 비용 (서버 pricing.js 와 같은 값)
+  // 금액 계산기: 기본형 연간 결제 1년 유지비 304,980원(월 29,900원, 연간 결제 15% 할인, 개발비 0원) + 추가 개발·도메인 1회 비용 (서버 pricing.js 와 같은 값)
   const won = (n) => `${n.toLocaleString('ko-KR')}원`;
   const calcBox = $('#calc');
   if (calcBox) {
-    const BASE = 228000;
+    const BASE = 304980;
     const ins = $$('[data-k]', calcBox);
     const tickEl = (el, v) => { el.textContent = won(v); if (!reduce) { el.classList.remove('tick'); void el.offsetWidth; el.classList.add('tick'); } };
     const calc = () => {
