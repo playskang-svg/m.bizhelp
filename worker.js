@@ -52,8 +52,12 @@ async function readSmallBody(request, max = MAX_BODY_BYTES) {
 
 const clip = (v, n) => (typeof v === 'string' ? v.trim().slice(0, n) : '');
 
-// 업체 사이트별 문의 알림 메일(2026-12-10): 페이지 주소 앞부분 → 받는 사람들. Apps Script mail은 받는 사람 1명씩이라 따로 보낸다
-const LEAD_MAIL = { '/h/eoullim/': ['mirandapark@kakao.com', 'playskang@gmail.com'] };
+// 업체 사이트별 문의 알림 메일(2026-12-10): 페이지 주소에 들어 있는 표시 → 받는 사람들·발신 이름·제목. Apps Script mail은 받는 사람 1명씩이라 따로 보낸다
+// 한주소오피스(adbles.com/hanjuso-office/apply 접수, page에 hanjuso-office 포함)는 애드블스 대표 메일로 알린다(2026-12-23)
+const LEAD_MAIL = {
+  '/h/eoullim/': { tos: ['mirandapark@kakao.com', 'playskang@gmail.com'], name: '어울림마당 홈페이지', subject: '[비즈헬프] 어울림마당 출강 문의' },
+  'hanjuso-office': { tos: ['contact@adbles.com'], name: '한주소오피스', subject: '[애드블스] 한주소오피스 상담 접수' },
+};
 async function lead(request, env, url, ctx) {
   if (!env.LEADS) return json({ error: '접수 저장소를 준비 중이에요.' }, 503);
   if (request.headers.get('origin') !== url.origin) return json({ error: '허용되지 않은 요청이에요.' }, 403);
@@ -73,11 +77,12 @@ async function lead(request, env, url, ctx) {
   }
   await env.LEADS.prepare('INSERT INTO leads (name, phone, email, message, page) VALUES (?, ?, ?, ?, ?)')
     .bind(clip(body?.name, 50), phone, email, clip(body?.message, 1000), clip(body?.page, 200)).run();
-  const page = clip(body?.page, 200), tos = Object.entries(LEAD_MAIL).find(([k]) => page.includes(k))?.[1];
-  if (tos && env.FORM_URL && env.FORM_SECRET) {
-    const name = clip(body?.name, 50), msg = clip(body?.message, 1000);
-    const text = [msg, '', `담당자: ${name || '-'}`, `이메일: ${email}`, `전화: ${phone || '-'}`, `페이지: https://m.bizhelp.kr${page.replace(/^https?:\/\/[^/]+/, '')}`].join('\n');
-    const send = Promise.all(tos.map((to) => fetch(env.FORM_URL, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ secret: env.FORM_SECRET, action: 'mail', to, replyTo: email, name: '어울림마당 홈페이지', subject: `[비즈헬프] 어울림마당 출강 문의 · ${name || email}`, text, html: `<div style="font:15px/1.7 sans-serif">${text.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]).replace(/\n/g, '<br>')}</div>` }) }).then((r) => r.json()).catch((e) => ({ ok: false, error: String(e) }))))
+  const page = clip(body?.page, 200), mail = Object.entries(LEAD_MAIL).find(([k]) => page.includes(k))?.[1];
+  if (mail && env.FORM_URL && env.FORM_SECRET) {
+    const tos = mail.tos, name = clip(body?.name, 50), msg = clip(body?.message, 1000);
+    const pageUrl = /^https?:\/\//.test(page) ? page : page.startsWith('/') ? `https://m.bizhelp.kr${page}` : `https://${page}`;
+    const text = [msg, '', `담당자: ${name || '-'}`, `이메일: ${email}`, `전화: ${phone || '-'}`, `페이지: ${pageUrl}`].join('\n');
+    const send = Promise.all(tos.map((to) => fetch(env.FORM_URL, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ secret: env.FORM_SECRET, action: 'mail', to, replyTo: email, name: mail.name, subject: `${mail.subject} · ${name || email}`, text, html: `<div style="font:15px/1.7 sans-serif">${text.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]).replace(/\n/g, '<br>')}</div>` }) }).then((r) => r.json()).catch((e) => ({ ok: false, error: String(e) }))))
       .then((rs) => rs.forEach((r, i) => { if (!r?.ok) console.error('lead mail', tos[i], r?.error); }));
     if (ctx) ctx.waitUntil(send); else await send;
   }
