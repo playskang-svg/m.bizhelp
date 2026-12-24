@@ -84,6 +84,69 @@ async function lead(request, env, url, ctx) {
   return json({ ok: true });
 }
 
+// 템플릿 상담 팝업 접수(2026-12-24): 회원가입·로그인 없이 바로 입력, 휴대전화·이메일 필수.
+// PRD 형태로 정리해 contact@adbles.com 으로 메일(Apps Script FORM_URL/FORM_SECRET 재사용)하고 leads에도 남긴다.
+// web.adbles.com은 프록시(ORIGIN_HOST=m.bizhelp.kr)라 Origin이 web.adbles.com으로 오므로 두 도메인을 허용한다.
+const TEMPLATE_LEAD_ORIGINS = new Set(['https://web.adbles.com', 'https://m.bizhelp.kr']);
+async function templateLead(request, env, url, ctx) {
+  if (!env.LEADS) return json({ error: '접수 저장소를 준비 중이에요.' }, 503);
+  const origin = request.headers.get('origin');
+  if (origin !== url.origin && !TEMPLATE_LEAD_ORIGINS.has(origin)) return json({ error: '허용되지 않은 요청이에요.' }, 403);
+  const raw = await readSmallBody(request, 20_000);
+  if (raw === null) return json({ error: '문의 내용이 너무 길어요.' }, 413);
+  let body;
+  try { body = JSON.parse(raw); } catch { return json({ error: '요청 형식을 확인해 주세요.' }, 400); }
+  if (body?.website) return json({ ok: true }); // 봇용 숨김 칸
+  const v = (k, n) => clip(body?.[k], n);
+  const company = v('company', 80), manager = v('manager', 50);
+  const phone = v('phone', 20), email = v('email', 100);
+  if (!company) return json({ error: '회사/가게명을 적어 주세요.' }, 400);
+  if (!manager) return json({ error: '담당자 성함을 적어 주세요.' }, 400);
+  const digits = phone.replace(/\D/g, '');
+  if (!(digits.length >= 10 && digits.length <= 11 && digits.startsWith('01'))) return json({ error: '문의받을 휴대전화를 정확히 적어 주세요.' }, 400);
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return json({ error: '문의받을 이메일을 정확히 적어 주세요.' }, 400);
+  const ip = request.headers.get('cf-connecting-ip') || 'unknown';
+  if (env.LEAD_RATE_LIMITER) {
+    const { success } = await env.LEAD_RATE_LIMITER.limit({ key: `lead:${ip}` });
+    if (!success) return json({ error: '잠시 뒤 다시 시도해 주세요.' }, 429);
+  }
+  const tplCode = v('tplCode', 60), tplName = v('tplName', 80), tplCat = v('tplCat', 40);
+  const rows = [
+    ['선택 템플릿', tplName ? `${tplName}${tplCat ? ` · ${tplCat}` : ''} (${tplCode})` : tplCode || '미정'],
+    ['회사/가게명', company],
+    ['담당자', manager],
+    ['휴대전화', phone],
+    ['이메일', email],
+    ['업종', v('industry', 60)],
+    ['지역', v('region', 60)],
+    ['원하는 도메인', v('domain', 100)],
+    ['필요한 페이지', v('pages', 200)],
+    ['문구·사진 보유 여부', v('assets', 60)],
+    ['참고 사이트', v('refSite', 200)],
+    ['원하는 기능', v('features', 200)],
+    ['일정', v('schedule', 60)],
+    ['예산 범위', v('budget', 60)],
+    ['기타 요청', v('etc', 1000)],
+  ];
+  const prd = ['[템플릿 상담 PRD]', ...rows.map(([k, val]) => `${k}: ${val || '-'}`)].join('\n');
+  const page = v('page', 200) || `web.adbles.com/templates/${tplCode}`;
+  await env.LEADS.prepare('INSERT INTO leads (name, phone, email, message, page) VALUES (?, ?, ?, ?, ?)')
+    .bind(`${company} / ${manager}`.slice(0, 50), phone, email, prd.slice(0, 4000), page).run();
+  let mailed = false;
+  if (env.FORM_URL && env.FORM_SECRET) {
+    const subject = `[템플릿 상담] ${tplName || tplCode || '템플릿 미정'} · ${company}`;
+    const html = `<div style="font:15px/1.7 sans-serif">${prd.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]).replace(/\n/g, '<br>')}</div>`;
+    const send = fetch(env.FORM_URL, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ secret: env.FORM_SECRET, action: 'mail', to: 'contact@adbles.com', replyTo: email, name: '애드블스 웹솔루션', subject, text: prd, html }) })
+      .then((r) => r.json()).then((r) => { if (!r?.ok) console.error('template lead mail', r?.error); })
+      .catch((e) => console.error('template lead mail', String(e)));
+    mailed = true;
+    if (ctx) ctx.waitUntil(send); else await send;
+  } else {
+    console.error('template lead mail skipped: FORM_URL/FORM_SECRET 없음');
+  }
+  return json({ ok: true, mailed });
+}
+
 // 업체별 시안(sians.json). status 'preview': /sian/<슬러그>/ 에서 결제 띠와 함께 미리보기(검색 제외).
 // 결제 후 status를 'live'로 바꾸고 배포하면 m.bizhelp.kr/<슬러그>/ (domain을 넣으면 그 도메인에서도)로 띠·시안 문구 없이 열린다.
 // 맞춤 도메인은 wrangler.jsonc routes에 { pattern: "도메인", custom_domain: true }를 더해야 한다.
@@ -140,6 +203,9 @@ async function route(request, env, ctx, url) {
     if (tr) return tr;
     if (url.pathname === '/api/lead') {
       return request.method === 'POST' ? lead(request, env, url, ctx) : json({ error: '허용되지 않은 요청이에요.' }, 405);
+    }
+    if (url.pathname === '/api/template-lead') {
+      return request.method === 'POST' ? templateLead(request, env, url, ctx) : json({ error: '허용되지 않은 요청이에요.' }, 405);
     }
     const chat = await chatRoutes(request, env, url); // 상담 채팅(/api/chat/*, /admin/chat)
     if (chat) return chat;
